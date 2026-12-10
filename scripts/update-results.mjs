@@ -14,7 +14,10 @@ if (report.summary["execution-error"] > 0)
   throw new Error("Resolve execution errors before publishing a snapshot");
 await mkdir("docs/comparisons", { recursive: true });
 await writeFile("docs/comparisons/latest.json", raw);
-await writeFile("docs/comparisons/latest.md", markdown(report));
+await writeFile(
+  "docs/comparisons/latest.md",
+  markdown(report).trimEnd() + "\n",
+);
 const rows = report.adapters.map((adapter) => {
   const results = report.results.filter((row) => row.adapter === adapter.id);
   const count = (state) => results.filter((row) => row.state === state).length;

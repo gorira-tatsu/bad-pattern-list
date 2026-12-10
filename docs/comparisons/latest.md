@@ -495,4 +495,3 @@ The project validates the entire field. Surrounding prose is outside its allowed
 
 - [official] https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama — Geographic area: London; Notes (accessed 2026-12-10): 020 7946 0000-0999 is a reserved drama range.
 - [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone.md#application-policy — Application policy (accessed 2026-12-10): Whole-field input, allowed formatting, and exact output are project choices.
-
