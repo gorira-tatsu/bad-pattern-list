@@ -34,7 +34,7 @@ const section = [
   "",
   `Execution errors: ${report.summary["execution-error"]}. Unresolved expectations: ${report.summary.unresolved}.`,
   "",
-  "These counts describe this corpus, not overall library accuracy. Zod and Valibot use string schemas to test preservation and nonempty policy; they do not validate human names. The five native-date unsupported checks require non-UTC timezone arithmetic. The phone packages share Google's libphonenumber lineage, so agreement is not independent evidence.",
+  "These counts describe this corpus, not overall library accuracy. Zod and Valibot use string schemas to test preservation and nonempty policy; they do not validate human names. The native-date adapter does not support non-UTC timezone arithmetic. The phone packages share Google's libphonenumber lineage, so agreement is not independent evidence.",
   "",
   "[Every result and its evidence](docs/comparisons/latest.md) · [Raw JSON with versions and hashes](docs/comparisons/latest.json) · [Adapter settings](docs/ADAPTERS.md)",
   "",
