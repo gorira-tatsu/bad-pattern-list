@@ -1,6 +1,6 @@
 {
   "name": "bad-pattern-list",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Real-world edge cases and reproducible TypeScript library comparisons.",
   "scripts": {
     "build": "tsc",
