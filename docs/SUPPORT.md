@@ -17,7 +17,7 @@ This project is at version 0.x. Treat case IDs, rule IDs and output shapes as ve
 - [Quickstart](getting-started.md): install and run your first comparison.
 - [Rule explanations](rules/index.md): scope, counterexamples and implementation guidance.
 - [Methodology](METHODOLOGY.md): comparison contracts and evidence standards.
-- [CI/CD](CI.md) and [release procedure](RELEASING.md): validation, publication and recovery.
+- [Maintainer release procedure](../RELEASING.md): repository-only publication and recovery instructions.
 - [Contribution guide](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/CONTRIBUTING.md), [code of conduct](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/CODE_OF_CONDUCT.md), and [changelog](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/CHANGELOG.md).
 
 Prefer the official design guidance linked by a rule when integrating it. For example, W3C's internationalization guidance informs name handling; it does not turn one string schema into a universal human-name validator.

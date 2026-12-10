@@ -34,7 +34,6 @@
         <p class="nav-label">{% if ja %}プロジェクトで使う{% else %}Use in your project{% endif %}</p>
         <a href="{{ prefix | append: '/CLI.html' | relative_url }}">CLI</a>
         <a href="{{ prefix | append: '/API.html' | relative_url }}">TypeScript API</a>
-        <a href="{{ prefix | append: '/CI.html' | relative_url }}">CI/CD</a>
         <details class="more-nav"><summary>{% if ja %}詳しい資料（英語）{% else %}More reference material{% endif %}</summary>
           <a href="{{ '/TESTS.html' | relative_url }}">Test inventory</a>
           <a href="{{ '/LINT.html' | relative_url }}">Dataset lint</a>
@@ -42,7 +41,6 @@
           <a href="{{ '/ADAPTERS.html' | relative_url }}">Add an adapter</a>
           <a href="{{ '/METHODOLOGY.html' | relative_url }}">Methodology</a>
           <a href="{{ '/PERFORMANCE.html' | relative_url }}">Performance</a>
-          <a href="{{ '/RELEASING.html' | relative_url }}">Release procedure</a>
           <a href="{{ '/SUPPORT.html' | relative_url }}">Support & compatibility</a>
           <a href="{{ '/CATALOG.html' | relative_url }}">Coverage backlog</a>
         </details>

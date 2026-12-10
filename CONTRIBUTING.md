@@ -42,4 +42,4 @@ Every main change goes through a PR and the required `quality gate` and `docs-ch
 
 Do not bump the package version for each feature, documentation edit, or internal cleanup. Accumulate compatible work on main. A dedicated release PR records the user-facing changes, compatibility impact, chosen version, and validation. Only after that PR merges should a maintainer create the matching `vX.Y.Z` tag.
 
-Documentation and refactoring alone do not normally justify a new npm release. Bug fixes justify a patch when users need them; new public behavior may justify a minor release. Review breaking changes explicitly, especially while the package is at 0.x. Published versions and tags are immutable; never reuse or retarget them. See the [release procedure](docs/RELEASING.md).
+Documentation and refactoring alone do not normally justify a new npm release. Bug fixes justify a patch when users need them; new public behavior may justify a minor release. Review breaking changes explicitly, especially while the package is at 0.x. Published versions and tags are immutable; never reuse or retarget them. See the [release procedure](RELEASING.md).

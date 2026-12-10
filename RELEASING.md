@@ -61,7 +61,7 @@ Never delete or reuse an already-published version to fix a mistake. First inspe
 
 The package targets Node.js ESM on Node.js 22 and 24. Comparison libraries remain optional. Consumers can use `bad-pattern-list/data` or `bad-pattern-list/validation` without loading the execution runner. Rule IDs are stable references; meaningful changes to assertions or scope require explicit release notes.
 
-[CI overview](CI.md) · [Package API](API.md)
+[Contribution policy](CONTRIBUTING.md) · [Package API](docs/API.md)
 
 ## Release cadence and tags
 
