@@ -1,19 +1,58 @@
 # bad-pattern-list
 
-氏名・住所・電話番号・時刻・金額などで、開発者が見落としがちな例外を集め、TypeScript / JavaScriptのライブラリがどう処理するかを比較するOSSです。
+**Real-world edge cases. Reproducible tests. Honest library comparisons.**
 
-「正しい入力なのに拒否する」「変換したら意味が変わる」といった問題を、再現できるテストケースとして残します。名前の「bad」は、入力した人ではなく、実装の誤った前提を指します。
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Status: planning](https://img.shields.io/badge/status-planning-orange.svg)](PLAN.md)
 
-目指すものは、次の3つです。
+A growing collection of assumptions that break software, with test cases for TypeScript and JavaScript libraries.
 
-- 入力例・期待結果・理由・出典を持つテストケース集。
-- バージョンと設定を固定したライブラリごとの実行結果。
-- 対応・不一致・対象外・実行エラーを区別した比較表。
+Names do not always have a first and last part. A day is not always 24 hours. A valid phone number does not prove ownership. This project turns those surprises into documented cases and reproducible comparisons.
 
-現在は企画段階です。テストや比較結果はまだありません。最初は電話番号から始めます。
+“Bad” describes the assumption, not the person or their data.
 
-進め方は [PLAN.md](PLAN.md) にまとめています。
+## What you will find
 
-## ライセンス
+- **Cases:** inputs, expected behavior, context, and sources.
+- **Adapters:** small integrations that exercise real library APIs.
+- **Reports:** actual outputs, versions, settings, and explicit coverage gaps.
 
-コードと独自に作成したデータは [MIT](LICENSE) です。外部の文章・データ・テストケースを取り込む場合は、出典とライセンスを個別に確認・明記します。
+**Status:** project foundation and planning only. No runner, npm package, or measured library results exist yet. Phone numbers, dates/time zones, and personal names are all in the first milestone.
+
+## Scope
+
+| Area | Examples |
+| --- | --- |
+| People and contact details | Names, addresses, phone numbers, email addresses |
+| Dates and calendars | Time zones, daylight saving, leap days, holidays, recurring schedules |
+| Numbers and money | Precision, large integers, currencies, rounding, units |
+| Text and interchange | Unicode, localization, JSON, CSV, URLs, identifiers |
+| Systems and state | Retries, duplicates, ordering, concurrency, filesystem behavior |
+
+The scope is open-ended. Each addition needs a concrete assumption and a reproducible check. See the [case catalog](docs/CATALOG.md) for the collection backlog.
+
+## Get involved
+
+[Suggest a case](https://github.com/gorira-tatsu/bad-pattern-list/issues/new?template=case.yml), [propose a library](https://github.com/gorira-tatsu/bad-pattern-list/issues/new?template=library.yml), or help turn a documented surprise into a test.
+
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). The [plan](PLAN.md) describes the first implementation; the [methodology](docs/METHODOLOGY.md) explains how comparisons will work.
+
+## How to read results
+
+A result applies to a specific operation, library version, configuration, and environment. Unsupported behavior is not automatically a bug. An unresolved expectation is not a failure.
+
+There is no universal “best library” score. We will show coverage and individual results, including changes across versions.
+
+## Related projects
+
+- [awesome-falsehood](https://github.com/kdeldycke/awesome-falsehood): reading material about mistaken assumptions.
+- [Big List of Naughty Strings](https://github.com/minimaxir/big-list-of-naughty-strings): strings that expose input-handling problems.
+- [fast-check](https://github.com/dubzzz/fast-check): property-based testing for JavaScript and TypeScript.
+
+bad-pattern-list aims to connect documented assumptions to contextual expectations and reproducible library results.
+
+## Community and license
+
+Follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities through the [security policy](SECURITY.md). Ask questions in [Issues](https://github.com/gorira-tatsu/bad-pattern-list/issues).
+
+Original code and original cases use the [MIT license](LICENSE). External material keeps its own license; attribution and reuse permission are required. See [data provenance](docs/METHODOLOGY.md#sources-and-data).

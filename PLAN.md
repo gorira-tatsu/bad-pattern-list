@@ -1,35 +1,45 @@
-# 実装計画
+# Plan
 
-まず電話番号で、ケースの登録から比較表の生成までを通します。動く形ができてから対象を増やします。
+Build a broad case collection and a reproducible TypeScript comparison runner. The project is not limited to phone numbers.
 
-## 1. 電話番号のケースを作る
+## Milestone 1: prove the workflow across three domains
 
-- 最初は10〜20件。国内・国際表記、先頭の0、国番号と本体の分離、内線、全角、M2Mなどを候補にします。
-- 各ケースにID、入力、操作、国などの前提、期待結果、理由、出典を付けます。
-- 解析・整形・形式検証を別の操作にします。疎通や本人所有の確認は含めません。
-- 実在する個人の連絡先は使いません。公的な例示用番号や合成データを使い、番号体系上の扱いと実際の割当を混同しません。
-- 記事の一覧を転載せず、原典と利用条件を確認し、独自の説明とケースを作ります。
+- [ ] Define a machine-readable case format and validate it.
+- [ ] Add at least 10 reviewed cases each for phone numbers, dates/time zones, and personal names.
+- [ ] Include parsing, formatting, validation, and preservation as separate operations.
+- [ ] Implement adapters for at least two relevant libraries or standard APIs in each domain where comparable implementations exist.
+- [ ] For names, test preservation and explicit formatting policies. Do not invent a universal name validator or require automatic first/last-name splitting.
+- [ ] Record exact versions, settings, runtime, locale, timezone, and metadata dependencies.
+- [ ] Provide one documented command that generates JSON results and a Markdown comparison.
+- [ ] Run the same command in GitHub Actions and retain reports.
+- [ ] Verify a clean clone can reproduce the report from locked dependencies.
 
-## 2. TypeScriptからライブラリを実行する
+Evaluate candidate libraries against current APIs, licenses, and maintenance before selecting them. Standard APIs may serve as explicitly labeled reference implementations. If a domain has no comparable implementations, publish the cases and explain the gap.
 
-- 比較候補は `libphonenumber-js`、`google-libphonenumber`、`awesome-phonenumber`。採用前に現行API、ライセンス、保守状況を確認します。
-- 最初は2ライブラリで動かします。同じエンジン由来のものはその関係も表示します。
-- ライブラリの版、設定、メタデータの種類、Node.jsの版を記録し、依存関係を固定します。
-- 薄いアダプターで呼び出します。入力を独自に修正してライブラリの違いを隠しません。
-- CIはネットワークへの電話・SMS送信なしで実行できるようにします。
+## Milestone 2: expand coverage
 
-## 3. 結果を出す
+- [ ] Add addresses, email, money, Unicode, large numbers, JSON, CSV, and URLs.
+- [ ] Add holidays, recurrence, units, identifiers, and localization.
+- [ ] Add stateful scenarios for retries, duplication, ordering, concurrency, and filesystems.
+- [ ] Add generated cases and shrinking with a property-testing tool where useful.
+- [ ] Add regression reports when a library or dataset changes.
 
-- 1コマンドでケースを実行し、機械用JSONと読みやすいMarkdownの比較表を生成します。
-- 各結果に期待値・実測値・ライブラリの版と設定を載せます。
-- 「期待と一致」「期待と不一致」「対象外」「実行エラー」「期待値未確定」を分けます。対象外を失敗と数えません。
-- 根拠のない総合精度ランキングは作りません。対応範囲と操作が同じケースで比較します。
-- 比較対象の不一致は調査結果として残します。CIでは実行基盤の故障、結果の欠落、承認済み結果からの変化を検出し、基準を自動更新しません。
+The [catalog](docs/CATALOG.md) is an open backlog. Coverage is measured by reviewed cases and supported operations, not by claiming to cover every possible bad pattern.
 
-## 最初の完了条件
+## Milestone 3: make it easy to reuse
 
-新しくcloneした環境で、依存関係の導入と1コマンドの実行により、10件以上・2ライブラリ以上の比較表を再生成できること。各判定からケースの理由と出典を辿れること。
+- [ ] Publish a versioned case package with documented compatibility.
+- [ ] Publish browsable reports with permalinks to cases and reproduction details.
+- [ ] Document adding an adapter without modifying the runner.
+- [ ] Automate dependency-update comparisons without automatically accepting changed expectations.
 
-## その後
+## Before the first release
 
-時刻とタイムゾーン、金額と丸め、メール、Unicode、住所、氏名の順序は、最初の比較を見て決めます。必要ならケース集をnpmで配布します。Webサイトや独自の万能バリデーターは最初の実装には含めません。
+- [ ] Add a lockfile, supported Node.js versions, and a real quickstart.
+- [ ] Validate case provenance, licensing, and synthetic-data rules.
+- [ ] Test the runner's classification and failure behavior.
+- [ ] Isolate hostile inputs with time, output, and memory limits.
+- [ ] Review public reports for secrets and personal data.
+- [ ] Record release notes and publish only results that were actually executed.
+
+No npm package, site, or benchmark result will be presented as available before it exists.

@@ -1,0 +1,35 @@
+name: Suggest a bad pattern
+description: Propose a mistaken assumption and a reproducible case.
+title: "[case] "
+body:
+  - type: textarea
+    id: assumption
+    attributes:
+      label: Mistaken assumption
+      description: What assumption breaks, and in which domain?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal input or scenario
+      description: Use synthetic data. Specify the operation, locale, timezone, and other relevant context.
+    validations:
+      required: true
+  - type: textarea
+    id: expectation
+    attributes:
+      label: Expected behavior and evidence
+      description: Link sources and explain any uncertainty or application policy.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+      description: If tested, include the library version, settings, command, and output. Otherwise say not tested.
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Data provenance and reuse terms
+      description: Identify original examples or the license of imported material.

@@ -1,0 +1,24 @@
+name: Propose a library
+description: Suggest a TypeScript or JavaScript library to compare.
+title: "[library] "
+body:
+  - type: input
+    id: repository
+    attributes:
+      label: Repository URL
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Supported domains and operations
+      description: Explain TypeScript usage, relevant cases, and any shared engine or dataset.
+    validations:
+      required: true
+  - type: textarea
+    id: license
+    attributes:
+      label: License and maintenance
+      description: Link the license and current documentation.
+    validations:
+      required: true
