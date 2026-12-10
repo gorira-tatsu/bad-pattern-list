@@ -26,3 +26,9 @@ The full comparison matrix records differences; it does not silently accept them
 Read the failing step before rerunning. A changed case result needs review; retrying does not resolve it. A failed install or network request can be retried. If publication completed but the job failed afterward, first check `npm view bad-pattern-list@VERSION version` before doing anything else. Published versions cannot be reused.
 
 See [performance measurements](PERFORMANCE.md), [release instructions](RELEASING.md), and [contributing](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/CONTRIBUTING.md).
+
+## Trunk and release policy
+
+Main is protected by PRs and the stable `quality gate` and `docs-check` checks. Runtime tests are selected from changed paths, so a docs-only PR still reports an explicit successful gate without running the Node matrix. Task branches are deleted after merge. Keep PRs small and integrate frequently instead of accumulating work on a long-lived branch.
+
+Merging is not publishing. Ordinary changes keep the current package version. A separate release PR explains the need for a new version before an immutable tag triggers publication. [Contribution and release policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/CONTRIBUTING.md).

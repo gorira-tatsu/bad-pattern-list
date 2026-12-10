@@ -62,3 +62,9 @@ Never delete or reuse an already-published version to fix a mistake. First inspe
 The package targets Node.js ESM on Node.js 22 and 24. Comparison libraries remain optional. Consumers can use `bad-pattern-list/data` or `bad-pattern-list/validation` without loading the execution runner. Rule IDs are stable references; meaningful changes to assertions or scope require explicit release notes.
 
 [CI overview](CI.md) · [Package API](API.md)
+
+## Release cadence and tags
+
+Main receives small, short-lived pull requests continuously. Ordinary feature, docs and refactoring PRs do not bump the package version. Collect meaningful user-facing changes in a dedicated release PR, explain why a release is needed, and choose the version deliberately. A docs-only edit or internal cleanup normally stays on main until the next justified release.
+
+Create `vX.Y.Z` only after that release PR is merged and its checks pass. Tags identify a specific immutable main commit: do not move, delete or reuse a published release tag. There is no long-lived develop branch or release branch. The publication workflow verifies tag/version agreement, main ancestry and that npm does not already have that version.
