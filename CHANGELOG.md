@@ -1,8 +1,16 @@
 # Changelog
 
-Notable changes will be recorded here. No release has been published.
+Notable changes and release compatibility notes.
 
-## Unreleased
+## 0.2.0 — 2026-12-10
+
+- Add English and Japanese explanations for every rule, country/ID indexes and measured failure examples.
+- Improve documentation navigation, narrow reading width and filterable result tables.
+- Add optional Day.js and date-fns comparisons, including selected older versions.
+- Separate CLI option, case and report-diff handling without changing its interface.
+- Add a verified-artifact GitHub Actions release workflow using npm trusted publishing.
+
+## 0.1.0 — 2026-12-10
 
 - Add email syntax boundaries, literal `Null` preservation, and lightweight data/validation imports.
 - Compare exact old and current library versions in isolated installs, with tarball SHA-256 and registry integrity records.

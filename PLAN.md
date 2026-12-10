@@ -34,10 +34,10 @@ The [catalog](docs/CATALOG.md) is an open backlog. Coverage is measured by revie
 
 ## Milestone 3: make it easy to reuse
 
-- [ ] Publish a versioned case package with documented compatibility.
+- [x] Publish a versioned case package with documented compatibility.
 - [x] Publish browsable reports with permalinks to cases and reproduction details.
 - [x] Provide public ESM imports and TypeScript declarations, tested from a tarball.
-- [ ] Deploy the documentation to GitHub Pages.
+- [x] Deploy the documentation to GitHub Pages.
 - [ ] Document adding an adapter without modifying the runner.
 - [ ] Automate dependency-update comparisons without automatically accepting changed expectations.
 

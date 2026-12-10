@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-10T20:43:01.377Z",
+  "checkedAt": "2026-12-10T21:04:37.041Z",
   "report": {
     "inputFile": "latest.json",
-    "generatedAt": "2026-12-10T20:43:01.257Z",
-    "revision": "315032cd38ce19a633006df236b11d190f6de67b",
-    "sha256": "2e7dd674f4ed8bc0fd580114c2a9e3b20951068412d307b5ec31751f09306ded",
+    "generatedAt": "2026-12-10T21:04:36.921Z",
+    "revision": "d633458b57c18bba5528953e1df4cd37f744d7a4",
+    "sha256": "d95e39cc87b02648bf16ea63b955c5793055beeab1e52324a94f47e171c7d3e9",
     "datasetHash": "87d6efcfa19830fedfa1c2d1158fd2dd634812068b4960c2597ce9a2c510e9a0",
     "rulesHash": "fe73e4cc28766a2a62179fc058d228ef523473962cdf621cd4c569a358fb9930",
-    "buildHash": "6490afcd0e6a05d2ab2655312f90905e255aa2122e1fa8f6daf0a3ecdc8524ba"
+    "buildHash": "0ef75df6eb2db7123794f46d8a48b37d6f5cd219ca2c669462e8f0ef27a61b52"
   },
   "referenceLock": {
-    "sha256": "690e8c032242e8ba4afa89f98cd1a384be7bde60bbd090a71ac013e939402bf4",
+    "sha256": "5addaa39480a21680fc2599c2caa27552ebc7bf2e4a1e7c8c96ef6d70091e451",
     "matchesReportLockHash": true
   },
   "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
@@ -167,6 +167,82 @@
         "npmIntegrity": "sha512-vtEhXh/gNjI9Yg1u4jX/0YVPMvxzHuGgCm6tC5kZyb08yjGWGnqAjGJvcXbqQR2P3MyMEFnRbpcdFS6PBcLqew==",
         "registryIntegrityVerified": true,
         "referenceLockVersion": "3.7.2",
+        "referenceLockVersionMatches": true,
+        "referenceLockIntegrityVerified": true
+      }
+    },
+    {
+      "name": "dayjs",
+      "version": "1.11.23",
+      "packageURL": "https://www.npmjs.com/package/dayjs/v/1.11.23",
+      "homepage": "https://day.js.org",
+      "repository": "https://github.com/iamkun/dayjs",
+      "sourceCommit": "4549b8d03307891143e8a50d39fcdab1f16f77cf",
+      "sourceCommitURL": "https://github.com/iamkun/dayjs/commit/4549b8d03307891143e8a50d39fcdab1f16f77cf",
+      "tag": {
+        "name": "v1.11.23",
+        "ref": "refs/tags/v1.11.23",
+        "commit": "4549b8d03307891143e8a50d39fcdab1f16f77cf",
+        "url": "https://github.com/iamkun/dayjs/tree/v1.11.23",
+        "matchesGitHead": true
+      },
+      "reason": null,
+      "publishedAt": "2026-08-17T11:52:35.217Z",
+      "deprecated": null,
+      "engines": null,
+      "distTags": {
+        "alpha": "2.0.0-alpha.4",
+        "latest": "1.11.23"
+      },
+      "latestVersion": "1.11.23",
+      "latestPublishedAt": "2026-08-17T11:52:35.217Z",
+      "latestIsTestedVersion": true,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/dayjs/-/dayjs-1.11.23.tgz",
+        "bytes": 148204,
+        "sha256": "7da0ff55ddb6d4050b91ea0a11a8e9d92c048305155039387373f20be080e594",
+        "npmIntegrity": "sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "1.11.23",
+        "referenceLockVersionMatches": true,
+        "referenceLockIntegrityVerified": true
+      }
+    },
+    {
+      "name": "date-fns",
+      "version": "4.4.0",
+      "packageURL": "https://www.npmjs.com/package/date-fns/v/4.4.0",
+      "homepage": null,
+      "repository": "https://github.com/date-fns/date-fns",
+      "sourceCommit": null,
+      "sourceCommitURL": null,
+      "tag": {
+        "name": "v4.4.0",
+        "ref": "refs/tags/v4.4.0",
+        "commit": "cd53d2538cfa318404eff7ade6449b49bf34562e",
+        "url": "https://github.com/date-fns/date-fns/tree/v4.4.0",
+        "matchesGitHead": null
+      },
+      "reason": null,
+      "publishedAt": "2026-05-29T23:23:42.628Z",
+      "deprecated": null,
+      "engines": null,
+      "distTags": {
+        "next": "5.0.0-alpha.0",
+        "latest": "4.4.0"
+      },
+      "latestVersion": "4.4.0",
+      "latestPublishedAt": "2026-05-29T23:23:42.628Z",
+      "latestIsTestedVersion": true,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/date-fns/-/date-fns-4.4.0.tgz",
+        "bytes": 1594616,
+        "sha256": "eb106d1e9276213d6144b221c103e4abb7d92186734f7505f5a3860427b41a06",
+        "npmIntegrity": "sha512-+1UMbeh68lH1SegH83CGWwpb6OHHbpSgr3+s5Eww5M4CAgswBpoWS0AjTOfEJ33HiYKz1hdj/KTFprzXHmq/6w==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "4.4.0",
         "referenceLockVersionMatches": true,
         "referenceLockIntegrityVerified": true
       }

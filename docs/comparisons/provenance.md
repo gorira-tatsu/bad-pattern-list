@@ -1,8 +1,8 @@
 # Package artifact provenance
 
-Checked: 2026-12-10T20:43:01.377Z. Tested report: 2026-12-10T20:43:01.257Z.
+Checked: 2026-12-10T21:04:37.041Z. Tested report: 2026-12-10T21:04:36.921Z.
 
-Report bytes SHA-256: `2e7dd674f4ed8bc0fd580114c2a9e3b20951068412d307b5ec31751f09306ded`. Input file: latest.json. Retain that input with these records.
+Report bytes SHA-256: `d95e39cc87b02648bf16ea63b955c5793055beeab1e52324a94f47e171c7d3e9`. Input file: latest.json. Retain that input with these records.
 
 SHA-256 below identifies the downloaded npm `.tgz` bytes. Each artifact passed npm registry integrity verification. Matching reference-lock versions also passed shrinkwrap integrity verification. A matching hash identifies bytes; it does not prove that an installed directory was unmodified or that the publisher is trustworthy.
 
@@ -12,6 +12,8 @@ SHA-256 below identifies the downloaded npm `.tgz` bytes. Each artifact passed n
 | [awesome-phonenumber](https://www.npmjs.com/package/awesome-phonenumber/v/7.8.0) | 7.8.0 | 7.8.0 | yes | 2026-02-18T13:40:51.704Z |
 | [@js-temporal/polyfill](https://www.npmjs.com/package/@js-temporal/polyfill/v/0.5.1) | 0.5.1 | 0.5.1 | yes | 2025-03-31T20:37:25.458Z |
 | [luxon](https://www.npmjs.com/package/luxon/v/3.7.2) | 3.7.2 | 3.7.2 | yes | 2025-09-05T10:14:55.814Z |
+| [dayjs](https://www.npmjs.com/package/dayjs/v/1.11.23) | 1.11.23 | 1.11.23 | yes | 2026-08-17T11:52:35.217Z |
+| [date-fns](https://www.npmjs.com/package/date-fns/v/4.4.0) | 4.4.0 | 4.4.0 | yes | 2026-05-29T23:23:42.628Z |
 | [validator](https://www.npmjs.com/package/validator/v/13.15.35) | 13.15.35 | 13.15.35 | yes | 2026-04-02T19:45:30.677Z |
 | [zod](https://www.npmjs.com/package/zod/v/4.6.7) | 4.6.7 | 4.6.7 | yes | 2026-10-12T16:29:37.778Z |
 | [valibot](https://www.npmjs.com/package/valibot/v/1.6.0) | 1.6.0 | 1.6.0 | yes | 2026-12-04T07:05:35.370Z |
@@ -55,6 +57,26 @@ SHA-256 below identifies the downloaded npm `.tgz` bytes. Each artifact passed n
 - Source commit from npm metadata: [4262a38ded7762e22608a9feb9f117b40d338ced](https://github.com/moment/luxon/commit/4262a38ded7762e22608a9feb9f117b40d338ced).
 - Confirmed remote tag: [3.7.2](https://github.com/moment/luxon/tree/3.7.2), commit `4262a38ded7762e22608a9feb9f117b40d338ced`, npm gitHead match: true.
 - Registry latest tag at check time: `3.7.2`. This exact version appears in the measured report.
+
+## dayjs 1.11.23
+
+- [Exact npm version](https://www.npmjs.com/package/dayjs/v/1.11.23) · [Downloaded tarball](https://registry.npmjs.org/dayjs/-/dayjs-1.11.23.tgz) · [Source repository](https://github.com/iamkun/dayjs)
+- Tarball SHA-256: `7da0ff55ddb6d4050b91ea0a11a8e9d92c048305155039387373f20be080e594`
+- npm integrity: `sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ==`
+- Reference-lock integrity: verified.
+- Source commit from npm metadata: [4549b8d03307891143e8a50d39fcdab1f16f77cf](https://github.com/iamkun/dayjs/commit/4549b8d03307891143e8a50d39fcdab1f16f77cf).
+- Confirmed remote tag: [v1.11.23](https://github.com/iamkun/dayjs/tree/v1.11.23), commit `4549b8d03307891143e8a50d39fcdab1f16f77cf`, npm gitHead match: true.
+- Registry latest tag at check time: `1.11.23`. This exact version appears in the measured report.
+
+## date-fns 4.4.0
+
+- [Exact npm version](https://www.npmjs.com/package/date-fns/v/4.4.0) · [Downloaded tarball](https://registry.npmjs.org/date-fns/-/date-fns-4.4.0.tgz) · [Source repository](https://github.com/date-fns/date-fns)
+- Tarball SHA-256: `eb106d1e9276213d6144b221c103e4abb7d92186734f7505f5a3860427b41a06`
+- npm integrity: `sha512-+1UMbeh68lH1SegH83CGWwpb6OHHbpSgr3+s5Eww5M4CAgswBpoWS0AjTOfEJ33HiYKz1hdj/KTFprzXHmq/6w==`
+- Reference-lock integrity: verified.
+- Source commit from npm metadata: unavailable.
+- Confirmed remote tag: [v4.4.0](https://github.com/date-fns/date-fns/tree/v4.4.0), commit `cd53d2538cfa318404eff7ade6449b49bf34562e`, npm gitHead match: unknown.
+- Registry latest tag at check time: `4.4.0`. This exact version appears in the measured report.
 
 ## validator 13.15.35
 

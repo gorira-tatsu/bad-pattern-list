@@ -1,0 +1,84 @@
+name: npm release
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the checked package (main only); false creates a verified artifact
+        type: boolean
+        default: false
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+concurrency:
+  group: npm-release
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    env:
+      RELEASE_PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: node scripts/check-release.mjs
+      - run: npm ci
+      - run: npm test
+      - run: npm run format:check
+      - run: node dist/cli.js lint --strict
+      - name: Pack the tested build once
+        if: matrix.node == 24
+        run: |
+          mkdir -p report/release
+          npm pack --ignore-scripts --json --pack-destination report/release > report/release/package.json
+          node --input-type=module <<'JS'
+          import { readFile, rename } from 'node:fs/promises';
+          const [packed] = JSON.parse(await readFile('report/release/package.json', 'utf8'));
+          await rename('report/release/' + packed.filename, 'report/release/package.tgz');
+          JS
+          node scripts/package-smoke.mjs report/release/package.tgz
+          cd report/release
+          sha256sum package.tgz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: matrix.node == 24
+        with:
+          name: npm-release-candidate
+          path: report/release/
+          retention-days: 14
+          if-no-files-found: error
+  publish:
+    if: github.event_name == 'push' || inputs.publish
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm-release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: npm install --global npm@11.19.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-release-candidate
+          path: release
+      - name: Publish the verified artifact with OIDC
+        working-directory: release
+        run: |
+          sha256sum --check SHA256SUMS
+          npm publish package.tgz --access public --ignore-scripts --provenance

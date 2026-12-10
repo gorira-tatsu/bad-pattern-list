@@ -2,23 +2,64 @@
 
 `date.east-asia-calendar-day` · official
 
+## Why this matters
+
+A location that does not change clocks in a modern fixture may still have historical daylight-saving transitions. Applying a present-day fixed offset to an old record can shift the represented instant. The Shanghai, Hong Kong, and Taipei cases deliberately combine historical transition dates with modern ordinary-day examples so that one cannot stand in for the other.
+
+## What to do
+
+Interpret a local datetime using both its timezone ID and its date. Retain versioned timezone evidence for historical expectations instead of applying today's rule backward. These tests measure noon-to-noon calendar arithmetic and do not test how a parser resolves repeated or missing local times. Historical notices support the identified historical interval, not current law. See the [East Asian source map](../evidence/date-regions.md).
+
+## Read the example
+
+`date.cn-historical-spring` starts at `"1987-04-11T12:00:00"` in `Asia/Shanghai` and expects `23` elapsed hours after one local calendar day. The cited 1987 transition advances the offset by one hour. Using a permanently fixed UTC+08:00 offset would incorrectly yield 24.
+
+## Contract
+
 Advance one local calendar day in the specified East Asian zone and measure elapsed hours using the fixture-specific historical or modern offset rules.
 
-## Scope
+## Scope and limits
 
 - Countries/territories: CN, HK, TW, JP.
 - Operations: `calendar-day-hours`.
 - Period or edition: Shanghai: selected 1987 and 2024 dates; Hong Kong and Taipei: selected 1979 and 2024 dates; Tokyo: selected 2024 date. All use tzdb 2024b.
 
-The linter checks country and operation compatibility. The period is descriptive metadata for review; it is not an automatically evaluated legal applicability condition.
-
-## Exceptions and limits
-
 - Historical daylight-saving notices do not establish current law.
 - The region label is not a substitute for the exact timezone and date.
 - Noon endpoints avoid ambiguity; evidence does not cover every historical interval.
 
-## Evidence
+The linter checks reference, country and operation compatibility. Periods and exceptions require human review.
+
+## Cases
+
+Inputs and expectations come directly from the shared fixtures. Open a case file for full values and context.
+
+| Case | Input | Expected |
+| --- | --- | --- |
+| [date.cn-historical-spring](../../cases/date-regions.json) | `"1987-04-11T12:00:00"` | `{"kind":"equals","value":23}` |
+| [date.cn-historical-autumn](../../cases/date-regions.json) | `"1987-09-12T12:00:00"` | `{"kind":"equals","value":25}` |
+| [date.cn-year-boundary](../../cases/date-regions.json) | `"2024-12-31T12:00:00"` | `{"kind":"equals","value":24}` |
+| [date.hk-historical-spring](../../cases/date-regions.json) | `"1979-05-12T12:00:00"` | `{"kind":"equals","value":23}` |
+| [date.hk-historical-autumn](../../cases/date-regions.json) | `"1979-10-20T12:00:00"` | `{"kind":"equals","value":25}` |
+| [date.hk-year-boundary](../../cases/date-regions.json) | `"2024-12-31T12:00:00"` | `{"kind":"equals","value":24}` |
+| [date.tw-historical-spring](../../cases/date-regions.json) | `"1979-06-30T12:00:00"` | `{"kind":"equals","value":23}` |
+| [date.tw-historical-autumn](../../cases/date-regions.json) | `"1979-09-30T12:00:00"` | `{"kind":"equals","value":25}` |
+| [date.tw-year-boundary](../../cases/date-regions.json) | `"2024-12-31T12:00:00"` | `{"kind":"equals","value":24}` |
+| [date.tokyo-day](../../cases/date.json) | `"2024-03-09T12:00:00"` | `{"kind":"equals","value":24}` |
+
+## Observed failures
+
+In the published 2026-12-10 snapshot, this rule has 50 comparisons: 0 mismatches and 30 unsupported results.
+
+No mismatch was observed in this snapshot. Rejection examples and counterexamples explain the contract; they are not claims of defects in untested libraries.
+
+[Full report with versions and settings](../comparisons/latest.md).
+
+## Apply the guidance
+
+Read the primary sources below and check the jurisdiction, period and operation against your use case. Keep product policy separate from standards requirements. A formatting or syntax check does not establish real-world identity, ownership or delivery.
+
+## Sources
 
 - [policy: Project policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy)
   Accessed 2026-12-10. Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
@@ -61,21 +102,4 @@ The linter checks country and operation compatibility. The period is descriptive
 - [official: tzdb 2024b: Japan rules and Asia/Tokyo](https://github.com/eggert/tz/blob/2024b/asia#L2141-L2148)
   Accessed 2026-12-10. Tokyo has base UTC+09:00; the listed Japan daylight-saving rules end in 1951, so the 2024 fixture has no offset change.
 
-## Executable cases
-
-| Case | Countries | Operation |
-| --- | --- | --- |
-| [date.cn-historical-spring](../../cases/date-regions.json) | CN | calendar-day-hours |
-| [date.cn-historical-autumn](../../cases/date-regions.json) | CN | calendar-day-hours |
-| [date.cn-year-boundary](../../cases/date-regions.json) | CN | calendar-day-hours |
-| [date.hk-historical-spring](../../cases/date-regions.json) | HK | calendar-day-hours |
-| [date.hk-historical-autumn](../../cases/date-regions.json) | HK | calendar-day-hours |
-| [date.hk-year-boundary](../../cases/date-regions.json) | HK | calendar-day-hours |
-| [date.tw-historical-spring](../../cases/date-regions.json) | TW | calendar-day-hours |
-| [date.tw-historical-autumn](../../cases/date-regions.json) | TW | calendar-day-hours |
-| [date.tw-year-boundary](../../cases/date-regions.json) | TW | calendar-day-hours |
-| [date.tokyo-day](../../cases/date.json) | JP | calendar-day-hours |
-
-Each case retains its exact input, expected output, provenance, and case-specific source explanation. A passing comparison establishes only the selected operation on that input.
-
-[Rule catalog](index.md) · [All tests](../TESTS.md)
+[All rules](index.md) · [Understand the results](../results.md)

@@ -2,10 +2,25 @@ name: Test and compare
 on:
   push:
     branches: [main]
+    paths: &test-paths
+      - 'src/**'
+      - 'cases/**'
+      - 'rules/**'
+      - 'test/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'npm-shrinkwrap.json'
+      - 'tsconfig.json'
+      - '.github/workflows/ci.yml'
+      - '.github/workflows/release.yml'
   pull_request:
+    paths: *test-paths
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   compare:
     runs-on: ubuntu-latest
@@ -23,7 +38,7 @@ jobs:
       - run: npm run format:check
       - run: node dist/cli.js lint --strict
       - run: node scripts/update-rules.mjs && node scripts/update-coverage.mjs
-      - run: git diff --exit-code -- docs/rules docs/TESTS.md
+      - run: git diff --exit-code -- docs/rules docs/ja/rules docs/TESTS.md
       - run: node scripts/package-smoke.mjs
       - if: ${{ !cancelled() }}
         run: node dist/cli.js run --output results/comparison.json

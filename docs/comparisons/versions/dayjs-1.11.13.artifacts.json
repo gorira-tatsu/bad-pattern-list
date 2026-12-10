@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T21:04:55.335Z",
+  "report": {
+    "inputFile": "report.json",
+    "generatedAt": "2026-12-10T21:04:55.158Z",
+    "revision": "unavailable",
+    "sha256": "bfbe0e37444ef10e35e9e7a27e91dea744fd88abc08ec4106f39ebd14985d6e6",
+    "datasetHash": "a3487613207683c1de7edcafb2926adb187233ff877890b11ab27510929dd41b",
+    "rulesHash": "871a7b71a2dc3e8ca93f7b3e43cbdd2d4965a0f283391ee55eb2b3377444d662",
+    "buildHash": "0ef75df6eb2db7123794f46d8a48b37d6f5cd219ca2c669462e8f0ef27a61b52"
+  },
+  "referenceLock": {
+    "sha256": "5addaa39480a21680fc2599c2caa27552ebc7bf2e4a1e7c8c96ef6d70091e451",
+    "matchesReportLockHash": true
+  },
+  "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
+  "packages": [
+    {
+      "name": "dayjs",
+      "version": "1.11.13",
+      "packageURL": "https://www.npmjs.com/package/dayjs/v/1.11.13",
+      "homepage": "https://day.js.org",
+      "repository": "https://github.com/iamkun/dayjs",
+      "sourceCommit": "93c8fd0f807b8a8252f4cd65083bb1d6a49b90e7",
+      "sourceCommitURL": "https://github.com/iamkun/dayjs/commit/93c8fd0f807b8a8252f4cd65083bb1d6a49b90e7",
+      "tag": {
+        "name": "v1.11.13",
+        "ref": "refs/tags/v1.11.13",
+        "commit": "93c8fd0f807b8a8252f4cd65083bb1d6a49b90e7",
+        "url": "https://github.com/iamkun/dayjs/tree/v1.11.13",
+        "matchesGitHead": true
+      },
+      "reason": null,
+      "publishedAt": "2024-08-20T14:59:52.917Z",
+      "deprecated": null,
+      "engines": null,
+      "distTags": {
+        "alpha": "2.0.0-alpha.4",
+        "latest": "1.11.23"
+      },
+      "latestVersion": "1.11.23",
+      "latestPublishedAt": "2026-08-17T11:52:35.217Z",
+      "latestIsTestedVersion": false,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/dayjs/-/dayjs-1.11.13.tgz",
+        "bytes": 145109,
+        "sha256": "be0396c0f91583421b68f9a034227fb552eb87d93e59add775d533a65f70e47e",
+        "npmIntegrity": "sha512-oaMBel6gjolK862uaPQOVTA7q3TZhuSvuMQAAglQDOWYO9A91IrAOUJEyKVlqJlHE0vq5p5UXxzdPfMH/x6xNg==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "1.11.23",
+        "referenceLockVersionMatches": false,
+        "referenceLockIntegrityVerified": null
+      }
+    }
+  ],
+  "natives": []
+}

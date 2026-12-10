@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "concurrency": 4,
-  "generatedAt": "2026-12-10T20:42:04.039Z",
+  "generatedAt": "2026-12-10T21:04:50.852Z",
   "environment": {
     "node": "v24.22.1",
     "executableSha256": "0443f59be2459c191da8719eae15b66e904c2bc8588a1cf7b267a01227021af6",
@@ -14,8 +14,8 @@
   },
   "revision": "unavailable",
   "dirty": false,
-  "buildHash": "b0dae4548f92c2db6b123de35503c7451cf772932fe11d82949f76619350f7da",
-  "lockHash": "388b0b67c9e584a9ebc85c9e33fa1c113ba0ab9ff160207cfff2ab7fdd1eeccc",
+  "buildHash": "0ef75df6eb2db7123794f46d8a48b37d6f5cd219ca2c669462e8f0ef27a61b52",
+  "lockHash": "6b1d860ebd3f53e74b855dbb3e26d012574828327b05e9b0ec766e9e8c4cfd3c",
   "datasetHash": "5d01059852e249ebec4f9f588cf4ed146e77c9eeb493a5b73d546b47df12c844",
   "rulesHash": "5ccaf56106617a27c612f3619009bae5a94a277f76ad8baed0f14b0de2f9e9ca",
   "rules": [
@@ -1374,7 +1374,7 @@
         "kind": "value",
         "value": "xxxxxxxxxxxxxxxxxxx"
       },
-      "durationMs": 16
+      "durationMs": 24
     },
     {
       "caseId": "name.boundary-ascii-20",
@@ -1390,7 +1390,7 @@
         "kind": "value",
         "value": "xxxxxxxxxxxxxxxxxxxx"
       },
-      "durationMs": 15
+      "durationMs": 23
     },
     {
       "caseId": "name.boundary-ascii-21",
@@ -1406,7 +1406,7 @@
         "kind": "value",
         "value": "xxxxxxxxxxxxxxxxxxxxx"
       },
-      "durationMs": 18
+      "durationMs": 24
     },
     {
       "caseId": "name.boundary-multibyte-20",
@@ -1422,7 +1422,7 @@
         "kind": "value",
         "value": "名名名名名名名名名名名名名名名名名名名名"
       },
-      "durationMs": 17
+      "durationMs": 24
     },
     {
       "caseId": "name.boundary-supplementary-10",
@@ -1438,7 +1438,7 @@
         "kind": "value",
         "value": "𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷"
       },
-      "durationMs": 14
+      "durationMs": 24
     },
     {
       "caseId": "name.boundary-combining-20",
@@ -1454,7 +1454,7 @@
         "kind": "value",
         "value": "éééééééééééééééééééé"
       },
-      "durationMs": 14
+      "durationMs": 16
     },
     {
       "caseId": "name.boundary-space-only",
@@ -1470,7 +1470,7 @@
         "kind": "value",
         "value": true
       },
-      "durationMs": 15
+      "durationMs": 21
     },
     {
       "caseId": "name.boundary-empty-nonempty",
@@ -1486,7 +1486,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 19
+      "durationMs": 15
     },
     {
       "caseId": "name.boundary-nul-roundtrip",
@@ -1502,7 +1502,7 @@
         "kind": "value",
         "value": "A\u0000B"
       },
-      "durationMs": 16
+      "durationMs": 19
     },
     {
       "caseId": "name.boundary-line-break-roundtrip",
@@ -1518,7 +1518,7 @@
         "kind": "value",
         "value": "A\nB"
       },
-      "durationMs": 14
+      "durationMs": 20
     },
     {
       "caseId": "name.literal-null-title",
@@ -1534,7 +1534,7 @@
         "kind": "value",
         "value": "Null"
       },
-      "durationMs": 14
+      "durationMs": 22
     },
     {
       "caseId": "name.literal-null-upper",
@@ -1550,7 +1550,7 @@
         "kind": "value",
         "value": "NULL"
       },
-      "durationMs": 15
+      "durationMs": 25
     },
     {
       "caseId": "name.literal-undefined",
@@ -1566,7 +1566,7 @@
         "kind": "value",
         "value": "undefined"
       },
-      "durationMs": 14
+      "durationMs": 32
     },
     {
       "caseId": "name.empty-preserve",
@@ -1582,7 +1582,7 @@
         "kind": "value",
         "value": ""
       },
-      "durationMs": 14
+      "durationMs": 29
     },
     {
       "caseId": "name.mononym",
@@ -1598,7 +1598,7 @@
         "kind": "value",
         "value": "Sora"
       },
-      "durationMs": 14
+      "durationMs": 20
     },
     {
       "caseId": "name.diacritic",
@@ -1614,7 +1614,7 @@
         "kind": "value",
         "value": "Zoë Example"
       },
-      "durationMs": 21
+      "durationMs": 25
     },
     {
       "caseId": "name.decomposed",
@@ -1646,7 +1646,7 @@
         "kind": "value",
         "value": "Ari O'Example"
       },
-      "durationMs": 16
+      "durationMs": 19
     },
     {
       "caseId": "name.hyphen",
@@ -1662,7 +1662,7 @@
         "kind": "value",
         "value": "Ari-Lin Example"
       },
-      "durationMs": 15
+      "durationMs": 20
     },
     {
       "caseId": "name.arabic",
@@ -1678,7 +1678,7 @@
         "kind": "value",
         "value": "نور مثال"
       },
-      "durationMs": 17
+      "durationMs": 18
     },
     {
       "caseId": "name.japanese",
@@ -1694,7 +1694,7 @@
         "kind": "value",
         "value": "例示 太郎"
       },
-      "durationMs": 18
+      "durationMs": 26
     },
     {
       "caseId": "name.multiple-parts",
@@ -1710,7 +1710,7 @@
         "kind": "value",
         "value": "Ana Luz de Ejemplo"
       },
-      "durationMs": 27
+      "durationMs": 25
     },
     {
       "caseId": "name.long",
@@ -1726,7 +1726,7 @@
         "kind": "value",
         "value": "ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"
       },
-      "durationMs": 19
+      "durationMs": 24
     },
     {
       "caseId": "name.surrounding-space",
@@ -1742,7 +1742,7 @@
         "kind": "value",
         "value": "  Sora Example  "
       },
-      "durationMs": 18
+      "durationMs": 19
     },
     {
       "caseId": "name.supplementary",
@@ -1758,7 +1758,7 @@
         "kind": "value",
         "value": "𠮷野 例"
       },
-      "durationMs": 17
+      "durationMs": 14
     },
     {
       "caseId": "name.empty",
@@ -1774,7 +1774,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 20
+      "durationMs": 14
     }
   ],
   "commandExitCode": 0,
@@ -1788,14 +1788,14 @@
         "name": "bpl-version-check",
         "version": "0.0.0",
         "dependencies": {
-          "bad-pattern-list": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HXH9m4/bad-pattern-list-0.1.0.tgz",
+          "bad-pattern-list": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-LtWraQ/bad-pattern-list-0.2.0.tgz",
           "valibot": "1.6.0"
         }
       },
       "node_modules/bad-pattern-list": {
-        "version": "0.1.0",
-        "resolved": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HXH9m4/bad-pattern-list-0.1.0.tgz",
-        "integrity": "sha512-JzqQB7ZboEOsc45CDZb/ooWbWvbXY5/fb09MgqDyPzXfiUTRKv13/UgzzwQl28nGXXPz0ZhEhhvPf31PmUn03A==",
+        "version": "0.2.0",
+        "resolved": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-LtWraQ/bad-pattern-list-0.2.0.tgz",
+        "integrity": "sha512-00/7EOe/leOs/dYD2MjXqzY9nxZerSszVKqeM4C5AvRulxcUyzgklQRGjI24Fp2zO9CMCeY16OYsaQntWaspnA==",
         "license": "MIT",
         "bin": {
           "bad-pattern-list": "dist/cli.js",
@@ -1826,8 +1826,8 @@
     "name": "bpl-version-check",
     "dependencies": {
       "bad-pattern-list": {
-        "version": "0.1.0",
-        "resolved": "file:/var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HXH9m4/bad-pattern-list-0.1.0.tgz",
+        "version": "0.2.0",
+        "resolved": "file:/var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-LtWraQ/bad-pattern-list-0.2.0.tgz",
         "overridden": false
       },
       "valibot": {
@@ -1841,8 +1841,8 @@
     }
   },
   "versionExperiment": {
-    "referenceRevision": "9ceb86f36c574faf236e04df067bfd0686b0f233",
-    "packedProjectSha256": "8877a8cf576c2ca278015d69a73433ab9501280e0d32a371d646775c89968a24",
+    "referenceRevision": "d633458b57c18bba5528953e1df4cd37f744d7a4",
+    "packedProjectSha256": "78f739c2a85721c41ebeba71046acad08447c7b09a2ff35dfabc3c32a9c5afce",
     "package": "valibot",
     "version": "1.6.0",
     "adapter": "valibot",

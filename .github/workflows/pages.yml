@@ -13,6 +13,8 @@ on:
       - 'rules/**'
       - 'test/**'
       - 'scripts/build-site.mjs'
+      - 'scripts/update-rules.mjs'
+      - 'scripts/update-coverage.mjs'
       - '.github/workflows/pages.yml'
   pull_request:
     paths:
@@ -26,6 +28,8 @@ on:
       - 'rules/**'
       - 'test/**'
       - 'scripts/build-site.mjs'
+      - 'scripts/update-rules.mjs'
+      - 'scripts/update-coverage.mjs'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
@@ -49,6 +53,11 @@ jobs:
         run: npm ci && npm run build
       - name: Install isolated API documentation tools
         run: npm ci --prefix docs-toolchain --ignore-scripts
+      - name: Check generated documentation
+        run: |
+          node scripts/update-rules.mjs
+          node scripts/update-coverage.mjs
+          git diff --exit-code -- docs/rules docs/ja/rules docs/TESTS.md
       - name: Prepare documentation
         run: node scripts/build-site.mjs
       - name: Build with Jekyll

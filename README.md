@@ -2,6 +2,7 @@
 
 **Real-world edge cases and reproducible TypeScript library comparisons.**
 
+[![npm version](https://img.shields.io/npm/v/bad-pattern-list)](https://www.npmjs.com/package/bad-pattern-list)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Test and compare](https://github.com/gorira-tatsu/bad-pattern-list/actions/workflows/ci.yml/badge.svg)](https://github.com/gorira-tatsu/bad-pattern-list/actions/workflows/ci.yml)
 
@@ -18,41 +19,40 @@ bad-pattern-list collects those assumptions as executable cases, with the rule, 
 Use Node.js 22 or 24.
 
 ```sh
-git clone https://github.com/gorira-tatsu/bad-pattern-list.git
-cd bad-pattern-list
-npm ci
-npm run build
-node dist/cli.js run --format markdown
+npm install --save-dev bad-pattern-list
+npx bpl doctor
+npx bpl run --domain name --adapter native-json --format markdown
 ```
 
-[Documentation](docs/index.md) · [Rule reference](docs/rules/index.md) · [Version comparisons](docs/comparisons/version-matrix.md)
+[Documentation](https://gorira-tatsu.github.io/bad-pattern-list/) · [日本語](https://gorira-tatsu.github.io/bad-pattern-list/ja/index.html) · [Rule reference](docs/rules/index.md) · [Version comparisons](docs/comparisons/version-matrix.md)
 
-The collection currently runs phone, date/timezone, name, and email cases. The [CLI guide](docs/CLI.md) covers files, stdin, imports, filters, and result comparisons. There is no npm registry release yet.
+The collection currently runs phone, date/timezone, name, and email cases. The [CLI guide](docs/CLI.md) covers files, stdin, imports, filters, and result comparisons. Install the published package with `npm install --save-dev bad-pattern-list`.
 
 ## Import in TypeScript
 
 ```ts
-import { getCases, runCases } from 'bad-pattern-list';
+import { getCases } from 'bad-pattern-list/data';
+import { runCases } from 'bad-pattern-list';
 
 const cases = (await getCases()).filter(c => c.domain === 'date' && c.countries.includes('CA'));
 const report = await runCases(cases, { adapters: ['temporal', 'luxon'] });
 ```
 
-See the [API guide](docs/API.md) for local installation and optional libraries. The package name is unchanged; a hyphen is valid inside an import specifier.
+Install the optional comparison packages you select, such as `npm install --save-dev @js-temporal/polyfill luxon`. See the [API guide](docs/API.md) and [integration recipes](docs/INTEGRATIONS.md).
 
 ## Pipe data in
 
 ```sh
 set -o pipefail
 curl -fsSL https://raw.githubusercontent.com/gorira-tatsu/bad-pattern-list/main/cases/date.json \
-  | node dist/cli.js run - --adapter temporal
+  | npx bpl run - --adapter temporal
 ```
 
 Or observe raw values before writing expectations:
 
 ```sh
 printf '%s\n' 'Sora' 'Zoë Example' \
-  | node dist/cli.js probe - --domain name --input-format lines
+  | npx bpl probe - --domain name --input-format lines
 ```
 
 `probe` reports observations as unresolved. It does not invent a correct answer.
@@ -60,9 +60,9 @@ printf '%s\n' 'Sora' 'Zoë Example' \
 ## Select countries
 
 ```sh
-node dist/cli.js run --region JP
-node dist/cli.js run --region JP,GB --include-global
-node dist/cli.js cases --region US --format ndjson
+npx bpl run --region JP
+npx bpl run --region JP,GB --include-global
+npx bpl cases --region US --format ndjson
 ```
 
 `--region` selects documented example jurisdictions. `--include-global` also includes geographically general cases. A name's script never determines a person's nationality. See [geographic coverage and research](docs/evidence/geography.md).
@@ -78,7 +78,7 @@ Name comparisons test a declared string-preservation policy. They do not claim t
 <!-- comparison:start -->
 ## Measured library results
 
-Snapshot: 2026-12-10. 156 curated cases, 406 comparisons. Node.js v24.22.1.
+Snapshot: 2026-12-10. 156 curated cases, 542 comparisons. Node.js v24.22.1.
 
 | Package / reference | Version | Domain | Match / checks | Mismatch | Unsupported | SHA-256 prefix |
 | --- | --- | --- | ---: | ---: | ---: | --- |
@@ -88,6 +88,8 @@ Snapshot: 2026-12-10. 156 curated cases, 406 comparisons. Node.js v24.22.1.
 | [awesome-phonenumber](https://www.npmjs.com/package/awesome-phonenumber/v/7.8.0) | 7.8.0 | phone | 44/44 | 0 | 0 | [44df1dfda4b1…](docs/comparisons/provenance.md) |
 | [@js-temporal/polyfill](https://www.npmjs.com/package/@js-temporal/polyfill/v/0.5.1) | 0.5.1 | date | 68/68 | 0 | 0 | [c99a4da5678a…](docs/comparisons/provenance.md) |
 | [luxon](https://www.npmjs.com/package/luxon/v/3.7.2) | 3.7.2 | date | 68/68 | 0 | 0 | [498078da4725…](docs/comparisons/provenance.md) |
+| [dayjs](https://www.npmjs.com/package/dayjs/v/1.11.23) | 1.11.23 | date | 31/68 | 1 | 36 | [7da0ff55ddb6…](docs/comparisons/provenance.md) |
+| [date-fns](https://www.npmjs.com/package/date-fns/v/4.4.0) | 4.4.0 | date | 32/68 | 0 | 36 | [eb106d1e9276…](docs/comparisons/provenance.md) |
 | [validator](https://www.npmjs.com/package/validator/v/13.15.35) | 13.15.35 | email | 18/18 | 0 | 0 | [f9a6b506bd9e…](docs/comparisons/provenance.md) |
 | [zod](https://www.npmjs.com/package/zod/v/4.6.7) | 4.6.7 | email | 12/18 | 6 | 0 | [84efd155bed9…](docs/comparisons/provenance.md) |
 | [zod](https://www.npmjs.com/package/zod/v/4.6.7) | 4.6.7 | name | 26/26 | 0 | 0 | [84efd155bed9…](docs/comparisons/provenance.md) |
@@ -122,8 +124,8 @@ Reports include exact library versions, settings, input context, expected and ob
 Each case links to a documented rule with its scope, sources, and exceptions.
 
 ```sh
-node dist/cli.js lint --strict
-node dist/cli.js rules
+npx bpl lint --strict
+npx bpl rules
 ```
 
 [Rule catalog](docs/rules/index.md) · [Lint reference](docs/LINT.md). Lint checks case quality and rule links; it does not analyze your application source code.
@@ -145,3 +147,7 @@ Related projects include [awesome-falsehood](https://github.com/kdeldycke/awesom
 Follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities through the [security policy](SECURITY.md).
 
 Original code and original cases use the [MIT license](LICENSE). External material retains its own license and attribution.
+
+## Cite or contribute
+
+Use [CITATION.cff](CITATION.cff) when citing this project; include the exact package version and relevant rule IDs when discussing a result. [Suggest a sourced case](https://github.com/gorira-tatsu/bad-pattern-list/issues/new?template=case.yml), [report a problem](https://github.com/gorira-tatsu/bad-pattern-list/issues), or read the [contribution guide](CONTRIBUTING.md).

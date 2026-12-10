@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T21:04:57.991Z",
+  "report": {
+    "inputFile": "report.json",
+    "generatedAt": "2026-12-10T21:04:57.663Z",
+    "revision": "unavailable",
+    "sha256": "9cd15231a754612a8d631c94d1da49c5de99418c62bd187bb1039708425bd819",
+    "datasetHash": "a3487613207683c1de7edcafb2926adb187233ff877890b11ab27510929dd41b",
+    "rulesHash": "871a7b71a2dc3e8ca93f7b3e43cbdd2d4965a0f283391ee55eb2b3377444d662",
+    "buildHash": "0ef75df6eb2db7123794f46d8a48b37d6f5cd219ca2c669462e8f0ef27a61b52"
+  },
+  "referenceLock": {
+    "sha256": "5addaa39480a21680fc2599c2caa27552ebc7bf2e4a1e7c8c96ef6d70091e451",
+    "matchesReportLockHash": true
+  },
+  "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
+  "packages": [
+    {
+      "name": "date-fns",
+      "version": "4.4.0",
+      "packageURL": "https://www.npmjs.com/package/date-fns/v/4.4.0",
+      "homepage": null,
+      "repository": "https://github.com/date-fns/date-fns",
+      "sourceCommit": null,
+      "sourceCommitURL": null,
+      "tag": {
+        "name": "v4.4.0",
+        "ref": "refs/tags/v4.4.0",
+        "commit": "cd53d2538cfa318404eff7ade6449b49bf34562e",
+        "url": "https://github.com/date-fns/date-fns/tree/v4.4.0",
+        "matchesGitHead": null
+      },
+      "reason": null,
+      "publishedAt": "2026-05-29T23:23:42.628Z",
+      "deprecated": null,
+      "engines": null,
+      "distTags": {
+        "next": "5.0.0-alpha.0",
+        "latest": "4.4.0"
+      },
+      "latestVersion": "4.4.0",
+      "latestPublishedAt": "2026-05-29T23:23:42.628Z",
+      "latestIsTestedVersion": true,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/date-fns/-/date-fns-4.4.0.tgz",
+        "bytes": 1594616,
+        "sha256": "eb106d1e9276213d6144b221c103e4abb7d92186734f7505f5a3860427b41a06",
+        "npmIntegrity": "sha512-+1UMbeh68lH1SegH83CGWwpb6OHHbpSgr3+s5Eww5M4CAgswBpoWS0AjTOfEJ33HiYKz1hdj/KTFprzXHmq/6w==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "4.4.0",
+        "referenceLockVersionMatches": true,
+        "referenceLockIntegrityVerified": true
+      }
+    }
+  ],
+  "natives": []
+}

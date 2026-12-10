@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T21:04:57.918Z",
+  "report": {
+    "inputFile": "report.json",
+    "generatedAt": "2026-12-10T21:04:57.598Z",
+    "revision": "unavailable",
+    "sha256": "1dd9be56b14e7d2e39760f7123f4c4c37ad6fa12d5a21033fa96cee014869c04",
+    "datasetHash": "a3487613207683c1de7edcafb2926adb187233ff877890b11ab27510929dd41b",
+    "rulesHash": "871a7b71a2dc3e8ca93f7b3e43cbdd2d4965a0f283391ee55eb2b3377444d662",
+    "buildHash": "0ef75df6eb2db7123794f46d8a48b37d6f5cd219ca2c669462e8f0ef27a61b52"
+  },
+  "referenceLock": {
+    "sha256": "5addaa39480a21680fc2599c2caa27552ebc7bf2e4a1e7c8c96ef6d70091e451",
+    "matchesReportLockHash": true
+  },
+  "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
+  "packages": [
+    {
+      "name": "date-fns",
+      "version": "3.6.0",
+      "packageURL": "https://www.npmjs.com/package/date-fns/v/3.6.0",
+      "homepage": "https://github.com/date-fns/date-fns#readme",
+      "repository": "https://github.com/date-fns/date-fns",
+      "sourceCommit": "ddb34e0833f55020d90a1e6ccb682df3265337d6",
+      "sourceCommitURL": "https://github.com/date-fns/date-fns/commit/ddb34e0833f55020d90a1e6ccb682df3265337d6",
+      "tag": {
+        "name": "v3.6.0",
+        "ref": "refs/tags/v3.6.0",
+        "commit": "ddb34e0833f55020d90a1e6ccb682df3265337d6",
+        "url": "https://github.com/date-fns/date-fns/tree/v3.6.0",
+        "matchesGitHead": true
+      },
+      "reason": null,
+      "publishedAt": "2024-03-18T01:32:48.324Z",
+      "deprecated": null,
+      "engines": null,
+      "distTags": {
+        "next": "5.0.0-alpha.0",
+        "latest": "4.4.0"
+      },
+      "latestVersion": "4.4.0",
+      "latestPublishedAt": "2026-05-29T23:23:42.628Z",
+      "latestIsTestedVersion": false,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/date-fns/-/date-fns-3.6.0.tgz",
+        "bytes": 3102995,
+        "sha256": "a8fe07bb86cfe3c75fbc6d4718816b0e5eb1ce6ba43930b961e9dbec73e68300",
+        "npmIntegrity": "sha512-fRHTG8g/Gif+kSh50gaGEdToemgfj74aRX3swtiouboip5JDLAyDE9F11nHMIcvOaXeOC6D7SpNhi7uFyB7Uww==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "4.4.0",
+        "referenceLockVersionMatches": false,
+        "referenceLockIntegrityVerified": null
+      }
+    }
+  ],
+  "natives": []
+}
