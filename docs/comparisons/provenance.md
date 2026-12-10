@@ -1,8 +1,8 @@
 # Package artifact provenance
 
-Checked: 2026-12-10T20:17:59.748Z. Tested report: 2026-12-10T20:12:34.982Z.
+Checked: 2026-12-10T20:43:01.377Z. Tested report: 2026-12-10T20:43:01.257Z.
 
-Report bytes SHA-256: `50902c134bec6bc85b69ffb040604327b3065f61a935d4dc4b7f0d91c5ac969a`. This binds the records to the exact [comparison JSON](latest.json).
+Report bytes SHA-256: `2e7dd674f4ed8bc0fd580114c2a9e3b20951068412d307b5ec31751f09306ded`. Input file: latest.json. Retain that input with these records.
 
 SHA-256 below identifies the downloaded npm `.tgz` bytes. Each artifact passed npm registry integrity verification. Matching reference-lock versions also passed shrinkwrap integrity verification. A matching hash identifies bytes; it does not prove that an installed directory was unmodified or that the publisher is trustworthy.
 
@@ -12,6 +12,7 @@ SHA-256 below identifies the downloaded npm `.tgz` bytes. Each artifact passed n
 | [awesome-phonenumber](https://www.npmjs.com/package/awesome-phonenumber/v/7.8.0) | 7.8.0 | 7.8.0 | yes | 2026-02-18T13:40:51.704Z |
 | [@js-temporal/polyfill](https://www.npmjs.com/package/@js-temporal/polyfill/v/0.5.1) | 0.5.1 | 0.5.1 | yes | 2025-03-31T20:37:25.458Z |
 | [luxon](https://www.npmjs.com/package/luxon/v/3.7.2) | 3.7.2 | 3.7.2 | yes | 2025-09-05T10:14:55.814Z |
+| [validator](https://www.npmjs.com/package/validator/v/13.15.35) | 13.15.35 | 13.15.35 | yes | 2026-04-02T19:45:30.677Z |
 | [zod](https://www.npmjs.com/package/zod/v/4.6.7) | 4.6.7 | 4.6.7 | yes | 2026-10-12T16:29:37.778Z |
 | [valibot](https://www.npmjs.com/package/valibot/v/1.6.0) | 1.6.0 | 1.6.0 | yes | 2026-12-04T07:05:35.370Z |
 
@@ -55,6 +56,16 @@ SHA-256 below identifies the downloaded npm `.tgz` bytes. Each artifact passed n
 - Confirmed remote tag: [3.7.2](https://github.com/moment/luxon/tree/3.7.2), commit `4262a38ded7762e22608a9feb9f117b40d338ced`, npm gitHead match: true.
 - Registry latest tag at check time: `3.7.2`. This exact version appears in the measured report.
 
+## validator 13.15.35
+
+- [Exact npm version](https://www.npmjs.com/package/validator/v/13.15.35) · [Downloaded tarball](https://registry.npmjs.org/validator/-/validator-13.15.35.tgz) · [Source repository](https://github.com/validatorjs/validator.js)
+- Tarball SHA-256: `f9a6b506bd9eda8df9d2a4120613426948d9f66cde1b6d5fad3406758d2f81f4`
+- npm integrity: `sha512-TQ5pAGhd5whStmqWvYF4OjQROlmv9SMFVt37qoCBdqRffuuklWYQlCNnEs2ZaIBD1kZRNnikiZOS1eqgkar0iw==`
+- Reference-lock integrity: verified.
+- Source commit from npm metadata: [7a8079709cd4cb27b2a1846e6f6508d68c9d928f](https://github.com/validatorjs/validator.js/commit/7a8079709cd4cb27b2a1846e6f6508d68c9d928f).
+- Confirmed remote tag: [13.15.35](https://github.com/validatorjs/validator.js/tree/13.15.35), commit `7a8079709cd4cb27b2a1846e6f6508d68c9d928f`, npm gitHead match: true.
+- Registry latest tag at check time: `13.15.35`. This exact version appears in the measured report.
+
 ## zod 4.6.7
 
 - [Exact npm version](https://www.npmjs.com/package/zod/v/4.6.7) · [Downloaded tarball](https://registry.npmjs.org/zod/-/zod-4.6.7.tgz) · [Source repository](https://github.com/colinhacks/zod)
@@ -77,7 +88,7 @@ SHA-256 below identifies the downloaded npm `.tgz` bytes. Each artifact passed n
 
 ## Node.js reference adapters
 
-- [native-json](https://nodejs.org/), v24.22.1. SHA-256 unavailable. This report did not capture matching Node executable bytes. Matching version/platform labels alone cannot establish binary identity.
-- [native-date](https://nodejs.org/), v24.22.1. SHA-256 unavailable. This report did not capture matching Node executable bytes. Matching version/platform labels alone cannot establish binary identity.
+- [native-json](https://nodejs.org/), v24.22.1. Executed binary SHA-256: `0443f59be2459c191da8719eae15b66e904c2bc8588a1cf7b267a01227021af6`. Hash captured from process.execPath during this report's execution. This identifies the executed local binary, not an official Node.js distribution archive.
+- [native-date](https://nodejs.org/), v24.22.1. Executed binary SHA-256: `0443f59be2459c191da8719eae15b66e904c2bc8588a1cf7b267a01227021af6`. Hash captured from process.execPath during this report's execution. This identifies the executed local binary, not an official Node.js distribution archive.
 
 [Method and limitations](../PROVENANCE.md) · [Machine-readable artifact records](provenance.json)

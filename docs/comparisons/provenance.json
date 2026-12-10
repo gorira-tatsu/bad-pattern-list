@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-10T20:17:59.748Z",
+  "checkedAt": "2026-12-10T20:43:01.377Z",
   "report": {
     "inputFile": "latest.json",
-    "generatedAt": "2026-12-10T20:12:34.982Z",
-    "revision": "9ceb86f36c574faf236e04df067bfd0686b0f233",
-    "sha256": "50902c134bec6bc85b69ffb040604327b3065f61a935d4dc4b7f0d91c5ac969a",
-    "datasetHash": "b06f7aa91539e66fb3746c70a4e65d8009a0bfae5e7f3728897c211938a7e5ee",
-    "rulesHash": "8845aba4c56a6b0083247dcff3d606b874cac572808bbf7fdaaa97bfb7e2589b",
-    "buildHash": "41e3b7ab41312b8dbfa1eba0e5a36579ef8514a5ebe39357238b9441a26d9e0d"
+    "generatedAt": "2026-12-10T20:43:01.257Z",
+    "revision": "315032cd38ce19a633006df236b11d190f6de67b",
+    "sha256": "2e7dd674f4ed8bc0fd580114c2a9e3b20951068412d307b5ec31751f09306ded",
+    "datasetHash": "87d6efcfa19830fedfa1c2d1158fd2dd634812068b4960c2597ce9a2c510e9a0",
+    "rulesHash": "fe73e4cc28766a2a62179fc058d228ef523473962cdf621cd4c569a358fb9930",
+    "buildHash": "6490afcd0e6a05d2ab2655312f90905e255aa2122e1fa8f6daf0a3ecdc8524ba"
   },
   "referenceLock": {
     "sha256": "690e8c032242e8ba4afa89f98cd1a384be7bde60bbd090a71ac013e939402bf4",
-    "matchesReportLockHash": false
+    "matchesReportLockHash": true
   },
   "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
   "packages": [
@@ -172,6 +172,45 @@
       }
     },
     {
+      "name": "validator",
+      "version": "13.15.35",
+      "packageURL": "https://www.npmjs.com/package/validator/v/13.15.35",
+      "homepage": "https://github.com/validatorjs/validator.js",
+      "repository": "https://github.com/validatorjs/validator.js",
+      "sourceCommit": "7a8079709cd4cb27b2a1846e6f6508d68c9d928f",
+      "sourceCommitURL": "https://github.com/validatorjs/validator.js/commit/7a8079709cd4cb27b2a1846e6f6508d68c9d928f",
+      "tag": {
+        "name": "13.15.35",
+        "ref": "refs/tags/13.15.35",
+        "commit": "7a8079709cd4cb27b2a1846e6f6508d68c9d928f",
+        "url": "https://github.com/validatorjs/validator.js/tree/13.15.35",
+        "matchesGitHead": true
+      },
+      "reason": null,
+      "publishedAt": "2026-04-02T19:45:30.677Z",
+      "deprecated": null,
+      "engines": {
+        "node": ">= 0.10"
+      },
+      "distTags": {
+        "latest": "13.15.35"
+      },
+      "latestVersion": "13.15.35",
+      "latestPublishedAt": "2026-04-02T19:45:30.677Z",
+      "latestIsTestedVersion": true,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/validator/-/validator-13.15.35.tgz",
+        "bytes": 200992,
+        "sha256": "f9a6b506bd9eda8df9d2a4120613426948d9f66cde1b6d5fad3406758d2f81f4",
+        "npmIntegrity": "sha512-TQ5pAGhd5whStmqWvYF4OjQROlmv9SMFVt37qoCBdqRffuuklWYQlCNnEs2ZaIBD1kZRNnikiZOS1eqgkar0iw==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "13.15.35",
+        "referenceLockVersionMatches": true,
+        "referenceLockIntegrityVerified": true
+      }
+    },
+    {
       "name": "zod",
       "version": "4.6.7",
       "packageURL": "https://www.npmjs.com/package/zod/v/4.6.7",
@@ -257,16 +296,16 @@
       "version": "v24.22.1",
       "url": "https://nodejs.org/",
       "artifactKind": "executed-node-binary",
-      "sha256": null,
-      "reason": "This report did not capture matching Node executable bytes. Matching version/platform labels alone cannot establish binary identity."
+      "sha256": "0443f59be2459c191da8719eae15b66e904c2bc8588a1cf7b267a01227021af6",
+      "reason": "Hash captured from process.execPath during this report's execution. This identifies the executed local binary, not an official Node.js distribution archive."
     },
     {
       "adapter": "native-date",
       "version": "v24.22.1",
       "url": "https://nodejs.org/",
       "artifactKind": "executed-node-binary",
-      "sha256": null,
-      "reason": "This report did not capture matching Node executable bytes. Matching version/platform labels alone cannot establish binary identity."
+      "sha256": "0443f59be2459c191da8719eae15b66e904c2bc8588a1cf7b267a01227021af6",
+      "reason": "Hash captured from process.execPath during this report's execution. This identifies the executed local binary, not an official Node.js distribution archive."
     }
   ]
 }

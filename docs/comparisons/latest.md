@@ -1,26 +1,28 @@
 # Library comparison
 
-Generated: 2026-12-10T20:12:34.982Z
+Generated: 2026-12-10T20:43:01.257Z
 
 Runtime: v24.22.1; ICU 78.3; tzdata 2026a
-Dataset SHA-256: b06f7aa91539e66fb3746c70a4e65d8009a0bfae5e7f3728897c211938a7e5ee
-Rules SHA-256: 8845aba4c56a6b0083247dcff3d606b874cac572808bbf7fdaaa97bfb7e2589b
-Lock SHA-256: dec0294fc56fd732efd524022d021cdc82f87ee3433c85e636e534a7994e120a
-Build SHA-256: 41e3b7ab41312b8dbfa1eba0e5a36579ef8514a5ebe39357238b9441a26d9e0d
-Source revision: 9ceb86f36c574faf236e04df067bfd0686b0f233
+Dataset SHA-256: 87d6efcfa19830fedfa1c2d1158fd2dd634812068b4960c2597ce9a2c510e9a0
+Rules SHA-256: fe73e4cc28766a2a62179fc058d228ef523473962cdf621cd4c569a358fb9930
+Lock SHA-256: 388b0b67c9e584a9ebc85c9e33fa1c113ba0ab9ff160207cfff2ab7fdd1eeccc
+Build SHA-256: 6490afcd0e6a05d2ab2655312f90905e255aa2122e1fa8f6daf0a3ecdc8524ba
+Source revision: 315032cd38ce19a633006df236b11d190f6de67b
 
-Counts: {"match":293,"mismatch":0,"unsupported":35,"execution-error":0,"unresolved":0}
+Counts: {"match":365,"mismatch":6,"unsupported":35,"execution-error":0,"unresolved":0}
 
 Names compare explicit string-preservation policies, not name validity. No global accuracy score is implied.
 
 | Adapter | Version | Settings |
 | --- | --- | --- |
 | native-json | v24.22.1 | "JSON stringify/parse roundtrip; nonempty means input.length &gt; 0; no trimming" |
-| native-date | v24.22.1 | "Strict ISO YYYY-MM-DD validity; arithmetic only in UTC/Etc/UTC" |
+| native-date | v24.22.1 | "Strict ISO YYYY-MM-DD validity; arithmetic only in UTC/Etc/UTC; explicit-offset instant to epoch milliseconds" |
 | libphonenumber-js | 1.13.18 | "max metadata; extract:false; explicit default country" |
 | awesome-phonenumber | 7.8.0 | "default parser; explicit regionCode; E.164/national output if exposed" |
-| temporal | 0.5.1 | "ISO calendar; compatible DST disambiguation; strict YYYY-MM-DD validation" |
-| luxon | 3.7.2 | "explicit timezone; strict YYYY-MM-DD validation; default DST handling" |
+| temporal | 0.5.1 | "ISO calendar; compatible DST disambiguation; strict YYYY-MM-DD validation; explicit-offset instant to epoch milliseconds" |
+| luxon | 3.7.2 | "explicit timezone; strict YYYY-MM-DD validation; default DST handling; explicit-offset instant to epoch milliseconds" |
+| validator-email | 13.15.35 | "isEmail: allow_display_name:false, allow_utf8_local_part:false, require_tld:false, allow_ip_domain:false, ignore_max_length:false; no DNS" |
+| zod-email | 4.6.7 | "z.string().email() default practical email pattern; no custom regex, length gate, or DNS" |
 | zod | 4.6.7 | "z.string() for preserve; z.string().min(1) for nonempty; no trimming" |
 | valibot | 1.6.0 | "string() for preserve; pipe(string(),minLength(1)) for nonempty; no trimming" |
 
@@ -71,6 +73,36 @@ Names compare explicit string-preservation policies, not name validity. No globa
 | date.boundary-timestamp-in-date | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-timestamp-in-date | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-timestamp-in-date | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.epoch-epoch-zero | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":0} | {"kind":"value","value":0} |
+| date.epoch-epoch-zero | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":0} | {"kind":"value","value":0} |
+| date.epoch-epoch-zero | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":0} | {"kind":"value","value":0} |
+| date.epoch-2038-before | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":2147483646000} | {"kind":"value","value":2147483646000} |
+| date.epoch-2038-before | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":2147483646000} | {"kind":"value","value":2147483646000} |
+| date.epoch-2038-before | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":2147483646000} | {"kind":"value","value":2147483646000} |
+| date.epoch-2038-at | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":2147483647000} | {"kind":"value","value":2147483647000} |
+| date.epoch-2038-at | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":2147483647000} | {"kind":"value","value":2147483647000} |
+| date.epoch-2038-at | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":2147483647000} | {"kind":"value","value":2147483647000} |
+| date.epoch-2038-after | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":2147483648000} | {"kind":"value","value":2147483648000} |
+| date.epoch-2038-after | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":2147483648000} | {"kind":"value","value":2147483648000} |
+| date.epoch-2038-after | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":2147483648000} | {"kind":"value","value":2147483648000} |
+| date.epoch-1901-before | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":-2147483649000} | {"kind":"value","value":-2147483649000} |
+| date.epoch-1901-before | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":-2147483649000} | {"kind":"value","value":-2147483649000} |
+| date.epoch-1901-before | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":-2147483649000} | {"kind":"value","value":-2147483649000} |
+| date.epoch-1901-at | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":-2147483648000} | {"kind":"value","value":-2147483648000} |
+| date.epoch-1901-at | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":-2147483648000} | {"kind":"value","value":-2147483648000} |
+| date.epoch-1901-at | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":-2147483648000} | {"kind":"value","value":-2147483648000} |
+| date.epoch-1901-after | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":-2147483647000} | {"kind":"value","value":-2147483647000} |
+| date.epoch-1901-after | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":-2147483647000} | {"kind":"value","value":-2147483647000} |
+| date.epoch-1901-after | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":-2147483647000} | {"kind":"value","value":-2147483647000} |
+| date.epoch-2106-before | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":4294967294000} | {"kind":"value","value":4294967294000} |
+| date.epoch-2106-before | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":4294967294000} | {"kind":"value","value":4294967294000} |
+| date.epoch-2106-before | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":4294967294000} | {"kind":"value","value":4294967294000} |
+| date.epoch-2106-at | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":4294967295000} | {"kind":"value","value":4294967295000} |
+| date.epoch-2106-at | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":4294967295000} | {"kind":"value","value":4294967295000} |
+| date.epoch-2106-at | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":4294967295000} | {"kind":"value","value":4294967295000} |
+| date.epoch-2106-after | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":4294967296000} | {"kind":"value","value":4294967296000} |
+| date.epoch-2106-after | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":4294967296000} | {"kind":"value","value":4294967296000} |
+| date.epoch-2106-after | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":4294967296000} | {"kind":"value","value":4294967296000} |
 | date.de-spring | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.de-spring | date.eu-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
 | date.de-spring | date.eu-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
@@ -200,6 +232,42 @@ Names compare explicit string-preservation policies, not name validity. No globa
 | date.utc-day | date.utc-calendar-day | native-date | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
 | date.utc-day | date.utc-calendar-day | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
 | date.utc-day | date.utc-calendar-day | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| email.simple | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.simple | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.plus-tag | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.plus-tag | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.special-atom | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.special-atom | email.ascii-mailbox-syntax | zod-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-space | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.quoted-space | email.ascii-mailbox-syntax | zod-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-leading-dot | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.quoted-leading-dot | email.ascii-mailbox-syntax | zod-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.local-64 | email.smtp-local-length | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.local-64 | email.smtp-local-length | zod-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.local-65 | email.smtp-local-length | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.local-65 | email.smtp-local-length | zod-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| email.leading-dot | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.leading-dot | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.trailing-dot | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.trailing-dot | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.consecutive-dots | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.consecutive-dots | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.empty-local | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.empty-local | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-label-63 | email.dns-label-length | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.domain-label-63 | email.dns-label-length | zod-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.domain-label-64 | email.dns-label-length | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-label-64 | email.dns-label-length | zod-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| email.mailbox-254 | email.smtp-path-length | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.mailbox-254 | email.smtp-path-length | zod-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.mailbox-255 | email.smtp-path-length | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.mailbox-255 | email.smtp-path-length | zod-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| email.non-ascii-local | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.non-ascii-local | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-leading-hyphen | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-leading-hyphen | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-underscore | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-underscore | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | name.boundary-ascii-19 | name.preserve-original | native-json | match | {"kind":"equals","value":"xxxxxxxxxxxxxxxxxxx"} | {"kind":"value","value":"xxxxxxxxxxxxxxxxxxx"} |
 | name.boundary-ascii-19 | name.preserve-original | zod | match | {"kind":"equals","value":"xxxxxxxxxxxxxxxxxxx"} | {"kind":"value","value":"xxxxxxxxxxxxxxxxxxx"} |
 | name.boundary-ascii-19 | name.preserve-original | valibot | match | {"kind":"equals","value":"xxxxxxxxxxxxxxxxxxx"} | {"kind":"value","value":"xxxxxxxxxxxxxxxxxxx"} |
@@ -230,6 +298,18 @@ Names compare explicit string-preservation policies, not name validity. No globa
 | name.boundary-line-break-roundtrip | name.preserve-original | native-json | match | {"kind":"equals","value":"A\nB"} | {"kind":"value","value":"A\nB"} |
 | name.boundary-line-break-roundtrip | name.preserve-original | zod | match | {"kind":"equals","value":"A\nB"} | {"kind":"value","value":"A\nB"} |
 | name.boundary-line-break-roundtrip | name.preserve-original | valibot | match | {"kind":"equals","value":"A\nB"} | {"kind":"value","value":"A\nB"} |
+| name.literal-null-title | name.preserve-original | native-json | match | {"kind":"equals","value":"Null"} | {"kind":"value","value":"Null"} |
+| name.literal-null-title | name.preserve-original | zod | match | {"kind":"equals","value":"Null"} | {"kind":"value","value":"Null"} |
+| name.literal-null-title | name.preserve-original | valibot | match | {"kind":"equals","value":"Null"} | {"kind":"value","value":"Null"} |
+| name.literal-null-upper | name.preserve-original | native-json | match | {"kind":"equals","value":"NULL"} | {"kind":"value","value":"NULL"} |
+| name.literal-null-upper | name.preserve-original | zod | match | {"kind":"equals","value":"NULL"} | {"kind":"value","value":"NULL"} |
+| name.literal-null-upper | name.preserve-original | valibot | match | {"kind":"equals","value":"NULL"} | {"kind":"value","value":"NULL"} |
+| name.literal-undefined | name.preserve-original | native-json | match | {"kind":"equals","value":"undefined"} | {"kind":"value","value":"undefined"} |
+| name.literal-undefined | name.preserve-original | zod | match | {"kind":"equals","value":"undefined"} | {"kind":"value","value":"undefined"} |
+| name.literal-undefined | name.preserve-original | valibot | match | {"kind":"equals","value":"undefined"} | {"kind":"value","value":"undefined"} |
+| name.empty-preserve | name.preserve-original | native-json | match | {"kind":"equals","value":""} | {"kind":"value","value":""} |
+| name.empty-preserve | name.preserve-original | zod | match | {"kind":"equals","value":""} | {"kind":"value","value":""} |
+| name.empty-preserve | name.preserve-original | valibot | match | {"kind":"equals","value":""} | {"kind":"value","value":""} |
 | name.mononym | name.preserve-original | native-json | match | {"kind":"equals","value":"Sora"} | {"kind":"value","value":"Sora"} |
 | name.mononym | name.preserve-original | zod | match | {"kind":"equals","value":"Sora"} | {"kind":"value","value":"Sora"} |
 | name.mononym | name.preserve-original | valibot | match | {"kind":"equals","value":"Sora"} | {"kind":"value","value":"Sora"} |
@@ -476,6 +556,106 @@ Full-date boundary: timestamp-in-date
 Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.
 
 - [standard] https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6 — RFC 3339 sections 5.6-5.7 and Appendix C (accessed 2026-12-10): The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.
+
+### date.epoch-epoch-zero
+
+Epoch conversion boundary: epoch-zero
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
+
+### date.epoch-2038-before
+
+Epoch conversion boundary: 2038-before
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
+
+### date.epoch-2038-at
+
+Epoch conversion boundary: 2038-at
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
+
+### date.epoch-2038-after
+
+Epoch conversion boundary: 2038-after
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
+
+### date.epoch-1901-before
+
+Epoch conversion boundary: 1901-before
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
+
+### date.epoch-1901-at
+
+Epoch conversion boundary: 1901-at
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
+
+### date.epoch-1901-after
+
+Epoch conversion boundary: 1901-after
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
+
+### date.epoch-2106-before
+
+Epoch conversion boundary: 2106-before
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
+
+### date.epoch-2106-at
+
+Epoch conversion boundary: 2106-at
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
+
+### date.epoch-2106-after
+
+Epoch conversion boundary: 2106-after
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
 
 ### date.de-spring
 
@@ -954,6 +1134,175 @@ UTC noon December 31 to noon January 1 spans 24 hours on the ECMAScript timeline
 - [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add: calendar and time arithmetic (accessed 2026-12-10): Date duration components use calendar arithmetic; time components use elapsed time. Adding one day can differ from adding 24 hours.
 - [standard] https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262: Time Values and Time Range (accessed 2026-12-10): ECMAScript time models days with 86,400 seconds and omits leap seconds; UTC has no daylight-saving offset transition.
 
+### email.simple
+
+Email syntax: simple
+
+A conventional mailbox matches the selected syntax.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.plus-tag
+
+Email syntax: plus-tag
+
+Plus is allowed in an atom. Acceptance does not mean every provider treats it as an alias.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc5322.html#section-3.2.3 — RFC 5322 section 3.2.3 atext (accessed 2026-12-10): The atext production includes plus, caret and underscore, among other ASCII punctuation.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.special-atom
+
+Email syntax: special-atom
+
+Caret and underscore are atext characters, even when a practical form regex excludes them.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc5322.html#section-3.2.3 — RFC 5322 section 3.2.3 atext (accessed 2026-12-10): The atext production includes plus, caret and underscore, among other ASCII punctuation.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.quoted-space
+
+Email syntax: quoted-space
+
+A space is permitted inside the quoted local-part under this SMTP grammar.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.quoted-leading-dot
+
+Email syntax: quoted-leading-dot
+
+A leading dot inside a quoted local-part is not an empty atom in a dot-string.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.local-64
+
+Email syntax: local-64
+
+The ASCII local-part is exactly 64 octets.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.1 — RFC 5321 section 4.5.3.1.1 Local-part (accessed 2026-12-10): The SMTP local-part limit is 64 octets. These fixtures use ASCII, so octets equal character count.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.local-65
+
+Email syntax: local-65
+
+The ASCII local-part exceeds the 64-octet boundary by one.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.1 — RFC 5321 section 4.5.3.1.1 Local-part (accessed 2026-12-10): The SMTP local-part limit is 64 octets. These fixtures use ASCII, so octets equal character count.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.leading-dot
+
+Email syntax: leading-dot
+
+An unquoted dot-string cannot begin with an empty atom.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.trailing-dot
+
+Email syntax: trailing-dot
+
+An unquoted dot-string cannot end with an empty atom.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.consecutive-dots
+
+Email syntax: consecutive-dots
+
+Consecutive unquoted dots leave an empty atom.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.empty-local
+
+Email syntax: empty-local
+
+An absent local-part does not satisfy the Mailbox production.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.domain-label-63
+
+Email syntax: domain-label-63
+
+The first ASCII domain label is exactly 63 octets.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc1035.html#section-2.3.4 — RFC 1035 sections 2.3.4 and 3.1 DNS labels (accessed 2026-12-10): An individual DNS label has at most 63 octets. These fixtures use ASCII labels beneath the reserved example.com domain.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.domain-label-64
+
+Email syntax: domain-label-64
+
+The first ASCII domain label exceeds the 63-octet limit by one.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc1035.html#section-2.3.4 — RFC 1035 sections 2.3.4 and 3.1 DNS labels (accessed 2026-12-10): An individual DNS label has at most 63 octets. These fixtures use ASCII labels beneath the reserved example.com domain.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.mailbox-254
+
+Email syntax: mailbox-254
+
+The 254-octet mailbox plus two angle brackets fits the 256-octet non-source-routed path limit. Every label is within 63 octets.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.3 — RFC 5321 sections 4.1.2 Path and 4.5.3.1.3 Path limit (accessed 2026-12-10): A path is at most 256 octets including punctuation. The selected non-source-routed mailbox leaves 254 octets after its enclosing angle brackets.
+- [standard] https://www.rfc-editor.org/rfc/rfc1035.html#section-2.3.4 — RFC 1035 sections 2.3.4 and 3.1 DNS labels (accessed 2026-12-10): An individual DNS label has at most 63 octets. These fixtures use ASCII labels beneath the reserved example.com domain.
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.1 — RFC 5321 section 4.5.3.1.1 Local-part (accessed 2026-12-10): The SMTP local-part limit is 64 octets. These fixtures use ASCII, so octets equal character count.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.mailbox-255
+
+Email syntax: mailbox-255
+
+The 255-octet mailbox plus two angle brackets exceeds this SMTP path limit, although local-part and label lengths separately fit.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.3 — RFC 5321 sections 4.1.2 Path and 4.5.3.1.3 Path limit (accessed 2026-12-10): A path is at most 256 octets including punctuation. The selected non-source-routed mailbox leaves 254 octets after its enclosing angle brackets.
+- [standard] https://www.rfc-editor.org/rfc/rfc1035.html#section-2.3.4 — RFC 1035 sections 2.3.4 and 3.1 DNS labels (accessed 2026-12-10): An individual DNS label has at most 63 octets. These fixtures use ASCII labels beneath the reserved example.com domain.
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.1 — RFC 5321 section 4.5.3.1.1 Local-part (accessed 2026-12-10): The SMTP local-part limit is 64 octets. These fixtures use ASCII, so octets equal character count.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.non-ascii-local
+
+Email syntax: non-ascii-local
+
+The profile excludes SMTPUTF8. Rejection here does not mean an internationalized mailbox is universally invalid.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/email.md — ASCII SMTP mailbox profile (accessed 2026-12-10): This profile checks an ASCII mailbox with a DNS-name domain. It excludes display names, comments, address literals and SMTPUTF8 without asserting that other email profiles are invalid.
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.domain-leading-hyphen
+
+Email syntax: domain-leading-hyphen
+
+The first domain label starts with a hyphen rather than a letter or digit.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.domain-underscore
+
+Email syntax: domain-underscore
+
+The SMTP Domain production excludes underscore within hostname labels.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
 ### name.boundary-ascii-19
 
 String boundary: ascii-19
@@ -1043,6 +1392,46 @@ This synthetic stress input checks the declared string contract only. It is not 
 
 - [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md — String preservation and nonempty boundary (accessed 2026-12-10): The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.
 - [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 section 6.1.4 The String Type (accessed 2026-12-10): JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.
+
+### name.literal-null-title
+
+Preserve the literal string 'Null'
+
+The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md — String preservation and nonempty boundary (accessed 2026-12-10): The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.
+- [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 section 6.1.4 The String Type (accessed 2026-12-10): JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-3 — RFC 8259 sections 3 and 7 (accessed 2026-12-10): JSON string values and the literal null are different value types; quoting changes the represented value.
+
+### name.literal-null-upper
+
+Preserve the literal string 'NULL'
+
+The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md — String preservation and nonempty boundary (accessed 2026-12-10): The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.
+- [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 section 6.1.4 The String Type (accessed 2026-12-10): JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-3 — RFC 8259 sections 3 and 7 (accessed 2026-12-10): JSON string values and the literal null are different value types; quoting changes the represented value.
+
+### name.literal-undefined
+
+Preserve the literal string 'undefined'
+
+The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md — String preservation and nonempty boundary (accessed 2026-12-10): The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.
+- [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 section 6.1.4 The String Type (accessed 2026-12-10): JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-3 — RFC 8259 sections 3 and 7 (accessed 2026-12-10): JSON string values and the literal null are different value types; quoting changes the represented value.
+
+### name.empty-preserve
+
+Preserve the literal string ''
+
+The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md — String preservation and nonempty boundary (accessed 2026-12-10): The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.
+- [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 section 6.1.4 The String Type (accessed 2026-12-10): JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-3 — RFC 8259 sections 3 and 7 (accessed 2026-12-10): JSON string values and the literal null are different value types; quoting changes the represented value.
 
 ### name.mononym
 

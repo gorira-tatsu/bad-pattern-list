@@ -17,9 +17,11 @@
     ],
     "report": {
       "schemaVersion": 1,
-      "generatedAt": "2026-12-10T20:12:41.474Z",
+      "concurrency": 4,
+      "generatedAt": "2026-12-10T20:43:05.276Z",
       "environment": {
         "node": "v24.22.1",
+        "executableSha256": "0443f59be2459c191da8719eae15b66e904c2bc8588a1cf7b267a01227021af6",
         "platform": "darwin",
         "arch": "arm64",
         "icu": "78.3",
@@ -27,10 +29,10 @@
         "locale": "en-US",
         "timeZone": "America/New_York"
       },
-      "revision": "9ceb86f36c574faf236e04df067bfd0686b0f233",
+      "revision": "315032cd38ce19a633006df236b11d190f6de67b",
       "dirty": true,
-      "buildHash": "41e3b7ab41312b8dbfa1eba0e5a36579ef8514a5ebe39357238b9441a26d9e0d",
-      "lockHash": "dec0294fc56fd732efd524022d021cdc82f87ee3433c85e636e534a7994e120a",
+      "buildHash": "6490afcd0e6a05d2ab2655312f90905e255aa2122e1fa8f6daf0a3ecdc8524ba",
+      "lockHash": "388b0b67c9e584a9ebc85c9e33fa1c113ba0ab9ff160207cfff2ab7fdd1eeccc",
       "datasetHash": "b9ceaa47e3fd273a5bba2b2135f04f8a5c1cbd8b90323117a1f4b6fdbc83ef68",
       "rulesHash": "6fb77a3a4d1cf7a4e56b7c6c11fd5a55e486b06a941603c0d742be18ac7f9551",
       "rules": [
@@ -208,7 +210,7 @@
           "package": "@js-temporal/polyfill",
           "version": "0.5.1",
           "license": "ISC",
-          "settings": "ISO calendar; compatible DST disambiguation; strict YYYY-MM-DD validation",
+          "settings": "ISO calendar; compatible DST disambiguation; strict YYYY-MM-DD validation; explicit-offset instant to epoch milliseconds",
           "lineage": "Temporal polyfill; host Intl timezone data",
           "availability": "installed",
           "lockVersion": "0.5.1",
@@ -220,7 +222,7 @@
           "package": "luxon",
           "version": "3.7.2",
           "license": "MIT",
-          "settings": "explicit timezone; strict YYYY-MM-DD validation; default DST handling",
+          "settings": "explicit timezone; strict YYYY-MM-DD validation; default DST handling; explicit-offset instant to epoch milliseconds",
           "lineage": "Luxon; host Intl timezone data",
           "availability": "installed",
           "lockVersion": "3.7.2",
@@ -320,7 +322,7 @@
             "kind": "value",
             "value": 24
           },
-          "durationMs": 15
+          "durationMs": 24
         }
       ]
     }
@@ -343,9 +345,11 @@
     ],
     "report": {
       "schemaVersion": 1,
-      "generatedAt": "2026-12-10T20:12:41.833Z",
+      "concurrency": 4,
+      "generatedAt": "2026-12-10T20:43:05.883Z",
       "environment": {
         "node": "v24.22.1",
+        "executableSha256": "0443f59be2459c191da8719eae15b66e904c2bc8588a1cf7b267a01227021af6",
         "platform": "darwin",
         "arch": "arm64",
         "icu": "78.3",
@@ -353,10 +357,10 @@
         "locale": "en-US",
         "timeZone": "America/New_York"
       },
-      "revision": "9ceb86f36c574faf236e04df067bfd0686b0f233",
+      "revision": "315032cd38ce19a633006df236b11d190f6de67b",
       "dirty": true,
-      "buildHash": "41e3b7ab41312b8dbfa1eba0e5a36579ef8514a5ebe39357238b9441a26d9e0d",
-      "lockHash": "dec0294fc56fd732efd524022d021cdc82f87ee3433c85e636e534a7994e120a",
+      "buildHash": "6490afcd0e6a05d2ab2655312f90905e255aa2122e1fa8f6daf0a3ecdc8524ba",
+      "lockHash": "388b0b67c9e584a9ebc85c9e33fa1c113ba0ab9ff160207cfff2ab7fdd1eeccc",
       "datasetHash": "46c1036dba0e6edddfab0fff5cf03c76de4dff73e1a5b401cbff0a6ec4a541df",
       "rulesHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
       "rules": [],
@@ -461,7 +465,7 @@
             "kind": "value",
             "value": "Sora"
           },
-          "durationMs": 30
+          "durationMs": 33
         },
         {
           "caseId": "name.probe-1",
@@ -477,7 +481,7 @@
             "kind": "value",
             "value": "Sora"
           },
-          "durationMs": 13
+          "durationMs": 16
         },
         {
           "caseId": "name.probe-2",
@@ -493,7 +497,7 @@
             "kind": "value",
             "value": "Zoe Example"
           },
-          "durationMs": 31
+          "durationMs": 32
         },
         {
           "caseId": "name.probe-2",
@@ -532,9 +536,11 @@
     ],
     "report": {
       "schemaVersion": 1,
-      "generatedAt": "2026-12-10T20:12:44.077Z",
+      "concurrency": 4,
+      "generatedAt": "2026-12-10T20:43:06.711Z",
       "environment": {
         "node": "v24.22.1",
+        "executableSha256": "0443f59be2459c191da8719eae15b66e904c2bc8588a1cf7b267a01227021af6",
         "platform": "darwin",
         "arch": "arm64",
         "icu": "78.3",
@@ -542,10 +548,10 @@
         "locale": "en-US",
         "timeZone": "America/New_York"
       },
-      "revision": "9ceb86f36c574faf236e04df067bfd0686b0f233",
+      "revision": "315032cd38ce19a633006df236b11d190f6de67b",
       "dirty": true,
-      "buildHash": "41e3b7ab41312b8dbfa1eba0e5a36579ef8514a5ebe39357238b9441a26d9e0d",
-      "lockHash": "dec0294fc56fd732efd524022d021cdc82f87ee3433c85e636e534a7994e120a",
+      "buildHash": "6490afcd0e6a05d2ab2655312f90905e255aa2122e1fa8f6daf0a3ecdc8524ba",
+      "lockHash": "388b0b67c9e584a9ebc85c9e33fa1c113ba0ab9ff160207cfff2ab7fdd1eeccc",
       "datasetHash": "bd5a0d36adbb73e79b106ea949b0c5ef0b849ab26535768069231e203143afb3",
       "rulesHash": "560807e0d023a3e77a065a23211568c2c0734b1ddb23da94d49224e46cfe4e99",
       "rules": [
@@ -3625,7 +3631,7 @@
             "kind": "value",
             "value": "+16135550100"
           },
-          "durationMs": 29
+          "durationMs": 33
         },
         {
           "caseId": "phone.ca-fiction-lower",
@@ -3641,7 +3647,7 @@
             "kind": "value",
             "value": "+16135550100"
           },
-          "durationMs": 19
+          "durationMs": 22
         },
         {
           "caseId": "phone.ca-fiction-upper",
@@ -3656,782 +3662,30 @@
           "outcome": {
             "kind": "value",
             "value": "+16135550199"
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.ca-fiction-upper",
-          "ruleId": "phone.nanp-e164-representation",
-          "caseHash": "01a3e4b66473cd2aee13294ecf4122327fee1bee696af0cbd8ea68738b5dfa27",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": "+16135550199"
-          },
-          "outcome": {
-            "kind": "value",
-            "value": "+16135550199"
-          },
-          "durationMs": 18
-        },
-        {
-          "caseId": "phone.ca-invalid-exchange",
-          "ruleId": "phone.nanp-structure",
-          "caseHash": "78e9433a93e9a664026ce18e055f1549f3c9a23c21af0562675e9098bc44bd3e",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.ca-invalid-exchange",
-          "ruleId": "phone.nanp-structure",
-          "caseHash": "78e9433a93e9a664026ce18e055f1549f3c9a23c21af0562675e9098bc44bd3e",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 18
-        },
-        {
-          "caseId": "phone.us-invalid-area-leading-one",
-          "ruleId": "phone.nanp-structure",
-          "caseHash": "f2a8d60c0cd7b5f48d3ede426daf6afdea9be098353ed1b02840aa3cf49be111",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.us-invalid-area-leading-one",
-          "ruleId": "phone.nanp-structure",
-          "caseHash": "f2a8d60c0cd7b5f48d3ede426daf6afdea9be098353ed1b02840aa3cf49be111",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 18
-        },
-        {
-          "caseId": "phone.us-invalid-exchange-leading-one",
-          "ruleId": "phone.nanp-structure",
-          "caseHash": "bce9908db86b309af3a60234507ae7a423c58041a5a9503dd201a7348f626f13",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.us-invalid-exchange-leading-one",
-          "ruleId": "phone.nanp-structure",
-          "caseHash": "bce9908db86b309af3a60234507ae7a423c58041a5a9503dd201a7348f626f13",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 18
-        },
-        {
-          "caseId": "phone.us-national-one-short",
-          "ruleId": "phone.nanp-structure",
-          "caseHash": "0b6e7af0df9c904bfa5f625dc08c44a3f239835bf82c062eab177ce94858de94",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.us-national-one-short",
-          "ruleId": "phone.nanp-structure",
-          "caseHash": "0b6e7af0df9c904bfa5f625dc08c44a3f239835bf82c062eab177ce94858de94",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 17
-        },
-        {
-          "caseId": "phone.cn-191-one-short",
-          "ruleId": "phone.cn-mobile-length",
-          "caseHash": "cd196c96a9f51addaa93c7d3a5341e5376b3b404052534a84fb3a5fb8a83cca7",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.cn-191-one-short",
-          "ruleId": "phone.cn-mobile-length",
-          "caseHash": "cd196c96a9f51addaa93c7d3a5341e5376b3b404052534a84fb3a5fb8a83cca7",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 18
-        },
-        {
-          "caseId": "phone.cn-191-one-long",
-          "ruleId": "phone.cn-mobile-length",
-          "caseHash": "d68a17ead8b9d971be0ce2e8cc9fd82eed999b3bb8143be4b480cfec7f02b162",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.cn-191-one-long",
-          "ruleId": "phone.cn-mobile-length",
-          "caseHash": "d68a17ead8b9d971be0ce2e8cc9fd82eed999b3bb8143be4b480cfec7f02b162",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 18
-        },
-        {
-          "caseId": "phone.cn-167-one-long",
-          "ruleId": "phone.cn-mobile-length",
-          "caseHash": "95f63329c930e61f89a477db8939120a3abbe10fa25c7895e7a3cdec92dfa304",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 27
-        },
-        {
-          "caseId": "phone.cn-167-one-long",
-          "ruleId": "phone.cn-mobile-length",
-          "caseHash": "95f63329c930e61f89a477db8939120a3abbe10fa25c7895e7a3cdec92dfa304",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 18
-        },
-        {
-          "caseId": "phone.hk-fixed-one-short",
-          "ruleId": "phone.hk-category-length",
-          "caseHash": "efb5933610b9eed26e9cebb679a8e686fbec80f36e6ea95716cdce0c86c71fb3",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.hk-fixed-one-short",
-          "ruleId": "phone.hk-category-length",
-          "caseHash": "efb5933610b9eed26e9cebb679a8e686fbec80f36e6ea95716cdce0c86c71fb3",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 17
-        },
-        {
-          "caseId": "phone.hk-fixed-one-long",
-          "ruleId": "phone.hk-category-length",
-          "caseHash": "49ee422d98b07f2056562e3b125e04f3689fc03e3a563d34968756bee392cd6a",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.hk-fixed-one-long",
-          "ruleId": "phone.hk-category-length",
-          "caseHash": "49ee422d98b07f2056562e3b125e04f3689fc03e3a563d34968756bee392cd6a",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 19
-        },
-        {
-          "caseId": "phone.hk-mass-calling-one-long",
-          "ruleId": "phone.hk-category-length",
-          "caseHash": "7bec1206bdb9d60b581efae00be91c5c5aa75565a5f5501e3e2747688281c796",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.hk-mass-calling-one-long",
-          "ruleId": "phone.hk-category-length",
-          "caseHash": "7bec1206bdb9d60b581efae00be91c5c5aa75565a5f5501e3e2747688281c796",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 19
-        },
-        {
-          "caseId": "phone.tw-taipei-one-short",
-          "ruleId": "phone.tw-geographic-length",
-          "caseHash": "69fe17b3d48cd27a4f5ce4abb86eca7f398e31321d6ec8310277d215f24424af",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.tw-taipei-one-short",
-          "ruleId": "phone.tw-geographic-length",
-          "caseHash": "69fe17b3d48cd27a4f5ce4abb86eca7f398e31321d6ec8310277d215f24424af",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 18
-        },
-        {
-          "caseId": "phone.tw-taipei-one-long",
-          "ruleId": "phone.tw-geographic-length",
-          "caseHash": "0d4a4be72aba38b8f81703bc93a8faaf21892113c969a6836d8f5010f6b69f34",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.tw-taipei-one-long",
-          "ruleId": "phone.tw-geographic-length",
-          "caseHash": "0d4a4be72aba38b8f81703bc93a8faaf21892113c969a6836d8f5010f6b69f34",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 19
-        },
-        {
-          "caseId": "phone.tw-taoyuan-one-short",
-          "ruleId": "phone.tw-geographic-length",
-          "caseHash": "1b5be91d324e09d85e87c48d08df89e6e58b13754c4ac4bd9c9075f521da2aa4",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.tw-taoyuan-one-short",
-          "ruleId": "phone.tw-geographic-length",
-          "caseHash": "1b5be91d324e09d85e87c48d08df89e6e58b13754c4ac4bd9c9075f521da2aa4",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 17
-        },
-        {
-          "caseId": "phone.de-drama-first",
-          "ruleId": "phone.eu-trunk-representation",
-          "caseHash": "e88a02f994ae22093ec5aaebae5b83bb7bbe656c651f9ab6d728e639499bf6a7",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": "+493023125000"
-          },
-          "outcome": {
-            "kind": "value",
-            "value": "+493023125000"
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.de-drama-first",
-          "ruleId": "phone.eu-trunk-representation",
-          "caseHash": "e88a02f994ae22093ec5aaebae5b83bb7bbe656c651f9ab6d728e639499bf6a7",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": "+493023125000"
-          },
-          "outcome": {
-            "kind": "value",
-            "value": "+493023125000"
-          },
-          "durationMs": 18
-        },
-        {
-          "caseId": "phone.de-drama-last",
-          "ruleId": "phone.eu-trunk-representation",
-          "caseHash": "5b4c0b544afca79dfc99ff5ec18f0e286a94bedd90d9ef9a75a77bbf159c6c12",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": "+493023125999"
-          },
-          "outcome": {
-            "kind": "value",
-            "value": "+493023125999"
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.de-drama-last",
-          "ruleId": "phone.eu-trunk-representation",
-          "caseHash": "5b4c0b544afca79dfc99ff5ec18f0e286a94bedd90d9ef9a75a77bbf159c6c12",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": "+493023125999"
-          },
-          "outcome": {
-            "kind": "value",
-            "value": "+493023125999"
-          },
-          "durationMs": 18
-        },
-        {
-          "caseId": "phone.de-area-only",
-          "ruleId": "phone.de-area-subscriber",
-          "caseHash": "798dd7d71cf2df2b9b0c67c020cf7890770c2fe1a705c42267db402ad99e5c5e",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.de-area-only",
-          "ruleId": "phone.de-area-subscriber",
-          "caseHash": "798dd7d71cf2df2b9b0c67c020cf7890770c2fe1a705c42267db402ad99e5c5e",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 17
-        },
-        {
-          "caseId": "phone.fr-drama-first",
-          "ruleId": "phone.eu-trunk-representation",
-          "caseHash": "a38bc6242c27c75dc786ca64d3580ac9fd5ccb71fcf9d05203d67bf4651e5108",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": "+33199000000"
-          },
-          "outcome": {
-            "kind": "value",
-            "value": "+33199000000"
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.fr-drama-first",
-          "ruleId": "phone.eu-trunk-representation",
-          "caseHash": "a38bc6242c27c75dc786ca64d3580ac9fd5ccb71fcf9d05203d67bf4651e5108",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": "+33199000000"
-          },
-          "outcome": {
-            "kind": "value",
-            "value": "+33199000000"
-          },
-          "durationMs": 18
-        },
-        {
-          "caseId": "phone.fr-drama-last",
-          "ruleId": "phone.eu-trunk-representation",
-          "caseHash": "2a30b7029890fce4b465c441d64012f4fd8dad77a452f0efff597daec926fe37",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": "+33199009999"
-          },
-          "outcome": {
-            "kind": "value",
-            "value": "+33199009999"
-          },
-          "durationMs": 25
-        },
-        {
-          "caseId": "phone.fr-drama-last",
-          "ruleId": "phone.eu-trunk-representation",
-          "caseHash": "2a30b7029890fce4b465c441d64012f4fd8dad77a452f0efff597daec926fe37",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": "+33199009999"
-          },
-          "outcome": {
-            "kind": "value",
-            "value": "+33199009999"
-          },
-          "durationMs": 17
-        },
-        {
-          "caseId": "phone.fr-truncated",
-          "ruleId": "phone.fr-selected-length",
-          "caseHash": "73f21d792b27ed199f24480df998980cdbbbf3a1c072fbfdeabec19117756ec8",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.fr-truncated",
-          "ruleId": "phone.fr-selected-length",
-          "caseHash": "73f21d792b27ed199f24480df998980cdbbbf3a1c072fbfdeabec19117756ec8",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 17
-        },
-        {
-          "caseId": "phone.ie-mobile-drama-first",
-          "ruleId": "phone.eu-trunk-representation",
-          "caseHash": "5f8e2b0d1dbd9de465140c96bf97a1f24336036701983e5844075672afa0df3c",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": "+353890110000"
-          },
-          "outcome": {
-            "kind": "value",
-            "value": "+353890110000"
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.ie-mobile-drama-first",
-          "ruleId": "phone.eu-trunk-representation",
-          "caseHash": "5f8e2b0d1dbd9de465140c96bf97a1f24336036701983e5844075672afa0df3c",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": "+353890110000"
-          },
-          "outcome": {
-            "kind": "value",
-            "value": "+353890110000"
-          },
-          "durationMs": 18
-        },
-        {
-          "caseId": "phone.ie-mobile-drama-last",
-          "ruleId": "phone.eu-trunk-representation",
-          "caseHash": "14ede31323c464fd777a889ad29dac128ac30de9d9cdf869cd8c97afa2c4d5c2",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": "+353890110999"
-          },
-          "outcome": {
-            "kind": "value",
-            "value": "+353890110999"
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.ie-mobile-drama-last",
-          "ruleId": "phone.eu-trunk-representation",
-          "caseHash": "14ede31323c464fd777a889ad29dac128ac30de9d9cdf869cd8c97afa2c4d5c2",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": "+353890110999"
-          },
-          "outcome": {
-            "kind": "value",
-            "value": "+353890110999"
-          },
-          "durationMs": 18
-        },
-        {
-          "caseId": "phone.ie-mobile-truncated",
-          "ruleId": "phone.ie-mobile-length",
-          "caseHash": "cbbb049090a19b40fc55beaa138f6a15cc63a190ad8819461120e1bcf9140e2b",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.ie-mobile-truncated",
-          "ruleId": "phone.ie-mobile-length",
-          "caseHash": "cbbb049090a19b40fc55beaa138f6a15cc63a190ad8819461120e1bcf9140e2b",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 19
-        },
-        {
-          "caseId": "phone.it-leading-zero-representation",
-          "ruleId": "phone.it-significant-zero",
-          "caseHash": "7c060f694e76a815a10b6b1f2506c7e1ffe9de99095855f3ef5cfa40214ee072",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": "+3902000"
-          },
-          "outcome": {
-            "kind": "value",
-            "value": "+3902000"
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.it-leading-zero-representation",
-          "ruleId": "phone.it-significant-zero",
-          "caseHash": "7c060f694e76a815a10b6b1f2506c7e1ffe9de99095855f3ef5cfa40214ee072",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": "+3902000"
-          },
-          "outcome": {
-            "kind": "value",
-            "value": "+3902000"
-          },
-          "durationMs": 25
-        },
-        {
-          "caseId": "phone.it-too-short",
-          "ruleId": "phone.it-geographic-length",
-          "caseHash": "994bb373b729a1b175dd29c511267ca175b0d6fcbbf37d4f1b753b95e888712d",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
           },
           "durationMs": 33
         },
         {
-          "caseId": "phone.it-too-short",
-          "ruleId": "phone.it-geographic-length",
-          "caseHash": "994bb373b729a1b175dd29c511267ca175b0d6fcbbf37d4f1b753b95e888712d",
+          "caseId": "phone.ca-fiction-upper",
+          "ruleId": "phone.nanp-e164-representation",
+          "caseHash": "01a3e4b66473cd2aee13294ecf4122327fee1bee696af0cbd8ea68738b5dfa27",
           "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": "+16135550199"
+          },
+          "outcome": {
+            "kind": "value",
+            "value": "+16135550199"
+          },
+          "durationMs": 22
+        },
+        {
+          "caseId": "phone.ca-invalid-exchange",
+          "ruleId": "phone.nanp-structure",
+          "caseHash": "78e9433a93e9a664026ce18e055f1549f3c9a23c21af0562675e9098bc44bd3e",
+          "adapter": "libphonenumber-js",
           "state": "match",
           "expected": {
             "kind": "equals",
@@ -4444,25 +3698,9 @@
           "durationMs": 30
         },
         {
-          "caseId": "phone.it-beyond-switchboard-limit",
-          "ruleId": "phone.it-geographic-length",
-          "caseHash": "36392149dd2b06accc438108fe5db5b61f0f6a7f08016aaca6717d9673faab43",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 36
-        },
-        {
-          "caseId": "phone.it-beyond-switchboard-limit",
-          "ruleId": "phone.it-geographic-length",
-          "caseHash": "36392149dd2b06accc438108fe5db5b61f0f6a7f08016aaca6717d9673faab43",
+          "caseId": "phone.ca-invalid-exchange",
+          "ruleId": "phone.nanp-structure",
+          "caseHash": "78e9433a93e9a664026ce18e055f1549f3c9a23c21af0562675e9098bc44bd3e",
           "adapter": "awesome-phonenumber",
           "state": "match",
           "expected": {
@@ -4476,41 +3714,9 @@
           "durationMs": 20
         },
         {
-          "caseId": "phone.es-geographic-one-short",
-          "ruleId": "phone.es-geographic-length",
-          "caseHash": "744bc6409152097f35c2dc95f426e6e0465aed174363b15ac77db1a7186b6500",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 28
-        },
-        {
-          "caseId": "phone.es-geographic-one-short",
-          "ruleId": "phone.es-geographic-length",
-          "caseHash": "744bc6409152097f35c2dc95f426e6e0465aed174363b15ac77db1a7186b6500",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 18
-        },
-        {
-          "caseId": "phone.es-geographic-one-long",
-          "ruleId": "phone.es-geographic-length",
-          "caseHash": "c0f63bec36f6c0a11f3cc239e78a64fd9be633f5ca2d74e8675477e406788414",
+          "caseId": "phone.us-invalid-area-leading-one",
+          "ruleId": "phone.nanp-structure",
+          "caseHash": "f2a8d60c0cd7b5f48d3ede426daf6afdea9be098353ed1b02840aa3cf49be111",
           "adapter": "libphonenumber-js",
           "state": "match",
           "expected": {
@@ -4524,6 +3730,806 @@
           "durationMs": 32
         },
         {
+          "caseId": "phone.us-invalid-area-leading-one",
+          "ruleId": "phone.nanp-structure",
+          "caseHash": "f2a8d60c0cd7b5f48d3ede426daf6afdea9be098353ed1b02840aa3cf49be111",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 20
+        },
+        {
+          "caseId": "phone.us-invalid-exchange-leading-one",
+          "ruleId": "phone.nanp-structure",
+          "caseHash": "bce9908db86b309af3a60234507ae7a423c58041a5a9503dd201a7348f626f13",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 32
+        },
+        {
+          "caseId": "phone.us-invalid-exchange-leading-one",
+          "ruleId": "phone.nanp-structure",
+          "caseHash": "bce9908db86b309af3a60234507ae7a423c58041a5a9503dd201a7348f626f13",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 20
+        },
+        {
+          "caseId": "phone.us-national-one-short",
+          "ruleId": "phone.nanp-structure",
+          "caseHash": "0b6e7af0df9c904bfa5f625dc08c44a3f239835bf82c062eab177ce94858de94",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 29
+        },
+        {
+          "caseId": "phone.us-national-one-short",
+          "ruleId": "phone.nanp-structure",
+          "caseHash": "0b6e7af0df9c904bfa5f625dc08c44a3f239835bf82c062eab177ce94858de94",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 20
+        },
+        {
+          "caseId": "phone.cn-191-one-short",
+          "ruleId": "phone.cn-mobile-length",
+          "caseHash": "cd196c96a9f51addaa93c7d3a5341e5376b3b404052534a84fb3a5fb8a83cca7",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 30
+        },
+        {
+          "caseId": "phone.cn-191-one-short",
+          "ruleId": "phone.cn-mobile-length",
+          "caseHash": "cd196c96a9f51addaa93c7d3a5341e5376b3b404052534a84fb3a5fb8a83cca7",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 20
+        },
+        {
+          "caseId": "phone.cn-191-one-long",
+          "ruleId": "phone.cn-mobile-length",
+          "caseHash": "d68a17ead8b9d971be0ce2e8cc9fd82eed999b3bb8143be4b480cfec7f02b162",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 29
+        },
+        {
+          "caseId": "phone.cn-191-one-long",
+          "ruleId": "phone.cn-mobile-length",
+          "caseHash": "d68a17ead8b9d971be0ce2e8cc9fd82eed999b3bb8143be4b480cfec7f02b162",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 19
+        },
+        {
+          "caseId": "phone.cn-167-one-long",
+          "ruleId": "phone.cn-mobile-length",
+          "caseHash": "95f63329c930e61f89a477db8939120a3abbe10fa25c7895e7a3cdec92dfa304",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 30
+        },
+        {
+          "caseId": "phone.cn-167-one-long",
+          "ruleId": "phone.cn-mobile-length",
+          "caseHash": "95f63329c930e61f89a477db8939120a3abbe10fa25c7895e7a3cdec92dfa304",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 20
+        },
+        {
+          "caseId": "phone.hk-fixed-one-short",
+          "ruleId": "phone.hk-category-length",
+          "caseHash": "efb5933610b9eed26e9cebb679a8e686fbec80f36e6ea95716cdce0c86c71fb3",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 29
+        },
+        {
+          "caseId": "phone.hk-fixed-one-short",
+          "ruleId": "phone.hk-category-length",
+          "caseHash": "efb5933610b9eed26e9cebb679a8e686fbec80f36e6ea95716cdce0c86c71fb3",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 19
+        },
+        {
+          "caseId": "phone.hk-fixed-one-long",
+          "ruleId": "phone.hk-category-length",
+          "caseHash": "49ee422d98b07f2056562e3b125e04f3689fc03e3a563d34968756bee392cd6a",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 29
+        },
+        {
+          "caseId": "phone.hk-fixed-one-long",
+          "ruleId": "phone.hk-category-length",
+          "caseHash": "49ee422d98b07f2056562e3b125e04f3689fc03e3a563d34968756bee392cd6a",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 21
+        },
+        {
+          "caseId": "phone.hk-mass-calling-one-long",
+          "ruleId": "phone.hk-category-length",
+          "caseHash": "7bec1206bdb9d60b581efae00be91c5c5aa75565a5f5501e3e2747688281c796",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 30
+        },
+        {
+          "caseId": "phone.hk-mass-calling-one-long",
+          "ruleId": "phone.hk-category-length",
+          "caseHash": "7bec1206bdb9d60b581efae00be91c5c5aa75565a5f5501e3e2747688281c796",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 22
+        },
+        {
+          "caseId": "phone.tw-taipei-one-short",
+          "ruleId": "phone.tw-geographic-length",
+          "caseHash": "69fe17b3d48cd27a4f5ce4abb86eca7f398e31321d6ec8310277d215f24424af",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 30
+        },
+        {
+          "caseId": "phone.tw-taipei-one-short",
+          "ruleId": "phone.tw-geographic-length",
+          "caseHash": "69fe17b3d48cd27a4f5ce4abb86eca7f398e31321d6ec8310277d215f24424af",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 19
+        },
+        {
+          "caseId": "phone.tw-taipei-one-long",
+          "ruleId": "phone.tw-geographic-length",
+          "caseHash": "0d4a4be72aba38b8f81703bc93a8faaf21892113c969a6836d8f5010f6b69f34",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 29
+        },
+        {
+          "caseId": "phone.tw-taipei-one-long",
+          "ruleId": "phone.tw-geographic-length",
+          "caseHash": "0d4a4be72aba38b8f81703bc93a8faaf21892113c969a6836d8f5010f6b69f34",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 21
+        },
+        {
+          "caseId": "phone.tw-taoyuan-one-short",
+          "ruleId": "phone.tw-geographic-length",
+          "caseHash": "1b5be91d324e09d85e87c48d08df89e6e58b13754c4ac4bd9c9075f521da2aa4",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 29
+        },
+        {
+          "caseId": "phone.tw-taoyuan-one-short",
+          "ruleId": "phone.tw-geographic-length",
+          "caseHash": "1b5be91d324e09d85e87c48d08df89e6e58b13754c4ac4bd9c9075f521da2aa4",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 20
+        },
+        {
+          "caseId": "phone.de-drama-first",
+          "ruleId": "phone.eu-trunk-representation",
+          "caseHash": "e88a02f994ae22093ec5aaebae5b83bb7bbe656c651f9ab6d728e639499bf6a7",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": "+493023125000"
+          },
+          "outcome": {
+            "kind": "value",
+            "value": "+493023125000"
+          },
+          "durationMs": 31
+        },
+        {
+          "caseId": "phone.de-drama-first",
+          "ruleId": "phone.eu-trunk-representation",
+          "caseHash": "e88a02f994ae22093ec5aaebae5b83bb7bbe656c651f9ab6d728e639499bf6a7",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": "+493023125000"
+          },
+          "outcome": {
+            "kind": "value",
+            "value": "+493023125000"
+          },
+          "durationMs": 20
+        },
+        {
+          "caseId": "phone.de-drama-last",
+          "ruleId": "phone.eu-trunk-representation",
+          "caseHash": "5b4c0b544afca79dfc99ff5ec18f0e286a94bedd90d9ef9a75a77bbf159c6c12",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": "+493023125999"
+          },
+          "outcome": {
+            "kind": "value",
+            "value": "+493023125999"
+          },
+          "durationMs": 29
+        },
+        {
+          "caseId": "phone.de-drama-last",
+          "ruleId": "phone.eu-trunk-representation",
+          "caseHash": "5b4c0b544afca79dfc99ff5ec18f0e286a94bedd90d9ef9a75a77bbf159c6c12",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": "+493023125999"
+          },
+          "outcome": {
+            "kind": "value",
+            "value": "+493023125999"
+          },
+          "durationMs": 20
+        },
+        {
+          "caseId": "phone.de-area-only",
+          "ruleId": "phone.de-area-subscriber",
+          "caseHash": "798dd7d71cf2df2b9b0c67c020cf7890770c2fe1a705c42267db402ad99e5c5e",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 30
+        },
+        {
+          "caseId": "phone.de-area-only",
+          "ruleId": "phone.de-area-subscriber",
+          "caseHash": "798dd7d71cf2df2b9b0c67c020cf7890770c2fe1a705c42267db402ad99e5c5e",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 19
+        },
+        {
+          "caseId": "phone.fr-drama-first",
+          "ruleId": "phone.eu-trunk-representation",
+          "caseHash": "a38bc6242c27c75dc786ca64d3580ac9fd5ccb71fcf9d05203d67bf4651e5108",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": "+33199000000"
+          },
+          "outcome": {
+            "kind": "value",
+            "value": "+33199000000"
+          },
+          "durationMs": 29
+        },
+        {
+          "caseId": "phone.fr-drama-first",
+          "ruleId": "phone.eu-trunk-representation",
+          "caseHash": "a38bc6242c27c75dc786ca64d3580ac9fd5ccb71fcf9d05203d67bf4651e5108",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": "+33199000000"
+          },
+          "outcome": {
+            "kind": "value",
+            "value": "+33199000000"
+          },
+          "durationMs": 22
+        },
+        {
+          "caseId": "phone.fr-drama-last",
+          "ruleId": "phone.eu-trunk-representation",
+          "caseHash": "2a30b7029890fce4b465c441d64012f4fd8dad77a452f0efff597daec926fe37",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": "+33199009999"
+          },
+          "outcome": {
+            "kind": "value",
+            "value": "+33199009999"
+          },
+          "durationMs": 30
+        },
+        {
+          "caseId": "phone.fr-drama-last",
+          "ruleId": "phone.eu-trunk-representation",
+          "caseHash": "2a30b7029890fce4b465c441d64012f4fd8dad77a452f0efff597daec926fe37",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": "+33199009999"
+          },
+          "outcome": {
+            "kind": "value",
+            "value": "+33199009999"
+          },
+          "durationMs": 21
+        },
+        {
+          "caseId": "phone.fr-truncated",
+          "ruleId": "phone.fr-selected-length",
+          "caseHash": "73f21d792b27ed199f24480df998980cdbbbf3a1c072fbfdeabec19117756ec8",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 32
+        },
+        {
+          "caseId": "phone.fr-truncated",
+          "ruleId": "phone.fr-selected-length",
+          "caseHash": "73f21d792b27ed199f24480df998980cdbbbf3a1c072fbfdeabec19117756ec8",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 20
+        },
+        {
+          "caseId": "phone.ie-mobile-drama-first",
+          "ruleId": "phone.eu-trunk-representation",
+          "caseHash": "5f8e2b0d1dbd9de465140c96bf97a1f24336036701983e5844075672afa0df3c",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": "+353890110000"
+          },
+          "outcome": {
+            "kind": "value",
+            "value": "+353890110000"
+          },
+          "durationMs": 29
+        },
+        {
+          "caseId": "phone.ie-mobile-drama-first",
+          "ruleId": "phone.eu-trunk-representation",
+          "caseHash": "5f8e2b0d1dbd9de465140c96bf97a1f24336036701983e5844075672afa0df3c",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": "+353890110000"
+          },
+          "outcome": {
+            "kind": "value",
+            "value": "+353890110000"
+          },
+          "durationMs": 19
+        },
+        {
+          "caseId": "phone.ie-mobile-drama-last",
+          "ruleId": "phone.eu-trunk-representation",
+          "caseHash": "14ede31323c464fd777a889ad29dac128ac30de9d9cdf869cd8c97afa2c4d5c2",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": "+353890110999"
+          },
+          "outcome": {
+            "kind": "value",
+            "value": "+353890110999"
+          },
+          "durationMs": 31
+        },
+        {
+          "caseId": "phone.ie-mobile-drama-last",
+          "ruleId": "phone.eu-trunk-representation",
+          "caseHash": "14ede31323c464fd777a889ad29dac128ac30de9d9cdf869cd8c97afa2c4d5c2",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": "+353890110999"
+          },
+          "outcome": {
+            "kind": "value",
+            "value": "+353890110999"
+          },
+          "durationMs": 20
+        },
+        {
+          "caseId": "phone.ie-mobile-truncated",
+          "ruleId": "phone.ie-mobile-length",
+          "caseHash": "cbbb049090a19b40fc55beaa138f6a15cc63a190ad8819461120e1bcf9140e2b",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 29
+        },
+        {
+          "caseId": "phone.ie-mobile-truncated",
+          "ruleId": "phone.ie-mobile-length",
+          "caseHash": "cbbb049090a19b40fc55beaa138f6a15cc63a190ad8819461120e1bcf9140e2b",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 21
+        },
+        {
+          "caseId": "phone.it-leading-zero-representation",
+          "ruleId": "phone.it-significant-zero",
+          "caseHash": "7c060f694e76a815a10b6b1f2506c7e1ffe9de99095855f3ef5cfa40214ee072",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": "+3902000"
+          },
+          "outcome": {
+            "kind": "value",
+            "value": "+3902000"
+          },
+          "durationMs": 30
+        },
+        {
+          "caseId": "phone.it-leading-zero-representation",
+          "ruleId": "phone.it-significant-zero",
+          "caseHash": "7c060f694e76a815a10b6b1f2506c7e1ffe9de99095855f3ef5cfa40214ee072",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": "+3902000"
+          },
+          "outcome": {
+            "kind": "value",
+            "value": "+3902000"
+          },
+          "durationMs": 18
+        },
+        {
+          "caseId": "phone.it-too-short",
+          "ruleId": "phone.it-geographic-length",
+          "caseHash": "994bb373b729a1b175dd29c511267ca175b0d6fcbbf37d4f1b753b95e888712d",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 29
+        },
+        {
+          "caseId": "phone.it-too-short",
+          "ruleId": "phone.it-geographic-length",
+          "caseHash": "994bb373b729a1b175dd29c511267ca175b0d6fcbbf37d4f1b753b95e888712d",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 19
+        },
+        {
+          "caseId": "phone.it-beyond-switchboard-limit",
+          "ruleId": "phone.it-geographic-length",
+          "caseHash": "36392149dd2b06accc438108fe5db5b61f0f6a7f08016aaca6717d9673faab43",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 31
+        },
+        {
+          "caseId": "phone.it-beyond-switchboard-limit",
+          "ruleId": "phone.it-geographic-length",
+          "caseHash": "36392149dd2b06accc438108fe5db5b61f0f6a7f08016aaca6717d9673faab43",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 19
+        },
+        {
+          "caseId": "phone.es-geographic-one-short",
+          "ruleId": "phone.es-geographic-length",
+          "caseHash": "744bc6409152097f35c2dc95f426e6e0465aed174363b15ac77db1a7186b6500",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 29
+        },
+        {
+          "caseId": "phone.es-geographic-one-short",
+          "ruleId": "phone.es-geographic-length",
+          "caseHash": "744bc6409152097f35c2dc95f426e6e0465aed174363b15ac77db1a7186b6500",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 18
+        },
+        {
+          "caseId": "phone.es-geographic-one-long",
+          "ruleId": "phone.es-geographic-length",
+          "caseHash": "c0f63bec36f6c0a11f3cc239e78a64fd9be633f5ca2d74e8675477e406788414",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 30
+        },
+        {
           "caseId": "phone.es-geographic-one-long",
           "ruleId": "phone.es-geographic-length",
           "caseHash": "c0f63bec36f6c0a11f3cc239e78a64fd9be633f5ca2d74e8675477e406788414",
@@ -4553,7 +4559,7 @@
             "kind": "value",
             "value": false
           },
-          "durationMs": 27
+          "durationMs": 29
         },
         {
           "caseId": "phone.nl-geographic-one-short",
@@ -4569,7 +4575,7 @@
             "kind": "value",
             "value": false
           },
-          "durationMs": 19
+          "durationMs": 21
         },
         {
           "caseId": "phone.nl-geographic-one-long",
@@ -4585,7 +4591,7 @@
             "kind": "value",
             "value": false
           },
-          "durationMs": 27
+          "durationMs": 31
         },
         {
           "caseId": "phone.nl-geographic-one-long",
@@ -4601,7 +4607,7 @@
             "kind": "value",
             "value": false
           },
-          "durationMs": 19
+          "durationMs": 22
         },
         {
           "caseId": "phone.uk-international",
@@ -4617,7 +4623,7 @@
             "kind": "value",
             "value": "+442079460018"
           },
-          "durationMs": 26
+          "durationMs": 31
         },
         {
           "caseId": "phone.uk-international",
@@ -4633,7 +4639,7 @@
             "kind": "value",
             "value": "+442079460018"
           },
-          "durationMs": 19
+          "durationMs": 20
         },
         {
           "caseId": "phone.uk-national",
@@ -4649,7 +4655,7 @@
             "kind": "value",
             "value": "+442079460018"
           },
-          "durationMs": 28
+          "durationMs": 29
         },
         {
           "caseId": "phone.uk-national",
@@ -4681,7 +4687,7 @@
             "kind": "value",
             "value": "+442079460018"
           },
-          "durationMs": 29
+          "durationMs": 30
         },
         {
           "caseId": "phone.uk-hyphens",
@@ -4697,7 +4703,7 @@
             "kind": "value",
             "value": "+442079460018"
           },
-          "durationMs": 19
+          "durationMs": 21
         },
         {
           "caseId": "phone.uk-mobile",
@@ -4713,7 +4719,7 @@
             "kind": "value",
             "value": "+447700900123"
           },
-          "durationMs": 27
+          "durationMs": 30
         },
         {
           "caseId": "phone.uk-mobile",
@@ -4729,7 +4735,7 @@
             "kind": "value",
             "value": "+447700900123"
           },
-          "durationMs": 19
+          "durationMs": 20
         },
         {
           "caseId": "phone.us-parentheses",
@@ -4744,42 +4750,42 @@
           "outcome": {
             "kind": "value",
             "value": "+12025550100"
-          },
-          "durationMs": 27
-        },
-        {
-          "caseId": "phone.us-parentheses",
-          "ruleId": "phone.nanp-e164-representation",
-          "caseHash": "bb94f9c8c1b1b80a23fc6b863f562f4060b0c718f6e975e3511878e642f5e459",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": "+12025550100"
-          },
-          "outcome": {
-            "kind": "value",
-            "value": "+12025550100"
-          },
-          "durationMs": 19
-        },
-        {
-          "caseId": "phone.uk-national-format",
-          "ruleId": "phone.national-display",
-          "caseHash": "9ab24f65dea3e121ad0eaefd619442a77a37215d8037f772b6d946f2c11c8856",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": "020 7946 0018"
-          },
-          "outcome": {
-            "kind": "value",
-            "value": "020 7946 0018"
           },
           "durationMs": 29
         },
         {
+          "caseId": "phone.us-parentheses",
+          "ruleId": "phone.nanp-e164-representation",
+          "caseHash": "bb94f9c8c1b1b80a23fc6b863f562f4060b0c718f6e975e3511878e642f5e459",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": "+12025550100"
+          },
+          "outcome": {
+            "kind": "value",
+            "value": "+12025550100"
+          },
+          "durationMs": 18
+        },
+        {
+          "caseId": "phone.uk-national-format",
+          "ruleId": "phone.national-display",
+          "caseHash": "9ab24f65dea3e121ad0eaefd619442a77a37215d8037f772b6d946f2c11c8856",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": "020 7946 0018"
+          },
+          "outcome": {
+            "kind": "value",
+            "value": "020 7946 0018"
+          },
+          "durationMs": 31
+        },
+        {
           "caseId": "phone.uk-national-format",
           "ruleId": "phone.national-display",
           "caseHash": "9ab24f65dea3e121ad0eaefd619442a77a37215d8037f772b6d946f2c11c8856",
@@ -4793,7 +4799,7 @@
             "kind": "value",
             "value": "020 7946 0018"
           },
-          "durationMs": 19
+          "durationMs": 20
         },
         {
           "caseId": "phone.us-national-format",
@@ -4809,7 +4815,7 @@
             "kind": "value",
             "value": "(202) 555-0100"
           },
-          "durationMs": 27
+          "durationMs": 30
         },
         {
           "caseId": "phone.us-national-format",
@@ -4825,137 +4831,137 @@
             "kind": "value",
             "value": "(202) 555-0100"
           },
+          "durationMs": 21
+        },
+        {
+          "caseId": "phone.uk-valid-pattern",
+          "ruleId": "phone.gb-numbering-shape",
+          "caseHash": "eeb272e684f47afddf470958f1b3d080ab2843deba47a06fb73b380f742895e3",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": true
+          },
+          "outcome": {
+            "kind": "value",
+            "value": true
+          },
+          "durationMs": 31
+        },
+        {
+          "caseId": "phone.uk-valid-pattern",
+          "ruleId": "phone.gb-numbering-shape",
+          "caseHash": "eeb272e684f47afddf470958f1b3d080ab2843deba47a06fb73b380f742895e3",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": true
+          },
+          "outcome": {
+            "kind": "value",
+            "value": true
+          },
+          "durationMs": 20
+        },
+        {
+          "caseId": "phone.too-short",
+          "ruleId": "phone.gb-numbering-shape",
+          "caseHash": "f36a9bfa207f8fcd2942a82d7a5afa9bd6a0929fb61b8c24634096a246543f99",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 30
+        },
+        {
+          "caseId": "phone.too-short",
+          "ruleId": "phone.gb-numbering-shape",
+          "caseHash": "f36a9bfa207f8fcd2942a82d7a5afa9bd6a0929fb61b8c24634096a246543f99",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 22
+        },
+        {
+          "caseId": "phone.overlong-international",
+          "ruleId": "phone.e164-geographic-length",
+          "caseHash": "d9cf68f5f54b0f622d99b7cff884dac98ee2880e3914009dc9853a896cc25727",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 29
+        },
+        {
+          "caseId": "phone.overlong-international",
+          "ruleId": "phone.e164-geographic-length",
+          "caseHash": "d9cf68f5f54b0f622d99b7cff884dac98ee2880e3914009dc9853a896cc25727",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 23
+        },
+        {
+          "caseId": "phone.empty",
+          "ruleId": "phone.full-field-validation",
+          "caseHash": "c4f01104b06be164888bf79bd97f5110c08f0d225289f315826eb254ee3e1fd7",
+          "adapter": "libphonenumber-js",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
+          "durationMs": 29
+        },
+        {
+          "caseId": "phone.empty",
+          "ruleId": "phone.full-field-validation",
+          "caseHash": "c4f01104b06be164888bf79bd97f5110c08f0d225289f315826eb254ee3e1fd7",
+          "adapter": "awesome-phonenumber",
+          "state": "match",
+          "expected": {
+            "kind": "equals",
+            "value": false
+          },
+          "outcome": {
+            "kind": "value",
+            "value": false
+          },
           "durationMs": 19
         },
         {
-          "caseId": "phone.uk-valid-pattern",
-          "ruleId": "phone.gb-numbering-shape",
-          "caseHash": "eeb272e684f47afddf470958f1b3d080ab2843deba47a06fb73b380f742895e3",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": true
-          },
-          "outcome": {
-            "kind": "value",
-            "value": true
-          },
-          "durationMs": 27
-        },
-        {
-          "caseId": "phone.uk-valid-pattern",
-          "ruleId": "phone.gb-numbering-shape",
-          "caseHash": "eeb272e684f47afddf470958f1b3d080ab2843deba47a06fb73b380f742895e3",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": true
-          },
-          "outcome": {
-            "kind": "value",
-            "value": true
-          },
-          "durationMs": 18
-        },
-        {
-          "caseId": "phone.too-short",
-          "ruleId": "phone.gb-numbering-shape",
-          "caseHash": "f36a9bfa207f8fcd2942a82d7a5afa9bd6a0929fb61b8c24634096a246543f99",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 26
-        },
-        {
-          "caseId": "phone.too-short",
-          "ruleId": "phone.gb-numbering-shape",
-          "caseHash": "f36a9bfa207f8fcd2942a82d7a5afa9bd6a0929fb61b8c24634096a246543f99",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 17
-        },
-        {
-          "caseId": "phone.overlong-international",
-          "ruleId": "phone.e164-geographic-length",
-          "caseHash": "d9cf68f5f54b0f622d99b7cff884dac98ee2880e3914009dc9853a896cc25727",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 27
-        },
-        {
-          "caseId": "phone.overlong-international",
-          "ruleId": "phone.e164-geographic-length",
-          "caseHash": "d9cf68f5f54b0f622d99b7cff884dac98ee2880e3914009dc9853a896cc25727",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 18
-        },
-        {
-          "caseId": "phone.empty",
-          "ruleId": "phone.full-field-validation",
-          "caseHash": "c4f01104b06be164888bf79bd97f5110c08f0d225289f315826eb254ee3e1fd7",
-          "adapter": "libphonenumber-js",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 25
-        },
-        {
-          "caseId": "phone.empty",
-          "ruleId": "phone.full-field-validation",
-          "caseHash": "c4f01104b06be164888bf79bd97f5110c08f0d225289f315826eb254ee3e1fd7",
-          "adapter": "awesome-phonenumber",
-          "state": "match",
-          "expected": {
-            "kind": "equals",
-            "value": false
-          },
-          "outcome": {
-            "kind": "value",
-            "value": false
-          },
-          "durationMs": 16
-        },
-        {
           "caseId": "phone.fullwidth",
           "ruleId": "phone.fullwidth-digits",
           "caseHash": "4e309446e6ccf01b10fc9f290e423aa3d004ded2da56848ae07e95524066faa6",
@@ -4969,7 +4975,7 @@
             "kind": "value",
             "value": "+442079460018"
           },
-          "durationMs": 26
+          "durationMs": 31
         },
         {
           "caseId": "phone.fullwidth",
@@ -4985,7 +4991,7 @@
             "kind": "value",
             "value": "+442079460018"
           },
-          "durationMs": 18
+          "durationMs": 19
         },
         {
           "caseId": "phone.prose-extraction",
@@ -5001,7 +5007,7 @@
             "kind": "value",
             "value": false
           },
-          "durationMs": 25
+          "durationMs": 27
         },
         {
           "caseId": "phone.prose-extraction",
@@ -5017,7 +5023,7 @@
             "kind": "value",
             "value": false
           },
-          "durationMs": 17
+          "durationMs": 18
         }
       ]
     }

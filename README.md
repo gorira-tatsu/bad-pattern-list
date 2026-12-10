@@ -78,26 +78,30 @@ Name comparisons test a declared string-preservation policy. They do not claim t
 <!-- comparison:start -->
 ## Measured library results
 
-Snapshot: 2026-12-10. 124 curated cases, 328 comparisons. Node.js v24.22.1.
+Snapshot: 2026-12-10. 156 curated cases, 406 comparisons. Node.js v24.22.1.
 
-| Package / reference | Version | Domain | Match / checks | Mismatch | Unsupported |
-| --- | --- | --- | ---: | ---: | ---: |
-| native-json | v24.22.1 | name | 22/22 | 0 | 0 |
-| native-date | v24.22.1 | date | 23/58 | 0 | 35 |
-| libphonenumber-js | 1.13.18 | phone | 44/44 | 0 | 0 |
-| awesome-phonenumber | 7.8.0 | phone | 44/44 | 0 | 0 |
-| @js-temporal/polyfill | 0.5.1 | date | 58/58 | 0 | 0 |
-| luxon | 3.7.2 | date | 58/58 | 0 | 0 |
-| zod | 4.6.7 | name | 22/22 | 0 | 0 |
-| valibot | 1.6.0 | name | 22/22 | 0 | 0 |
+| Package / reference | Version | Domain | Match / checks | Mismatch | Unsupported | SHA-256 prefix |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [native-json](https://nodejs.org/) | v24.22.1 | name | 26/26 | 0 | 0 | [0443f59be245…](docs/comparisons/provenance.md) |
+| [native-date](https://nodejs.org/) | v24.22.1 | date | 33/68 | 0 | 35 | [0443f59be245…](docs/comparisons/provenance.md) |
+| [libphonenumber-js](https://www.npmjs.com/package/libphonenumber-js/v/1.13.18) | 1.13.18 | phone | 44/44 | 0 | 0 | [858914165156…](docs/comparisons/provenance.md) |
+| [awesome-phonenumber](https://www.npmjs.com/package/awesome-phonenumber/v/7.8.0) | 7.8.0 | phone | 44/44 | 0 | 0 | [44df1dfda4b1…](docs/comparisons/provenance.md) |
+| [@js-temporal/polyfill](https://www.npmjs.com/package/@js-temporal/polyfill/v/0.5.1) | 0.5.1 | date | 68/68 | 0 | 0 | [c99a4da5678a…](docs/comparisons/provenance.md) |
+| [luxon](https://www.npmjs.com/package/luxon/v/3.7.2) | 3.7.2 | date | 68/68 | 0 | 0 | [498078da4725…](docs/comparisons/provenance.md) |
+| [validator](https://www.npmjs.com/package/validator/v/13.15.35) | 13.15.35 | email | 18/18 | 0 | 0 | [f9a6b506bd9e…](docs/comparisons/provenance.md) |
+| [zod](https://www.npmjs.com/package/zod/v/4.6.7) | 4.6.7 | email | 12/18 | 6 | 0 | [84efd155bed9…](docs/comparisons/provenance.md) |
+| [zod](https://www.npmjs.com/package/zod/v/4.6.7) | 4.6.7 | name | 26/26 | 0 | 0 | [84efd155bed9…](docs/comparisons/provenance.md) |
+| [valibot](https://www.npmjs.com/package/valibot/v/1.6.0) | 1.6.0 | name | 26/26 | 0 | 0 | [711b096a8b1b…](docs/comparisons/provenance.md) |
+
+[Full SHA-256 values, exact tarballs, confirmed Git tags, and upstream version status](docs/comparisons/provenance.md). npm hashes identify tarball bytes; native hashes identify the executed local Node binary.
 
 Execution errors: 0. Unresolved expectations: 0.
 
-These counts describe this corpus, not overall library accuracy. Zod and Valibot use string schemas to test preservation and nonempty policy; they do not validate human names. The native-date adapter does not support non-UTC timezone arithmetic. The phone packages share Google's libphonenumber lineage, so agreement is not independent evidence.
+These counts describe this corpus, not overall library accuracy. The name adapters use string schemas to test preservation and nonempty policy, not human-name validity. Zod email mismatches expose differences between its practical regex and the selected SMTP contract. The native-date adapter does not support non-UTC timezone arithmetic. The phone packages share Google's libphonenumber lineage, so agreement is not independent evidence.
 
 [Every result and its evidence](docs/comparisons/latest.md) · [Raw JSON with versions and hashes](docs/comparisons/latest.json) · [Adapter settings](docs/ADAPTERS.md)
 
-Regenerate after `npm ci && npm run build` with `node scripts/update-results.mjs`. Review changed expectations separately; this command only publishes observations.
+Regenerate after `npm ci && npm run build` with `node scripts/update-results.mjs`. This command refreshes artifact provenance from npm/Git when the report changes. Review changed expectations separately; it only publishes observations.
 <!-- comparison:end -->
 
 ## Evidence, then expectations
