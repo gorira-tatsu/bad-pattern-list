@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Akiyama
     given-names: Tatsuhiko
-version: 0.2.0
+version: 0.3.0
 date-released: 2026-12-10
 repository-code: https://github.com/gorira-tatsu/bad-pattern-list
 url: https://gorira-tatsu.github.io/bad-pattern-list/
