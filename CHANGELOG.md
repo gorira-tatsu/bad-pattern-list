@@ -4,6 +4,11 @@ Notable changes will be recorded here. No release has been published.
 
 ## Unreleased
 
+- Expand selected regional and boundary cases with source-backed expectations.
+- Add a rule catalog, dataset lint, rule-aware reports, and generated rule documentation.
+- Expose public ESM and TypeScript APIs and add npm release checks.
+- Add a GitHub Pages documentation site and deployment workflow.
+
 - Select country-specific examples with `--region` and optionally include general cases with `--include-global`.
 
 - Established the project, MIT license, and contribution guidelines.

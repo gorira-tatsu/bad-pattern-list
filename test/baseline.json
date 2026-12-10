@@ -1,7 +1,2033 @@
 [
   {
+    "caseId": "date.boundary-day-zero",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "cb043c8e1dd8844e37d33571e18d139072e55a51c041a1206d97e20fb1a1b4fd",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-day-zero",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "cb043c8e1dd8844e37d33571e18d139072e55a51c041a1206d97e20fb1a1b4fd",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-day-zero",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "cb043c8e1dd8844e37d33571e18d139072e55a51c041a1206d97e20fb1a1b4fd",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-day-one",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "919b6a7e25a36ca32d9b51245e7b4b81765ac50c10da14f29c4c28f4b940cedd",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-day-one",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "919b6a7e25a36ca32d9b51245e7b4b81765ac50c10da14f29c4c28f4b940cedd",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-day-one",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "919b6a7e25a36ca32d9b51245e7b4b81765ac50c10da14f29c4c28f4b940cedd",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-day-31",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "6c7ee4438793a91e5cd1a1c42cd02f85852d2f819aed72865290d9259775ccee",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-day-31",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "6c7ee4438793a91e5cd1a1c42cd02f85852d2f819aed72865290d9259775ccee",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-day-31",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "6c7ee4438793a91e5cd1a1c42cd02f85852d2f819aed72865290d9259775ccee",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-day-32",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "82f30bf8a727301477f169337ad29992f5e528e797255e61f3b22d0eb0b55574",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-day-32",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "82f30bf8a727301477f169337ad29992f5e528e797255e61f3b22d0eb0b55574",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-day-32",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "82f30bf8a727301477f169337ad29992f5e528e797255e61f3b22d0eb0b55574",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-month-zero",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "072d9f1a556c8765dee98ca1b6dcc4cbf47c7827bb7934429a4187ea2f5711cf",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-month-zero",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "072d9f1a556c8765dee98ca1b6dcc4cbf47c7827bb7934429a4187ea2f5711cf",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-month-zero",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "072d9f1a556c8765dee98ca1b6dcc4cbf47c7827bb7934429a4187ea2f5711cf",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-month-12",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "f1f533a87983fac5308b1a705cc089a86c8b34b655f60c2f7d4a830f99450793",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-month-12",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "f1f533a87983fac5308b1a705cc089a86c8b34b655f60c2f7d4a830f99450793",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-month-12",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "f1f533a87983fac5308b1a705cc089a86c8b34b655f60c2f7d4a830f99450793",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-feb-28",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "bb7726553c478983be258befbb761594596d4ff0ff09d436f39b5259816e7d6e",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-feb-28",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "bb7726553c478983be258befbb761594596d4ff0ff09d436f39b5259816e7d6e",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-feb-28",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "bb7726553c478983be258befbb761594596d4ff0ff09d436f39b5259816e7d6e",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-feb-30",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "4e5da8748c1d61ede6948b057e6e85884a43e7a02a6a963b0f8e7cd568513c69",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-feb-30",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "4e5da8748c1d61ede6948b057e6e85884a43e7a02a6a963b0f8e7cd568513c69",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-feb-30",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "4e5da8748c1d61ede6948b057e6e85884a43e7a02a6a963b0f8e7cd568513c69",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-year-0000",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "c36f1486b0094cfc28666ea1a913a33ada30b189f6cb9b4b4e1c419a52a1cb5e",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-year-0000",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "c36f1486b0094cfc28666ea1a913a33ada30b189f6cb9b4b4e1c419a52a1cb5e",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-year-0000",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "c36f1486b0094cfc28666ea1a913a33ada30b189f6cb9b4b4e1c419a52a1cb5e",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-year-9999",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "071174e23d43a346ee8113abd8c831f63d1fb651a0a019fc0ab455e085e94ab5",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-year-9999",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "071174e23d43a346ee8113abd8c831f63d1fb651a0a019fc0ab455e085e94ab5",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-year-9999",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "071174e23d43a346ee8113abd8c831f63d1fb651a0a019fc0ab455e085e94ab5",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-year-five-digits",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "06b9fecba038485a7f705e3ebc88507b1f33996df10c844c817ce8fe0e26a783",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-year-five-digits",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "06b9fecba038485a7f705e3ebc88507b1f33996df10c844c817ce8fe0e26a783",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-year-five-digits",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "06b9fecba038485a7f705e3ebc88507b1f33996df10c844c817ce8fe0e26a783",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-year-negative",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "edb077725a17a637c686d3fd5f55b60bcc18490187b9966e206a468c58d4b4b5",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-year-negative",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "edb077725a17a637c686d3fd5f55b60bcc18490187b9966e206a468c58d4b4b5",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-year-negative",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "edb077725a17a637c686d3fd5f55b60bcc18490187b9966e206a468c58d4b4b5",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-missing-zero",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "8921de2fbd27a8008ecd25e14b326cb66f710f7f1a77bf3ee014dc069be9a665",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-missing-zero",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "8921de2fbd27a8008ecd25e14b326cb66f710f7f1a77bf3ee014dc069be9a665",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-missing-zero",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "8921de2fbd27a8008ecd25e14b326cb66f710f7f1a77bf3ee014dc069be9a665",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-trailing-space",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "45b6dd4874dfada540423c2cf3581571cae3612421ee74ecab5f54d3e0f8d5a1",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-trailing-space",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "45b6dd4874dfada540423c2cf3581571cae3612421ee74ecab5f54d3e0f8d5a1",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-trailing-space",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "45b6dd4874dfada540423c2cf3581571cae3612421ee74ecab5f54d3e0f8d5a1",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-timestamp-in-date",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "667aa5fa71e4ddf2023d2e48a977b474882abfa053f32d3ac6ed3c93d1af16e9",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-timestamp-in-date",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "667aa5fa71e4ddf2023d2e48a977b474882abfa053f32d3ac6ed3c93d1af16e9",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-timestamp-in-date",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "667aa5fa71e4ddf2023d2e48a977b474882abfa053f32d3ac6ed3c93d1af16e9",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.de-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "d1c61fda16be8ac5e38a7320217b511b224e00ae79e4680923cb849d6e178ee3",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.de-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "d1c61fda16be8ac5e38a7320217b511b224e00ae79e4680923cb849d6e178ee3",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.de-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "d1c61fda16be8ac5e38a7320217b511b224e00ae79e4680923cb849d6e178ee3",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.de-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "9a3b1054e9ce99779adb7df8178b2e1672ea2a0134a8a818eb46e2b1c1edfcac",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.de-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "9a3b1054e9ce99779adb7df8178b2e1672ea2a0134a8a818eb46e2b1c1edfcac",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.de-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "9a3b1054e9ce99779adb7df8178b2e1672ea2a0134a8a818eb46e2b1c1edfcac",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.de-spring-elapsed",
+    "ruleId": "date.elapsed-day-duration",
+    "caseHash": "b11e9b4c8e192460dfb74ad2ed7199dfed676a361ab1d86c04b1a49eef490c85",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.de-spring-elapsed",
+    "ruleId": "date.elapsed-day-duration",
+    "caseHash": "b11e9b4c8e192460dfb74ad2ed7199dfed676a361ab1d86c04b1a49eef490c85",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "date.de-spring-elapsed",
+    "ruleId": "date.elapsed-day-duration",
+    "caseHash": "b11e9b4c8e192460dfb74ad2ed7199dfed676a361ab1d86c04b1a49eef490c85",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "date.fr-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "95a5046425e088d2d2d3aaf8302a2293351dc12f92250af197f616d2ae9b3099",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.fr-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "95a5046425e088d2d2d3aaf8302a2293351dc12f92250af197f616d2ae9b3099",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.fr-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "95a5046425e088d2d2d3aaf8302a2293351dc12f92250af197f616d2ae9b3099",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.fr-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "3de968e4aeadf269bc9cf3133f1f1593409ec1c6a5fb5dd47aaa3f5d11bdcbd2",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.fr-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "3de968e4aeadf269bc9cf3133f1f1593409ec1c6a5fb5dd47aaa3f5d11bdcbd2",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.fr-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "3de968e4aeadf269bc9cf3133f1f1593409ec1c6a5fb5dd47aaa3f5d11bdcbd2",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.it-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "84bc83478fa4761b7edfc3bf909c7a9cea1e2ea0caac74ef7c58f55185673dca",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.it-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "84bc83478fa4761b7edfc3bf909c7a9cea1e2ea0caac74ef7c58f55185673dca",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.it-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "84bc83478fa4761b7edfc3bf909c7a9cea1e2ea0caac74ef7c58f55185673dca",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.it-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b0123f2ef73f2bec9fe573d1482ccc68fc26879a92689aef3fd114981c440253",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.it-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b0123f2ef73f2bec9fe573d1482ccc68fc26879a92689aef3fd114981c440253",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.it-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b0123f2ef73f2bec9fe573d1482ccc68fc26879a92689aef3fd114981c440253",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.es-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "ddec453122c82c899f3537e9c0c104e9640bbf4269241b1b9e21986c6a5897ab",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.es-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "ddec453122c82c899f3537e9c0c104e9640bbf4269241b1b9e21986c6a5897ab",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.es-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "ddec453122c82c899f3537e9c0c104e9640bbf4269241b1b9e21986c6a5897ab",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.es-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "af66de1e617ed5083ed117f40fb6fe71d60e3e6f953d287b4790c8c8ddab263f",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.es-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "af66de1e617ed5083ed117f40fb6fe71d60e3e6f953d287b4790c8c8ddab263f",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.es-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "af66de1e617ed5083ed117f40fb6fe71d60e3e6f953d287b4790c8c8ddab263f",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.nl-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "2ab05695fabc63977fedef5d90263ccff773e233204292fa09ac465975c528c0",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.nl-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "2ab05695fabc63977fedef5d90263ccff773e233204292fa09ac465975c528c0",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.nl-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "2ab05695fabc63977fedef5d90263ccff773e233204292fa09ac465975c528c0",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.nl-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "6b4b785ff21fa7c7668f032dd3d3db5d520d9c5b524a2c17fd161d809a7ce775",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.nl-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "6b4b785ff21fa7c7668f032dd3d3db5d520d9c5b524a2c17fd161d809a7ce775",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.nl-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "6b4b785ff21fa7c7668f032dd3d3db5d520d9c5b524a2c17fd161d809a7ce775",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.ie-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b3bb57abeb2f212a8dbe61487f53e88d1e91114c2759fb4dc7ccdebd4fc50f30",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.ie-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b3bb57abeb2f212a8dbe61487f53e88d1e91114c2759fb4dc7ccdebd4fc50f30",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.ie-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b3bb57abeb2f212a8dbe61487f53e88d1e91114c2759fb4dc7ccdebd4fc50f30",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.ie-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b389dc046e69f71b8ee6a7df03342a818b973072a3a988aa4b6fda0907922c06",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.ie-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b389dc046e69f71b8ee6a7df03342a818b973072a3a988aa4b6fda0907922c06",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.ie-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b389dc046e69f71b8ee6a7df03342a818b973072a3a988aa4b6fda0907922c06",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.es-canary-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b05d0cea354723251b7107ccf547febd7c190490508c30b6b7dcf3fa73817884",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.es-canary-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b05d0cea354723251b7107ccf547febd7c190490508c30b6b7dcf3fa73817884",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.es-canary-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b05d0cea354723251b7107ccf547febd7c190490508c30b6b7dcf3fa73817884",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.ca-toronto-spring",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "52a29089e97877ca8ad8231807f0f6156ed7ff81d23191c0bfb2438e9632b3dc",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.ca-toronto-spring",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "52a29089e97877ca8ad8231807f0f6156ed7ff81d23191c0bfb2438e9632b3dc",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.ca-toronto-spring",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "52a29089e97877ca8ad8231807f0f6156ed7ff81d23191c0bfb2438e9632b3dc",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.ca-toronto-autumn",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "1fb8b4d89bcceff63e571387abc112c0d5bc8837bc7316931a4b8dd5c204d46a",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.ca-toronto-autumn",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "1fb8b4d89bcceff63e571387abc112c0d5bc8837bc7316931a4b8dd5c204d46a",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.ca-toronto-autumn",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "1fb8b4d89bcceff63e571387abc112c0d5bc8837bc7316931a4b8dd5c204d46a",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.ca-toronto-spring-elapsed",
+    "ruleId": "date.elapsed-day-duration",
+    "caseHash": "e35f25109d28676ee6b551c9135eea2d78385dbd74d3b952d9f9be56105eed59",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.ca-toronto-spring-elapsed",
+    "ruleId": "date.elapsed-day-duration",
+    "caseHash": "e35f25109d28676ee6b551c9135eea2d78385dbd74d3b952d9f9be56105eed59",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "date.ca-toronto-spring-elapsed",
+    "ruleId": "date.elapsed-day-duration",
+    "caseHash": "e35f25109d28676ee6b551c9135eea2d78385dbd74d3b952d9f9be56105eed59",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "date.ca-st-johns-spring",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "16cddbde6104fa59e16fd3aeeabee86991aabcdbcbbd9988831a538e8f3c342e",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.ca-st-johns-spring",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "16cddbde6104fa59e16fd3aeeabee86991aabcdbcbbd9988831a538e8f3c342e",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.ca-st-johns-spring",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "16cddbde6104fa59e16fd3aeeabee86991aabcdbcbbd9988831a538e8f3c342e",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.ca-st-johns-autumn",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "c61ed8294fd2d503449d1f5ae41db25b4a3db6fe06cbcb620e0ac8a49b3d63ce",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.ca-st-johns-autumn",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "c61ed8294fd2d503449d1f5ae41db25b4a3db6fe06cbcb620e0ac8a49b3d63ce",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.ca-st-johns-autumn",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "c61ed8294fd2d503449d1f5ae41db25b4a3db6fe06cbcb620e0ac8a49b3d63ce",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.ca-regina-no-dst",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "00b65ffae0984020afe06c4eac26f7c57271293adeb582aa98327a67aae7c60c",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.ca-regina-no-dst",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "00b65ffae0984020afe06c4eac26f7c57271293adeb582aa98327a67aae7c60c",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "date.ca-regina-no-dst",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "00b65ffae0984020afe06c4eac26f7c57271293adeb582aa98327a67aae7c60c",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "date.us-phoenix-no-dst",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "d79318052dd1c12969e63fc46292bc4fd3cb95229f522ea65afb672492ae997c",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.us-phoenix-no-dst",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "d79318052dd1c12969e63fc46292bc4fd3cb95229f522ea65afb672492ae997c",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "date.us-phoenix-no-dst",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "d79318052dd1c12969e63fc46292bc4fd3cb95229f522ea65afb672492ae997c",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "date.cn-historical-spring",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "5f709f63dd7db4b9c6d2c3bedde1ee0384981102731011eafb376f691ce0e0fd",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.cn-historical-spring",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "5f709f63dd7db4b9c6d2c3bedde1ee0384981102731011eafb376f691ce0e0fd",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.cn-historical-spring",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "5f709f63dd7db4b9c6d2c3bedde1ee0384981102731011eafb376f691ce0e0fd",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.cn-historical-autumn",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "3d017f1c8403803f111386b0bb8cd41395d77d9f81e5d7ec811fcc8e6a0fb6bb",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.cn-historical-autumn",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "3d017f1c8403803f111386b0bb8cd41395d77d9f81e5d7ec811fcc8e6a0fb6bb",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.cn-historical-autumn",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "3d017f1c8403803f111386b0bb8cd41395d77d9f81e5d7ec811fcc8e6a0fb6bb",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.cn-year-boundary",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "39b22371061ae54d309d5ff389f6470fd5516a6c18c80d751bf9ae5e230113c0",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.cn-year-boundary",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "39b22371061ae54d309d5ff389f6470fd5516a6c18c80d751bf9ae5e230113c0",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "date.cn-year-boundary",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "39b22371061ae54d309d5ff389f6470fd5516a6c18c80d751bf9ae5e230113c0",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "date.hk-historical-spring",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "321f40d3afc6fffaa1bc32b8b8c7f9b0c13fb2d22b09dc47a29c7c1cf5826a9f",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.hk-historical-spring",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "321f40d3afc6fffaa1bc32b8b8c7f9b0c13fb2d22b09dc47a29c7c1cf5826a9f",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.hk-historical-spring",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "321f40d3afc6fffaa1bc32b8b8c7f9b0c13fb2d22b09dc47a29c7c1cf5826a9f",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.hk-historical-autumn",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "465122a59cc47cb74e161b9c491d4d35daf7bea7b4ed37b79b055d32252a4875",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.hk-historical-autumn",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "465122a59cc47cb74e161b9c491d4d35daf7bea7b4ed37b79b055d32252a4875",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.hk-historical-autumn",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "465122a59cc47cb74e161b9c491d4d35daf7bea7b4ed37b79b055d32252a4875",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.hk-year-boundary",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "46fc416a6ce79065ba528bff6436d6e981ac37f8168c1c2c779e6c5bd32e72ca",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.hk-year-boundary",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "46fc416a6ce79065ba528bff6436d6e981ac37f8168c1c2c779e6c5bd32e72ca",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "date.hk-year-boundary",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "46fc416a6ce79065ba528bff6436d6e981ac37f8168c1c2c779e6c5bd32e72ca",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "date.tw-historical-spring",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "756e511d4bca714ecdbebc99df7a3b61b684b888e0e5ae1f3bf47bf2fbf03902",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.tw-historical-spring",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "756e511d4bca714ecdbebc99df7a3b61b684b888e0e5ae1f3bf47bf2fbf03902",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.tw-historical-spring",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "756e511d4bca714ecdbebc99df7a3b61b684b888e0e5ae1f3bf47bf2fbf03902",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.tw-historical-autumn",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "09f6ae873b35bea3d8e446d5a5b9cc160dab722df003163b4ce67491edf005ad",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.tw-historical-autumn",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "09f6ae873b35bea3d8e446d5a5b9cc160dab722df003163b4ce67491edf005ad",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.tw-historical-autumn",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "09f6ae873b35bea3d8e446d5a5b9cc160dab722df003163b4ce67491edf005ad",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.tw-year-boundary",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "25c6021fa9cac96a0896ada2dc4bb071b1aa454dd415efc547dc9b1612876a3d",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.tw-year-boundary",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "25c6021fa9cac96a0896ada2dc4bb071b1aa454dd415efc547dc9b1612876a3d",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "date.tw-year-boundary",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "25c6021fa9cac96a0896ada2dc4bb071b1aa454dd415efc547dc9b1612876a3d",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
     "caseId": "date.leap-2024",
-    "caseHash": "c9040856b4daf1cec9b3fd93f3886d655308a6b0c8f10ec7ad15b2a8b4656521",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "92e91c60b912dedb2f6e141b4aab687e2b2cca2b60d1ff4ae19ef9df977304c0",
     "adapter": "native-date",
     "state": "match",
     "expected": {
@@ -15,7 +2041,8 @@
   },
   {
     "caseId": "date.leap-2024",
-    "caseHash": "c9040856b4daf1cec9b3fd93f3886d655308a6b0c8f10ec7ad15b2a8b4656521",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "92e91c60b912dedb2f6e141b4aab687e2b2cca2b60d1ff4ae19ef9df977304c0",
     "adapter": "temporal",
     "state": "match",
     "expected": {
@@ -29,7 +2056,8 @@
   },
   {
     "caseId": "date.leap-2024",
-    "caseHash": "c9040856b4daf1cec9b3fd93f3886d655308a6b0c8f10ec7ad15b2a8b4656521",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "92e91c60b912dedb2f6e141b4aab687e2b2cca2b60d1ff4ae19ef9df977304c0",
     "adapter": "luxon",
     "state": "match",
     "expected": {
@@ -43,7 +2071,8 @@
   },
   {
     "caseId": "date.not-leap-2023",
-    "caseHash": "41064029df08e9f06a7e069c8a3d03b37e98168e7a3744872a36375f5806e45f",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "64a1068aee8a0cbfada576c68d1eae4bacebef4ea1023d99c1c54185cbb5a297",
     "adapter": "native-date",
     "state": "match",
     "expected": {
@@ -57,7 +2086,8 @@
   },
   {
     "caseId": "date.not-leap-2023",
-    "caseHash": "41064029df08e9f06a7e069c8a3d03b37e98168e7a3744872a36375f5806e45f",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "64a1068aee8a0cbfada576c68d1eae4bacebef4ea1023d99c1c54185cbb5a297",
     "adapter": "temporal",
     "state": "match",
     "expected": {
@@ -71,7 +2101,8 @@
   },
   {
     "caseId": "date.not-leap-2023",
-    "caseHash": "41064029df08e9f06a7e069c8a3d03b37e98168e7a3744872a36375f5806e45f",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "64a1068aee8a0cbfada576c68d1eae4bacebef4ea1023d99c1c54185cbb5a297",
     "adapter": "luxon",
     "state": "match",
     "expected": {
@@ -85,7 +2116,8 @@
   },
   {
     "caseId": "date.century-1900",
-    "caseHash": "064e0d8c71d513f1de857d2cdab7d3ee4438abc1512d001da5486c66a729764e",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "8465be0d80c9c3e70573e3882e616d15ab9a49bfe09891101bfed7736cd43a67",
     "adapter": "native-date",
     "state": "match",
     "expected": {
@@ -99,7 +2131,8 @@
   },
   {
     "caseId": "date.century-1900",
-    "caseHash": "064e0d8c71d513f1de857d2cdab7d3ee4438abc1512d001da5486c66a729764e",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "8465be0d80c9c3e70573e3882e616d15ab9a49bfe09891101bfed7736cd43a67",
     "adapter": "temporal",
     "state": "match",
     "expected": {
@@ -113,7 +2146,8 @@
   },
   {
     "caseId": "date.century-1900",
-    "caseHash": "064e0d8c71d513f1de857d2cdab7d3ee4438abc1512d001da5486c66a729764e",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "8465be0d80c9c3e70573e3882e616d15ab9a49bfe09891101bfed7736cd43a67",
     "adapter": "luxon",
     "state": "match",
     "expected": {
@@ -127,7 +2161,8 @@
   },
   {
     "caseId": "date.century-2000",
-    "caseHash": "2a9feb94e603be7f77ad51b20dcc9e8b860822115e12cfe6483027c183970ff4",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "d785df5110634e4b7bce6bb812c2a5d4782f49f49cc806e4c5e28d6a75993792",
     "adapter": "native-date",
     "state": "match",
     "expected": {
@@ -141,7 +2176,8 @@
   },
   {
     "caseId": "date.century-2000",
-    "caseHash": "2a9feb94e603be7f77ad51b20dcc9e8b860822115e12cfe6483027c183970ff4",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "d785df5110634e4b7bce6bb812c2a5d4782f49f49cc806e4c5e28d6a75993792",
     "adapter": "temporal",
     "state": "match",
     "expected": {
@@ -155,7 +2191,8 @@
   },
   {
     "caseId": "date.century-2000",
-    "caseHash": "2a9feb94e603be7f77ad51b20dcc9e8b860822115e12cfe6483027c183970ff4",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "d785df5110634e4b7bce6bb812c2a5d4782f49f49cc806e4c5e28d6a75993792",
     "adapter": "luxon",
     "state": "match",
     "expected": {
@@ -169,7 +2206,8 @@
   },
   {
     "caseId": "date.april-31",
-    "caseHash": "dd6d3fc0a06f5a27d2ccefa6806e181f8d63c95a1281c755b24ef0d551edc308",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "ddfa768b6256281b9a24757563f15aee972c2367a66afbc6a6aceba7fa544c89",
     "adapter": "native-date",
     "state": "match",
     "expected": {
@@ -183,7 +2221,8 @@
   },
   {
     "caseId": "date.april-31",
-    "caseHash": "dd6d3fc0a06f5a27d2ccefa6806e181f8d63c95a1281c755b24ef0d551edc308",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "ddfa768b6256281b9a24757563f15aee972c2367a66afbc6a6aceba7fa544c89",
     "adapter": "temporal",
     "state": "match",
     "expected": {
@@ -197,7 +2236,8 @@
   },
   {
     "caseId": "date.april-31",
-    "caseHash": "dd6d3fc0a06f5a27d2ccefa6806e181f8d63c95a1281c755b24ef0d551edc308",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "ddfa768b6256281b9a24757563f15aee972c2367a66afbc6a6aceba7fa544c89",
     "adapter": "luxon",
     "state": "match",
     "expected": {
@@ -211,7 +2251,8 @@
   },
   {
     "caseId": "date.month-13",
-    "caseHash": "a8dded77f72e1c3b121094cde8918b383f5b61f7e4727c414097d8ac4411f579",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "cba5f84c8ea45133c0fdaa819f4473ebc8f98924339cea74979d8a21b4e8b63b",
     "adapter": "native-date",
     "state": "match",
     "expected": {
@@ -225,7 +2266,8 @@
   },
   {
     "caseId": "date.month-13",
-    "caseHash": "a8dded77f72e1c3b121094cde8918b383f5b61f7e4727c414097d8ac4411f579",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "cba5f84c8ea45133c0fdaa819f4473ebc8f98924339cea74979d8a21b4e8b63b",
     "adapter": "temporal",
     "state": "match",
     "expected": {
@@ -239,7 +2281,8 @@
   },
   {
     "caseId": "date.month-13",
-    "caseHash": "a8dded77f72e1c3b121094cde8918b383f5b61f7e4727c414097d8ac4411f579",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "cba5f84c8ea45133c0fdaa819f4473ebc8f98924339cea74979d8a21b4e8b63b",
     "adapter": "luxon",
     "state": "match",
     "expected": {
@@ -253,7 +2296,8 @@
   },
   {
     "caseId": "date.ambiguous-slashes",
-    "caseHash": "8c628a655abe313c5f8411c84b8cef6f0af9862b0d5d2076564d2fdc60449f2e",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "f7a83a9c14b633ba1b1ebce518f77474da43261fc414c864411a682e6e5c1576",
     "adapter": "native-date",
     "state": "match",
     "expected": {
@@ -267,7 +2311,8 @@
   },
   {
     "caseId": "date.ambiguous-slashes",
-    "caseHash": "8c628a655abe313c5f8411c84b8cef6f0af9862b0d5d2076564d2fdc60449f2e",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "f7a83a9c14b633ba1b1ebce518f77474da43261fc414c864411a682e6e5c1576",
     "adapter": "temporal",
     "state": "match",
     "expected": {
@@ -281,7 +2326,8 @@
   },
   {
     "caseId": "date.ambiguous-slashes",
-    "caseHash": "8c628a655abe313c5f8411c84b8cef6f0af9862b0d5d2076564d2fdc60449f2e",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "f7a83a9c14b633ba1b1ebce518f77474da43261fc414c864411a682e6e5c1576",
     "adapter": "luxon",
     "state": "match",
     "expected": {
@@ -295,7 +2341,8 @@
   },
   {
     "caseId": "date.spring-day",
-    "caseHash": "c1225a0f0387e85b81aae805e8f5e5b435645ac1d8b4ce78ca82d3d57f169e2c",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "9f664e7d86bbbef6690f1e0e8c578efa961c422fdb5b4a24dc4b57c8fb21e5d7",
     "adapter": "native-date",
     "state": "unsupported",
     "expected": {
@@ -309,7 +2356,8 @@
   },
   {
     "caseId": "date.spring-day",
-    "caseHash": "c1225a0f0387e85b81aae805e8f5e5b435645ac1d8b4ce78ca82d3d57f169e2c",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "9f664e7d86bbbef6690f1e0e8c578efa961c422fdb5b4a24dc4b57c8fb21e5d7",
     "adapter": "temporal",
     "state": "match",
     "expected": {
@@ -323,7 +2371,8 @@
   },
   {
     "caseId": "date.spring-day",
-    "caseHash": "c1225a0f0387e85b81aae805e8f5e5b435645ac1d8b4ce78ca82d3d57f169e2c",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "9f664e7d86bbbef6690f1e0e8c578efa961c422fdb5b4a24dc4b57c8fb21e5d7",
     "adapter": "luxon",
     "state": "match",
     "expected": {
@@ -337,7 +2386,8 @@
   },
   {
     "caseId": "date.autumn-day",
-    "caseHash": "b5047bcaf19d9aba24252e2db3d8a75cbad10d977cce981923d9bb1208412214",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "b69d6ebe04931a20770b66f3164421da406010552099a2710c6947d3e5782174",
     "adapter": "native-date",
     "state": "unsupported",
     "expected": {
@@ -351,7 +2401,8 @@
   },
   {
     "caseId": "date.autumn-day",
-    "caseHash": "b5047bcaf19d9aba24252e2db3d8a75cbad10d977cce981923d9bb1208412214",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "b69d6ebe04931a20770b66f3164421da406010552099a2710c6947d3e5782174",
     "adapter": "temporal",
     "state": "match",
     "expected": {
@@ -365,7 +2416,8 @@
   },
   {
     "caseId": "date.autumn-day",
-    "caseHash": "b5047bcaf19d9aba24252e2db3d8a75cbad10d977cce981923d9bb1208412214",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "b69d6ebe04931a20770b66f3164421da406010552099a2710c6947d3e5782174",
     "adapter": "luxon",
     "state": "match",
     "expected": {
@@ -379,7 +2431,8 @@
   },
   {
     "caseId": "date.spring-elapsed",
-    "caseHash": "5d3dd503146cce851660794b6132007f02d618d5bce9a892d5ea18a692e6802e",
+    "ruleId": "date.elapsed-day-duration",
+    "caseHash": "9ab4092767d7ea13118e8d3c18c06f04c7ad892874191554f166a7734e1998fa",
     "adapter": "native-date",
     "state": "unsupported",
     "expected": {
@@ -393,7 +2446,8 @@
   },
   {
     "caseId": "date.spring-elapsed",
-    "caseHash": "5d3dd503146cce851660794b6132007f02d618d5bce9a892d5ea18a692e6802e",
+    "ruleId": "date.elapsed-day-duration",
+    "caseHash": "9ab4092767d7ea13118e8d3c18c06f04c7ad892874191554f166a7734e1998fa",
     "adapter": "temporal",
     "state": "match",
     "expected": {
@@ -407,7 +2461,8 @@
   },
   {
     "caseId": "date.spring-elapsed",
-    "caseHash": "5d3dd503146cce851660794b6132007f02d618d5bce9a892d5ea18a692e6802e",
+    "ruleId": "date.elapsed-day-duration",
+    "caseHash": "9ab4092767d7ea13118e8d3c18c06f04c7ad892874191554f166a7734e1998fa",
     "adapter": "luxon",
     "state": "match",
     "expected": {
@@ -421,7 +2476,8 @@
   },
   {
     "caseId": "date.tokyo-day",
-    "caseHash": "f6958ec710e87ddf71eff9698b1a76ed0ce44b131a33280acbeb5059451eb879",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "a5193022ade5456c54f6ffe98d4c54d144ba71afb1cadfd740aedf030bb0e914",
     "adapter": "native-date",
     "state": "unsupported",
     "expected": {
@@ -435,7 +2491,8 @@
   },
   {
     "caseId": "date.tokyo-day",
-    "caseHash": "f6958ec710e87ddf71eff9698b1a76ed0ce44b131a33280acbeb5059451eb879",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "a5193022ade5456c54f6ffe98d4c54d144ba71afb1cadfd740aedf030bb0e914",
     "adapter": "temporal",
     "state": "match",
     "expected": {
@@ -449,7 +2506,8 @@
   },
   {
     "caseId": "date.tokyo-day",
-    "caseHash": "f6958ec710e87ddf71eff9698b1a76ed0ce44b131a33280acbeb5059451eb879",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "a5193022ade5456c54f6ffe98d4c54d144ba71afb1cadfd740aedf030bb0e914",
     "adapter": "luxon",
     "state": "match",
     "expected": {
@@ -463,7 +2521,8 @@
   },
   {
     "caseId": "date.half-hour-dst",
-    "caseHash": "b381e140ed013535fab51365d8d27974f96d5a175a7626d33dd772c42a3cd218",
+    "ruleId": "date.lord-howe-calendar-day",
+    "caseHash": "26b1c780b06aa660e112c0b1a853cc546c121726500b662174c994c60dc2b495",
     "adapter": "native-date",
     "state": "unsupported",
     "expected": {
@@ -477,7 +2536,8 @@
   },
   {
     "caseId": "date.half-hour-dst",
-    "caseHash": "b381e140ed013535fab51365d8d27974f96d5a175a7626d33dd772c42a3cd218",
+    "ruleId": "date.lord-howe-calendar-day",
+    "caseHash": "26b1c780b06aa660e112c0b1a853cc546c121726500b662174c994c60dc2b495",
     "adapter": "temporal",
     "state": "match",
     "expected": {
@@ -491,7 +2551,8 @@
   },
   {
     "caseId": "date.half-hour-dst",
-    "caseHash": "b381e140ed013535fab51365d8d27974f96d5a175a7626d33dd772c42a3cd218",
+    "ruleId": "date.lord-howe-calendar-day",
+    "caseHash": "26b1c780b06aa660e112c0b1a853cc546c121726500b662174c994c60dc2b495",
     "adapter": "luxon",
     "state": "match",
     "expected": {
@@ -505,7 +2566,8 @@
   },
   {
     "caseId": "date.utc-day",
-    "caseHash": "098c2591cdf2ee1cfb981d2db8df950d034589b87be3ea3e637340ca808e8567",
+    "ruleId": "date.utc-calendar-day",
+    "caseHash": "c25d866187e2eb4d69c56e41db7c42af8db5bb37acc504c302406dfceb99a59a",
     "adapter": "native-date",
     "state": "match",
     "expected": {
@@ -519,7 +2581,8 @@
   },
   {
     "caseId": "date.utc-day",
-    "caseHash": "098c2591cdf2ee1cfb981d2db8df950d034589b87be3ea3e637340ca808e8567",
+    "ruleId": "date.utc-calendar-day",
+    "caseHash": "c25d866187e2eb4d69c56e41db7c42af8db5bb37acc504c302406dfceb99a59a",
     "adapter": "temporal",
     "state": "match",
     "expected": {
@@ -533,7 +2596,8 @@
   },
   {
     "caseId": "date.utc-day",
-    "caseHash": "098c2591cdf2ee1cfb981d2db8df950d034589b87be3ea3e637340ca808e8567",
+    "ruleId": "date.utc-calendar-day",
+    "caseHash": "c25d866187e2eb4d69c56e41db7c42af8db5bb37acc504c302406dfceb99a59a",
     "adapter": "luxon",
     "state": "match",
     "expected": {
@@ -546,8 +2610,459 @@
     }
   },
   {
+    "caseId": "name.boundary-ascii-19",
+    "ruleId": "name.preserve-original",
+    "caseHash": "f18a6d4048f05fef1c8b93487733ea18228dc27c3533a0f7ad7ffa0919616e90",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "xxxxxxxxxxxxxxxxxxx"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "xxxxxxxxxxxxxxxxxxx"
+    }
+  },
+  {
+    "caseId": "name.boundary-ascii-19",
+    "ruleId": "name.preserve-original",
+    "caseHash": "f18a6d4048f05fef1c8b93487733ea18228dc27c3533a0f7ad7ffa0919616e90",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "xxxxxxxxxxxxxxxxxxx"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "xxxxxxxxxxxxxxxxxxx"
+    }
+  },
+  {
+    "caseId": "name.boundary-ascii-19",
+    "ruleId": "name.preserve-original",
+    "caseHash": "f18a6d4048f05fef1c8b93487733ea18228dc27c3533a0f7ad7ffa0919616e90",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "xxxxxxxxxxxxxxxxxxx"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "xxxxxxxxxxxxxxxxxxx"
+    }
+  },
+  {
+    "caseId": "name.boundary-ascii-20",
+    "ruleId": "name.preserve-original",
+    "caseHash": "280a2308fe303f248833617419bedabf1300d5ebf2bf98a20a2742c2a1ceaa47",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "xxxxxxxxxxxxxxxxxxxx"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "xxxxxxxxxxxxxxxxxxxx"
+    }
+  },
+  {
+    "caseId": "name.boundary-ascii-20",
+    "ruleId": "name.preserve-original",
+    "caseHash": "280a2308fe303f248833617419bedabf1300d5ebf2bf98a20a2742c2a1ceaa47",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "xxxxxxxxxxxxxxxxxxxx"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "xxxxxxxxxxxxxxxxxxxx"
+    }
+  },
+  {
+    "caseId": "name.boundary-ascii-20",
+    "ruleId": "name.preserve-original",
+    "caseHash": "280a2308fe303f248833617419bedabf1300d5ebf2bf98a20a2742c2a1ceaa47",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "xxxxxxxxxxxxxxxxxxxx"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "xxxxxxxxxxxxxxxxxxxx"
+    }
+  },
+  {
+    "caseId": "name.boundary-ascii-21",
+    "ruleId": "name.preserve-original",
+    "caseHash": "242d2454e451d94d5627d2a71ecea3a012dfecb5599d4e24c3ed2a880e074a3b",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "xxxxxxxxxxxxxxxxxxxxx"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "xxxxxxxxxxxxxxxxxxxxx"
+    }
+  },
+  {
+    "caseId": "name.boundary-ascii-21",
+    "ruleId": "name.preserve-original",
+    "caseHash": "242d2454e451d94d5627d2a71ecea3a012dfecb5599d4e24c3ed2a880e074a3b",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "xxxxxxxxxxxxxxxxxxxxx"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "xxxxxxxxxxxxxxxxxxxxx"
+    }
+  },
+  {
+    "caseId": "name.boundary-ascii-21",
+    "ruleId": "name.preserve-original",
+    "caseHash": "242d2454e451d94d5627d2a71ecea3a012dfecb5599d4e24c3ed2a880e074a3b",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "xxxxxxxxxxxxxxxxxxxxx"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "xxxxxxxxxxxxxxxxxxxxx"
+    }
+  },
+  {
+    "caseId": "name.boundary-multibyte-20",
+    "ruleId": "name.preserve-original",
+    "caseHash": "37ec2350d3d684123363f90cb17ee6b0f23673951a4982788473930c2b133871",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "名名名名名名名名名名名名名名名名名名名名"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "名名名名名名名名名名名名名名名名名名名名"
+    }
+  },
+  {
+    "caseId": "name.boundary-multibyte-20",
+    "ruleId": "name.preserve-original",
+    "caseHash": "37ec2350d3d684123363f90cb17ee6b0f23673951a4982788473930c2b133871",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "名名名名名名名名名名名名名名名名名名名名"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "名名名名名名名名名名名名名名名名名名名名"
+    }
+  },
+  {
+    "caseId": "name.boundary-multibyte-20",
+    "ruleId": "name.preserve-original",
+    "caseHash": "37ec2350d3d684123363f90cb17ee6b0f23673951a4982788473930c2b133871",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "名名名名名名名名名名名名名名名名名名名名"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "名名名名名名名名名名名名名名名名名名名名"
+    }
+  },
+  {
+    "caseId": "name.boundary-supplementary-10",
+    "ruleId": "name.preserve-original",
+    "caseHash": "27c0fbda047d33666a37f7a2cede1131092b1d68d105da9bc213cbe6ee8096e9",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷"
+    }
+  },
+  {
+    "caseId": "name.boundary-supplementary-10",
+    "ruleId": "name.preserve-original",
+    "caseHash": "27c0fbda047d33666a37f7a2cede1131092b1d68d105da9bc213cbe6ee8096e9",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷"
+    }
+  },
+  {
+    "caseId": "name.boundary-supplementary-10",
+    "ruleId": "name.preserve-original",
+    "caseHash": "27c0fbda047d33666a37f7a2cede1131092b1d68d105da9bc213cbe6ee8096e9",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷"
+    }
+  },
+  {
+    "caseId": "name.boundary-combining-20",
+    "ruleId": "name.preserve-original",
+    "caseHash": "e9ca821b309e8c695c2bd1baf94f397565a3982a0d054e7f1956387cbd289fa1",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "éééééééééééééééééééé"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "éééééééééééééééééééé"
+    }
+  },
+  {
+    "caseId": "name.boundary-combining-20",
+    "ruleId": "name.preserve-original",
+    "caseHash": "e9ca821b309e8c695c2bd1baf94f397565a3982a0d054e7f1956387cbd289fa1",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "éééééééééééééééééééé"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "éééééééééééééééééééé"
+    }
+  },
+  {
+    "caseId": "name.boundary-combining-20",
+    "ruleId": "name.preserve-original",
+    "caseHash": "e9ca821b309e8c695c2bd1baf94f397565a3982a0d054e7f1956387cbd289fa1",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "éééééééééééééééééééé"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "éééééééééééééééééééé"
+    }
+  },
+  {
+    "caseId": "name.boundary-space-only",
+    "ruleId": "name.nonempty-code-units",
+    "caseHash": "61edb280113e8682039489679b13ee4a6d638b0c63440f6966b81c8519507000",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "name.boundary-space-only",
+    "ruleId": "name.nonempty-code-units",
+    "caseHash": "61edb280113e8682039489679b13ee4a6d638b0c63440f6966b81c8519507000",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "name.boundary-space-only",
+    "ruleId": "name.nonempty-code-units",
+    "caseHash": "61edb280113e8682039489679b13ee4a6d638b0c63440f6966b81c8519507000",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "name.boundary-empty-nonempty",
+    "ruleId": "name.nonempty-code-units",
+    "caseHash": "df8175f8ee5b63a9d7d960bc17ed15697f685735c7feb94bbd62aabf54952916",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "name.boundary-empty-nonempty",
+    "ruleId": "name.nonempty-code-units",
+    "caseHash": "df8175f8ee5b63a9d7d960bc17ed15697f685735c7feb94bbd62aabf54952916",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "name.boundary-empty-nonempty",
+    "ruleId": "name.nonempty-code-units",
+    "caseHash": "df8175f8ee5b63a9d7d960bc17ed15697f685735c7feb94bbd62aabf54952916",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "name.boundary-nul-roundtrip",
+    "ruleId": "name.preserve-original",
+    "caseHash": "61d2956d6617526eb2ee49d5aaf3502324faa2b9519f741caf766a67ac2bd286",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "A\u0000B"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "A\u0000B"
+    }
+  },
+  {
+    "caseId": "name.boundary-nul-roundtrip",
+    "ruleId": "name.preserve-original",
+    "caseHash": "61d2956d6617526eb2ee49d5aaf3502324faa2b9519f741caf766a67ac2bd286",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "A\u0000B"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "A\u0000B"
+    }
+  },
+  {
+    "caseId": "name.boundary-nul-roundtrip",
+    "ruleId": "name.preserve-original",
+    "caseHash": "61d2956d6617526eb2ee49d5aaf3502324faa2b9519f741caf766a67ac2bd286",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "A\u0000B"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "A\u0000B"
+    }
+  },
+  {
+    "caseId": "name.boundary-line-break-roundtrip",
+    "ruleId": "name.preserve-original",
+    "caseHash": "858a4d82dba5e145c8acb36f8f50e1931f029b803c2844a46c90cd08a1fc2d83",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "A\nB"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "A\nB"
+    }
+  },
+  {
+    "caseId": "name.boundary-line-break-roundtrip",
+    "ruleId": "name.preserve-original",
+    "caseHash": "858a4d82dba5e145c8acb36f8f50e1931f029b803c2844a46c90cd08a1fc2d83",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "A\nB"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "A\nB"
+    }
+  },
+  {
+    "caseId": "name.boundary-line-break-roundtrip",
+    "ruleId": "name.preserve-original",
+    "caseHash": "858a4d82dba5e145c8acb36f8f50e1931f029b803c2844a46c90cd08a1fc2d83",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "A\nB"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "A\nB"
+    }
+  },
+  {
     "caseId": "name.mononym",
-    "caseHash": "4ad1498b1d266c9cf97e9b0a765af1aac4c4607a23199feb83dcbb28f82e54bd",
+    "ruleId": "name.preserve-original",
+    "caseHash": "70c0a145597a70612840970be2e26977e8b75bc8ad84ee06a4741185488565ab",
     "adapter": "native-json",
     "state": "match",
     "expected": {
@@ -561,7 +3076,8 @@
   },
   {
     "caseId": "name.mononym",
-    "caseHash": "4ad1498b1d266c9cf97e9b0a765af1aac4c4607a23199feb83dcbb28f82e54bd",
+    "ruleId": "name.preserve-original",
+    "caseHash": "70c0a145597a70612840970be2e26977e8b75bc8ad84ee06a4741185488565ab",
     "adapter": "zod",
     "state": "match",
     "expected": {
@@ -575,7 +3091,8 @@
   },
   {
     "caseId": "name.mononym",
-    "caseHash": "4ad1498b1d266c9cf97e9b0a765af1aac4c4607a23199feb83dcbb28f82e54bd",
+    "ruleId": "name.preserve-original",
+    "caseHash": "70c0a145597a70612840970be2e26977e8b75bc8ad84ee06a4741185488565ab",
     "adapter": "valibot",
     "state": "match",
     "expected": {
@@ -589,7 +3106,8 @@
   },
   {
     "caseId": "name.diacritic",
-    "caseHash": "e0f8c1d0f2abac51a080d42067387bfcefd533da356b6318cfaca224dca40100",
+    "ruleId": "name.preserve-original",
+    "caseHash": "f0268db6a72ec4ed1d6974971c8342c298f67a563667ae3a021544ea92c746e5",
     "adapter": "native-json",
     "state": "match",
     "expected": {
@@ -603,7 +3121,8 @@
   },
   {
     "caseId": "name.diacritic",
-    "caseHash": "e0f8c1d0f2abac51a080d42067387bfcefd533da356b6318cfaca224dca40100",
+    "ruleId": "name.preserve-original",
+    "caseHash": "f0268db6a72ec4ed1d6974971c8342c298f67a563667ae3a021544ea92c746e5",
     "adapter": "zod",
     "state": "match",
     "expected": {
@@ -617,7 +3136,8 @@
   },
   {
     "caseId": "name.diacritic",
-    "caseHash": "e0f8c1d0f2abac51a080d42067387bfcefd533da356b6318cfaca224dca40100",
+    "ruleId": "name.preserve-original",
+    "caseHash": "f0268db6a72ec4ed1d6974971c8342c298f67a563667ae3a021544ea92c746e5",
     "adapter": "valibot",
     "state": "match",
     "expected": {
@@ -631,7 +3151,8 @@
   },
   {
     "caseId": "name.decomposed",
-    "caseHash": "02635a4fb85f8d343968cf9cf1e02c040d7dd4e40ca54ba973304cc8fda870e6",
+    "ruleId": "name.preserve-original",
+    "caseHash": "1df1e0e3773f6bee6dd0fb65a42d908f60de99084295b591ac1805bb6e5f854a",
     "adapter": "native-json",
     "state": "match",
     "expected": {
@@ -645,7 +3166,8 @@
   },
   {
     "caseId": "name.decomposed",
-    "caseHash": "02635a4fb85f8d343968cf9cf1e02c040d7dd4e40ca54ba973304cc8fda870e6",
+    "ruleId": "name.preserve-original",
+    "caseHash": "1df1e0e3773f6bee6dd0fb65a42d908f60de99084295b591ac1805bb6e5f854a",
     "adapter": "zod",
     "state": "match",
     "expected": {
@@ -659,7 +3181,8 @@
   },
   {
     "caseId": "name.decomposed",
-    "caseHash": "02635a4fb85f8d343968cf9cf1e02c040d7dd4e40ca54ba973304cc8fda870e6",
+    "ruleId": "name.preserve-original",
+    "caseHash": "1df1e0e3773f6bee6dd0fb65a42d908f60de99084295b591ac1805bb6e5f854a",
     "adapter": "valibot",
     "state": "match",
     "expected": {
@@ -673,7 +3196,8 @@
   },
   {
     "caseId": "name.apostrophe",
-    "caseHash": "9c81497521b62ca43a05697c83628c40e12a12d88666dd24e27a141272cdc88b",
+    "ruleId": "name.preserve-original",
+    "caseHash": "e1a50c78ea0d504dd38df4b0f303ae340b0125eda4ea2e21aa55ad555c7206ca",
     "adapter": "native-json",
     "state": "match",
     "expected": {
@@ -687,7 +3211,8 @@
   },
   {
     "caseId": "name.apostrophe",
-    "caseHash": "9c81497521b62ca43a05697c83628c40e12a12d88666dd24e27a141272cdc88b",
+    "ruleId": "name.preserve-original",
+    "caseHash": "e1a50c78ea0d504dd38df4b0f303ae340b0125eda4ea2e21aa55ad555c7206ca",
     "adapter": "zod",
     "state": "match",
     "expected": {
@@ -701,7 +3226,8 @@
   },
   {
     "caseId": "name.apostrophe",
-    "caseHash": "9c81497521b62ca43a05697c83628c40e12a12d88666dd24e27a141272cdc88b",
+    "ruleId": "name.preserve-original",
+    "caseHash": "e1a50c78ea0d504dd38df4b0f303ae340b0125eda4ea2e21aa55ad555c7206ca",
     "adapter": "valibot",
     "state": "match",
     "expected": {
@@ -715,7 +3241,8 @@
   },
   {
     "caseId": "name.hyphen",
-    "caseHash": "58e339177e4214ae7efeb444a2023159c26ec2e7b495c7331b39ec3a614b732d",
+    "ruleId": "name.preserve-original",
+    "caseHash": "731626bc86f2d5afe36c0cbf85ffb5c5eeea6a8e52d67d99f831c6bef6804b84",
     "adapter": "native-json",
     "state": "match",
     "expected": {
@@ -729,7 +3256,8 @@
   },
   {
     "caseId": "name.hyphen",
-    "caseHash": "58e339177e4214ae7efeb444a2023159c26ec2e7b495c7331b39ec3a614b732d",
+    "ruleId": "name.preserve-original",
+    "caseHash": "731626bc86f2d5afe36c0cbf85ffb5c5eeea6a8e52d67d99f831c6bef6804b84",
     "adapter": "zod",
     "state": "match",
     "expected": {
@@ -743,7 +3271,8 @@
   },
   {
     "caseId": "name.hyphen",
-    "caseHash": "58e339177e4214ae7efeb444a2023159c26ec2e7b495c7331b39ec3a614b732d",
+    "ruleId": "name.preserve-original",
+    "caseHash": "731626bc86f2d5afe36c0cbf85ffb5c5eeea6a8e52d67d99f831c6bef6804b84",
     "adapter": "valibot",
     "state": "match",
     "expected": {
@@ -757,7 +3286,8 @@
   },
   {
     "caseId": "name.arabic",
-    "caseHash": "a62cc2e7fc192890c4a2e2c0ae6c451855589126c367301d46eae027ef1e52e8",
+    "ruleId": "name.preserve-original",
+    "caseHash": "a214106f561429b454fa45105f766fce91d3282bcf857512bd8f9bf03e2a5d4e",
     "adapter": "native-json",
     "state": "match",
     "expected": {
@@ -771,7 +3301,8 @@
   },
   {
     "caseId": "name.arabic",
-    "caseHash": "a62cc2e7fc192890c4a2e2c0ae6c451855589126c367301d46eae027ef1e52e8",
+    "ruleId": "name.preserve-original",
+    "caseHash": "a214106f561429b454fa45105f766fce91d3282bcf857512bd8f9bf03e2a5d4e",
     "adapter": "zod",
     "state": "match",
     "expected": {
@@ -785,7 +3316,8 @@
   },
   {
     "caseId": "name.arabic",
-    "caseHash": "a62cc2e7fc192890c4a2e2c0ae6c451855589126c367301d46eae027ef1e52e8",
+    "ruleId": "name.preserve-original",
+    "caseHash": "a214106f561429b454fa45105f766fce91d3282bcf857512bd8f9bf03e2a5d4e",
     "adapter": "valibot",
     "state": "match",
     "expected": {
@@ -799,7 +3331,8 @@
   },
   {
     "caseId": "name.japanese",
-    "caseHash": "1866f485ab6e2d3274e3984663b44d90463d9a5d1b23542428eabe06048d7d71",
+    "ruleId": "name.preserve-original",
+    "caseHash": "f2aba8b374e0e49e455af5d3069bd3a6ac28c60fa75700f409876c177d1d7a23",
     "adapter": "native-json",
     "state": "match",
     "expected": {
@@ -813,7 +3346,8 @@
   },
   {
     "caseId": "name.japanese",
-    "caseHash": "1866f485ab6e2d3274e3984663b44d90463d9a5d1b23542428eabe06048d7d71",
+    "ruleId": "name.preserve-original",
+    "caseHash": "f2aba8b374e0e49e455af5d3069bd3a6ac28c60fa75700f409876c177d1d7a23",
     "adapter": "zod",
     "state": "match",
     "expected": {
@@ -827,7 +3361,8 @@
   },
   {
     "caseId": "name.japanese",
-    "caseHash": "1866f485ab6e2d3274e3984663b44d90463d9a5d1b23542428eabe06048d7d71",
+    "ruleId": "name.preserve-original",
+    "caseHash": "f2aba8b374e0e49e455af5d3069bd3a6ac28c60fa75700f409876c177d1d7a23",
     "adapter": "valibot",
     "state": "match",
     "expected": {
@@ -841,7 +3376,8 @@
   },
   {
     "caseId": "name.multiple-parts",
-    "caseHash": "6d9f7e137bd80dac7e4643a1ab2f50a1690db95cf1c43f50a090f9c26881b223",
+    "ruleId": "name.preserve-original",
+    "caseHash": "84770abd4f60e4934a99d7e5853b783d521699bacc19f4fda02d703a08ed7cfe",
     "adapter": "native-json",
     "state": "match",
     "expected": {
@@ -855,7 +3391,8 @@
   },
   {
     "caseId": "name.multiple-parts",
-    "caseHash": "6d9f7e137bd80dac7e4643a1ab2f50a1690db95cf1c43f50a090f9c26881b223",
+    "ruleId": "name.preserve-original",
+    "caseHash": "84770abd4f60e4934a99d7e5853b783d521699bacc19f4fda02d703a08ed7cfe",
     "adapter": "zod",
     "state": "match",
     "expected": {
@@ -869,7 +3406,8 @@
   },
   {
     "caseId": "name.multiple-parts",
-    "caseHash": "6d9f7e137bd80dac7e4643a1ab2f50a1690db95cf1c43f50a090f9c26881b223",
+    "ruleId": "name.preserve-original",
+    "caseHash": "84770abd4f60e4934a99d7e5853b783d521699bacc19f4fda02d703a08ed7cfe",
     "adapter": "valibot",
     "state": "match",
     "expected": {
@@ -883,7 +3421,8 @@
   },
   {
     "caseId": "name.long",
-    "caseHash": "30b4896b8548b606d4629f3437854fe75600ae49390d34a140e85220afbe2dab",
+    "ruleId": "name.preserve-original",
+    "caseHash": "59faba567cbc2a63e6a4ba4ae46c2790046a98aa26e6ea05152e7fb5f24d7970",
     "adapter": "native-json",
     "state": "match",
     "expected": {
@@ -897,7 +3436,8 @@
   },
   {
     "caseId": "name.long",
-    "caseHash": "30b4896b8548b606d4629f3437854fe75600ae49390d34a140e85220afbe2dab",
+    "ruleId": "name.preserve-original",
+    "caseHash": "59faba567cbc2a63e6a4ba4ae46c2790046a98aa26e6ea05152e7fb5f24d7970",
     "adapter": "zod",
     "state": "match",
     "expected": {
@@ -911,7 +3451,8 @@
   },
   {
     "caseId": "name.long",
-    "caseHash": "30b4896b8548b606d4629f3437854fe75600ae49390d34a140e85220afbe2dab",
+    "ruleId": "name.preserve-original",
+    "caseHash": "59faba567cbc2a63e6a4ba4ae46c2790046a98aa26e6ea05152e7fb5f24d7970",
     "adapter": "valibot",
     "state": "match",
     "expected": {
@@ -925,7 +3466,8 @@
   },
   {
     "caseId": "name.surrounding-space",
-    "caseHash": "4e5632aafbb61057c6b531a211b45310669c3491b4a428ec6a5996bf4b137463",
+    "ruleId": "name.preserve-original",
+    "caseHash": "63603265c3c1922326454620d1510bfbdfba7433b2550e8675b1cdf687ba2052",
     "adapter": "native-json",
     "state": "match",
     "expected": {
@@ -939,7 +3481,8 @@
   },
   {
     "caseId": "name.surrounding-space",
-    "caseHash": "4e5632aafbb61057c6b531a211b45310669c3491b4a428ec6a5996bf4b137463",
+    "ruleId": "name.preserve-original",
+    "caseHash": "63603265c3c1922326454620d1510bfbdfba7433b2550e8675b1cdf687ba2052",
     "adapter": "zod",
     "state": "match",
     "expected": {
@@ -953,7 +3496,8 @@
   },
   {
     "caseId": "name.surrounding-space",
-    "caseHash": "4e5632aafbb61057c6b531a211b45310669c3491b4a428ec6a5996bf4b137463",
+    "ruleId": "name.preserve-original",
+    "caseHash": "63603265c3c1922326454620d1510bfbdfba7433b2550e8675b1cdf687ba2052",
     "adapter": "valibot",
     "state": "match",
     "expected": {
@@ -967,7 +3511,8 @@
   },
   {
     "caseId": "name.supplementary",
-    "caseHash": "540728839e87e6840ee9522c12432958b2a8e29b326c1520f955d557d290350e",
+    "ruleId": "name.preserve-original",
+    "caseHash": "698a7723c5ebafb54e6e03a4a14ef8229917ba33f6b8f2828c2327d9a2889998",
     "adapter": "native-json",
     "state": "match",
     "expected": {
@@ -981,7 +3526,8 @@
   },
   {
     "caseId": "name.supplementary",
-    "caseHash": "540728839e87e6840ee9522c12432958b2a8e29b326c1520f955d557d290350e",
+    "ruleId": "name.preserve-original",
+    "caseHash": "698a7723c5ebafb54e6e03a4a14ef8229917ba33f6b8f2828c2327d9a2889998",
     "adapter": "zod",
     "state": "match",
     "expected": {
@@ -995,7 +3541,8 @@
   },
   {
     "caseId": "name.supplementary",
-    "caseHash": "540728839e87e6840ee9522c12432958b2a8e29b326c1520f955d557d290350e",
+    "ruleId": "name.preserve-original",
+    "caseHash": "698a7723c5ebafb54e6e03a4a14ef8229917ba33f6b8f2828c2327d9a2889998",
     "adapter": "valibot",
     "state": "match",
     "expected": {
@@ -1009,7 +3556,8 @@
   },
   {
     "caseId": "name.empty",
-    "caseHash": "485936368cf4813469d0450276912bbe7631b221c1612e3ea1c0889c042191c2",
+    "ruleId": "name.nonempty-code-units",
+    "caseHash": "2c85a9c31d927284046c45353a90385156922c3f4385dd0c1029378f558fb205",
     "adapter": "native-json",
     "state": "match",
     "expected": {
@@ -1023,7 +3571,8 @@
   },
   {
     "caseId": "name.empty",
-    "caseHash": "485936368cf4813469d0450276912bbe7631b221c1612e3ea1c0889c042191c2",
+    "ruleId": "name.nonempty-code-units",
+    "caseHash": "2c85a9c31d927284046c45353a90385156922c3f4385dd0c1029378f558fb205",
     "adapter": "zod",
     "state": "match",
     "expected": {
@@ -1037,8 +3586,939 @@
   },
   {
     "caseId": "name.empty",
-    "caseHash": "485936368cf4813469d0450276912bbe7631b221c1612e3ea1c0889c042191c2",
+    "ruleId": "name.nonempty-code-units",
+    "caseHash": "2c85a9c31d927284046c45353a90385156922c3f4385dd0c1029378f558fb205",
     "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.ca-fiction-lower",
+    "ruleId": "phone.nanp-e164-representation",
+    "caseHash": "31b175c7f8ba08461b5d5df34a412214d684131b71085e542151a70e13f3c3e2",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+16135550100"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+16135550100"
+    }
+  },
+  {
+    "caseId": "phone.ca-fiction-lower",
+    "ruleId": "phone.nanp-e164-representation",
+    "caseHash": "31b175c7f8ba08461b5d5df34a412214d684131b71085e542151a70e13f3c3e2",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+16135550100"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+16135550100"
+    }
+  },
+  {
+    "caseId": "phone.ca-fiction-upper",
+    "ruleId": "phone.nanp-e164-representation",
+    "caseHash": "01a3e4b66473cd2aee13294ecf4122327fee1bee696af0cbd8ea68738b5dfa27",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+16135550199"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+16135550199"
+    }
+  },
+  {
+    "caseId": "phone.ca-fiction-upper",
+    "ruleId": "phone.nanp-e164-representation",
+    "caseHash": "01a3e4b66473cd2aee13294ecf4122327fee1bee696af0cbd8ea68738b5dfa27",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+16135550199"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+16135550199"
+    }
+  },
+  {
+    "caseId": "phone.ca-invalid-exchange",
+    "ruleId": "phone.nanp-structure",
+    "caseHash": "78e9433a93e9a664026ce18e055f1549f3c9a23c21af0562675e9098bc44bd3e",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.ca-invalid-exchange",
+    "ruleId": "phone.nanp-structure",
+    "caseHash": "78e9433a93e9a664026ce18e055f1549f3c9a23c21af0562675e9098bc44bd3e",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.us-invalid-area-leading-one",
+    "ruleId": "phone.nanp-structure",
+    "caseHash": "f2a8d60c0cd7b5f48d3ede426daf6afdea9be098353ed1b02840aa3cf49be111",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.us-invalid-area-leading-one",
+    "ruleId": "phone.nanp-structure",
+    "caseHash": "f2a8d60c0cd7b5f48d3ede426daf6afdea9be098353ed1b02840aa3cf49be111",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.us-invalid-exchange-leading-one",
+    "ruleId": "phone.nanp-structure",
+    "caseHash": "bce9908db86b309af3a60234507ae7a423c58041a5a9503dd201a7348f626f13",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.us-invalid-exchange-leading-one",
+    "ruleId": "phone.nanp-structure",
+    "caseHash": "bce9908db86b309af3a60234507ae7a423c58041a5a9503dd201a7348f626f13",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.us-national-one-short",
+    "ruleId": "phone.nanp-structure",
+    "caseHash": "0b6e7af0df9c904bfa5f625dc08c44a3f239835bf82c062eab177ce94858de94",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.us-national-one-short",
+    "ruleId": "phone.nanp-structure",
+    "caseHash": "0b6e7af0df9c904bfa5f625dc08c44a3f239835bf82c062eab177ce94858de94",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.cn-191-one-short",
+    "ruleId": "phone.cn-mobile-length",
+    "caseHash": "cd196c96a9f51addaa93c7d3a5341e5376b3b404052534a84fb3a5fb8a83cca7",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.cn-191-one-short",
+    "ruleId": "phone.cn-mobile-length",
+    "caseHash": "cd196c96a9f51addaa93c7d3a5341e5376b3b404052534a84fb3a5fb8a83cca7",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.cn-191-one-long",
+    "ruleId": "phone.cn-mobile-length",
+    "caseHash": "d68a17ead8b9d971be0ce2e8cc9fd82eed999b3bb8143be4b480cfec7f02b162",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.cn-191-one-long",
+    "ruleId": "phone.cn-mobile-length",
+    "caseHash": "d68a17ead8b9d971be0ce2e8cc9fd82eed999b3bb8143be4b480cfec7f02b162",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.cn-167-one-long",
+    "ruleId": "phone.cn-mobile-length",
+    "caseHash": "95f63329c930e61f89a477db8939120a3abbe10fa25c7895e7a3cdec92dfa304",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.cn-167-one-long",
+    "ruleId": "phone.cn-mobile-length",
+    "caseHash": "95f63329c930e61f89a477db8939120a3abbe10fa25c7895e7a3cdec92dfa304",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.hk-fixed-one-short",
+    "ruleId": "phone.hk-category-length",
+    "caseHash": "efb5933610b9eed26e9cebb679a8e686fbec80f36e6ea95716cdce0c86c71fb3",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.hk-fixed-one-short",
+    "ruleId": "phone.hk-category-length",
+    "caseHash": "efb5933610b9eed26e9cebb679a8e686fbec80f36e6ea95716cdce0c86c71fb3",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.hk-fixed-one-long",
+    "ruleId": "phone.hk-category-length",
+    "caseHash": "49ee422d98b07f2056562e3b125e04f3689fc03e3a563d34968756bee392cd6a",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.hk-fixed-one-long",
+    "ruleId": "phone.hk-category-length",
+    "caseHash": "49ee422d98b07f2056562e3b125e04f3689fc03e3a563d34968756bee392cd6a",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.hk-mass-calling-one-long",
+    "ruleId": "phone.hk-category-length",
+    "caseHash": "7bec1206bdb9d60b581efae00be91c5c5aa75565a5f5501e3e2747688281c796",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.hk-mass-calling-one-long",
+    "ruleId": "phone.hk-category-length",
+    "caseHash": "7bec1206bdb9d60b581efae00be91c5c5aa75565a5f5501e3e2747688281c796",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.tw-taipei-one-short",
+    "ruleId": "phone.tw-geographic-length",
+    "caseHash": "69fe17b3d48cd27a4f5ce4abb86eca7f398e31321d6ec8310277d215f24424af",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.tw-taipei-one-short",
+    "ruleId": "phone.tw-geographic-length",
+    "caseHash": "69fe17b3d48cd27a4f5ce4abb86eca7f398e31321d6ec8310277d215f24424af",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.tw-taipei-one-long",
+    "ruleId": "phone.tw-geographic-length",
+    "caseHash": "0d4a4be72aba38b8f81703bc93a8faaf21892113c969a6836d8f5010f6b69f34",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.tw-taipei-one-long",
+    "ruleId": "phone.tw-geographic-length",
+    "caseHash": "0d4a4be72aba38b8f81703bc93a8faaf21892113c969a6836d8f5010f6b69f34",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.tw-taoyuan-one-short",
+    "ruleId": "phone.tw-geographic-length",
+    "caseHash": "1b5be91d324e09d85e87c48d08df89e6e58b13754c4ac4bd9c9075f521da2aa4",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.tw-taoyuan-one-short",
+    "ruleId": "phone.tw-geographic-length",
+    "caseHash": "1b5be91d324e09d85e87c48d08df89e6e58b13754c4ac4bd9c9075f521da2aa4",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.de-drama-first",
+    "ruleId": "phone.eu-trunk-representation",
+    "caseHash": "e88a02f994ae22093ec5aaebae5b83bb7bbe656c651f9ab6d728e639499bf6a7",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+493023125000"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+493023125000"
+    }
+  },
+  {
+    "caseId": "phone.de-drama-first",
+    "ruleId": "phone.eu-trunk-representation",
+    "caseHash": "e88a02f994ae22093ec5aaebae5b83bb7bbe656c651f9ab6d728e639499bf6a7",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+493023125000"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+493023125000"
+    }
+  },
+  {
+    "caseId": "phone.de-drama-last",
+    "ruleId": "phone.eu-trunk-representation",
+    "caseHash": "5b4c0b544afca79dfc99ff5ec18f0e286a94bedd90d9ef9a75a77bbf159c6c12",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+493023125999"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+493023125999"
+    }
+  },
+  {
+    "caseId": "phone.de-drama-last",
+    "ruleId": "phone.eu-trunk-representation",
+    "caseHash": "5b4c0b544afca79dfc99ff5ec18f0e286a94bedd90d9ef9a75a77bbf159c6c12",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+493023125999"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+493023125999"
+    }
+  },
+  {
+    "caseId": "phone.de-area-only",
+    "ruleId": "phone.de-area-subscriber",
+    "caseHash": "798dd7d71cf2df2b9b0c67c020cf7890770c2fe1a705c42267db402ad99e5c5e",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.de-area-only",
+    "ruleId": "phone.de-area-subscriber",
+    "caseHash": "798dd7d71cf2df2b9b0c67c020cf7890770c2fe1a705c42267db402ad99e5c5e",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.fr-drama-first",
+    "ruleId": "phone.eu-trunk-representation",
+    "caseHash": "a38bc6242c27c75dc786ca64d3580ac9fd5ccb71fcf9d05203d67bf4651e5108",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+33199000000"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+33199000000"
+    }
+  },
+  {
+    "caseId": "phone.fr-drama-first",
+    "ruleId": "phone.eu-trunk-representation",
+    "caseHash": "a38bc6242c27c75dc786ca64d3580ac9fd5ccb71fcf9d05203d67bf4651e5108",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+33199000000"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+33199000000"
+    }
+  },
+  {
+    "caseId": "phone.fr-drama-last",
+    "ruleId": "phone.eu-trunk-representation",
+    "caseHash": "2a30b7029890fce4b465c441d64012f4fd8dad77a452f0efff597daec926fe37",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+33199009999"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+33199009999"
+    }
+  },
+  {
+    "caseId": "phone.fr-drama-last",
+    "ruleId": "phone.eu-trunk-representation",
+    "caseHash": "2a30b7029890fce4b465c441d64012f4fd8dad77a452f0efff597daec926fe37",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+33199009999"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+33199009999"
+    }
+  },
+  {
+    "caseId": "phone.fr-truncated",
+    "ruleId": "phone.fr-selected-length",
+    "caseHash": "73f21d792b27ed199f24480df998980cdbbbf3a1c072fbfdeabec19117756ec8",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.fr-truncated",
+    "ruleId": "phone.fr-selected-length",
+    "caseHash": "73f21d792b27ed199f24480df998980cdbbbf3a1c072fbfdeabec19117756ec8",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.ie-mobile-drama-first",
+    "ruleId": "phone.eu-trunk-representation",
+    "caseHash": "5f8e2b0d1dbd9de465140c96bf97a1f24336036701983e5844075672afa0df3c",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+353890110000"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+353890110000"
+    }
+  },
+  {
+    "caseId": "phone.ie-mobile-drama-first",
+    "ruleId": "phone.eu-trunk-representation",
+    "caseHash": "5f8e2b0d1dbd9de465140c96bf97a1f24336036701983e5844075672afa0df3c",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+353890110000"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+353890110000"
+    }
+  },
+  {
+    "caseId": "phone.ie-mobile-drama-last",
+    "ruleId": "phone.eu-trunk-representation",
+    "caseHash": "14ede31323c464fd777a889ad29dac128ac30de9d9cdf869cd8c97afa2c4d5c2",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+353890110999"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+353890110999"
+    }
+  },
+  {
+    "caseId": "phone.ie-mobile-drama-last",
+    "ruleId": "phone.eu-trunk-representation",
+    "caseHash": "14ede31323c464fd777a889ad29dac128ac30de9d9cdf869cd8c97afa2c4d5c2",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+353890110999"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+353890110999"
+    }
+  },
+  {
+    "caseId": "phone.ie-mobile-truncated",
+    "ruleId": "phone.ie-mobile-length",
+    "caseHash": "cbbb049090a19b40fc55beaa138f6a15cc63a190ad8819461120e1bcf9140e2b",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.ie-mobile-truncated",
+    "ruleId": "phone.ie-mobile-length",
+    "caseHash": "cbbb049090a19b40fc55beaa138f6a15cc63a190ad8819461120e1bcf9140e2b",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.it-leading-zero-representation",
+    "ruleId": "phone.it-significant-zero",
+    "caseHash": "7c060f694e76a815a10b6b1f2506c7e1ffe9de99095855f3ef5cfa40214ee072",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+3902000"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+3902000"
+    }
+  },
+  {
+    "caseId": "phone.it-leading-zero-representation",
+    "ruleId": "phone.it-significant-zero",
+    "caseHash": "7c060f694e76a815a10b6b1f2506c7e1ffe9de99095855f3ef5cfa40214ee072",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+3902000"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+3902000"
+    }
+  },
+  {
+    "caseId": "phone.it-too-short",
+    "ruleId": "phone.it-geographic-length",
+    "caseHash": "994bb373b729a1b175dd29c511267ca175b0d6fcbbf37d4f1b753b95e888712d",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.it-too-short",
+    "ruleId": "phone.it-geographic-length",
+    "caseHash": "994bb373b729a1b175dd29c511267ca175b0d6fcbbf37d4f1b753b95e888712d",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.it-beyond-switchboard-limit",
+    "ruleId": "phone.it-geographic-length",
+    "caseHash": "36392149dd2b06accc438108fe5db5b61f0f6a7f08016aaca6717d9673faab43",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.it-beyond-switchboard-limit",
+    "ruleId": "phone.it-geographic-length",
+    "caseHash": "36392149dd2b06accc438108fe5db5b61f0f6a7f08016aaca6717d9673faab43",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.es-geographic-one-short",
+    "ruleId": "phone.es-geographic-length",
+    "caseHash": "744bc6409152097f35c2dc95f426e6e0465aed174363b15ac77db1a7186b6500",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.es-geographic-one-short",
+    "ruleId": "phone.es-geographic-length",
+    "caseHash": "744bc6409152097f35c2dc95f426e6e0465aed174363b15ac77db1a7186b6500",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.es-geographic-one-long",
+    "ruleId": "phone.es-geographic-length",
+    "caseHash": "c0f63bec36f6c0a11f3cc239e78a64fd9be633f5ca2d74e8675477e406788414",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.es-geographic-one-long",
+    "ruleId": "phone.es-geographic-length",
+    "caseHash": "c0f63bec36f6c0a11f3cc239e78a64fd9be633f5ca2d74e8675477e406788414",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.nl-geographic-one-short",
+    "ruleId": "phone.nl-geographic-length",
+    "caseHash": "646841390e5f355ae223fd504186b5c9dacf0d5dba2b8cd6366f984de970bfc7",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.nl-geographic-one-short",
+    "ruleId": "phone.nl-geographic-length",
+    "caseHash": "646841390e5f355ae223fd504186b5c9dacf0d5dba2b8cd6366f984de970bfc7",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.nl-geographic-one-long",
+    "ruleId": "phone.nl-geographic-length",
+    "caseHash": "b76ccd5fb11e21384545fadc25dc40079c89f7c9f2e956babc09373933a2cd5b",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.nl-geographic-one-long",
+    "ruleId": "phone.nl-geographic-length",
+    "caseHash": "b76ccd5fb11e21384545fadc25dc40079c89f7c9f2e956babc09373933a2cd5b",
+    "adapter": "awesome-phonenumber",
     "state": "match",
     "expected": {
       "kind": "equals",
@@ -1051,7 +4531,8 @@
   },
   {
     "caseId": "phone.uk-international",
-    "caseHash": "10ae0d207ef1f6bb7c637793574c895547fb1ae9b82277d13c39349ac7bc5e76",
+    "ruleId": "phone.gb-e164-representation",
+    "caseHash": "f5068bb5079161c506cc1ea7fa9e2e78aaefe7492d1c86c5c616190b8d8e11b7",
     "adapter": "libphonenumber-js",
     "state": "match",
     "expected": {
@@ -1065,7 +4546,8 @@
   },
   {
     "caseId": "phone.uk-international",
-    "caseHash": "10ae0d207ef1f6bb7c637793574c895547fb1ae9b82277d13c39349ac7bc5e76",
+    "ruleId": "phone.gb-e164-representation",
+    "caseHash": "f5068bb5079161c506cc1ea7fa9e2e78aaefe7492d1c86c5c616190b8d8e11b7",
     "adapter": "awesome-phonenumber",
     "state": "match",
     "expected": {
@@ -1079,7 +4561,8 @@
   },
   {
     "caseId": "phone.uk-national",
-    "caseHash": "e36a6222d87bd2d0a45dbe563ccbbb4f9d44257bea4f8cc0a755f7667d88c9e4",
+    "ruleId": "phone.gb-e164-representation",
+    "caseHash": "35556fbf8fc96c5b2616f98fd35ce3f8c2f706abb1e227487cb0f56ce208a160",
     "adapter": "libphonenumber-js",
     "state": "match",
     "expected": {
@@ -1093,7 +4576,8 @@
   },
   {
     "caseId": "phone.uk-national",
-    "caseHash": "e36a6222d87bd2d0a45dbe563ccbbb4f9d44257bea4f8cc0a755f7667d88c9e4",
+    "ruleId": "phone.gb-e164-representation",
+    "caseHash": "35556fbf8fc96c5b2616f98fd35ce3f8c2f706abb1e227487cb0f56ce208a160",
     "adapter": "awesome-phonenumber",
     "state": "match",
     "expected": {
@@ -1107,7 +4591,8 @@
   },
   {
     "caseId": "phone.uk-hyphens",
-    "caseHash": "5fe8955069a94a23202bac9174b228a1fcb80a9d331d791c31f9351bd543a95b",
+    "ruleId": "phone.gb-e164-representation",
+    "caseHash": "cfc3c5ede843c889cf60de717e210d57d4c59a1bf8edbe5a0a5b4e0bfec4b80d",
     "adapter": "libphonenumber-js",
     "state": "match",
     "expected": {
@@ -1121,7 +4606,8 @@
   },
   {
     "caseId": "phone.uk-hyphens",
-    "caseHash": "5fe8955069a94a23202bac9174b228a1fcb80a9d331d791c31f9351bd543a95b",
+    "ruleId": "phone.gb-e164-representation",
+    "caseHash": "cfc3c5ede843c889cf60de717e210d57d4c59a1bf8edbe5a0a5b4e0bfec4b80d",
     "adapter": "awesome-phonenumber",
     "state": "match",
     "expected": {
@@ -1135,7 +4621,8 @@
   },
   {
     "caseId": "phone.uk-mobile",
-    "caseHash": "e75a59a69e0f088cf8df0278468896d46d91333fec518a61aae8cb5b4bbe8afd",
+    "ruleId": "phone.gb-e164-representation",
+    "caseHash": "fce54e67ac4e7fe15723c114f04a9c8ffcf88662f1f6f88dadfce371205eebe0",
     "adapter": "libphonenumber-js",
     "state": "match",
     "expected": {
@@ -1149,7 +4636,8 @@
   },
   {
     "caseId": "phone.uk-mobile",
-    "caseHash": "e75a59a69e0f088cf8df0278468896d46d91333fec518a61aae8cb5b4bbe8afd",
+    "ruleId": "phone.gb-e164-representation",
+    "caseHash": "fce54e67ac4e7fe15723c114f04a9c8ffcf88662f1f6f88dadfce371205eebe0",
     "adapter": "awesome-phonenumber",
     "state": "match",
     "expected": {
@@ -1163,7 +4651,8 @@
   },
   {
     "caseId": "phone.us-parentheses",
-    "caseHash": "a0a47be1b105ae5eb6c886a94cee5137a2329572c5ce5ac0f9ffc213441c0972",
+    "ruleId": "phone.nanp-e164-representation",
+    "caseHash": "bb94f9c8c1b1b80a23fc6b863f562f4060b0c718f6e975e3511878e642f5e459",
     "adapter": "libphonenumber-js",
     "state": "match",
     "expected": {
@@ -1177,7 +4666,8 @@
   },
   {
     "caseId": "phone.us-parentheses",
-    "caseHash": "a0a47be1b105ae5eb6c886a94cee5137a2329572c5ce5ac0f9ffc213441c0972",
+    "ruleId": "phone.nanp-e164-representation",
+    "caseHash": "bb94f9c8c1b1b80a23fc6b863f562f4060b0c718f6e975e3511878e642f5e459",
     "adapter": "awesome-phonenumber",
     "state": "match",
     "expected": {
@@ -1191,7 +4681,8 @@
   },
   {
     "caseId": "phone.uk-national-format",
-    "caseHash": "e860919a889c3530933533413116a9d9170b6dbe2346278060797412f3457387",
+    "ruleId": "phone.national-display",
+    "caseHash": "9ab24f65dea3e121ad0eaefd619442a77a37215d8037f772b6d946f2c11c8856",
     "adapter": "libphonenumber-js",
     "state": "match",
     "expected": {
@@ -1205,7 +4696,8 @@
   },
   {
     "caseId": "phone.uk-national-format",
-    "caseHash": "e860919a889c3530933533413116a9d9170b6dbe2346278060797412f3457387",
+    "ruleId": "phone.national-display",
+    "caseHash": "9ab24f65dea3e121ad0eaefd619442a77a37215d8037f772b6d946f2c11c8856",
     "adapter": "awesome-phonenumber",
     "state": "match",
     "expected": {
@@ -1219,7 +4711,8 @@
   },
   {
     "caseId": "phone.us-national-format",
-    "caseHash": "5efba5368fa1cdc23a8498fbf2ef3ccc04f46440e84d3362f0a1b3ba3e9cb49a",
+    "ruleId": "phone.national-display",
+    "caseHash": "7d377720bcd5c1eb9cfa7a8d2f3093aee33b9f14dfbf75e6c2e6aa2af077e30c",
     "adapter": "libphonenumber-js",
     "state": "match",
     "expected": {
@@ -1233,7 +4726,8 @@
   },
   {
     "caseId": "phone.us-national-format",
-    "caseHash": "5efba5368fa1cdc23a8498fbf2ef3ccc04f46440e84d3362f0a1b3ba3e9cb49a",
+    "ruleId": "phone.national-display",
+    "caseHash": "7d377720bcd5c1eb9cfa7a8d2f3093aee33b9f14dfbf75e6c2e6aa2af077e30c",
     "adapter": "awesome-phonenumber",
     "state": "match",
     "expected": {
@@ -1247,7 +4741,8 @@
   },
   {
     "caseId": "phone.uk-valid-pattern",
-    "caseHash": "c9a1b989495eb795ae6c03550d29f6850c926a028c1018d20509141baeac12b1",
+    "ruleId": "phone.gb-numbering-shape",
+    "caseHash": "eeb272e684f47afddf470958f1b3d080ab2843deba47a06fb73b380f742895e3",
     "adapter": "libphonenumber-js",
     "state": "match",
     "expected": {
@@ -1261,7 +4756,8 @@
   },
   {
     "caseId": "phone.uk-valid-pattern",
-    "caseHash": "c9a1b989495eb795ae6c03550d29f6850c926a028c1018d20509141baeac12b1",
+    "ruleId": "phone.gb-numbering-shape",
+    "caseHash": "eeb272e684f47afddf470958f1b3d080ab2843deba47a06fb73b380f742895e3",
     "adapter": "awesome-phonenumber",
     "state": "match",
     "expected": {
@@ -1275,7 +4771,8 @@
   },
   {
     "caseId": "phone.too-short",
-    "caseHash": "2cd3499effc9e4284d18e7a5a236efa8cbbf195c565b9189238dc0ff983b61c2",
+    "ruleId": "phone.gb-numbering-shape",
+    "caseHash": "f36a9bfa207f8fcd2942a82d7a5afa9bd6a0929fb61b8c24634096a246543f99",
     "adapter": "libphonenumber-js",
     "state": "match",
     "expected": {
@@ -1289,7 +4786,8 @@
   },
   {
     "caseId": "phone.too-short",
-    "caseHash": "2cd3499effc9e4284d18e7a5a236efa8cbbf195c565b9189238dc0ff983b61c2",
+    "ruleId": "phone.gb-numbering-shape",
+    "caseHash": "f36a9bfa207f8fcd2942a82d7a5afa9bd6a0929fb61b8c24634096a246543f99",
     "adapter": "awesome-phonenumber",
     "state": "match",
     "expected": {
@@ -1303,7 +4801,8 @@
   },
   {
     "caseId": "phone.overlong-international",
-    "caseHash": "03b0e74057dfa6a2247a0416d1447d3dfbc62e10dfaab3254a2521e888467478",
+    "ruleId": "phone.e164-geographic-length",
+    "caseHash": "d9cf68f5f54b0f622d99b7cff884dac98ee2880e3914009dc9853a896cc25727",
     "adapter": "libphonenumber-js",
     "state": "match",
     "expected": {
@@ -1317,7 +4816,8 @@
   },
   {
     "caseId": "phone.overlong-international",
-    "caseHash": "03b0e74057dfa6a2247a0416d1447d3dfbc62e10dfaab3254a2521e888467478",
+    "ruleId": "phone.e164-geographic-length",
+    "caseHash": "d9cf68f5f54b0f622d99b7cff884dac98ee2880e3914009dc9853a896cc25727",
     "adapter": "awesome-phonenumber",
     "state": "match",
     "expected": {
@@ -1331,7 +4831,8 @@
   },
   {
     "caseId": "phone.empty",
-    "caseHash": "bc5777211f4fb9ab1b02e9cc5ddf9be1859c1f2118049c7e4326b43e8e1faf83",
+    "ruleId": "phone.full-field-validation",
+    "caseHash": "c4f01104b06be164888bf79bd97f5110c08f0d225289f315826eb254ee3e1fd7",
     "adapter": "libphonenumber-js",
     "state": "match",
     "expected": {
@@ -1345,7 +4846,8 @@
   },
   {
     "caseId": "phone.empty",
-    "caseHash": "bc5777211f4fb9ab1b02e9cc5ddf9be1859c1f2118049c7e4326b43e8e1faf83",
+    "ruleId": "phone.full-field-validation",
+    "caseHash": "c4f01104b06be164888bf79bd97f5110c08f0d225289f315826eb254ee3e1fd7",
     "adapter": "awesome-phonenumber",
     "state": "match",
     "expected": {
@@ -1359,7 +4861,8 @@
   },
   {
     "caseId": "phone.fullwidth",
-    "caseHash": "4646c38ea2426e2716391196dd34fae84a210a0039bd4cd5a22ff6675bb9de03",
+    "ruleId": "phone.fullwidth-digits",
+    "caseHash": "4e309446e6ccf01b10fc9f290e423aa3d004ded2da56848ae07e95524066faa6",
     "adapter": "libphonenumber-js",
     "state": "match",
     "expected": {
@@ -1373,7 +4876,8 @@
   },
   {
     "caseId": "phone.fullwidth",
-    "caseHash": "4646c38ea2426e2716391196dd34fae84a210a0039bd4cd5a22ff6675bb9de03",
+    "ruleId": "phone.fullwidth-digits",
+    "caseHash": "4e309446e6ccf01b10fc9f290e423aa3d004ded2da56848ae07e95524066faa6",
     "adapter": "awesome-phonenumber",
     "state": "match",
     "expected": {
@@ -1387,7 +4891,8 @@
   },
   {
     "caseId": "phone.prose-extraction",
-    "caseHash": "23dc17794850fd2acdfecd2427b180ac2125c458a48cfb6050610ca3125049fb",
+    "ruleId": "phone.full-field-validation",
+    "caseHash": "c542b24efece3746259ee52268a5bd50ef6f06ab94e0cd9d7115e3f1c45e06ad",
     "adapter": "libphonenumber-js",
     "state": "match",
     "expected": {
@@ -1401,7 +4906,8 @@
   },
   {
     "caseId": "phone.prose-extraction",
-    "caseHash": "23dc17794850fd2acdfecd2427b180ac2125c458a48cfb6050610ca3125049fb",
+    "ruleId": "phone.full-field-validation",
+    "caseHash": "c542b24efece3746259ee52268a5bd50ef6f06ab94e0cd9d7115e3f1c45e06ad",
     "adapter": "awesome-phonenumber",
     "state": "match",
     "expected": {

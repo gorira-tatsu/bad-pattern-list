@@ -19,6 +19,7 @@ import {
   type Outcome,
 } from "./schema.js";
 import { hash } from "./io.js";
+import { getRules, lintCases, parseRules, type Rule } from "./rules.js";
 
 export const states = [
   "match",
@@ -29,6 +30,7 @@ export const states = [
 ] as const;
 export type Row = {
   caseId: string;
+  ruleId: string | null;
   caseHash: string;
   adapter: string;
   state: (typeof states)[number];
@@ -46,6 +48,10 @@ function parseRow(value: unknown): Row {
     throw new Error("Invalid durationMs");
   return {
     caseId: string(v.caseId, "caseId", 1),
+    ruleId:
+      v.ruleId === undefined || v.ruleId === null
+        ? null
+        : string(v.ruleId, "ruleId", 1),
     caseHash: string(v.caseHash, "caseHash", 1),
     adapter: string(v.adapter, "adapter", 1),
     state: choice(v.state, states, "state"),
@@ -66,6 +72,9 @@ export function parseReport(value: unknown) {
   );
   return {
     environment,
+    rulesHash:
+      v.rulesHash === undefined ? null : string(v.rulesHash, "rulesHash"),
+    rules: v.rules === undefined ? [] : parseRules(v.rules),
     lockHash: string(v.lockHash, "lockHash"),
     buildHash: string(v.buildHash, "buildHash"),
     adapters: array(v.adapters, "adapters", 100).map((value) => {
@@ -134,6 +143,7 @@ export function execute(
   return new Promise((resolve) => {
     const worker = new Worker(new URL("./worker.js", import.meta.url), {
       workerData: { test, adapter },
+      execArgv: [],
       resourceLimits: {
         maxOldGenerationSizeMb: 128,
         maxYoungGenerationSizeMb: 32,
@@ -190,7 +200,24 @@ export function execute(
     });
   });
 }
-export async function run(cases: Case[], ids: string[], timeoutMs: number) {
+export async function run(
+  cases: Case[],
+  ids: string[],
+  timeoutMs: number,
+  registry?: Rule[],
+) {
+  const rules =
+    registry === undefined ? await getRules() : parseRules(registry);
+  const errors = lintCases(cases, rules).filter(
+    (finding) => finding.severity === "error",
+  );
+  if (errors.length)
+    throw new Error(
+      errors.map((f) => `${f.caseId}: ${f.code}: ${f.message}`).join("; "),
+    );
+  const selectedRules = rules.filter((rule) =>
+    cases.some((c) => c.ruleId === rule.id),
+  );
   const lock = await readFile(
     new URL("../npm-shrinkwrap.json", import.meta.url),
     "utf8",
@@ -201,7 +228,10 @@ export async function run(cases: Case[], ids: string[], timeoutMs: number) {
       const installed = a.package ? await installedPackage(a.package) : null;
       const locked =
         a.package && packages["node_modules/" + a.package]
-          ? object(packages["node_modules/" + a.package]).version
+          ? string(
+              object(packages["node_modules/" + a.package]).version,
+              "lock version",
+            )
           : null;
       return {
         id: a.id,
@@ -285,6 +315,7 @@ export async function run(cases: Case[], ids: string[], timeoutMs: number) {
             } satisfies Outcome);
       rows.push({
         caseId: test.id,
+        ruleId: test.ruleId ?? null,
         caseHash: hash(test),
         adapter: adapter.id,
         state: classify(test.expected, outcome),
@@ -298,8 +329,8 @@ export async function run(cases: Case[], ids: string[], timeoutMs: number) {
     generatedAt: new Date().toISOString(),
     environment: {
       node: process.version,
-      platform: process.platform,
-      arch: process.arch,
+      platform: String(process.platform),
+      arch: String(process.arch),
       icu: process.versions.icu,
       tz: process.versions.tz,
       locale: Intl.DateTimeFormat().resolvedOptions().locale,
@@ -309,13 +340,24 @@ export async function run(cases: Case[], ids: string[], timeoutMs: number) {
     dirty,
     buildHash: hash(
       await Promise.all(
-        ["cli", "schema", "adapters", "worker", "runner", "io"].map((file) =>
+        [
+          "cli",
+          "schema",
+          "adapters",
+          "worker",
+          "runner",
+          "io",
+          "index",
+          "rules",
+        ].map((file) =>
           readFile(new URL("./" + file + ".js", import.meta.url), "utf8"),
         ),
       ),
     ),
     lockHash: hash(lock),
     datasetHash: hash(cases),
+    rulesHash: hash(selectedRules),
+    rules: selectedRules,
     timeoutMs,
     adapters: versions,
     summary: Object.fromEntries(
@@ -351,6 +393,7 @@ export function markdown(report: Report): string {
         "; tzdata " +
         report.environment.tz,
       "Dataset SHA-256: " + report.datasetHash,
+      "Rules SHA-256: " + report.rulesHash,
       "Lock SHA-256: " + report.lockHash,
       "Build SHA-256: " + report.buildHash,
       "Source revision: " +
@@ -368,12 +411,14 @@ export function markdown(report: Report): string {
           "| " + a.id + " | " + a.version + " | " + cell(a.settings) + " |",
       ),
       "",
-      "| Case | Adapter | State | Expected | Actual / reason |",
-      "| --- | --- | --- | --- | --- |",
+      "| Case | Rule | Adapter | State | Expected | Actual / reason |",
+      "| --- | --- | --- | --- | --- | --- |",
       ...report.results.map(
         (r) =>
           "| " +
           r.caseId +
+          " | " +
+          (r.ruleId ?? "unlinked") +
           " | " +
           r.adapter +
           " | " +

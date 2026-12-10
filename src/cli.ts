@@ -10,12 +10,15 @@ import {
 } from "./schema.js";
 import { decode, emit, hash, importCases, loadCases, readInput } from "./io.js";
 import { markdown, parseReport, type Row, run } from "./runner.js";
+import { getRules, lintCases } from "./rules.js";
 
 const help = `bad-pattern-list (bpl)
 Usage:
   bpl run [file|directory|-] [--domain phone|date|name] [--adapter ID,...]
   bpl probe [file|-] --domain phone|date|name [--operation OP]
   bpl validate [file|directory|-]
+  bpl lint [file|directory|-] [--rules PATH] [--strict]
+  bpl rules [--rules PATH]
   bpl import <file|-> --into directory
   bpl template --domain phone|date|name
   bpl cases [--domain phone|date|name] [--format json|ndjson]
@@ -33,6 +36,7 @@ Options:
   --country CODE                    Probe phone context (e.g. GB)
   --time-zone ID                    Probe date context (default UTC)
   --operation OP                    Probe operation (see docs/CLI.md)
+  --rules PATH                      Custom JSON rule registry (run/probe/lint/rules)
   --timeout-ms N                    Per-case worker limit (default 3000)
   --strict                          Exit 1 for mismatch, unresolved, unsupported
   --help                            Show help
@@ -103,6 +107,7 @@ async function main() {
       "input-format": { type: "string" },
       output: { type: "string" },
       into: { type: "string" },
+      rules: { type: "string" },
       country: { type: "string" },
       region: { type: "string" },
       "include-global": { type: "boolean" },
@@ -120,6 +125,7 @@ async function main() {
     throw new Error("Unexpected positional argument");
   const allowed: Record<string, string[]> = {
     run: [
+      "rules",
       "region",
       "include-global",
       "case",
@@ -132,6 +138,7 @@ async function main() {
       "strict",
     ],
     probe: [
+      "rules",
       "domain",
       "adapter",
       "format",
@@ -145,6 +152,18 @@ async function main() {
     ],
     cases: ["domain", "case", "format", "output", "region", "include-global"],
     validate: ["input-format", "output"],
+    lint: [
+      "rules",
+      "input-format",
+      "output",
+      "format",
+      "strict",
+      "domain",
+      "case",
+      "region",
+      "include-global",
+    ],
+    rules: ["rules", "output"],
     import: ["input-format", "into", "output"],
     template: ["domain", "output"],
     schema: ["output"],
@@ -155,7 +174,10 @@ async function main() {
   for (const key of Object.keys(values))
     if (!allowed[command]?.includes(key))
       throw new Error("Option --" + key + " is not supported by " + command);
-  if (["template", "schema", "list", "cases"].includes(command) && path)
+  if (
+    ["template", "schema", "list", "cases", "rules"].includes(command) &&
+    path
+  )
     throw new Error("This command does not take a path");
   if (values["include-global"] && values.region === undefined)
     throw new Error("--include-global requires --region");
@@ -164,7 +186,13 @@ async function main() {
     throw new Error(
       "--region requires comma-separated two-letter uppercase codes",
     );
+  if (values.rules === "-")
+    throw new Error("--rules requires a JSON file path, not stdin");
   const json = (value: unknown) => JSON.stringify(value, null, 2) + "\n";
+  if (command === "rules") {
+    await emit(json(await getRules(values.rules)), values.output);
+    return;
+  }
   if (command === "schema") {
     await emit(
       await readFile(
@@ -212,7 +240,7 @@ async function main() {
           before: a ?? null,
           after: b ?? null,
         });
-      else if (a.caseHash !== b.caseHash)
+      else if (a.caseHash !== b.caseHash || a.ruleId !== b.ruleId)
         changes.push({ id, kind: "case-changed", before: a, after: b });
       else if (
         hash([a.state, a.expected, a.outcome]) !==
@@ -226,12 +254,16 @@ async function main() {
       hash(beforeReport.environment) !== hash(afterReport.environment);
     const lockChanged = beforeReport.lockHash !== afterReport.lockHash;
     const buildChanged = beforeReport.buildHash !== afterReport.buildHash;
+    const rulesChanged =
+      beforeReport.rulesHash !== afterReport.rulesHash ||
+      hash(beforeReport.rules) !== hash(afterReport.rules);
     await emit(
       json({
         configurationChanged,
         environmentChanged,
         lockChanged,
         buildChanged,
+        rulesChanged,
         changes,
       }),
       values.output,
@@ -242,7 +274,8 @@ async function main() {
         configurationChanged ||
         environmentChanged ||
         lockChanged ||
-        buildChanged)
+        buildChanged ||
+        rulesChanged)
     )
       process.exitCode = 1;
     return;
@@ -321,6 +354,41 @@ async function main() {
     );
   if (values.case) cases = cases.filter((c) => c.id === values.case);
   if (!cases.length) throw new Error("No cases selected");
+  if (command === "lint") {
+    if (values.format && !["json", "markdown"].includes(values.format))
+      throw new Error("lint format must be json or markdown");
+    const rules = await getRules(values.rules);
+    const findings = lintCases(cases, rules);
+    const errors = findings.filter((f) => f.severity === "error").length;
+    const warnings = findings.filter((f) => f.severity === "warning").length;
+    const result = {
+      valid: errors === 0,
+      cases: cases.length,
+      rules: rules.length,
+      errors,
+      warnings,
+      findings,
+    };
+    const output =
+      values.format === "markdown"
+        ? [
+            "# Case lint",
+            "",
+            `${cases.length} cases; ${errors} errors; ${warnings} warnings.`,
+            "",
+            "| Severity | Code | Case | Rule | Message |",
+            "| --- | --- | --- | --- | --- |",
+            ...findings.map(
+              (f) =>
+                `| ${f.severity} | ${f.code} | ${f.caseId} | ${f.ruleId ?? "unlinked"} | ${f.message} |`,
+            ),
+            "",
+          ].join("\n")
+        : json(result);
+    await emit(output, values.output);
+    if (errors || (values.strict && warnings)) process.exitCode = 1;
+    return;
+  }
   if (command === "cases") {
     if (values.format && !["json", "ndjson"].includes(values.format))
       throw new Error("cases format must be json or ndjson");
@@ -339,7 +407,12 @@ async function main() {
   if (!Number.isInteger(timeout) || timeout < 1 || timeout > 60000)
     throw new Error("Timeout must be an integer between 1 and 60000 ms");
   const ids = values.adapter ? [...new Set(values.adapter.split(","))] : [];
-  const report = await run(cases, ids, timeout);
+  const report = await run(
+    cases,
+    ids,
+    timeout,
+    values.rules === undefined ? undefined : await getRules(values.rules),
+  );
   const { results, ...metadata } = report;
   const output =
     format === "markdown"

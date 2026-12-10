@@ -202,6 +202,11 @@
             "pattern": "^[A-Z]{2}$"
           },
           "description": "Countries or territories associated with this example. Empty means geographically general. These labels are not nationality or universal validity rules."
+        },
+        "ruleId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,99}$",
+          "description": "Optional reference to a rule in the selected catalog."
         }
       },
       "required": [
@@ -426,6 +431,11 @@
             "pattern": "^[A-Z]{2}$"
           },
           "description": "Countries or territories associated with this example. Empty means geographically general. These labels are not nationality or universal validity rules."
+        },
+        "ruleId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,99}$",
+          "description": "Optional reference to a rule in the selected catalog."
         }
       },
       "required": [
@@ -648,6 +658,11 @@
             "pattern": "^[A-Z]{2}$"
           },
           "description": "Countries or territories associated with this example. Empty means geographically general. These labels are not nationality or universal validity rules."
+        },
+        "ruleId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,99}$",
+          "description": "Optional reference to a rule in the selected catalog."
         }
       },
       "required": [

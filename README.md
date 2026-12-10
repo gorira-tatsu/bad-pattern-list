@@ -27,6 +27,17 @@ node dist/cli.js run --format markdown
 
 The collection currently runs phone, date/timezone, and name cases. The [CLI guide](docs/CLI.md) covers files, stdin, imports, filters, and result comparisons. There is no npm registry release yet.
 
+## Import in TypeScript
+
+```ts
+import { getCases, runCases } from 'bad-pattern-list';
+
+const cases = (await getCases()).filter(c => c.domain === 'date' && c.countries.includes('CA'));
+const report = await runCases(cases, { adapters: ['temporal', 'luxon'] });
+```
+
+See the [API guide](docs/API.md) for local installation and optional libraries. The package name is unchanged; a hyphen is valid inside an import specifier.
+
 ## Pipe data in
 
 ```sh
@@ -98,6 +109,21 @@ Every asserted case links to a specific source section and explains how it suppo
 Sources distinguish standards, official data, guidance, and project policy. A display convention is not presented as a universal standard.
 
 Reports include exact library versions, settings, input context, expected and observed values, and runtime metadata. [Methodology](docs/METHODOLOGY.md) explains the result states. There is no universal accuracy ranking.
+
+## Rules and lint
+
+Each case links to a documented rule with its scope, sources, and exceptions.
+
+```sh
+node dist/cli.js lint --strict
+node dist/cli.js rules
+```
+
+[Rule catalog](docs/rules/index.md) · [Lint reference](docs/LINT.md). Lint checks case quality and rule links; it does not analyze your application source code.
+
+## Test coverage
+
+[Browse every test and country](docs/TESTS.md), including expected results, source links, and boundary cases. The inventory separates executable cases from runner and packaging checks.
 
 ## Scope and contributions
 

@@ -21,6 +21,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run check
+      - run: node dist/cli.js lint --strict
+      - run: node scripts/update-rules.mjs && node scripts/update-coverage.mjs
+      - run: git diff --exit-code -- docs/rules docs/TESTS.md
       - run: node scripts/package-smoke.mjs
       - if: ${{ !cancelled() }}
         run: node dist/cli.js run --output results/comparison.json

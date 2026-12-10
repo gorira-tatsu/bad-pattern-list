@@ -1,0 +1,22 @@
+title: bad-pattern-list
+description: Source-backed rules, edge cases, and reproducible library comparisons.
+url: https://gorira-tatsu.github.io
+baseurl: /bad-pattern-list
+repository: gorira-tatsu/bad-pattern-list
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: false
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+exclude:
+  - Gemfile
+  - Gemfile.lock

@@ -24,14 +24,19 @@ Evaluate candidate libraries against current APIs, licenses, and maintenance bef
 - [x] Select cases by documented country/territory, separately from parser context.
 - [ ] Add stateful scenarios for retries, duplication, ordering, concurrency, and filesystems.
 - [ ] Add generated cases and shrinking with a property-testing tool where useful.
-- [ ] Add regression reports when a library or dataset changes.
+- [x] Add regression reports when a library or dataset changes.
+- [x] Expand selected EU, North American and East Asian rules with primary evidence.
+- [x] Add boundary cases and a generated test inventory.
+- [x] Link cases to a rule catalog with per-rule documentation and strict lint.
 
 The [catalog](docs/CATALOG.md) is an open backlog. Coverage is measured by reviewed cases and supported operations, not by claiming to cover every possible bad pattern.
 
 ## Milestone 3: make it easy to reuse
 
 - [ ] Publish a versioned case package with documented compatibility.
-- [ ] Publish browsable reports with permalinks to cases and reproduction details.
+- [x] Publish browsable reports with permalinks to cases and reproduction details.
+- [x] Provide public ESM imports and TypeScript declarations, tested from a tarball.
+- [ ] Deploy the documentation to GitHub Pages.
 - [ ] Document adding an adapter without modifying the runner.
 - [ ] Automate dependency-update comparisons without automatically accepting changed expectations.
 

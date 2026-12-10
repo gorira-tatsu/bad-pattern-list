@@ -161,3 +161,14 @@ npx --no-install bpl probe - --domain name --adapter native-json
 The last command reads a JSON string from stdin. Add a comparison library beside the installed package when needed, for example `npm install libphonenumber-js@1.13.18`. Re-run the CLI to detect it. Reports record the resolved version and whether it matches the reference shrinkwrap. A deliberately different version is allowed and is labeled.
 
 No phone-number parser is reimplemented in the core. `native-date` performs arithmetic only for `UTC` and `Etc/UTC`; select Temporal or Luxon for other timezones. A missing dependency or unsupported operation never counts as a match.
+
+## Rules and dataset lint
+
+```sh
+node dist/cli.js rules
+node dist/cli.js lint --strict
+node dist/cli.js lint local-cases --rules local-rules.json --format markdown
+node dist/cli.js run local-cases --rules local-rules.json
+```
+
+See [the lint reference](LINT.md) for findings and exit codes. Linked rules are included in reports with a catalog hash, and report diffs flag changed rules. The catalog does not execute arbitrary expressions. Existing unlinked inputs can still run, while strict lint requires reviewed rule links.

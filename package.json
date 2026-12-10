@@ -9,13 +9,22 @@
     "bpl": "node dist/cli.js",
     "compare": "node dist/cli.js run --format markdown",
     "prepack": "npm run build",
-    "format:check": "prettier --check src test"
+    "format:check": "prettier --check src test",
+    "lint:cases": "npm run build && node dist/cli.js lint --strict",
+    "prepublishOnly": "npm run check && npm test && node dist/cli.js lint --strict && node scripts/package-smoke.mjs"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/gorira-tatsu/bad-pattern-list.git"
   },
-  "keywords": [],
+  "keywords": [
+    "falsehoods",
+    "validation",
+    "edge-cases",
+    "typescript",
+    "test-data",
+    "rules"
+  ],
   "author": "",
   "license": "MIT",
   "type": "module",
@@ -45,6 +54,7 @@
   "files": [
     "dist",
     "cases",
+    "rules",
     "schema",
     "docs",
     "README.md",
@@ -55,5 +65,17 @@
     "CODE_OF_CONDUCT.md",
     "SECURITY.md",
     "CHANGELOG.md"
-  ]
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./cases/*": "./cases/*",
+    "./rules/*": "./rules/*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

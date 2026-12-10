@@ -1,0 +1,727 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "phone.ca-fiction-lower",
+    "title": "Canada shares +1 with other NANP regions",
+    "assumption": "The +1 calling code identifies only the United States",
+    "rationale": "Use CA context and the inclusive lower fiction-range endpoint. Remove display punctuation and add shared calling code 1.",
+    "tags": [
+      "boundary",
+      "numbering-plan"
+    ],
+    "countries": [
+      "CA"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nanpa.com/about",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "About the North American Numbering Plan, final two paragraphs",
+        "note": "Shared +1; ten digits; NXX-NXX-XXXX with N=2-9 and X=0-9."
+      },
+      {
+        "url": "https://www.cnac.ca/about/faq.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "What are CO Codes?",
+        "note": "Defines NXX-NXX-XXXX and uses Canadian area code 613 in its example. N is 2-9; X is 0-9."
+      },
+      {
+        "url": "https://www.cnac.ca/other_codes/555/555_line_numbers.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "555 Line Numbers Status",
+        "note": "555-0100 through 555-0199 remain set aside for television and movie use in Canada."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      }
+    ],
+    "provenance": {
+      "kind": "reserved",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture using a documented Canadian fiction range."
+    },
+    "domain": "phone",
+    "operation": "e164",
+    "input": "(613) 555-0100",
+    "context": {
+      "country": "CA"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "+16135550100"
+    },
+    "ruleId": "phone.nanp-e164-representation"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.ca-fiction-upper",
+    "title": "The final Canadian fiction-range value stays representable",
+    "assumption": "A reserved example must be rejected before normalization",
+    "rationale": "The inclusive upper endpoint 555-0199 is reserved for fictional use. Preserve its canonical representation; this says nothing about dialability.",
+    "tags": [
+      "boundary",
+      "numbering-plan"
+    ],
+    "countries": [
+      "CA"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nanpa.com/about",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "About the North American Numbering Plan, final two paragraphs",
+        "note": "Shared +1; ten digits; NXX-NXX-XXXX with N=2-9 and X=0-9."
+      },
+      {
+        "url": "https://www.cnac.ca/about/faq.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "What are CO Codes?",
+        "note": "Defines NXX-NXX-XXXX and uses Canadian area code 613 in its example. N is 2-9; X is 0-9."
+      },
+      {
+        "url": "https://www.cnac.ca/other_codes/555/555_line_numbers.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "555 Line Numbers Status",
+        "note": "555-0100 through 555-0199 remain set aside for television and movie use in Canada."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      }
+    ],
+    "provenance": {
+      "kind": "reserved",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture using a documented Canadian fiction range."
+    },
+    "domain": "phone",
+    "operation": "e164",
+    "input": "+16135550199",
+    "context": {
+      "country": "CA"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "+16135550199"
+    },
+    "ruleId": "phone.nanp-e164-representation"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.ca-invalid-exchange",
+    "title": "Ten Canadian digits can still have an invalid exchange",
+    "assumption": "Any ten-digit Canadian string is a subscriber number",
+    "rationale": "The central-office code 155 begins with 1, outside the N=2-9 rule.",
+    "tags": [
+      "boundary",
+      "numbering-plan"
+    ],
+    "countries": [
+      "CA"
+    ],
+    "sources": [
+      {
+        "url": "https://www.cnac.ca/about/faq.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "What are CO Codes?",
+        "note": "Defines NXX-NXX-XXXX and uses Canadian area code 613 in its example. N is 2-9; X is 0-9."
+      },
+      {
+        "url": "https://www.nanpa.com/about",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "About the North American Numbering Plan, final two paragraphs",
+        "note": "Shared +1; ten digits; NXX-NXX-XXXX with N=2-9 and X=0-9."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original structurally invalid synthetic fixture; not a subscriber record or a claim of reserved allocation."
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "+16131550100",
+    "context": {
+      "country": "CA"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.nanp-structure"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.us-invalid-area-leading-one",
+    "title": "An area code cannot begin with one",
+    "assumption": "Any ten national digits fit the NANP",
+    "rationale": "The national area-code part 102 starts with 1, outside N=2-9.",
+    "tags": [
+      "boundary",
+      "numbering-plan"
+    ],
+    "countries": [
+      "US"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nanpa.com/about",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "About the North American Numbering Plan, final two paragraphs",
+        "note": "Shared +1; ten digits; NXX-NXX-XXXX with N=2-9 and X=0-9."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original structurally invalid synthetic fixture; not a subscriber record or a claim of reserved allocation."
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "+11025550100",
+    "context": {
+      "country": "US"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.nanp-structure"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.us-invalid-exchange-leading-one",
+    "title": "A central-office code cannot begin with one",
+    "assumption": "A recognized area code is enough for validation",
+    "rationale": "Area code 202 does not rescue the central-office code 155, which violates N=2-9.",
+    "tags": [
+      "boundary",
+      "numbering-plan"
+    ],
+    "countries": [
+      "US"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nanpa.com/about",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "About the North American Numbering Plan, final two paragraphs",
+        "note": "Shared +1; ten digits; NXX-NXX-XXXX with N=2-9 and X=0-9."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original structurally invalid synthetic fixture; not a subscriber record or a claim of reserved allocation."
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "+12021550100",
+    "context": {
+      "country": "US"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.nanp-structure"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.us-national-one-short",
+    "title": "Nine national digits are one short",
+    "assumption": "Near-complete subscriber numbers can be accepted",
+    "rationale": "There are nine digits after country code 1 instead of the required ten.",
+    "tags": [
+      "boundary",
+      "numbering-plan"
+    ],
+    "countries": [
+      "US"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nanpa.com/about",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "About the North American Numbering Plan, final two paragraphs",
+        "note": "Shared +1; ten digits; NXX-NXX-XXXX with N=2-9 and X=0-9."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original structurally invalid synthetic fixture; not a subscriber record or a claim of reserved allocation."
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "+1202555010",
+    "context": {
+      "country": "US"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.nanp-structure"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.cn-191-one-short",
+    "title": "The 191 mobile prefix needs eleven national digits",
+    "assumption": "A known Chinese mobile prefix is sufficient",
+    "rationale": "The national significant portion has ten digits, one below the 11-digit 191 rule notified in 2018.",
+    "tags": [
+      "boundary",
+      "numbering-plan"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "sources": [
+      {
+        "url": "https://www.ituob.org/issues/1157-en/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Telephone Service: China +86, communication of 6.IX.2018; rows 191, 162 and 167",
+        "note": "The 2018 notification specifies exactly eleven national digits for prefixes 191, 162, and 167."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original structurally invalid synthetic fixture; not a subscriber record or a claim of reserved allocation."
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "+861910000000",
+    "context": {
+      "country": "CN"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.cn-mobile-length"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.cn-191-one-long",
+    "title": "The 191 mobile length has an upper boundary",
+    "assumption": "Extra subscriber digits can be ignored",
+    "rationale": "The national significant portion has twelve digits, one above the notified 191 length.",
+    "tags": [
+      "boundary",
+      "numbering-plan"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "sources": [
+      {
+        "url": "https://www.ituob.org/issues/1157-en/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Telephone Service: China +86, communication of 6.IX.2018; rows 191, 162 and 167",
+        "note": "The 2018 notification specifies exactly eleven national digits for prefixes 191, 162, and 167."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original structurally invalid synthetic fixture; not a subscriber record or a claim of reserved allocation."
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "+86191000000000",
+    "context": {
+      "country": "CN"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.cn-mobile-length"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.cn-167-one-long",
+    "title": "Virtual-operator mobile prefixes also have a length rule",
+    "assumption": "All mobile prefixes with 1 can use arbitrary lengths",
+    "rationale": "The 167 virtual-operator prefix also requires eleven national significant digits in the cited notification; this fixture has twelve.",
+    "tags": [
+      "boundary",
+      "numbering-plan"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "sources": [
+      {
+        "url": "https://www.ituob.org/issues/1157-en/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Telephone Service: China +86, communication of 6.IX.2018; rows 191, 162 and 167",
+        "note": "The 2018 notification specifies exactly eleven national digits for prefixes 191, 162, and 167."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original structurally invalid synthetic fixture; not a subscriber record or a claim of reserved allocation."
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "+86167000000000",
+    "context": {
+      "country": "CN"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.cn-mobile-length"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.hk-fixed-one-short",
+    "title": "A Hong Kong fixed-line field cannot lose one digit",
+    "assumption": "Seven digits are enough for every local number",
+    "rationale": "The selected 210-leading fixed category requires eight digits. This deliberately has seven.",
+    "tags": [
+      "boundary",
+      "numbering-plan"
+    ],
+    "countries": [
+      "HK"
+    ],
+    "sources": [
+      {
+        "url": "https://www.ofca.gov.hk/filemanager/ofca/en/content_311/no_plan.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Issue 1.12.2026, last update 30.11.2026; page 16, Allocation/Assignment table, row 2100-0000 to 2109-9999",
+        "note": "The selected fixed-line category uses eight national digits. Other Hong Kong categories can have different lengths."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original structurally invalid synthetic fixture; not a subscriber record or a claim of reserved allocation."
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "+8522100000",
+    "context": {
+      "country": "HK"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.hk-category-length"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.hk-fixed-one-long",
+    "title": "A Hong Kong fixed-line field cannot gain one digit",
+    "assumption": "Any Hong Kong service length works for a fixed number",
+    "rationale": "The selected 210-leading fixed category requires eight digits. This deliberately has nine.",
+    "tags": [
+      "boundary",
+      "numbering-plan"
+    ],
+    "countries": [
+      "HK"
+    ],
+    "sources": [
+      {
+        "url": "https://www.ofca.gov.hk/filemanager/ofca/en/content_311/no_plan.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Issue 1.12.2026, last update 30.11.2026; page 16, Allocation/Assignment table, row 2100-0000 to 2109-9999",
+        "note": "The selected fixed-line category uses eight national digits. Other Hong Kong categories can have different lengths."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original structurally invalid synthetic fixture; not a subscriber record or a claim of reserved allocation."
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "+852210000000",
+    "context": {
+      "country": "HK"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.hk-category-length"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.hk-mass-calling-one-long",
+    "title": "The 9003 category has its own maximum",
+    "assumption": "All 900 service numbers share the same maximum length",
+    "rationale": "The nine-digit national portion exceeds the eight-digit maximum for S=3 mass-calling numbers, although other 900 service types can be longer.",
+    "tags": [
+      "boundary",
+      "numbering-plan"
+    ],
+    "countries": [
+      "HK"
+    ],
+    "sources": [
+      {
+        "url": "https://www.ofca.gov.hk/filemanager/ofca/en/content_311/no_plan.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Issue 1.12.2026, FAQ (7), page 4: 900-prefixed Infoline rules, S=3",
+        "note": "9003 mass-calling numbers have at most eight digits; the broader 900 category is not uniformly eight digits."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original structurally invalid synthetic fixture; not a subscriber record or a claim of reserved allocation."
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "+852900300000",
+    "context": {
+      "country": "HK"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.hk-category-length"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.tw-taipei-one-short",
+    "title": "Taipei code 2 needs nine significant digits",
+    "assumption": "Eight digits fit every Taiwan geographic number",
+    "rationale": "The Taipei national portion is eight digits, one below the nine-digit geographic rule in the 2023 table.",
+    "tags": [
+      "boundary",
+      "numbering-plan"
+    ],
+    "countries": [
+      "TW"
+    ],
+    "sources": [
+      {
+        "url": "https://www.ituob.org/issues/1261-en/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Telephone Service: +886, communication of 10.I.2023; geographic rows 2 and 3",
+        "note": "The 2023 table specifies nine significant digits for Taipei and eight for Taoyuan."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original structurally invalid synthetic fixture; not a subscriber record or a claim of reserved allocation."
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "+88620000000",
+    "context": {
+      "country": "TW"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.tw-geographic-length"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.tw-taipei-one-long",
+    "title": "Taipei code 2 has a nine-digit boundary",
+    "assumption": "An extra digit can be ignored in a geographic number",
+    "rationale": "The Taipei national portion has ten digits, one above its nine-digit rule.",
+    "tags": [
+      "boundary",
+      "numbering-plan"
+    ],
+    "countries": [
+      "TW"
+    ],
+    "sources": [
+      {
+        "url": "https://www.ituob.org/issues/1261-en/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Telephone Service: +886, communication of 10.I.2023; geographic rows 2 and 3",
+        "note": "The 2023 table specifies nine significant digits for Taipei and eight for Taoyuan."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original structurally invalid synthetic fixture; not a subscriber record or a claim of reserved allocation."
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "+8862000000000",
+    "context": {
+      "country": "TW"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.tw-geographic-length"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.tw-taoyuan-one-short",
+    "title": "Taoyuan uses a different geographic length",
+    "assumption": "Every area in Taiwan has Taipei length rules",
+    "rationale": "The Taoyuan national portion has seven digits, one below its eight-digit rule. The expected length differs from Taipei.",
+    "tags": [
+      "boundary",
+      "numbering-plan"
+    ],
+    "countries": [
+      "TW"
+    ],
+    "sources": [
+      {
+        "url": "https://www.ituob.org/issues/1261-en/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Telephone Service: +886, communication of 10.I.2023; geographic rows 2 and 3",
+        "note": "The 2023 table specifies nine significant digits for Taipei and eight for Taoyuan."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original structurally invalid synthetic fixture; not a subscriber record or a claim of reserved allocation."
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "+8863000000",
+    "context": {
+      "country": "TW"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.tw-geographic-length"
+  }
+]

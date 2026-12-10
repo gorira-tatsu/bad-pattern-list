@@ -15,6 +15,7 @@ export type Source = {
 type Common = {
   schemaVersion: 1;
   id: string;
+  ruleId?: string;
   title: string;
   assumption: string;
   rationale: string;
@@ -139,7 +140,7 @@ export const outcomeSchema = schema<Outcome>((value) => {
   object(v, ["kind", "message"]);
   return { kind, message: string(v.message, "outcome.message", 1) };
 });
-function parseSource(value: unknown): Source {
+export function parseSource(value: unknown): Source {
   const v = object(value, ["url", "accessed", "kind", "section", "note"]);
   const url = string(v.url, "source.url", 1, 4000);
   if (!["https:", "http:"].includes(new URL(url).protocol))
@@ -167,6 +168,7 @@ export const caseSchema = schema<Case>((value) => {
   const v = object(value, [
     "schemaVersion",
     "id",
+    "ruleId",
     "title",
     "assumption",
     "rationale",
@@ -184,6 +186,12 @@ export const caseSchema = schema<Case>((value) => {
   const id = string(v.id, "id");
   if (!/^[a-z0-9][a-z0-9._-]{0,99}$/.test(id))
     throw new Error("Invalid case ID");
+  let ruleId: string | undefined;
+  if (v.ruleId !== undefined) {
+    ruleId = string(v.ruleId, "ruleId");
+    if (!/^[a-z0-9][a-z0-9._-]{0,99}$/.test(ruleId))
+      throw new Error("Invalid rule ID");
+  }
   const p = object(v.provenance, ["kind", "license", "attribution"]);
   const countries = array(
     v.countries === undefined ? [] : v.countries,
@@ -202,6 +210,7 @@ export const caseSchema = schema<Case>((value) => {
   const common: Common = {
     schemaVersion: 1,
     id,
+    ...(ruleId === undefined ? {} : { ruleId }),
     title: string(v.title, "title", 1, 300),
     assumption: string(v.assumption, "assumption", 1, 2000),
     rationale: string(v.rationale, "rationale", 1, 4000),

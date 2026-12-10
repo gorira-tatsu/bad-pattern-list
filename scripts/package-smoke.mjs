@@ -42,6 +42,45 @@ try {
   const root = join(temporary, "node_modules", "bad-pattern-list");
   const pkg = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
   assert.equal(Object.keys(pkg.dependencies ?? {}).length, 0);
+  const consumer = join(temporary, "consumer.mjs");
+  await writeFile(
+    consumer,
+    `
+import assert from 'node:assert/strict';
+import { getCases, runCases } from 'bad-pattern-list';
+import names from 'bad-pattern-list/cases/name.json' with { type: 'json' };
+const cases = (await getCases()).filter(c => c.id === 'name.mononym');
+assert.ok(names.some(c => c.id === 'name.mononym'));
+const report = await runCases(cases, { adapters: ['native-json'] });
+assert.equal(report.results[0].state, 'match');
+`,
+  );
+  execFileSync(process.execPath, [consumer], { cwd: temporary, stdio: "pipe" });
+  const typedConsumer = join(temporary, "consumer.mts");
+  await writeFile(
+    typedConsumer,
+    `
+import { getCases, runCases, type Case } from 'bad-pattern-list';
+const cases: Case[] = await getCases();
+const report = await runCases(cases.filter(c => c.domain === 'name'), { adapters: ['native-json'] });
+const count: number = report.summary.match;
+void count;
+`,
+  );
+  execFileSync(
+    process.execPath,
+    [
+      new URL("../node_modules/typescript/bin/tsc", import.meta.url).pathname,
+      "--noEmit",
+      "--strict",
+      "--module",
+      "NodeNext",
+      "--target",
+      "ES2023",
+      typedConsumer,
+    ],
+    { cwd: temporary, stdio: "pipe" },
+  );
   const cli = join(root, "dist", "cli.js");
   const run = (args, input) =>
     JSON.parse(
@@ -93,7 +132,7 @@ try {
     pkg.devDependencies["libphonenumber-js"],
   );
   process.stdout.write(
-    "PASS: isolated tarball has zero production dependencies; native checks and missing-package behavior work; one optional phone package can be added separately.\n",
+    "PASS: isolated tarball has zero production dependencies; public ESM and TypeScript imports work; native checks and missing-package behavior work; one optional phone package can be added separately.\n",
   );
 } finally {
   await rm(temporary, { recursive: true, force: true });

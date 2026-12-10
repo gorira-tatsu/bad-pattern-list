@@ -303,6 +303,7 @@ test("the built package runs without any node_modules and reports missing compar
     "dist",
     "schema",
     "cases",
+    "rules",
     "package.json",
     "npm-shrinkwrap.json",
   ])
@@ -320,7 +321,10 @@ test("the built package runs without any node_modules and reports missing compar
         maxBuffer: 12 * 1024 * 1024,
       },
     );
-  assert.equal(parsed(run(["validate"])).count, 38);
+  assert.equal(
+    parsed(run(["validate"])).count,
+    parsed(invoke(["validate"])).count,
+  );
   assert.equal(parsed(run(["run", "--case", "name.mononym"])).summary.match, 1);
   const name = parsed(run(["probe", "-", "--domain", "name"], '"Sora"'));
   assert.deepEqual(
