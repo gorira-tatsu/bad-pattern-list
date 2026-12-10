@@ -1,6 +1,6 @@
 # Email syntax and boundary evidence
 
-The 18 cases in `cases/email.json` compare a declared **ASCII SMTP mailbox** profile. They do not test DNS, mailbox ownership, deliverability, provider aliases, or every email-header representation. All domains are `example.com` or its synthetic subdomains, reserved by [RFC 2606 section 3](https://www.rfc-editor.org/rfc/rfc2606.html#section-3). No messages or network probes are sent.
+The 30 cases in `cases/email.json` and `cases/email-syntax-boundaries.json` compare a declared **ASCII SMTP mailbox** profile. They do not test DNS, mailbox ownership, deliverability, provider aliases, or every email-header representation. All domains are `example.com` or its synthetic subdomains, reserved by [RFC 2606 section 3](https://www.rfc-editor.org/rfc/rfc2606.html#section-3). No messages or network probes are sent.
 
 The operation is `validate-email`, distinct from phone `validate`, so operation-scope lint rejects accidental cross-domain rule links.
 
@@ -24,14 +24,22 @@ These length fixtures use ASCII, so byte count equals character count. JavaScrip
 
 [Zod](https://zod.dev/api#emails) uses `z.string().email()` unchanged, the common API available in both Zod 3 and 4. Its documentation describes a practical pattern for common email addresses, rather than complete SMTP grammar. The comparison deliberately shows how that default differs from the selected contract. It is not a claim that Zod promises full SMTP conformance.
 
-Measured on 2026-12-10 with validator **13.15.35** and Zod **4.6.7**:
+Measured on 2026-12-10:
 
-| Adapter | Matches / cases | Mismatches | Execution errors |
-| --- | ---: | ---: | ---: |
-| `validator-email` | 18 / 18 | 0 | 0 |
-| `zod-email` | 12 / 18 | 6 | 0 |
+| Adapter | Package version | Matches / cases | Mismatches | Execution errors |
+| --- | --- | ---: | ---: | ---: |
+| `validator-email` | validator 13.15.35 | 27 / 30 | 3 | 0 |
+| `zod-email` | zod 4.6.7 | 19 / 30 | 11 | 0 |
+| `valibot-email` | valibot 1.6.0 | 20 / 30 | 10 | 0 |
+| `yup-email` | yup 1.7.1 | 18 / 30 | 12 | 0 |
 
-Zod's default rejects `^_^@example.com` and both quoted-local cases. It accepts the local-part-65, domain-label-64, and mailbox-255 fixtures. The source-derived expectations are unchanged; no wrapper gates were added to conceal these differences. These observations describe this profile and corpus, not global email accuracy or a product recommendation.
+[Valibot](https://valibot.dev/api/email/) uses `pipe(string(), email())`, its common-address policy. [Yup](https://github.com/jquense/yup#stringemailmessage-string--function-schema) uses `string().email().isValid(input, { strict: true })`, its HTML form policy. No casts or additional length constraints are applied. Yup accepts an empty string unless a separate `required()` constraint is added. This comparison retains that default and records the difference from a required SMTP mailbox.
+
+Validator accepts literal tab, CRLF, and backslash followed by tab inside the quoted local-part. All three fail the ASCII ranges for `qtextSMTP` and `quoted-pairSMTP` in RFC 5321 §4.1.2. See the [quoted-local rule](../rules/email.smtp-quoted-local.md) for exact escaped inputs. These observations concern syntax acceptance; they do not establish an exploit in a consuming application.
+
+Zod, Valibot, and Yup reject valid quoted-local fixtures under their practical policies. All three accept the 65-octet local-part and 255-octet mailbox fixtures. Zod also accepts a trailing hyphen in a domain label; the [domain-label rule](../rules/email.smtp-domain-label-syntax.md) explains the expected rejection. Yup accepts unquoted leading, trailing, and consecutive dots. The complete report records each outcome rather than treating all mismatches as the same defect.
+
+The source-derived expectations are unchanged; no wrapper gates conceal these differences. These observations describe this profile and corpus, not global email accuracy or a product recommendation.
 
 `isemail` was considered but not added. Its [upstream repository](https://github.com/skeggse/isemail) is archived as of October 2, 2024. That status is a maintenance fact, not evidence that every result from the library is wrong. Reusing the existing Zod dependency adds another independently implemented comparison without another runtime dependency. Validator and its TypeScript declarations are development-only dependencies.
 
@@ -43,6 +51,6 @@ node dist/cli.js run --domain email --adapter validator-email --strict
 node dist/cli.js run --domain email --adapter zod-email --strict
 ```
 
-The last command exits 1 for the six observed contract mismatches. Strict lint still passes because the cases have reviewed expectations, sources, and rule links. Lint quality and implementation conformity are separate checks.
+The last command exits 1 for the observed contract mismatches. The validator command also exits 1 for its three quoted-control mismatches. Strict lint still passes because the cases have reviewed expectations, sources, and rule links. Lint quality and implementation conformity are separate checks.
 
 The generated [test inventory](../TESTS.md) lists all inputs and exact expectations; the [comparison report](../comparisons/latest.md) records versions and outputs. Keep historical reports instead of changing expectations to make a newer library appear to pass.

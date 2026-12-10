@@ -123,5 +123,7 @@
 - [SMTPのパス全体の長さを確認する](email.smtp-path-length.md) — `email.smtp-path-length`
 - [メールドメイン内の各DNSラベルを確認する](email.dns-label-length.md) — `email.dns-label-length`
 - [32ビット境界を越えてepochミリ秒を保持する](date.epoch-milliseconds.md) — `date.epoch-milliseconds`
+- [SMTPの引用符付きローカル部と制御文字を区別する](email.smtp-quoted-local.md) — `email.smtp-quoted-local`
+- [SMTPのドメインラベルで文字の位置を検証する](email.smtp-domain-label-syntax.md) — `email.smtp-domain-label-syntax`
 
 CLI の --region は指定国のみを選びます。地域共通のケースを含める場合は --include-global を付けます。

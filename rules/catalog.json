@@ -1733,5 +1733,59 @@
         "note": "Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation."
       }
     ]
+  },
+  {
+    "id": "email.smtp-quoted-local",
+    "title": "SMTP quoted local-parts and control characters",
+    "kind": "standard",
+    "assertion": "Within the selected ASCII SMTP mailbox profile, accept the tested escaped printable characters and quoted at sign. Reject literal or escaped tab and CR/LF in a local-part.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "validate-email"
+      ],
+      "period": "RFC 5321 section 4.1.2, October 2008; selected ASCII SMTP mailbox profile."
+    },
+    "exceptions": [
+      "This checks SMTP mailbox syntax, not folding or obsolete syntax in message headers.",
+      "A syntax match does not establish mailbox existence or delivery.",
+      "A form validator may deliberately choose a narrower policy."
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Quoted-string, QcontentSMTP, qtextSMTP and quoted-pairSMTP",
+        "note": "Quoted local-parts permit printable ASCII and space; double quotes and backslashes need escaping. ASCII controls are excluded, including after a backslash.",
+        "accessed": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "email.smtp-domain-label-syntax",
+    "title": "SMTP domain label character placement",
+    "kind": "standard",
+    "assertion": "Within the selected ASCII SMTP mailbox profile, accept internal hyphens and leading digits in domain labels. Reject trailing hyphens and empty labels.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "validate-email"
+      ],
+      "period": "RFC 5321 section 4.1.2, October 2008; selected ASCII SMTP mailbox profile."
+    },
+    "exceptions": [
+      "This checks SMTP DNS-name syntax without DNS queries.",
+      "Address literals, internationalized labels and delivery are outside this profile.",
+      "Label length is covered by email.dns-label-length."
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Domain, sub-domain, Let-dig and Ldh-str",
+        "note": "Every label is nonempty and starts and ends with a letter or digit. A hyphen is permitted inside a label.",
+        "accessed": "2026-12-10"
+      }
+    ]
   }
 ]

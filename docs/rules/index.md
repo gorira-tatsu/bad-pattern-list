@@ -2,7 +2,7 @@
 
 # Explore the rules
 
-33 rules, explained with concrete examples, implementation advice and sources. Start with the domain you work with.
+35 rules, explained with concrete examples, implementation advice and sources. Start with the domain you work with.
 
 A passing case does not establish complete national coverage. Read each rule's scope before adopting its expectations.
 
@@ -50,6 +50,8 @@ A passing case does not establish complete national coverage. Read each rule's s
 - [SMTP local-part octet boundary](email.smtp-local-length.md)
 - [SMTP path octet boundary](email.smtp-path-length.md)
 - [DNS label octet boundary in a mailbox domain](email.dns-label-length.md)
+- [SMTP quoted local-parts and control characters](email.smtp-quoted-local.md)
+- [SMTP domain label character placement](email.smtp-domain-label-syntax.md)
 
 ## Maintain a rule
 

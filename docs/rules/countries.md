@@ -123,5 +123,7 @@ These are rules with labeled local cases, not complete national validation profi
 - [SMTP path octet boundary](email.smtp-path-length.md) — `email.smtp-path-length`
 - [DNS label octet boundary in a mailbox domain](email.dns-label-length.md) — `email.dns-label-length`
 - [Preserve epoch milliseconds across 32-bit second boundaries](date.epoch-milliseconds.md) — `date.epoch-milliseconds`
+- [SMTP quoted local-parts and control characters](email.smtp-quoted-local.md) — `email.smtp-quoted-local`
+- [SMTP domain label character placement](email.smtp-domain-label-syntax.md) — `email.smtp-domain-label-syntax`
 
 CLI --region selects the named country only. Add --include-global to include general cases.

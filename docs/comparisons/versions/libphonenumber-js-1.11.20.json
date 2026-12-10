@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "concurrency": 4,
-  "generatedAt": "2026-12-10T21:04:42.641Z",
+  "generatedAt": "2026-12-10T21:29:05.096Z",
   "environment": {
     "node": "v24.22.1",
     "executableSha256": "0443f59be2459c191da8719eae15b66e904c2bc8588a1cf7b267a01227021af6",
@@ -14,8 +14,8 @@
   },
   "revision": "unavailable",
   "dirty": false,
-  "buildHash": "0ef75df6eb2db7123794f46d8a48b37d6f5cd219ca2c669462e8f0ef27a61b52",
-  "lockHash": "6b1d860ebd3f53e74b855dbb3e26d012574828327b05e9b0ec766e9e8c4cfd3c",
+  "buildHash": "64d546966ebd9b784edabe15cfa2fd43dd441be8a3878500209cbba34839b48a",
+  "lockHash": "412763253fd450d8f6f20496730d3731d4274f84e74748eab87cbd5b1126549d",
   "datasetHash": "bd5a0d36adbb73e79b106ea949b0c5ef0b849ab26535768069231e203143afb3",
   "rulesHash": "560807e0d023a3e77a065a23211568c2c0734b1ddb23da94d49224e46cfe4e99",
   "rules": [
@@ -3083,7 +3083,7 @@
         "kind": "value",
         "value": "+16135550100"
       },
-      "durationMs": 49
+      "durationMs": 72
     },
     {
       "caseId": "phone.ca-fiction-upper",
@@ -3099,7 +3099,7 @@
         "kind": "value",
         "value": "+16135550199"
       },
-      "durationMs": 48
+      "durationMs": 47
     },
     {
       "caseId": "phone.ca-invalid-exchange",
@@ -3115,7 +3115,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 47
+      "durationMs": 50
     },
     {
       "caseId": "phone.us-invalid-area-leading-one",
@@ -3131,7 +3131,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 48
+      "durationMs": 45
     },
     {
       "caseId": "phone.us-invalid-exchange-leading-one",
@@ -3147,7 +3147,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 47
+      "durationMs": 57
     },
     {
       "caseId": "phone.us-national-one-short",
@@ -3163,7 +3163,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 47
+      "durationMs": 46
     },
     {
       "caseId": "phone.cn-191-one-short",
@@ -3179,7 +3179,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 36
+      "durationMs": 55
     },
     {
       "caseId": "phone.cn-191-one-long",
@@ -3195,7 +3195,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 45
+      "durationMs": 54
     },
     {
       "caseId": "phone.cn-167-one-long",
@@ -3211,7 +3211,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 38
+      "durationMs": 66
     },
     {
       "caseId": "phone.hk-fixed-one-short",
@@ -3227,7 +3227,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 54
+      "durationMs": 58
     },
     {
       "caseId": "phone.hk-fixed-one-long",
@@ -3243,7 +3243,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 53
+      "durationMs": 49
     },
     {
       "caseId": "phone.hk-mass-calling-one-long",
@@ -3259,7 +3259,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 51
+      "durationMs": 71
     },
     {
       "caseId": "phone.tw-taipei-one-short",
@@ -3275,7 +3275,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 45
+      "durationMs": 36
     },
     {
       "caseId": "phone.tw-taipei-one-long",
@@ -3291,7 +3291,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 50
+      "durationMs": 51
     },
     {
       "caseId": "phone.tw-taoyuan-one-short",
@@ -3307,7 +3307,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 34
+      "durationMs": 47
     },
     {
       "caseId": "phone.de-drama-first",
@@ -3323,7 +3323,7 @@
         "kind": "value",
         "value": "+493023125000"
       },
-      "durationMs": 53
+      "durationMs": 68
     },
     {
       "caseId": "phone.de-drama-last",
@@ -3339,7 +3339,7 @@
         "kind": "value",
         "value": "+493023125999"
       },
-      "durationMs": 45
+      "durationMs": 50
     },
     {
       "caseId": "phone.de-area-only",
@@ -3355,7 +3355,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 53
+      "durationMs": 48
     },
     {
       "caseId": "phone.fr-drama-first",
@@ -3371,7 +3371,7 @@
         "kind": "value",
         "value": "+33199000000"
       },
-      "durationMs": 36
+      "durationMs": 59
     },
     {
       "caseId": "phone.fr-drama-last",
@@ -3387,7 +3387,7 @@
         "kind": "value",
         "value": "+33199009999"
       },
-      "durationMs": 43
+      "durationMs": 56
     },
     {
       "caseId": "phone.fr-truncated",
@@ -3403,7 +3403,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 42
+      "durationMs": 58
     },
     {
       "caseId": "phone.ie-mobile-drama-first",
@@ -3419,7 +3419,7 @@
         "kind": "value",
         "value": "+353890110000"
       },
-      "durationMs": 48
+      "durationMs": 54
     },
     {
       "caseId": "phone.ie-mobile-drama-last",
@@ -3435,7 +3435,7 @@
         "kind": "value",
         "value": "+353890110999"
       },
-      "durationMs": 49
+      "durationMs": 53
     },
     {
       "caseId": "phone.ie-mobile-truncated",
@@ -3451,7 +3451,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 51
+      "durationMs": 39
     },
     {
       "caseId": "phone.it-leading-zero-representation",
@@ -3515,7 +3515,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 46
+      "durationMs": 48
     },
     {
       "caseId": "phone.es-geographic-one-long",
@@ -3531,7 +3531,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 49
+      "durationMs": 47
     },
     {
       "caseId": "phone.nl-geographic-one-short",
@@ -3547,7 +3547,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 50
+      "durationMs": 38
     },
     {
       "caseId": "phone.nl-geographic-one-long",
@@ -3563,7 +3563,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 42
+      "durationMs": 62
     },
     {
       "caseId": "phone.uk-international",
@@ -3579,7 +3579,7 @@
         "kind": "value",
         "value": "+442079460018"
       },
-      "durationMs": 45
+      "durationMs": 51
     },
     {
       "caseId": "phone.uk-national",
@@ -3595,7 +3595,7 @@
         "kind": "value",
         "value": "+442079460018"
       },
-      "durationMs": 42
+      "durationMs": 48
     },
     {
       "caseId": "phone.uk-hyphens",
@@ -3611,7 +3611,7 @@
         "kind": "value",
         "value": "+442079460018"
       },
-      "durationMs": 46
+      "durationMs": 33
     },
     {
       "caseId": "phone.uk-mobile",
@@ -3627,7 +3627,7 @@
         "kind": "value",
         "value": "+447700900123"
       },
-      "durationMs": 47
+      "durationMs": 49
     },
     {
       "caseId": "phone.us-parentheses",
@@ -3643,7 +3643,7 @@
         "kind": "value",
         "value": "+12025550100"
       },
-      "durationMs": 43
+      "durationMs": 54
     },
     {
       "caseId": "phone.uk-national-format",
@@ -3659,7 +3659,7 @@
         "kind": "value",
         "value": "020 7946 0018"
       },
-      "durationMs": 43
+      "durationMs": 51
     },
     {
       "caseId": "phone.us-national-format",
@@ -3675,7 +3675,7 @@
         "kind": "value",
         "value": "(202) 555-0100"
       },
-      "durationMs": 54
+      "durationMs": 50
     },
     {
       "caseId": "phone.uk-valid-pattern",
@@ -3691,7 +3691,7 @@
         "kind": "value",
         "value": true
       },
-      "durationMs": 51
+      "durationMs": 40
     },
     {
       "caseId": "phone.too-short",
@@ -3707,7 +3707,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 45
+      "durationMs": 38
     },
     {
       "caseId": "phone.overlong-international",
@@ -3723,7 +3723,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 46
+      "durationMs": 56
     },
     {
       "caseId": "phone.empty",
@@ -3739,7 +3739,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 42
+      "durationMs": 50
     },
     {
       "caseId": "phone.fullwidth",
@@ -3771,7 +3771,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 36
+      "durationMs": 29
     }
   ],
   "commandExitCode": 0,
@@ -3785,14 +3785,14 @@
         "name": "bpl-version-check",
         "version": "0.0.0",
         "dependencies": {
-          "bad-pattern-list": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-LtWraQ/bad-pattern-list-0.2.0.tgz",
+          "bad-pattern-list": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HjN72w/bad-pattern-list-0.2.0.tgz",
           "libphonenumber-js": "1.11.20"
         }
       },
       "node_modules/bad-pattern-list": {
         "version": "0.2.0",
-        "resolved": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-LtWraQ/bad-pattern-list-0.2.0.tgz",
-        "integrity": "sha512-00/7EOe/leOs/dYD2MjXqzY9nxZerSszVKqeM4C5AvRulxcUyzgklQRGjI24Fp2zO9CMCeY16OYsaQntWaspnA==",
+        "resolved": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HjN72w/bad-pattern-list-0.2.0.tgz",
+        "integrity": "sha512-hZ6Pl3/zObA85xkz+VHOX0fm80EZ8nLjv/1ApNZDuuU228Q8GO3JB4krL1CttD5rUMrEvAIzsoh6VS7YTdOOgQ==",
         "license": "MIT",
         "bin": {
           "bad-pattern-list": "dist/cli.js",
@@ -3816,7 +3816,7 @@
     "dependencies": {
       "bad-pattern-list": {
         "version": "0.2.0",
-        "resolved": "file:/var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-LtWraQ/bad-pattern-list-0.2.0.tgz",
+        "resolved": "file:/var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HjN72w/bad-pattern-list-0.2.0.tgz",
         "overridden": false
       },
       "libphonenumber-js": {
@@ -3827,8 +3827,8 @@
     }
   },
   "versionExperiment": {
-    "referenceRevision": "d633458b57c18bba5528953e1df4cd37f744d7a4",
-    "packedProjectSha256": "78f739c2a85721c41ebeba71046acad08447c7b09a2ff35dfabc3c32a9c5afce",
+    "referenceRevision": "52df8fae0728c395fe8e063ceb4b8f2007ee1be4",
+    "packedProjectSha256": "c93b3ca981b61d056f201ce00f15fbd59505858d400412922508f432a6ef7a80",
     "package": "libphonenumber-js",
     "version": "1.11.20",
     "adapter": "libphonenumber-js",

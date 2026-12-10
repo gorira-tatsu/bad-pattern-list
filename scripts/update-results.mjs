@@ -76,7 +76,7 @@ const section = [
   "",
   `Execution errors: ${report.summary["execution-error"]}. Unresolved expectations: ${report.summary.unresolved}.`,
   "",
-  "These counts describe this corpus, not overall library accuracy. The name adapters use string schemas to test preservation and nonempty policy, not human-name validity. Zod email mismatches expose differences between its practical regex and the selected SMTP contract. The native-date adapter does not support non-UTC timezone arithmetic. The phone packages share Google's libphonenumber lineage, so agreement is not independent evidence.",
+  "These counts describe this corpus, not overall library accuracy. The name adapters use string schemas to test preservation and nonempty policy, not human-name validity. Email mismatches expose differences between library defaults and the selected ASCII SMTP contract; they are not a universal defect ranking. The native-date adapter does not support non-UTC timezone arithmetic. The phone packages share Google's libphonenumber lineage, so agreement is not independent evidence.",
   "",
   "[Every result and its evidence](docs/comparisons/latest.md) · [Raw JSON with versions and hashes](docs/comparisons/latest.json) · [Adapter settings](docs/ADAPTERS.md)",
   "",

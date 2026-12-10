@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T21:29:22.671Z",
+  "report": {
+    "inputFile": "report.json",
+    "generatedAt": "2026-12-10T21:29:22.551Z",
+    "revision": "unavailable",
+    "sha256": "47b4117f8c523a083e85a936cb55c4bf92b1a9702f8546a33c0b4a8ae7ef01a3",
+    "datasetHash": "21a5ee660e5659845934bb745d2ff13b5f71de116a47da3ab01a36076036fd5f",
+    "rulesHash": "319cef38bb05d9a80f44cb1986b1b8b485b5c6d2986de3a158a74251dfe6ffe0",
+    "buildHash": "64d546966ebd9b784edabe15cfa2fd43dd441be8a3878500209cbba34839b48a"
+  },
+  "referenceLock": {
+    "sha256": "2e51d6b2f896dceccae73636a3c7a56407c4e901bb3f615545b3a12a74e78abb",
+    "matchesReportLockHash": true
+  },
+  "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
+  "packages": [
+    {
+      "name": "yup",
+      "version": "1.7.1",
+      "packageURL": "https://www.npmjs.com/package/yup/v/1.7.1",
+      "homepage": "https://github.com/jquense/yup",
+      "repository": "https://github.com/jquense/yup",
+      "sourceCommit": "b413bf65ecdbea965a8e22060a16b5caa9b2c39b",
+      "sourceCommitURL": "https://github.com/jquense/yup/commit/b413bf65ecdbea965a8e22060a16b5caa9b2c39b",
+      "tag": null,
+      "reason": "No exact version-shaped tag found in the actual remote tag inventory.",
+      "publishedAt": "2025-09-21T13:59:55.107Z",
+      "deprecated": null,
+      "engines": null,
+      "distTags": {
+        "next": "1.0.0-beta.8",
+        "latest": "1.7.1"
+      },
+      "latestVersion": "1.7.1",
+      "latestPublishedAt": "2025-09-21T13:59:55.107Z",
+      "latestIsTestedVersion": true,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/yup/-/yup-1.7.1.tgz",
+        "bytes": 65394,
+        "sha256": "296196395b10ac29d5a4173171bf1c6a42a99541f0a363fc3a82e9cfed2252fa",
+        "npmIntegrity": "sha512-GKHFX2nXul2/4Dtfxhozv701jLQHdf6J34YDh2cEkpqoo8le5Mg6/LrdseVLrFarmFygZTlfIhHx/QKfb/QWXw==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "1.7.1",
+        "referenceLockVersionMatches": true,
+        "referenceLockIntegrityVerified": true
+      }
+    }
+  ],
+  "natives": []
+}

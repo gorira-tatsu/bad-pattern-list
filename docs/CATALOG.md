@@ -83,6 +83,14 @@ These categories organize discoveries. They are not promises of a universal vali
 | Video Games | Frame/timebase arithmetic, locale text, identifiers and save formats | Backlog |
 | Web | URLs, host parsing, serialization, CSV exports and encoding | Reference map only; no new adapter |
 
-A useful next batch is offline LEI/corporate-number arithmetic, followed by money/rounding and address preservation. Existence checks, airline assignments, postal deliverability, and registry status need dated datasets or recorded API responses, not regex alone.
+The next executable contracts should stay small:
+
+| Contract | Candidate implementations, not yet benchmarked | Cases to establish first |
+| --- | --- | --- |
+| Exact JSON numbers | Native JSON and [lossless-json](https://github.com/josdejong/lossless-json) | Integers immediately around `2^53`, fractional text, exponent roundtrips; [RFC 8259 §6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6) explains the interoperable integer range |
+| Decimal arithmetic | [decimal.js](https://github.com/MikeMcl/decimal.js) and native numeric arithmetic | String inputs `0.1 + 0.2`, positive and negative rounding ties under an explicitly selected precision and rounding mode; currency and tax rules need separate evidence |
+| Corporate identifier checksums | Candidates in the [entity research](evidence/aviation-identifiers.md) | Official LEI/Japanese corporate-number examples, one altered digit, length boundaries; do not equate a valid checksum with an active entity |
+
+These are research candidates, not installed adapters or published compatibility results. Pin versions and record artifact hashes when executing them. Existence checks, airline assignments, postal deliverability, and registry status need dated datasets or recorded API responses, not regex alone.
 
 For the network example, `::1` is the [IPv6 loopback address, RFC 4291 section 2.5.3](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.5.3). The brackets in `http://[::1]/` delimit an IP literal in the [URI host syntax, RFC 3986 section 3.2.2](https://www.rfc-editor.org/rfc/rfc3986.html#section-3.2.2). Brackets alone do not mean localhost. This explanation is recorded without adding a network test domain.

@@ -1,6 +1,6 @@
 # Test inventory
 
-156 executable cases across 14 country/territory labels, plus geographically general cases. This is coverage of the listed operations and examples, not complete validation of any country.
+168 executable cases across 14 country/territory labels, plus geographically general cases. This is coverage of the listed operations and examples, not complete validation of any country.
 
 Every asserted case carries source URLs, specific sections, access dates, and an explanation. Source completeness here means evidence for that case, not evidence for every local rule. A shared numbering system or time zone does not establish independent implementation evidence.
 
@@ -20,7 +20,7 @@ Every asserted case carries source URLs, specific sections, access dates, and an
 | Netherlands | NL | 2 | 2 | 0 | 0 |
 | Taiwan | TW | 3 | 3 | 0 | 0 |
 | United States | US | 5 | 4 | 0 | 0 |
-| Geographically general | none | 0 | 33 | 26 | 18 |
+| Geographically general | none | 0 | 33 | 26 | 30 |
 
 Names remain general unless their policy is explicitly country-specific. A script never determines nationality. Negative phone length cases do not establish valid-range coverage. Date tests identify particular zones and dates, not all zones in the country.
 
@@ -107,6 +107,18 @@ Previews below may be shortened. Open the case file for exact inputs, expectatio
 | [date.tokyo-day](../cases/date.json) | [date.east-asia-calendar-day](rules/date.east-asia-calendar-day.md) | JP | calendar-day-hours | "2024-03-09T12:00:00" | 24 | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy) |
 | [date.half-hour-dst](../cases/date.json) | [date.lord-howe-calendar-day](rules/date.lord-howe-calendar-day.md) | AU | calendar-day-hours | "2024-10-05T12:00:00" | 23.5 | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy) |
 | [date.utc-day](../cases/date.json) | [date.utc-calendar-day](rules/date.utc-calendar-day.md) | general | calendar-day-hours | "2024-12-31T12:00:00" | 24 | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy) |
+| [email.quoted-escaped-quote](../cases/email-syntax-boundaries.json) | [email.smtp-quoted-local](rules/email.smtp-quoted-local.md) | general | validate-email | "\"a\\\"b\"@example.com" | true | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.quoted-escaped-backslash](../cases/email-syntax-boundaries.json) | [email.smtp-quoted-local](rules/email.smtp-quoted-local.md) | general | validate-email | "\"a\\\\b\"@example.com" | true | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.quoted-escaped-space](../cases/email-syntax-boundaries.json) | [email.smtp-quoted-local](rules/email.smtp-quoted-local.md) | general | validate-email | "\"a\\ b\"@example.com" | true | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.quoted-at-sign](../cases/email-syntax-boundaries.json) | [email.smtp-quoted-local](rules/email.smtp-quoted-local.md) | general | validate-email | "\"a@b\"@example.com" | true | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.quoted-tab](../cases/email-syntax-boundaries.json) | [email.smtp-quoted-local](rules/email.smtp-quoted-local.md) | general | validate-email | "\"a\tb\"@example.com" | false | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.quoted-crlf](../cases/email-syntax-boundaries.json) | [email.smtp-quoted-local](rules/email.smtp-quoted-local.md) | general | validate-email | "\"a\r\nb\"@example.com" | false | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.quoted-escaped-tab](../cases/email-syntax-boundaries.json) | [email.smtp-quoted-local](rules/email.smtp-quoted-local.md) | general | validate-email | "\"a\\\tb\"@example.com" | false | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.domain-internal-hyphen](../cases/email-syntax-boundaries.json) | [email.smtp-domain-label-syntax](rules/email.smtp-domain-label-syntax.md) | general | validate-email | "user@a-b.example.com" | true | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.domain-trailing-hyphen](../cases/email-syntax-boundaries.json) | [email.smtp-domain-label-syntax](rules/email.smtp-domain-label-syntax.md) | general | validate-email | "user@ab-.example.com" | false | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.domain-leading-digit](../cases/email-syntax-boundaries.json) | [email.smtp-domain-label-syntax](rules/email.smtp-domain-label-syntax.md) | general | validate-email | "user@1a.example.com" | true | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.domain-empty-label](../cases/email-syntax-boundaries.json) | [email.smtp-domain-label-syntax](rules/email.smtp-domain-label-syntax.md) | general | validate-email | "user@a..example.com" | false | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.empty-input](../cases/email-syntax-boundaries.json) | [email.ascii-mailbox-syntax](rules/email.ascii-mailbox-syntax.md) | general | validate-email | "" | false | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
 | [email.simple](../cases/email.json) | [email.ascii-mailbox-syntax](rules/email.ascii-mailbox-syntax.md) | general | validate-email | "user@example.com" | true | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
 | [email.plus-tag](../cases/email.json) | [email.ascii-mailbox-syntax](rules/email.ascii-mailbox-syntax.md) | general | validate-email | "user+tag@example.com" | true | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
 | [email.special-atom](../cases/email.json) | [email.ascii-mailbox-syntax](rules/email.ascii-mailbox-syntax.md) | general | validate-email | "^_^@example.com" | true | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
@@ -235,6 +247,8 @@ Previews below may be shortened. Open the case file for exact inputs, expectatio
 - [doctor reports actual selected adapters without running cases](../test/diagnostics.test.mjs)
 - [structured usage errors preserve stdout and offer available alternatives](../test/diagnostics.test.mjs)
 - [missing optional packages have exact install remedies and remain unsupported](../test/diagnostics.test.mjs)
+- [email adapters retain practical-policy differences from SMTP syntax](../test/email-adapters.test.mjs)
+- [Yup optional empty string stays visible instead of adding required validation](../test/email-adapters.test.mjs)
 - [email cannot attach a phone validation rule with the same truth-value shape](../test/email.test.mjs)
 - [country-only rule selection excludes general rules unless requested](../test/email.test.mjs)
 - [epoch conversion preserves exact values across signed and unsigned 32-bit second boundaries](../test/epoch.test.mjs)

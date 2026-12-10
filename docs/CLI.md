@@ -1,6 +1,6 @@
 # CLI guide
 
-Requires Node.js 22 or 24. Run `npm ci && npm run build` from a clone. Examples use `node dist/cli.js`; `npm link` optionally installs the local `bpl` and `bad-pattern-list` commands. There is no published npm release yet.
+Requires Node.js 22 or 24. Run `npm ci && npm run build` from a clone. Examples use `node dist/cli.js`; `npm link` optionally installs the local `bpl` and `bad-pattern-list` commands. The package is also published on npm. The site tracks `main`, so new cases and adapters can appear here before the next npm release. Use a clone to reproduce the current site snapshot.
 
 ## Check your setup
 

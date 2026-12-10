@@ -36,6 +36,7 @@ Inputs and expectations come directly from the shared fixtures. Open a case file
 
 | Case | Input | Expected |
 | --- | --- | --- |
+| [email.empty-input](../../cases/email-syntax-boundaries.json) | `""` | `{"kind":"equals","value":false}` |
 | [email.simple](../../cases/email.json) | `"user@example.com"` | `{"kind":"equals","value":true}` |
 | [email.plus-tag](../../cases/email.json) | `"user+tag@example.com"` | `{"kind":"equals","value":true}` |
 | [email.special-atom](../../cases/email.json) | `"^_^@example.com"` | `{"kind":"equals","value":true}` |
@@ -51,19 +52,28 @@ Inputs and expectations come directly from the shared fixtures. Open a case file
 
 ## Observed failures
 
-In the published 2026-12-10 snapshot, this rule has 24 comparisons: 3 mismatches and 0 unsupported results.
+In the published 2026-12-10 snapshot, this rule has 52 comparisons: 12 mismatches and 0 unsupported results.
 
 | Sample | Adapter | Expected | Observed |
 | --- | --- | --- | --- |
+| email.empty-input | yup-email | `{"kind":"equals","value":false}` | `{"kind":"value","value":true}` |
 | email.special-atom | zod-email | `{"kind":"equals","value":true}` | `{"kind":"value","value":false}` |
+| email.special-atom | valibot-email | `{"kind":"equals","value":true}` | `{"kind":"value","value":false}` |
 | email.quoted-space | zod-email | `{"kind":"equals","value":true}` | `{"kind":"value","value":false}` |
+| email.quoted-space | valibot-email | `{"kind":"equals","value":true}` | `{"kind":"value","value":false}` |
+| email.quoted-space | yup-email | `{"kind":"equals","value":true}` | `{"kind":"value","value":false}` |
 | email.quoted-leading-dot | zod-email | `{"kind":"equals","value":true}` | `{"kind":"value","value":false}` |
+| email.quoted-leading-dot | valibot-email | `{"kind":"equals","value":true}` | `{"kind":"value","value":false}` |
+| email.quoted-leading-dot | yup-email | `{"kind":"equals","value":true}` | `{"kind":"value","value":false}` |
+| email.leading-dot | yup-email | `{"kind":"equals","value":false}` | `{"kind":"value","value":true}` |
+| email.trailing-dot | yup-email | `{"kind":"equals","value":false}` | `{"kind":"value","value":true}` |
+| email.consecutive-dots | yup-email | `{"kind":"equals","value":false}` | `{"kind":"value","value":true}` |
 
 Inputs this contract rejects:
 
+- [email.empty-input](../../cases/email-syntax-boundaries.json): `""` → `false`
 - [email.leading-dot](../../cases/email.json): `".user@example.com"` → `false`
 - [email.trailing-dot](../../cases/email.json): `"user.@example.com"` → `false`
-- [email.consecutive-dots](../../cases/email.json): `"a..b@example.com"` → `false`
 
 [Full report with versions and settings](../comparisons/latest.md).
 

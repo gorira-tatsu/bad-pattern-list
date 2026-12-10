@@ -325,6 +325,40 @@ export const adapters: Adapter[] = [
     },
   },
   {
+    id: "valibot-email",
+    domain: "email",
+    package: "valibot",
+    settings:
+      "pipe(string(), email()) default common-address pattern; no custom regex, length gate, or DNS",
+    lineage:
+      "Valibot common email syntax policy, not a complete SMTP mailbox grammar",
+    async execute(test) {
+      if (test.domain !== "email") return unsupported();
+      const v = await import("valibot");
+      return {
+        kind: "value",
+        value: v.safeParse(v.pipe(v.string(), v.email()), test.input).success,
+      };
+    },
+  },
+  {
+    id: "yup-email",
+    domain: "email",
+    package: "yup",
+    settings:
+      "string().email().isValid(input, { strict: true }); optional empty string retained; no required(), custom regex, length gate, or DNS",
+    lineage:
+      "Yup HTML form email syntax policy, not a complete SMTP mailbox grammar",
+    async execute(test) {
+      if (test.domain !== "email") return unsupported();
+      const { string } = await import("yup");
+      return {
+        kind: "value",
+        value: await string().email().isValid(test.input, { strict: true }),
+      };
+    },
+  },
+  {
     id: "zod",
     domain: "name",
     package: "zod",

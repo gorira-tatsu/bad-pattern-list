@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T21:29:22.670Z",
+  "report": {
+    "inputFile": "report.json",
+    "generatedAt": "2026-12-10T21:29:22.558Z",
+    "revision": "unavailable",
+    "sha256": "b998e482d18baaaa83e12b7b5c769d077f872d19cb6f586308da8d6cf9c75a7b",
+    "datasetHash": "21a5ee660e5659845934bb745d2ff13b5f71de116a47da3ab01a36076036fd5f",
+    "rulesHash": "319cef38bb05d9a80f44cb1986b1b8b485b5c6d2986de3a158a74251dfe6ffe0",
+    "buildHash": "64d546966ebd9b784edabe15cfa2fd43dd441be8a3878500209cbba34839b48a"
+  },
+  "referenceLock": {
+    "sha256": "2e51d6b2f896dceccae73636a3c7a56407c4e901bb3f615545b3a12a74e78abb",
+    "matchesReportLockHash": true
+  },
+  "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
+  "packages": [
+    {
+      "name": "yup",
+      "version": "1.4.0",
+      "packageURL": "https://www.npmjs.com/package/yup/v/1.4.0",
+      "homepage": "https://github.com/jquense/yup",
+      "repository": "https://github.com/jquense/yup",
+      "sourceCommit": "6e8812639bb970857b2fb7226c6055e302485910",
+      "sourceCommitURL": "https://github.com/jquense/yup/commit/6e8812639bb970857b2fb7226c6055e302485910",
+      "tag": {
+        "name": "v1.4.0",
+        "ref": "refs/tags/v1.4.0",
+        "commit": "6e8812639bb970857b2fb7226c6055e302485910",
+        "url": "https://github.com/jquense/yup/tree/v1.4.0",
+        "matchesGitHead": true
+      },
+      "reason": null,
+      "publishedAt": "2024-03-06T14:39:04.749Z",
+      "deprecated": null,
+      "engines": null,
+      "distTags": {
+        "next": "1.0.0-beta.8",
+        "latest": "1.7.1"
+      },
+      "latestVersion": "1.7.1",
+      "latestPublishedAt": "2025-09-21T13:59:55.107Z",
+      "latestIsTestedVersion": false,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/yup/-/yup-1.4.0.tgz",
+        "bytes": 61583,
+        "sha256": "443461cc2243804e564b1bca9603f9d4f07314195ec3f3a3387955ca62f039fa",
+        "npmIntegrity": "sha512-wPbgkJRCqIf+OHyiTBQoJiP5PFuAXaWiJK6AmYkzQAh5/c2K9hzSApBZG5wV9KoKSePF7sAxmNSvh/13YHkFDg==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "1.7.1",
+        "referenceLockVersionMatches": false,
+        "referenceLockIntegrityVerified": null
+      }
+    }
+  ],
+  "natives": []
+}

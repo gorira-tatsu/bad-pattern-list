@@ -1,8 +1,8 @@
 # Package artifact provenance
 
-Checked: 2026-12-10T21:07:18.076Z. Tested report: 2026-12-10T21:07:17.941Z.
+Checked: 2026-12-10T21:29:04.829Z. Tested report: 2026-12-10T21:28:50.694Z.
 
-Report bytes SHA-256: `1b9ff2cc167c03a5e8d1f74fc42c9759dc4047244778d2696da4e0e61d1fc843`. Input file: latest.json. Retain that input with these records.
+Report bytes SHA-256: `fcae575cf3480a56c68631d2abc191f605c81053d92d05b52a5309e6f4d0aa38`. Input file: latest.json. Retain that input with these records.
 
 SHA-256 below identifies the downloaded npm `.tgz` bytes. Each artifact passed npm registry integrity verification. Matching reference-lock versions also passed shrinkwrap integrity verification. A matching hash identifies bytes; it does not prove that an installed directory was unmodified or that the publisher is trustworthy.
 
@@ -17,6 +17,7 @@ SHA-256 below identifies the downloaded npm `.tgz` bytes. Each artifact passed n
 | [validator](https://www.npmjs.com/package/validator/v/13.15.35) | 13.15.35 | 13.15.35 | yes | 2026-04-02T19:45:30.677Z |
 | [zod](https://www.npmjs.com/package/zod/v/4.6.7) | 4.6.7 | 4.6.7 | yes | 2026-10-12T16:29:37.778Z |
 | [valibot](https://www.npmjs.com/package/valibot/v/1.6.0) | 1.6.0 | 1.6.0 | yes | 2026-12-04T07:05:35.370Z |
+| [yup](https://www.npmjs.com/package/yup/v/1.7.1) | 1.7.1 | 1.7.1 | yes | 2025-09-21T13:59:55.107Z |
 
 ## libphonenumber-js 1.13.18
 
@@ -107,6 +108,17 @@ SHA-256 below identifies the downloaded npm `.tgz` bytes. Each artifact passed n
 - Source commit from npm metadata: [8bf78616c34fb9d2fa15eae497f4877f1af8335b](https://github.com/open-circle/valibot/commit/8bf78616c34fb9d2fa15eae497f4877f1af8335b).
 - Confirmed remote tag: [v1.6.0](https://github.com/open-circle/valibot/tree/v1.6.0), commit `8bf78616c34fb9d2fa15eae497f4877f1af8335b`, npm gitHead match: true.
 - Registry latest tag at check time: `1.6.0`. This exact version appears in the measured report.
+
+## yup 1.7.1
+
+- [Exact npm version](https://www.npmjs.com/package/yup/v/1.7.1) · [Downloaded tarball](https://registry.npmjs.org/yup/-/yup-1.7.1.tgz) · [Source repository](https://github.com/jquense/yup)
+- Tarball SHA-256: `296196395b10ac29d5a4173171bf1c6a42a99541f0a363fc3a82e9cfed2252fa`
+- npm integrity: `sha512-GKHFX2nXul2/4Dtfxhozv701jLQHdf6J34YDh2cEkpqoo8le5Mg6/LrdseVLrFarmFygZTlfIhHx/QKfb/QWXw==`
+- Reference-lock integrity: verified.
+- Source commit from npm metadata: [b413bf65ecdbea965a8e22060a16b5caa9b2c39b](https://github.com/jquense/yup/commit/b413bf65ecdbea965a8e22060a16b5caa9b2c39b).
+- Confirmed remote tag: unavailable.
+- Tag limitation: No exact version-shaped tag found in the actual remote tag inventory.
+- Registry latest tag at check time: `1.7.1`. This exact version appears in the measured report.
 
 ## Node.js reference adapters
 

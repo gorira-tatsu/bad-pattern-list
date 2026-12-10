@@ -1,0 +1,530 @@
+[
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.quoted-escaped-quote",
+    "ruleId": "email.smtp-quoted-local",
+    "title": "Email syntax: quoted-escaped-quote",
+    "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
+    "rationale": "An escaped double quote is permitted inside a quoted local-part.",
+    "tags": [
+      "syntax",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Quoted-string, QcontentSMTP, qtextSMTP and quoted-pairSMTP",
+        "note": "Quoted local-parts permit printable ASCII and space; double quotes and backslashes need escaping. ASCII controls are excluded, including after a backslash.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "\"a\\\"b\"@example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.quoted-escaped-backslash",
+    "ruleId": "email.smtp-quoted-local",
+    "title": "Email syntax: quoted-escaped-backslash",
+    "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
+    "rationale": "An escaped backslash is permitted inside a quoted local-part.",
+    "tags": [
+      "syntax",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Quoted-string, QcontentSMTP, qtextSMTP and quoted-pairSMTP",
+        "note": "Quoted local-parts permit printable ASCII and space; double quotes and backslashes need escaping. ASCII controls are excluded, including after a backslash.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "\"a\\\\b\"@example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.quoted-escaped-space",
+    "ruleId": "email.smtp-quoted-local",
+    "title": "Email syntax: quoted-escaped-space",
+    "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
+    "rationale": "The quoted-pair production allows backslash followed by ASCII space.",
+    "tags": [
+      "syntax",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Quoted-string, QcontentSMTP, qtextSMTP and quoted-pairSMTP",
+        "note": "Quoted local-parts permit printable ASCII and space; double quotes and backslashes need escaping. ASCII controls are excluded, including after a backslash.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "\"a\\ b\"@example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.quoted-at-sign",
+    "ruleId": "email.smtp-quoted-local",
+    "title": "Email syntax: quoted-at-sign",
+    "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
+    "rationale": "An at sign inside the quoted local-part is content, not the mailbox separator.",
+    "tags": [
+      "syntax",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Quoted-string, QcontentSMTP, qtextSMTP and quoted-pairSMTP",
+        "note": "Quoted local-parts permit printable ASCII and space; double quotes and backslashes need escaping. ASCII controls are excluded, including after a backslash.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "\"a@b\"@example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.quoted-tab",
+    "ruleId": "email.smtp-quoted-local",
+    "title": "Email syntax: quoted-tab",
+    "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
+    "rationale": "A literal tab is ASCII control 9 and is not permitted by SMTP quoted-string syntax.",
+    "tags": [
+      "syntax",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Quoted-string, QcontentSMTP, qtextSMTP and quoted-pairSMTP",
+        "note": "Quoted local-parts permit printable ASCII and space; double quotes and backslashes need escaping. ASCII controls are excluded, including after a backslash.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "\"a\tb\"@example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.quoted-crlf",
+    "ruleId": "email.smtp-quoted-local",
+    "title": "Email syntax: quoted-crlf",
+    "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
+    "rationale": "CR and LF are excluded controls; mail-header folding is not SMTP mailbox syntax.",
+    "tags": [
+      "syntax",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Quoted-string, QcontentSMTP, qtextSMTP and quoted-pairSMTP",
+        "note": "Quoted local-parts permit printable ASCII and space; double quotes and backslashes need escaping. ASCII controls are excluded, including after a backslash.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "\"a\r\nb\"@example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.quoted-escaped-tab",
+    "ruleId": "email.smtp-quoted-local",
+    "title": "Email syntax: quoted-escaped-tab",
+    "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
+    "rationale": "Backslash does not make a tab permissible: quoted-pairSMTP only permits the following character in ASCII 32 through 126.",
+    "tags": [
+      "syntax",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Quoted-string, QcontentSMTP, qtextSMTP and quoted-pairSMTP",
+        "note": "Quoted local-parts permit printable ASCII and space; double quotes and backslashes need escaping. ASCII controls are excluded, including after a backslash.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "\"a\\\tb\"@example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.domain-internal-hyphen",
+    "ruleId": "email.smtp-domain-label-syntax",
+    "title": "Email syntax: domain-internal-hyphen",
+    "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
+    "rationale": "A hyphen between letters is permitted within a domain label.",
+    "tags": [
+      "syntax",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Domain, sub-domain, Let-dig and Ldh-str",
+        "note": "Every label is nonempty and starts and ends with a letter or digit. A hyphen is permitted inside a label.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "user@a-b.example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.domain-trailing-hyphen",
+    "ruleId": "email.smtp-domain-label-syntax",
+    "title": "Email syntax: domain-trailing-hyphen",
+    "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
+    "rationale": "A domain label cannot end in a hyphen.",
+    "tags": [
+      "syntax",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Domain, sub-domain, Let-dig and Ldh-str",
+        "note": "Every label is nonempty and starts and ends with a letter or digit. A hyphen is permitted inside a label.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "user@ab-.example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.domain-leading-digit",
+    "ruleId": "email.smtp-domain-label-syntax",
+    "title": "Email syntax: domain-leading-digit",
+    "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
+    "rationale": "A digit is permitted at the beginning of an SMTP domain label.",
+    "tags": [
+      "syntax",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Domain, sub-domain, Let-dig and Ldh-str",
+        "note": "Every label is nonempty and starts and ends with a letter or digit. A hyphen is permitted inside a label.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "user@1a.example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.domain-empty-label",
+    "ruleId": "email.smtp-domain-label-syntax",
+    "title": "Email syntax: domain-empty-label",
+    "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
+    "rationale": "Adjacent domain dots create an empty label, which the Domain production does not permit.",
+    "tags": [
+      "syntax",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Domain, sub-domain, Let-dig and Ldh-str",
+        "note": "Every label is nonempty and starts and ends with a letter or digit. A hyphen is permitted inside a label.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "user@a..example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.empty-input",
+    "ruleId": "email.ascii-mailbox-syntax",
+    "title": "Email syntax: empty-input",
+    "assumption": "An optional empty field is a syntactically valid mailbox.",
+    "rationale": "An empty field is not a Mailbox. Optional-field acceptance is a separate application policy.",
+    "tags": [
+      "syntax",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions",
+        "note": "SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": ""
+  }
+]

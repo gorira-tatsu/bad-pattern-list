@@ -42,11 +42,13 @@ A non-source-routed mailbox inside angle brackets must fit the 256-octet SMTP pa
 
 ## 実際に不一致になった例
 
-公開済みスナップショット 2026-12-10 では、このルールは 4 比較中、不一致 1 件・対象外 0 件でした。
+公開済みスナップショット 2026-12-10 では、このルールは 8 比較中、不一致 3 件・対象外 0 件でした。
 
 | サンプル | ライブラリ | 期待値 | 実際の値 |
 | --- | --- | --- | --- |
 | email.mailbox-255 | zod-email | `{"kind":"equals","value":false}` | `{"kind":"value","value":true}` |
+| email.mailbox-255 | valibot-email | `{"kind":"equals","value":false}` | `{"kind":"value","value":true}` |
+| email.mailbox-255 | yup-email | `{"kind":"equals","value":false}` | `{"kind":"value","value":true}` |
 
 このルールで受け付けない入力の例:
 
