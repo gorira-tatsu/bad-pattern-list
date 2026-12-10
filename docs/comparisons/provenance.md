@@ -1,8 +1,8 @@
 # Package artifact provenance
 
-Checked: 2026-12-10T21:04:37.041Z. Tested report: 2026-12-10T21:04:36.921Z.
+Checked: 2026-12-10T21:07:18.076Z. Tested report: 2026-12-10T21:07:17.941Z.
 
-Report bytes SHA-256: `d95e39cc87b02648bf16ea63b955c5793055beeab1e52324a94f47e171c7d3e9`. Input file: latest.json. Retain that input with these records.
+Report bytes SHA-256: `1b9ff2cc167c03a5e8d1f74fc42c9759dc4047244778d2696da4e0e61d1fc843`. Input file: latest.json. Retain that input with these records.
 
 SHA-256 below identifies the downloaded npm `.tgz` bytes. Each artifact passed npm registry integrity verification. Matching reference-lock versions also passed shrinkwrap integrity verification. A matching hash identifies bytes; it does not prove that an installed directory was unmodified or that the publisher is trustworthy.
 
