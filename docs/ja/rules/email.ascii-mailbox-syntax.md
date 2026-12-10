@@ -24,6 +24,7 @@ Validate an ASCII mailbox with a DNS-name domain under the selected SMTP grammar
 
 - 国・地域: 地域共通.
 - 操作: `validate-email`.
+- ルール改訂: 1
 - 期間・版（原文）: RFC 5321 (October 2008), RFC 5322 (October 2008), with this explicitly constrained application profile.
 
 - SMTPUTF8, address literals, comments and display-name header syntax are outside this profile, not universally invalid.

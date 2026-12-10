@@ -2,6 +2,9 @@
 
 [Browse by country](countries.md) · [Look up a rule ID](ids.md)
 
+- [`csv.preserve-field-text`](csv.preserve-field-text.md) — Preserve CSV field values as strings
+- [`csv.quoted-fields`](csv.quoted-fields.md) — Parse quoted CSV fields without splitting their contents
+- [`csv.record-terminator`](csv.record-terminator.md) — Treat a final CSV line break as a record terminator
 - [`date.east-asia-calendar-day`](date.east-asia-calendar-day.md) — Measure historical and modern East Asian calendar days
 - [`date.elapsed-day-duration`](date.elapsed-day-duration.md) — Add 24 elapsed hours
 - [`date.epoch-milliseconds`](date.epoch-milliseconds.md) — Preserve epoch milliseconds across 32-bit second boundaries
@@ -10,12 +13,18 @@
 - [`date.lord-howe-calendar-day`](date.lord-howe-calendar-day.md) — Account for Lord Howe half-hour transitions
 - [`date.north-america-calendar-day`](date.north-america-calendar-day.md) — Measure North American local calendar days
 - [`date.utc-calendar-day`](date.utc-calendar-day.md) — Measure a UTC calendar day
+- [`decimal.exact-addition`](decimal.exact-addition.md) — Add decimal values without binary conversion
+- [`decimal.nearest-ties`](decimal.nearest-ties.md) — Select the tie-breaking rule explicitly
+- [`decimal.toward-zero`](decimal.toward-zero.md) — Truncate toward zero, not toward negative infinity
 - [`email.ascii-mailbox-syntax`](email.ascii-mailbox-syntax.md) — ASCII SMTP mailbox profile
 - [`email.dns-label-length`](email.dns-label-length.md) — DNS label octet boundary in a mailbox domain
 - [`email.smtp-domain-label-syntax`](email.smtp-domain-label-syntax.md) — SMTP domain label character placement
 - [`email.smtp-local-length`](email.smtp-local-length.md) — SMTP local-part octet boundary
 - [`email.smtp-path-length`](email.smtp-path-length.md) — SMTP path octet boundary
 - [`email.smtp-quoted-local`](email.smtp-quoted-local.md) — SMTP quoted local-parts and control characters
+- [`identifier.jp-corporate-checksum`](identifier.jp-corporate-checksum.md) — Japanese corporate-number length and check digit
+- [`identifier.lei-roc-checksum`](identifier.lei-roc-checksum.md) — LEI raw ROC allocation shape and check digits
+- [`json.exact-integer-value`](json.exact-integer-value.md) — Preserve the exact value of a JSON integer
 - [`name.nonempty-code-units`](name.nonempty-code-units.md) — Measure nonempty without trimming
 - [`name.preserve-original`](name.preserve-original.md) — Preserve the original string
 - [`phone.cn-mobile-length`](phone.cn-mobile-length.md) — Apply the cited Chinese mobile-category lengths

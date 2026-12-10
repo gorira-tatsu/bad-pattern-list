@@ -57,7 +57,8 @@
       "kind": "equals",
       "value": "+16135550100"
     },
-    "ruleId": "phone.nanp-e164-representation"
+    "ruleId": "phone.nanp-e164-representation",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -117,7 +118,8 @@
       "kind": "equals",
       "value": "+16135550199"
     },
-    "ruleId": "phone.nanp-e164-representation"
+    "ruleId": "phone.nanp-e164-representation",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -170,7 +172,8 @@
       "kind": "equals",
       "value": false
     },
-    "ruleId": "phone.nanp-structure"
+    "ruleId": "phone.nanp-structure",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -216,7 +219,8 @@
       "kind": "equals",
       "value": false
     },
-    "ruleId": "phone.nanp-structure"
+    "ruleId": "phone.nanp-structure",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -262,7 +266,8 @@
       "kind": "equals",
       "value": false
     },
-    "ruleId": "phone.nanp-structure"
+    "ruleId": "phone.nanp-structure",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -308,7 +313,8 @@
       "kind": "equals",
       "value": false
     },
-    "ruleId": "phone.nanp-structure"
+    "ruleId": "phone.nanp-structure",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -354,7 +360,8 @@
       "kind": "equals",
       "value": false
     },
-    "ruleId": "phone.cn-mobile-length"
+    "ruleId": "phone.cn-mobile-length",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -400,7 +407,8 @@
       "kind": "equals",
       "value": false
     },
-    "ruleId": "phone.cn-mobile-length"
+    "ruleId": "phone.cn-mobile-length",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -446,7 +454,8 @@
       "kind": "equals",
       "value": false
     },
-    "ruleId": "phone.cn-mobile-length"
+    "ruleId": "phone.cn-mobile-length",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -492,7 +501,8 @@
       "kind": "equals",
       "value": false
     },
-    "ruleId": "phone.hk-category-length"
+    "ruleId": "phone.hk-category-length",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -538,7 +548,8 @@
       "kind": "equals",
       "value": false
     },
-    "ruleId": "phone.hk-category-length"
+    "ruleId": "phone.hk-category-length",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -584,7 +595,8 @@
       "kind": "equals",
       "value": false
     },
-    "ruleId": "phone.hk-category-length"
+    "ruleId": "phone.hk-category-length",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -630,7 +642,8 @@
       "kind": "equals",
       "value": false
     },
-    "ruleId": "phone.tw-geographic-length"
+    "ruleId": "phone.tw-geographic-length",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -676,7 +689,8 @@
       "kind": "equals",
       "value": false
     },
-    "ruleId": "phone.tw-geographic-length"
+    "ruleId": "phone.tw-geographic-length",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -722,6 +736,7 @@
       "kind": "equals",
       "value": false
     },
-    "ruleId": "phone.tw-geographic-length"
+    "ruleId": "phone.tw-geographic-length",
+    "ruleRevision": "1"
   }
 ]

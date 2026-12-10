@@ -24,6 +24,7 @@ Reject an empty value and prose surrounding a recognizable phone number under th
 
 - 国・地域: 地域共通.
 - 操作: `validate`.
+- ルール改訂: 1
 - 期間・版（原文）: Version 1 project field policy, adopted 2026-12-10.
 
 - An extraction API may correctly return a number from prose under a different contract.

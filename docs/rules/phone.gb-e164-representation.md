@@ -22,6 +22,7 @@ Accept the declared field separators and produce +44 followed by national signif
 
 - Countries/territories: GB.
 - Operations: `e164`.
+- Rule revision: 1
 - Period or edition: Selected UK fixtures; E.164 February 2026 and cited Ofcom plan/drama ranges; 2017 notification is structural background.
 
 - Exact field acceptance is a project policy, not tel URI grammar.

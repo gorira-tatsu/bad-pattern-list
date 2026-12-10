@@ -85,6 +85,7 @@ These are rules with labeled local cases, not complete national validation profi
 **Japan**
 
 - [Measure historical and modern East Asian calendar days](date.east-asia-calendar-day.md) — `date.east-asia-calendar-day`
+- [Japanese corporate-number length and check digit](identifier.jp-corporate-checksum.md) — `identifier.jp-corporate-checksum`
 
 ## NL
 
@@ -125,5 +126,13 @@ These are rules with labeled local cases, not complete national validation profi
 - [Preserve epoch milliseconds across 32-bit second boundaries](date.epoch-milliseconds.md) — `date.epoch-milliseconds`
 - [SMTP quoted local-parts and control characters](email.smtp-quoted-local.md) — `email.smtp-quoted-local`
 - [SMTP domain label character placement](email.smtp-domain-label-syntax.md) — `email.smtp-domain-label-syntax`
+- [Preserve the exact value of a JSON integer](json.exact-integer-value.md) — `json.exact-integer-value`
+- [Add decimal values without binary conversion](decimal.exact-addition.md) — `decimal.exact-addition`
+- [Select the tie-breaking rule explicitly](decimal.nearest-ties.md) — `decimal.nearest-ties`
+- [Truncate toward zero, not toward negative infinity](decimal.toward-zero.md) — `decimal.toward-zero`
+- [LEI raw ROC allocation shape and check digits](identifier.lei-roc-checksum.md) — `identifier.lei-roc-checksum`
+- [Parse quoted CSV fields without splitting their contents](csv.quoted-fields.md) — `csv.quoted-fields`
+- [Preserve CSV field values as strings](csv.preserve-field-text.md) — `csv.preserve-field-text`
+- [Treat a final CSV line break as a record terminator](csv.record-terminator.md) — `csv.record-terminator`
 
 CLI --region selects the named country only. Add --include-global to include general cases.

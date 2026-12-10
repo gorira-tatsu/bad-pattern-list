@@ -22,6 +22,7 @@ For conventional US or Canadian numbers, require ten national digits and an init
 
 - Countries/territories: US, CA.
 - Operations: `validate`.
+- Rule revision: 1
 - Period or edition: NANPA/CNA structural references accessed 2026-12-10.
 
 - Correct length and NXX form are necessary but not sufficient for assignment or reachability.

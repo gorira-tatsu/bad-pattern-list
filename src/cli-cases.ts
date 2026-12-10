@@ -1,5 +1,6 @@
 import {
   caseSchema,
+  domains,
   parseCases,
   expectationSchema,
   type Case,
@@ -60,7 +61,39 @@ export function template(domain: string): Case {
       input: "user@example.com",
       context: { policy: "ascii-smtp-mailbox" },
     });
-  throw new Error("Domain must be phone, date, name, or email");
+  if (domain === "csv")
+    return caseSchema.parse({
+      ...common,
+      domain,
+      operation: "parse-csv",
+      input: "001,NULL,",
+      context: { policy: "rfc4180-table" },
+    });
+  if (domain === "json")
+    return caseSchema.parse({
+      ...common,
+      domain,
+      operation: "parse-integer",
+      input: "9007199254740993",
+      context: { policy: "exact-integer" },
+    });
+  if (domain === "decimal")
+    return caseSchema.parse({
+      ...common,
+      domain,
+      operation: "decimal-add",
+      input: "0.1",
+      context: { operand: "0.2" },
+    });
+  if (domain === "identifier")
+    return caseSchema.parse({
+      ...common,
+      domain,
+      operation: "validate-lei",
+      input: "",
+      context: { policy: "syntax-checksum" },
+    });
+  throw new Error("Domain must be " + domains.join(", "));
 }
 export async function loadCommandCases({ command, path, values }: Command) {
   const inputFormat = values["input-format"] ?? "json";
@@ -110,7 +143,7 @@ export async function loadCommandCases({ command, path, values }: Command) {
 
 export function selectCases(cases: Case[], { values, regions }: Command) {
   if (values.domain) {
-    if (!["phone", "date", "name", "email"].includes(values.domain))
+    if (!domains.some((domain) => domain === values.domain))
       throw new Error("Unknown domain: " + values.domain);
     cases = cases.filter((c) => c.domain === values.domain);
   }

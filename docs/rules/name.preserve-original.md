@@ -22,6 +22,7 @@ Return the identical UTF-16 code-unit sequence without trimming, splitting, trun
 
 - Countries/territories: general.
 - Operations: `preserve`.
+- Rule revision: 1
 - Period or edition: Version 1 project contract, adopted 2026-12-10.
 
 - This is string preservation, not a legal-name or identity validator.

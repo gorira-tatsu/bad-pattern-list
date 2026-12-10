@@ -24,6 +24,7 @@ Return the identical UTF-16 code-unit sequence without trimming, splitting, trun
 
 - 国・地域: 地域共通.
 - 操作: `preserve`.
+- ルール改訂: 1
 - 期間・版（原文）: Version 1 project contract, adopted 2026-12-10.
 
 - This is string preservation, not a legal-name or identity validator.

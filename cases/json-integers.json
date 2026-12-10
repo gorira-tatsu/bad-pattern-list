@@ -1,0 +1,770 @@
+[
+  {
+    "schemaVersion": 1,
+    "domain": "json",
+    "operation": "parse-integer",
+    "context": {
+      "policy": "exact-integer"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer boundary tokens calculated with integer arithmetic; no real identifiers."
+    },
+    "id": "json.integer-zero",
+    "ruleId": "json.exact-integer-value",
+    "ruleRevision": "1",
+    "title": "JSON integer: zero",
+    "assumption": "Parsing a JSON integer always preserves every digit of its mathematical value.",
+    "rationale": "Zero is a control case.",
+    "tags": [
+      "integer",
+      "precision",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6",
+        "kind": "standard",
+        "section": "RFC 8259 section 6 Numbers",
+        "note": "JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 8259, December 2017"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md",
+        "kind": "policy",
+        "section": "Exact integer value contract, revision 1",
+        "note": "Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.",
+        "accessed": "2026-12-10",
+        "edition": "Project exact-integer contract revision 1"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": "0"
+    },
+    "input": "0"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "json",
+    "operation": "parse-integer",
+    "context": {
+      "policy": "exact-integer"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer boundary tokens calculated with integer arithmetic; no real identifiers."
+    },
+    "id": "json.integer-negative-zero",
+    "ruleId": "json.exact-integer-value",
+    "ruleRevision": "1",
+    "title": "JSON integer: negative-zero",
+    "assumption": "Parsing a JSON integer always preserves every digit of its mathematical value.",
+    "rationale": "The contract compares mathematical integer values, so negative zero is rendered as 0.",
+    "tags": [
+      "integer",
+      "precision",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6",
+        "kind": "standard",
+        "section": "RFC 8259 section 6 Numbers",
+        "note": "JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 8259, December 2017"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md",
+        "kind": "policy",
+        "section": "Exact integer value contract, revision 1",
+        "note": "Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.",
+        "accessed": "2026-12-10",
+        "edition": "Project exact-integer contract revision 1"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": "0"
+    },
+    "input": "-0"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "json",
+    "operation": "parse-integer",
+    "context": {
+      "policy": "exact-integer"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer boundary tokens calculated with integer arithmetic; no real identifiers."
+    },
+    "id": "json.integer-safe-before",
+    "ruleId": "json.exact-integer-value",
+    "ruleRevision": "1",
+    "title": "JSON integer: safe-before",
+    "assumption": "Parsing a JSON integer always preserves every digit of its mathematical value.",
+    "rationale": "Two below 2^53 remains inside the interoperable range.",
+    "tags": [
+      "integer",
+      "precision",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6",
+        "kind": "standard",
+        "section": "RFC 8259 section 6 Numbers",
+        "note": "JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 8259, December 2017"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md",
+        "kind": "policy",
+        "section": "Exact integer value contract, revision 1",
+        "note": "Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.",
+        "accessed": "2026-12-10",
+        "edition": "Project exact-integer contract revision 1"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": "9007199254740990"
+    },
+    "input": "9007199254740990"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "json",
+    "operation": "parse-integer",
+    "context": {
+      "policy": "exact-integer"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer boundary tokens calculated with integer arithmetic; no real identifiers."
+    },
+    "id": "json.integer-safe-max",
+    "ruleId": "json.exact-integer-value",
+    "ruleRevision": "1",
+    "title": "JSON integer: safe-max",
+    "assumption": "Parsing a JSON integer always preserves every digit of its mathematical value.",
+    "rationale": "2^53 minus one is the positive end of the interoperable range.",
+    "tags": [
+      "integer",
+      "precision",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6",
+        "kind": "standard",
+        "section": "RFC 8259 section 6 Numbers",
+        "note": "JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 8259, December 2017"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md",
+        "kind": "policy",
+        "section": "Exact integer value contract, revision 1",
+        "note": "Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.",
+        "accessed": "2026-12-10",
+        "edition": "Project exact-integer contract revision 1"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": "9007199254740991"
+    },
+    "input": "9007199254740991"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "json",
+    "operation": "parse-integer",
+    "context": {
+      "policy": "exact-integer"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer boundary tokens calculated with integer arithmetic; no real identifiers."
+    },
+    "id": "json.integer-two53",
+    "ruleId": "json.exact-integer-value",
+    "ruleRevision": "1",
+    "title": "JSON integer: two53",
+    "assumption": "Parsing a JSON integer always preserves every digit of its mathematical value.",
+    "rationale": "2^53 is exactly representable even though not every adjacent integer is.",
+    "tags": [
+      "integer",
+      "precision",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6",
+        "kind": "standard",
+        "section": "RFC 8259 section 6 Numbers",
+        "note": "JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 8259, December 2017"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md",
+        "kind": "policy",
+        "section": "Exact integer value contract, revision 1",
+        "note": "Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.",
+        "accessed": "2026-12-10",
+        "edition": "Project exact-integer contract revision 1"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": "9007199254740992"
+    },
+    "input": "9007199254740992"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "json",
+    "operation": "parse-integer",
+    "context": {
+      "policy": "exact-integer"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer boundary tokens calculated with integer arithmetic; no real identifiers."
+    },
+    "id": "json.integer-two53-after",
+    "ruleId": "json.exact-integer-value",
+    "ruleRevision": "1",
+    "title": "JSON integer: two53-after",
+    "assumption": "Parsing a JSON integer always preserves every digit of its mathematical value.",
+    "rationale": "The integer immediately above 2^53 requires one more bit of precision.",
+    "tags": [
+      "integer",
+      "precision",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6",
+        "kind": "standard",
+        "section": "RFC 8259 section 6 Numbers",
+        "note": "JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 8259, December 2017"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md",
+        "kind": "policy",
+        "section": "Exact integer value contract, revision 1",
+        "note": "Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.",
+        "accessed": "2026-12-10",
+        "edition": "Project exact-integer contract revision 1"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": "9007199254740993"
+    },
+    "input": "9007199254740993"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "json",
+    "operation": "parse-integer",
+    "context": {
+      "policy": "exact-integer"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer boundary tokens calculated with integer arithmetic; no real identifiers."
+    },
+    "id": "json.integer-two53-plus-two",
+    "ruleId": "json.exact-integer-value",
+    "ruleRevision": "1",
+    "title": "JSON integer: two53-plus-two",
+    "assumption": "Parsing a JSON integer always preserves every digit of its mathematical value.",
+    "rationale": "An even integer above the safe range can still be exactly representable.",
+    "tags": [
+      "integer",
+      "precision",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6",
+        "kind": "standard",
+        "section": "RFC 8259 section 6 Numbers",
+        "note": "JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 8259, December 2017"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md",
+        "kind": "policy",
+        "section": "Exact integer value contract, revision 1",
+        "note": "Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.",
+        "accessed": "2026-12-10",
+        "edition": "Project exact-integer contract revision 1"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": "9007199254740994"
+    },
+    "input": "9007199254740994"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "json",
+    "operation": "parse-integer",
+    "context": {
+      "policy": "exact-integer"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer boundary tokens calculated with integer arithmetic; no real identifiers."
+    },
+    "id": "json.integer-negative-safe-min",
+    "ruleId": "json.exact-integer-value",
+    "ruleRevision": "1",
+    "title": "JSON integer: negative-safe-min",
+    "assumption": "Parsing a JSON integer always preserves every digit of its mathematical value.",
+    "rationale": "The negative end of the interoperable range remains exact.",
+    "tags": [
+      "integer",
+      "precision",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6",
+        "kind": "standard",
+        "section": "RFC 8259 section 6 Numbers",
+        "note": "JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 8259, December 2017"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md",
+        "kind": "policy",
+        "section": "Exact integer value contract, revision 1",
+        "note": "Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.",
+        "accessed": "2026-12-10",
+        "edition": "Project exact-integer contract revision 1"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": "-9007199254740991"
+    },
+    "input": "-9007199254740991"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "json",
+    "operation": "parse-integer",
+    "context": {
+      "policy": "exact-integer"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer boundary tokens calculated with integer arithmetic; no real identifiers."
+    },
+    "id": "json.integer-negative-two53",
+    "ruleId": "json.exact-integer-value",
+    "ruleRevision": "1",
+    "title": "JSON integer: negative-two53",
+    "assumption": "Parsing a JSON integer always preserves every digit of its mathematical value.",
+    "rationale": "Negative 2^53 is exactly representable.",
+    "tags": [
+      "integer",
+      "precision",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6",
+        "kind": "standard",
+        "section": "RFC 8259 section 6 Numbers",
+        "note": "JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 8259, December 2017"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md",
+        "kind": "policy",
+        "section": "Exact integer value contract, revision 1",
+        "note": "Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.",
+        "accessed": "2026-12-10",
+        "edition": "Project exact-integer contract revision 1"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": "-9007199254740992"
+    },
+    "input": "-9007199254740992"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "json",
+    "operation": "parse-integer",
+    "context": {
+      "policy": "exact-integer"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer boundary tokens calculated with integer arithmetic; no real identifiers."
+    },
+    "id": "json.integer-negative-two53-after",
+    "ruleId": "json.exact-integer-value",
+    "ruleRevision": "1",
+    "title": "JSON integer: negative-two53-after",
+    "assumption": "Parsing a JSON integer always preserves every digit of its mathematical value.",
+    "rationale": "The negative odd integer just beyond -2^53 exposes rounding.",
+    "tags": [
+      "integer",
+      "precision",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6",
+        "kind": "standard",
+        "section": "RFC 8259 section 6 Numbers",
+        "note": "JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 8259, December 2017"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md",
+        "kind": "policy",
+        "section": "Exact integer value contract, revision 1",
+        "note": "Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.",
+        "accessed": "2026-12-10",
+        "edition": "Project exact-integer contract revision 1"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": "-9007199254740993"
+    },
+    "input": "-9007199254740993"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "json",
+    "operation": "parse-integer",
+    "context": {
+      "policy": "exact-integer"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer boundary tokens calculated with integer arithmetic; no real identifiers."
+    },
+    "id": "json.integer-int64-max",
+    "ruleId": "json.exact-integer-value",
+    "ruleRevision": "1",
+    "title": "JSON integer: int64-max",
+    "assumption": "Parsing a JSON integer always preserves every digit of its mathematical value.",
+    "rationale": "2^63 minus one is a common signed 64-bit maximum that cannot fit exactly in binary64.",
+    "tags": [
+      "integer",
+      "precision",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6",
+        "kind": "standard",
+        "section": "RFC 8259 section 6 Numbers",
+        "note": "JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 8259, December 2017"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md",
+        "kind": "policy",
+        "section": "Exact integer value contract, revision 1",
+        "note": "Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.",
+        "accessed": "2026-12-10",
+        "edition": "Project exact-integer contract revision 1"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": "9223372036854775807"
+    },
+    "input": "9223372036854775807"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "json",
+    "operation": "parse-integer",
+    "context": {
+      "policy": "exact-integer"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer boundary tokens calculated with integer arithmetic; no real identifiers."
+    },
+    "id": "json.integer-two63",
+    "ruleId": "json.exact-integer-value",
+    "ruleRevision": "1",
+    "title": "JSON integer: two63",
+    "assumption": "Parsing a JSON integer always preserves every digit of its mathematical value.",
+    "rationale": "The power of two 2^63 is exactly representable; exact rendering avoids shortest-decimal notation differences.",
+    "tags": [
+      "integer",
+      "precision",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6",
+        "kind": "standard",
+        "section": "RFC 8259 section 6 Numbers",
+        "note": "JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 8259, December 2017"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md",
+        "kind": "policy",
+        "section": "Exact integer value contract, revision 1",
+        "note": "Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.",
+        "accessed": "2026-12-10",
+        "edition": "Project exact-integer contract revision 1"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": "9223372036854775808"
+    },
+    "input": "9223372036854775808"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "json",
+    "operation": "parse-integer",
+    "context": {
+      "policy": "exact-integer"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer boundary tokens calculated with integer arithmetic; no real identifiers."
+    },
+    "id": "json.integer-two63-after",
+    "ruleId": "json.exact-integer-value",
+    "ruleRevision": "1",
+    "title": "JSON integer: two63-after",
+    "assumption": "Parsing a JSON integer always preserves every digit of its mathematical value.",
+    "rationale": "The integer immediately after 2^63 must remain distinct from 2^63.",
+    "tags": [
+      "integer",
+      "precision",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6",
+        "kind": "standard",
+        "section": "RFC 8259 section 6 Numbers",
+        "note": "JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 8259, December 2017"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md",
+        "kind": "policy",
+        "section": "Exact integer value contract, revision 1",
+        "note": "Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.",
+        "accessed": "2026-12-10",
+        "edition": "Project exact-integer contract revision 1"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": "9223372036854775809"
+    },
+    "input": "9223372036854775809"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "json",
+    "operation": "parse-integer",
+    "context": {
+      "policy": "exact-integer"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer boundary tokens calculated with integer arithmetic; no real identifiers."
+    },
+    "id": "json.integer-negative-two63",
+    "ruleId": "json.exact-integer-value",
+    "ruleRevision": "1",
+    "title": "JSON integer: negative-two63",
+    "assumption": "Parsing a JSON integer always preserves every digit of its mathematical value.",
+    "rationale": "Negative 2^63 is an exact representable control case.",
+    "tags": [
+      "integer",
+      "precision",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6",
+        "kind": "standard",
+        "section": "RFC 8259 section 6 Numbers",
+        "note": "JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 8259, December 2017"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md",
+        "kind": "policy",
+        "section": "Exact integer value contract, revision 1",
+        "note": "Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.",
+        "accessed": "2026-12-10",
+        "edition": "Project exact-integer contract revision 1"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": "-9223372036854775808"
+    },
+    "input": "-9223372036854775808"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "json",
+    "operation": "parse-integer",
+    "context": {
+      "policy": "exact-integer"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer boundary tokens calculated with integer arithmetic; no real identifiers."
+    },
+    "id": "json.integer-negative-two63-after",
+    "ruleId": "json.exact-integer-value",
+    "ruleRevision": "1",
+    "title": "JSON integer: negative-two63-after",
+    "assumption": "Parsing a JSON integer always preserves every digit of its mathematical value.",
+    "rationale": "The negative neighbor below -2^63 must remain distinct.",
+    "tags": [
+      "integer",
+      "precision",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6",
+        "kind": "standard",
+        "section": "RFC 8259 section 6 Numbers",
+        "note": "JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 8259, December 2017"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md",
+        "kind": "policy",
+        "section": "Exact integer value contract, revision 1",
+        "note": "Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.",
+        "accessed": "2026-12-10",
+        "edition": "Project exact-integer contract revision 1"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": "-9223372036854775809"
+    },
+    "input": "-9223372036854775809"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "json",
+    "operation": "parse-integer",
+    "context": {
+      "policy": "exact-integer"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer boundary tokens calculated with integer arithmetic; no real identifiers."
+    },
+    "id": "json.integer-uint64-max",
+    "ruleId": "json.exact-integer-value",
+    "ruleRevision": "1",
+    "title": "JSON integer: uint64-max",
+    "assumption": "Parsing a JSON integer always preserves every digit of its mathematical value.",
+    "rationale": "The unsigned 64-bit maximum requires more precision than binary64. These are synthetic values, not real identifiers.",
+    "tags": [
+      "integer",
+      "precision",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6",
+        "kind": "standard",
+        "section": "RFC 8259 section 6 Numbers",
+        "note": "JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 8259, December 2017"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md",
+        "kind": "policy",
+        "section": "Exact integer value contract, revision 1",
+        "note": "Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.",
+        "accessed": "2026-12-10",
+        "edition": "Project exact-integer contract revision 1"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": "18446744073709551615"
+    },
+    "input": "18446744073709551615"
+  }
+]

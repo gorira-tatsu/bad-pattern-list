@@ -34,6 +34,10 @@ const countryNames = {
   US: ["United States", "米国"],
 };
 const domains = {
+  csv: ["CSV string tables", "CSVの文字列テーブル"],
+  json: ["JSON integer precision", "JSONの整数精度"],
+  decimal: ["Decimal arithmetic", "小数の計算と丸め"],
+  identifier: ["Corporate identifiers", "法人識別子"],
   phone: ["Phone numbers", "電話番号"],
   date: ["Dates and time", "日付と時刻"],
   name: ["Names", "氏名"],
@@ -77,6 +81,7 @@ for (const lang of ["en", "ja"]) {
       "",
       `- ${ja ? "国・地域" : "Countries/territories"}: ${rule.scope.countries.join(", ") || (ja ? "地域共通" : "general")}.`,
       `- ${ja ? "操作" : "Operations"}: ${rule.scope.operations.map((op) => "`" + op + "`").join(", ")}.`,
+      `- ${ja ? "ルール改訂" : "Rule revision"}: ${rule.revision ?? (ja ? "未指定" : "unspecified")}`,
       `- ${ja ? "期間・版（原文）" : "Period or edition"}: ${rule.scope.period}`,
       "",
       ...rule.exceptions.map((e) => "- " + e),
@@ -103,6 +108,10 @@ for (const lang of ["en", "ja"]) {
       ...rule.sources.flatMap((s) => [
         `- [${s.kind}: ${s.section}](${s.url})`,
         `  ${ja ? "確認日" : "Accessed"} ${s.accessed}. ${s.note}`,
+        ...(s.edition
+          ? [`  ${ja ? "資料の版" : "Source edition"}: ${s.edition}`]
+          : []),
+        ...(s.contentSha256 ? [`  SHA-256: \`${s.contentSha256}\``] : []),
       ]),
       "",
       ja

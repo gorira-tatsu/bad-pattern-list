@@ -22,6 +22,7 @@ Reject the selected geographic national number when it contains eight or ten dig
 
 - Countries/territories: ES.
 - Operations: `validate`.
+- Rule revision: 1
 - Period or edition: BOE national numbering-plan annex cited in the fixtures, accessed 2026-12-10.
 
 - The rule is not a universal length constraint for short codes or every service category.

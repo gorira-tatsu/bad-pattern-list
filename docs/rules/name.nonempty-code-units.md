@@ -22,6 +22,7 @@ Return true exactly when the input has at least one UTF-16 code unit.
 
 - Countries/territories: general.
 - Operations: `nonempty`.
+- Rule revision: 1
 - Period or edition: Version 1 project contract, adopted 2026-12-10.
 
 - A whitespace-only string is nonempty under this contract.

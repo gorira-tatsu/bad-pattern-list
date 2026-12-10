@@ -24,6 +24,7 @@ Reject the selected geographic international number when its country code and na
 
 - 国・地域: 地域共通.
 - 操作: `validate`.
+- ルール改訂: 1
 - 期間・版（原文）: ITU-T E.164 February 2026, Annex A section A.3.1.1.
 
 - This case concerns the cited geographic E.164 category.

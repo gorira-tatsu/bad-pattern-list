@@ -24,6 +24,7 @@ When representing the selected Italian geographic input internationally, retain 
 
 - 国・地域: IT.
 - 操作: `e164`.
+- ルール改訂: 1
 - 期間・版（原文）: AGCOM 8/15/CIR Article 7 and dated ITU structural references in the case.
 
 - The deliberately short synthetic input is invalid as a subscriber number despite being representable.

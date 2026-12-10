@@ -24,6 +24,7 @@ Produce +1 followed by ten national significant digits for the selected US and C
 
 - 国・地域: US, CA.
 - 操作: `e164`.
+- ルール改訂: 1
 - 期間・版（原文）: NANPA and CNA references accessed 2026-12-10.
 
 - Calling code 1 is shared and does not uniquely identify the United States.

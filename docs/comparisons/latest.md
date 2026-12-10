@@ -1,20 +1,28 @@
 # Library comparison
 
-Generated: 2026-12-10T21:28:50.694Z
+Generated: 2026-12-10T21:47:59.356Z
 
 Runtime: v24.22.1; ICU 78.3; tzdata 2026a
-Dataset SHA-256: 55c9ff01290f6abcbc9c7b8b1408a36792f07c104e8b5c5f165040c109ec1c56
-Rules SHA-256: 3f498fd0751ab510d5e81736d82becba980cdcaabfdc524c20e1a55cb8799def
-Lock SHA-256: 412763253fd450d8f6f20496730d3731d4274f84e74748eab87cbd5b1126549d
-Build SHA-256: 64d546966ebd9b784edabe15cfa2fd43dd441be8a3878500209cbba34839b48a
-Source revision: 52df8fae0728c395fe8e063ceb4b8f2007ee1be4 (working tree modified)
+Dataset SHA-256: 2533dc7e6a560df4b7b98233a6304b4b9996f1fa032640e2c95601d3045c73f8
+Rules SHA-256: 12109ff706be8ab10205b0d941fa305a1119ccfeb206e67ba2e8fdff9b86641a
+Lock SHA-256: 06963b4f832991f3603992886078d90b523567b673d13ac98b71b243d4383f4b
+Build SHA-256: d33208ee5b96b39e68db7b0d640fdee75305c1bfc797ec7257f196075b0df505
+Source revision: 4b61285f01bdbacd214f5c88a12d2ee12ed21cd5 (working tree modified)
 
-Counts: {"match":482,"mismatch":37,"unsupported":107,"execution-error":0,"unresolved":0}
+Counts: {"match":575,"mismatch":58,"unsupported":121,"execution-error":0,"unresolved":0}
 
 Names compare explicit string-preservation policies, not name validity. No global accuracy score is implied.
 
 | Adapter | Version | Settings |
 | --- | --- | --- |
+| csv-parse | 7.0.3 | "sync parse; delimiter comma; record_delimiter CRLF; columns:false; cast:false; trim:false; skip_empty_lines:false; return JSON-encoded string rows" |
+| papaparse | 5.7.1 | "parse string; delimiter comma; newline CRLF; header:false; dynamicTyping:false; skipEmptyLines:false; no transforms; return JSON-encoded string rows; parse errors fail" |
+| native-json-number | v24.22.1 | "JSON.parse bare integer; BigInt(parsed Number).toString() renders the already-parsed integer exactly, without recovering rounded digits; -0 becomes 0" |
+| lossless-json | 4.3.4 | "parse() default LosslessNumber; BigInt(parsed.value).toString() renders the preserved integer text canonically; -0 becomes 0; no Number conversion" |
+| native-number | v24.22.1 | "Number conversion then addition/String; toFixed for half-up only; plain decimal input limited to 20 integer and 20 fractional digits" |
+| decimal-js | 10.6.0 | "Decimal.clone({precision:50}); string inputs; plus().toFixed() or toFixed(decimalPlaces, explicit rounding); 20 integer and 20 fractional digit limits" |
+| native-identifier | v24.22.1 | "Strict ASCII raw input; LEI ROC 00 reserved positions and computed MOD 97-10 digits; Japanese 13-digit checksum; no registry lookup" |
+| parse-lei | 0.0.1 | "isValidLEI(input) unchanged; library trims and uppercases; does not enforce reserved 00 positions; no registry lookup" |
 | native-json | v24.22.1 | "JSON stringify/parse roundtrip; nonempty means input.length &gt; 0; no trimming" |
 | native-date | v24.22.1 | "Strict ISO YYYY-MM-DD validity; arithmetic only in UTC/Etc/UTC; explicit-offset instant to epoch milliseconds" |
 | libphonenumber-js | 1.13.18 | "max metadata; extract:false; explicit default country" |
@@ -32,6 +40,30 @@ Names compare explicit string-preservation policies, not name validity. No globa
 
 | Case | Rule | Adapter | State | Expected | Actual / reason |
 | --- | --- | --- | --- | --- | --- |
+| csv.two-records | csv.record-terminator | csv-parse | match | {"kind":"equals","value":"[[\"a\",\"b\"],[\"c\",\"d\"]]"} | {"kind":"value","value":"[[\"a\",\"b\"],[\"c\",\"d\"]]"} |
+| csv.two-records | csv.record-terminator | papaparse | match | {"kind":"equals","value":"[[\"a\",\"b\"],[\"c\",\"d\"]]"} | {"kind":"value","value":"[[\"a\",\"b\"],[\"c\",\"d\"]]"} |
+| csv.quoted-comma | csv.quoted-fields | csv-parse | match | {"kind":"equals","value":"[[\"a,b\",\"c\"]]"} | {"kind":"value","value":"[[\"a,b\",\"c\"]]"} |
+| csv.quoted-comma | csv.quoted-fields | papaparse | match | {"kind":"equals","value":"[[\"a,b\",\"c\"]]"} | {"kind":"value","value":"[[\"a,b\",\"c\"]]"} |
+| csv.escaped-quote | csv.quoted-fields | csv-parse | match | {"kind":"equals","value":"[[\"a\\\"b\",\"c\"]]"} | {"kind":"value","value":"[[\"a\\\"b\",\"c\"]]"} |
+| csv.escaped-quote | csv.quoted-fields | papaparse | match | {"kind":"equals","value":"[[\"a\\\"b\",\"c\"]]"} | {"kind":"value","value":"[[\"a\\\"b\",\"c\"]]"} |
+| csv.embedded-crlf | csv.quoted-fields | csv-parse | match | {"kind":"equals","value":"[[\"a\\r\\nb\",\"c\"]]"} | {"kind":"value","value":"[[\"a\\r\\nb\",\"c\"]]"} |
+| csv.embedded-crlf | csv.quoted-fields | papaparse | match | {"kind":"equals","value":"[[\"a\\r\\nb\",\"c\"]]"} | {"kind":"value","value":"[[\"a\\r\\nb\",\"c\"]]"} |
+| csv.leading-zeroes | csv.preserve-field-text | csv-parse | match | {"kind":"equals","value":"[[\"007\",\"00012\"]]"} | {"kind":"value","value":"[[\"007\",\"00012\"]]"} |
+| csv.leading-zeroes | csv.preserve-field-text | papaparse | match | {"kind":"equals","value":"[[\"007\",\"00012\"]]"} | {"kind":"value","value":"[[\"007\",\"00012\"]]"} |
+| csv.large-integer-text | csv.preserve-field-text | csv-parse | match | {"kind":"equals","value":"[[\"9007199254740993\",\"18446744073709551615\"]]"} | {"kind":"value","value":"[[\"9007199254740993\",\"18446744073709551615\"]]"} |
+| csv.large-integer-text | csv.preserve-field-text | papaparse | match | {"kind":"equals","value":"[[\"9007199254740993\",\"18446744073709551615\"]]"} | {"kind":"value","value":"[[\"9007199254740993\",\"18446744073709551615\"]]"} |
+| csv.null-and-empty | csv.preserve-field-text | csv-parse | match | {"kind":"equals","value":"[[\"NULL\",\"\",\"Null\"]]"} | {"kind":"value","value":"[[\"NULL\",\"\",\"Null\"]]"} |
+| csv.null-and-empty | csv.preserve-field-text | papaparse | match | {"kind":"equals","value":"[[\"NULL\",\"\",\"Null\"]]"} | {"kind":"value","value":"[[\"NULL\",\"\",\"Null\"]]"} |
+| csv.spaces | csv.preserve-field-text | csv-parse | match | {"kind":"equals","value":"[[\" a \",\" b \"]]"} | {"kind":"value","value":"[[\" a \",\" b \"]]"} |
+| csv.spaces | csv.preserve-field-text | papaparse | match | {"kind":"equals","value":"[[\" a \",\" b \"]]"} | {"kind":"value","value":"[[\" a \",\" b \"]]"} |
+| csv.empty-quoted | csv.preserve-field-text | csv-parse | match | {"kind":"equals","value":"[[\"\",\"x\"]]"} | {"kind":"value","value":"[[\"\",\"x\"]]"} |
+| csv.empty-quoted | csv.preserve-field-text | papaparse | match | {"kind":"equals","value":"[[\"\",\"x\"]]"} | {"kind":"value","value":"[[\"\",\"x\"]]"} |
+| csv.final-crlf | csv.record-terminator | csv-parse | match | {"kind":"equals","value":"[[\"a\",\"b\"]]"} | {"kind":"value","value":"[[\"a\",\"b\"]]"} |
+| csv.final-crlf | csv.record-terminator | papaparse | mismatch | {"kind":"equals","value":"[[\"a\",\"b\"]]"} | {"kind":"value","value":"[[\"a\",\"b\"],[\"\"]]"} |
+| csv.two-records-final-crlf | csv.record-terminator | csv-parse | match | {"kind":"equals","value":"[[\"a\",\"b\"],[\"c\",\"d\"]]"} | {"kind":"value","value":"[[\"a\",\"b\"],[\"c\",\"d\"]]"} |
+| csv.two-records-final-crlf | csv.record-terminator | papaparse | mismatch | {"kind":"equals","value":"[[\"a\",\"b\"],[\"c\",\"d\"]]"} | {"kind":"value","value":"[[\"a\",\"b\"],[\"c\",\"d\"],[\"\"]]"} |
+| csv.formula-text | csv.preserve-field-text | csv-parse | match | {"kind":"equals","value":"[[\"=1+1\",\"safe\"]]"} | {"kind":"value","value":"[[\"=1+1\",\"safe\"]]"} |
+| csv.formula-text | csv.preserve-field-text | papaparse | match | {"kind":"equals","value":"[[\"=1+1\",\"safe\"]]"} | {"kind":"value","value":"[[\"=1+1\",\"safe\"]]"} |
 | date.boundary-day-zero | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-day-zero | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-day-zero | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
@@ -372,6 +404,42 @@ Names compare explicit string-preservation policies, not name validity. No globa
 | date.utc-day | date.utc-calendar-day | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
 | date.utc-day | date.utc-calendar-day | dayjs | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.utc-day | date.utc-calendar-day | date-fns | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| decimal.add-tenths | decimal.exact-addition | native-number | mismatch | {"kind":"equals","value":"0.3"} | {"kind":"value","value":"0.30000000000000004"} |
+| decimal.add-tenths | decimal.exact-addition | decimal-js | match | {"kind":"equals","value":"0.3"} | {"kind":"value","value":"0.3"} |
+| decimal.add-seven-tenths | decimal.exact-addition | native-number | mismatch | {"kind":"equals","value":"0.8"} | {"kind":"value","value":"0.7999999999999999"} |
+| decimal.add-seven-tenths | decimal.exact-addition | decimal-js | match | {"kind":"equals","value":"0.8"} | {"kind":"value","value":"0.8"} |
+| decimal.add-negative-tenths | decimal.exact-addition | native-number | mismatch | {"kind":"equals","value":"-0.3"} | {"kind":"value","value":"-0.30000000000000004"} |
+| decimal.add-negative-tenths | decimal.exact-addition | decimal-js | match | {"kind":"equals","value":"-0.3"} | {"kind":"value","value":"-0.3"} |
+| decimal.add-integer-successor | decimal.exact-addition | native-number | mismatch | {"kind":"equals","value":"9007199254740993"} | {"kind":"value","value":"9007199254740992"} |
+| decimal.add-integer-successor | decimal.exact-addition | decimal-js | match | {"kind":"equals","value":"9007199254740993"} | {"kind":"value","value":"9007199254740993"} |
+| decimal.add-integer-cancellation | decimal.exact-addition | native-number | mismatch | {"kind":"equals","value":"1"} | {"kind":"value","value":"0"} |
+| decimal.add-integer-cancellation | decimal.exact-addition | decimal-js | match | {"kind":"equals","value":"1"} | {"kind":"value","value":"1"} |
+| decimal.add-trailing-zeroes | decimal.exact-addition | native-number | match | {"kind":"equals","value":"3.5"} | {"kind":"value","value":"3.5"} |
+| decimal.add-trailing-zeroes | decimal.exact-addition | decimal-js | match | {"kind":"equals","value":"3.5"} | {"kind":"value","value":"3.5"} |
+| decimal.round-positive-1005 | decimal.nearest-ties | native-number | mismatch | {"kind":"equals","value":"1.01"} | {"kind":"value","value":"1.00"} |
+| decimal.round-positive-1005 | decimal.nearest-ties | decimal-js | match | {"kind":"equals","value":"1.01"} | {"kind":"value","value":"1.01"} |
+| decimal.round-positive-2675 | decimal.nearest-ties | native-number | mismatch | {"kind":"equals","value":"2.68"} | {"kind":"value","value":"2.67"} |
+| decimal.round-positive-2675 | decimal.nearest-ties | decimal-js | match | {"kind":"equals","value":"2.68"} | {"kind":"value","value":"2.68"} |
+| decimal.round-negative-1005 | decimal.nearest-ties | native-number | mismatch | {"kind":"equals","value":"-1.01"} | {"kind":"value","value":"-1.00"} |
+| decimal.round-negative-1005 | decimal.nearest-ties | decimal-js | match | {"kind":"equals","value":"-1.01"} | {"kind":"value","value":"-1.01"} |
+| decimal.round-negative-2675 | decimal.nearest-ties | native-number | mismatch | {"kind":"equals","value":"-2.68"} | {"kind":"value","value":"-2.67"} |
+| decimal.round-negative-2675 | decimal.nearest-ties | decimal-js | match | {"kind":"equals","value":"-2.68"} | {"kind":"value","value":"-2.68"} |
+| decimal.round-positive-half-up | decimal.nearest-ties | native-number | match | {"kind":"equals","value":"3"} | {"kind":"value","value":"3"} |
+| decimal.round-positive-half-up | decimal.nearest-ties | decimal-js | match | {"kind":"equals","value":"3"} | {"kind":"value","value":"3"} |
+| decimal.round-negative-half-up | decimal.nearest-ties | native-number | match | {"kind":"equals","value":"-3"} | {"kind":"value","value":"-3"} |
+| decimal.round-negative-half-up | decimal.nearest-ties | decimal-js | match | {"kind":"equals","value":"-3"} | {"kind":"value","value":"-3"} |
+| decimal.round-even-lower | decimal.nearest-ties | native-number | unsupported | {"kind":"equals","value":"2"} | {"kind":"unsupported","reason":"Native toFixed has no selectable half-even or toward-zero rounding mode"} |
+| decimal.round-even-lower | decimal.nearest-ties | decimal-js | match | {"kind":"equals","value":"2"} | {"kind":"value","value":"2"} |
+| decimal.round-even-upper | decimal.nearest-ties | native-number | unsupported | {"kind":"equals","value":"4"} | {"kind":"unsupported","reason":"Native toFixed has no selectable half-even or toward-zero rounding mode"} |
+| decimal.round-even-upper | decimal.nearest-ties | decimal-js | match | {"kind":"equals","value":"4"} | {"kind":"value","value":"4"} |
+| decimal.round-negative-even-lower | decimal.nearest-ties | native-number | unsupported | {"kind":"equals","value":"-2"} | {"kind":"unsupported","reason":"Native toFixed has no selectable half-even or toward-zero rounding mode"} |
+| decimal.round-negative-even-lower | decimal.nearest-ties | decimal-js | match | {"kind":"equals","value":"-2"} | {"kind":"value","value":"-2"} |
+| decimal.round-negative-even-upper | decimal.nearest-ties | native-number | unsupported | {"kind":"equals","value":"-4"} | {"kind":"unsupported","reason":"Native toFixed has no selectable half-even or toward-zero rounding mode"} |
+| decimal.round-negative-even-upper | decimal.nearest-ties | decimal-js | match | {"kind":"equals","value":"-4"} | {"kind":"value","value":"-4"} |
+| decimal.round-positive-truncate | decimal.toward-zero | native-number | unsupported | {"kind":"equals","value":"1.23"} | {"kind":"unsupported","reason":"Native toFixed has no selectable half-even or toward-zero rounding mode"} |
+| decimal.round-positive-truncate | decimal.toward-zero | decimal-js | match | {"kind":"equals","value":"1.23"} | {"kind":"value","value":"1.23"} |
+| decimal.round-negative-truncate | decimal.toward-zero | native-number | unsupported | {"kind":"equals","value":"-1.23"} | {"kind":"unsupported","reason":"Native toFixed has no selectable half-even or toward-zero rounding mode"} |
+| decimal.round-negative-truncate | decimal.toward-zero | decimal-js | match | {"kind":"equals","value":"-1.23"} | {"kind":"value","value":"-1.23"} |
 | email.quoted-escaped-quote | email.smtp-quoted-local | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | email.quoted-escaped-quote | email.smtp-quoted-local | zod-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
 | email.quoted-escaped-quote | email.smtp-quoted-local | valibot-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
@@ -492,6 +560,74 @@ Names compare explicit string-preservation policies, not name validity. No globa
 | email.domain-underscore | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | email.domain-underscore | email.ascii-mailbox-syntax | valibot-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | email.domain-underscore | email.ascii-mailbox-syntax | yup-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| identifier.lei-official-example | identifier.lei-roc-checksum | native-identifier | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| identifier.lei-official-example | identifier.lei-roc-checksum | parse-lei | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| identifier.lei-altered-check | identifier.lei-roc-checksum | native-identifier | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| identifier.lei-altered-check | identifier.lei-roc-checksum | parse-lei | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| identifier.lei-short | identifier.lei-roc-checksum | native-identifier | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| identifier.lei-short | identifier.lei-roc-checksum | parse-lei | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| identifier.lei-long | identifier.lei-roc-checksum | native-identifier | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| identifier.lei-long | identifier.lei-roc-checksum | parse-lei | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| identifier.lei-lowercase | identifier.lei-roc-checksum | native-identifier | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| identifier.lei-lowercase | identifier.lei-roc-checksum | parse-lei | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| identifier.lei-padded | identifier.lei-roc-checksum | native-identifier | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| identifier.lei-padded | identifier.lei-roc-checksum | parse-lei | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| identifier.lei-reserved-position | identifier.lei-roc-checksum | native-identifier | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| identifier.lei-reserved-position | identifier.lei-roc-checksum | parse-lei | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| identifier.lei-check-99 | identifier.lei-roc-checksum | native-identifier | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| identifier.lei-check-99 | identifier.lei-roc-checksum | parse-lei | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| identifier.lei-synthetic-checksum | identifier.lei-roc-checksum | native-identifier | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| identifier.lei-synthetic-checksum | identifier.lei-roc-checksum | parse-lei | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| identifier.lei-all-zero | identifier.lei-roc-checksum | native-identifier | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| identifier.lei-all-zero | identifier.lei-roc-checksum | parse-lei | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| identifier.jp-official-example | identifier.jp-corporate-checksum | native-identifier | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| identifier.jp-official-example | identifier.jp-corporate-checksum | parse-lei | unsupported | {"kind":"equals","value":true} | {"kind":"unsupported","reason":"parse-lei implements LEI checks only, not Japanese corporate numbers"} |
+| identifier.jp-altered-check | identifier.jp-corporate-checksum | native-identifier | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| identifier.jp-altered-check | identifier.jp-corporate-checksum | parse-lei | unsupported | {"kind":"equals","value":false} | {"kind":"unsupported","reason":"parse-lei implements LEI checks only, not Japanese corporate numbers"} |
+| identifier.jp-registration-number | identifier.jp-corporate-checksum | native-identifier | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| identifier.jp-registration-number | identifier.jp-corporate-checksum | parse-lei | unsupported | {"kind":"equals","value":false} | {"kind":"unsupported","reason":"parse-lei implements LEI checks only, not Japanese corporate numbers"} |
+| identifier.jp-too-long | identifier.jp-corporate-checksum | native-identifier | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| identifier.jp-too-long | identifier.jp-corporate-checksum | parse-lei | unsupported | {"kind":"equals","value":false} | {"kind":"unsupported","reason":"parse-lei implements LEI checks only, not Japanese corporate numbers"} |
+| identifier.jp-fullwidth | identifier.jp-corporate-checksum | native-identifier | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| identifier.jp-fullwidth | identifier.jp-corporate-checksum | parse-lei | unsupported | {"kind":"equals","value":false} | {"kind":"unsupported","reason":"parse-lei implements LEI checks only, not Japanese corporate numbers"} |
+| identifier.jp-whitespace | identifier.jp-corporate-checksum | native-identifier | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| identifier.jp-whitespace | identifier.jp-corporate-checksum | parse-lei | unsupported | {"kind":"equals","value":false} | {"kind":"unsupported","reason":"parse-lei implements LEI checks only, not Japanese corporate numbers"} |
+| identifier.jp-zero-base | identifier.jp-corporate-checksum | native-identifier | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| identifier.jp-zero-base | identifier.jp-corporate-checksum | parse-lei | unsupported | {"kind":"equals","value":true} | {"kind":"unsupported","reason":"parse-lei implements LEI checks only, not Japanese corporate numbers"} |
+| identifier.jp-all-zero | identifier.jp-corporate-checksum | native-identifier | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| identifier.jp-all-zero | identifier.jp-corporate-checksum | parse-lei | unsupported | {"kind":"equals","value":false} | {"kind":"unsupported","reason":"parse-lei implements LEI checks only, not Japanese corporate numbers"} |
+| json.integer-zero | json.exact-integer-value | native-json-number | match | {"kind":"equals","value":"0"} | {"kind":"value","value":"0"} |
+| json.integer-zero | json.exact-integer-value | lossless-json | match | {"kind":"equals","value":"0"} | {"kind":"value","value":"0"} |
+| json.integer-negative-zero | json.exact-integer-value | native-json-number | match | {"kind":"equals","value":"0"} | {"kind":"value","value":"0"} |
+| json.integer-negative-zero | json.exact-integer-value | lossless-json | match | {"kind":"equals","value":"0"} | {"kind":"value","value":"0"} |
+| json.integer-safe-before | json.exact-integer-value | native-json-number | match | {"kind":"equals","value":"9007199254740990"} | {"kind":"value","value":"9007199254740990"} |
+| json.integer-safe-before | json.exact-integer-value | lossless-json | match | {"kind":"equals","value":"9007199254740990"} | {"kind":"value","value":"9007199254740990"} |
+| json.integer-safe-max | json.exact-integer-value | native-json-number | match | {"kind":"equals","value":"9007199254740991"} | {"kind":"value","value":"9007199254740991"} |
+| json.integer-safe-max | json.exact-integer-value | lossless-json | match | {"kind":"equals","value":"9007199254740991"} | {"kind":"value","value":"9007199254740991"} |
+| json.integer-two53 | json.exact-integer-value | native-json-number | match | {"kind":"equals","value":"9007199254740992"} | {"kind":"value","value":"9007199254740992"} |
+| json.integer-two53 | json.exact-integer-value | lossless-json | match | {"kind":"equals","value":"9007199254740992"} | {"kind":"value","value":"9007199254740992"} |
+| json.integer-two53-after | json.exact-integer-value | native-json-number | mismatch | {"kind":"equals","value":"9007199254740993"} | {"kind":"value","value":"9007199254740992"} |
+| json.integer-two53-after | json.exact-integer-value | lossless-json | match | {"kind":"equals","value":"9007199254740993"} | {"kind":"value","value":"9007199254740993"} |
+| json.integer-two53-plus-two | json.exact-integer-value | native-json-number | match | {"kind":"equals","value":"9007199254740994"} | {"kind":"value","value":"9007199254740994"} |
+| json.integer-two53-plus-two | json.exact-integer-value | lossless-json | match | {"kind":"equals","value":"9007199254740994"} | {"kind":"value","value":"9007199254740994"} |
+| json.integer-negative-safe-min | json.exact-integer-value | native-json-number | match | {"kind":"equals","value":"-9007199254740991"} | {"kind":"value","value":"-9007199254740991"} |
+| json.integer-negative-safe-min | json.exact-integer-value | lossless-json | match | {"kind":"equals","value":"-9007199254740991"} | {"kind":"value","value":"-9007199254740991"} |
+| json.integer-negative-two53 | json.exact-integer-value | native-json-number | match | {"kind":"equals","value":"-9007199254740992"} | {"kind":"value","value":"-9007199254740992"} |
+| json.integer-negative-two53 | json.exact-integer-value | lossless-json | match | {"kind":"equals","value":"-9007199254740992"} | {"kind":"value","value":"-9007199254740992"} |
+| json.integer-negative-two53-after | json.exact-integer-value | native-json-number | mismatch | {"kind":"equals","value":"-9007199254740993"} | {"kind":"value","value":"-9007199254740992"} |
+| json.integer-negative-two53-after | json.exact-integer-value | lossless-json | match | {"kind":"equals","value":"-9007199254740993"} | {"kind":"value","value":"-9007199254740993"} |
+| json.integer-int64-max | json.exact-integer-value | native-json-number | mismatch | {"kind":"equals","value":"9223372036854775807"} | {"kind":"value","value":"9223372036854775808"} |
+| json.integer-int64-max | json.exact-integer-value | lossless-json | match | {"kind":"equals","value":"9223372036854775807"} | {"kind":"value","value":"9223372036854775807"} |
+| json.integer-two63 | json.exact-integer-value | native-json-number | match | {"kind":"equals","value":"9223372036854775808"} | {"kind":"value","value":"9223372036854775808"} |
+| json.integer-two63 | json.exact-integer-value | lossless-json | match | {"kind":"equals","value":"9223372036854775808"} | {"kind":"value","value":"9223372036854775808"} |
+| json.integer-two63-after | json.exact-integer-value | native-json-number | mismatch | {"kind":"equals","value":"9223372036854775809"} | {"kind":"value","value":"9223372036854775808"} |
+| json.integer-two63-after | json.exact-integer-value | lossless-json | match | {"kind":"equals","value":"9223372036854775809"} | {"kind":"value","value":"9223372036854775809"} |
+| json.integer-negative-two63 | json.exact-integer-value | native-json-number | match | {"kind":"equals","value":"-9223372036854775808"} | {"kind":"value","value":"-9223372036854775808"} |
+| json.integer-negative-two63 | json.exact-integer-value | lossless-json | match | {"kind":"equals","value":"-9223372036854775808"} | {"kind":"value","value":"-9223372036854775808"} |
+| json.integer-negative-two63-after | json.exact-integer-value | native-json-number | mismatch | {"kind":"equals","value":"-9223372036854775809"} | {"kind":"value","value":"-9223372036854775808"} |
+| json.integer-negative-two63-after | json.exact-integer-value | lossless-json | match | {"kind":"equals","value":"-9223372036854775809"} | {"kind":"value","value":"-9223372036854775809"} |
+| json.integer-uint64-max | json.exact-integer-value | native-json-number | mismatch | {"kind":"equals","value":"18446744073709551615"} | {"kind":"value","value":"18446744073709551616"} |
+| json.integer-uint64-max | json.exact-integer-value | lossless-json | match | {"kind":"equals","value":"18446744073709551615"} | {"kind":"value","value":"18446744073709551615"} |
 | name.boundary-ascii-19 | name.preserve-original | native-json | match | {"kind":"equals","value":"xxxxxxxxxxxxxxxxxxx"} | {"kind":"value","value":"xxxxxxxxxxxxxxxxxxx"} |
 | name.boundary-ascii-19 | name.preserve-original | zod | match | {"kind":"equals","value":"xxxxxxxxxxxxxxxxxxx"} | {"kind":"value","value":"xxxxxxxxxxxxxxxxxxx"} |
 | name.boundary-ascii-19 | name.preserve-original | valibot | match | {"kind":"equals","value":"xxxxxxxxxxxxxxxxxxx"} | {"kind":"value","value":"xxxxxxxxxxxxxxxxxxx"} |
@@ -660,6 +796,114 @@ Names compare explicit string-preservation policies, not name validity. No globa
 | phone.prose-extraction | phone.full-field-validation | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 
 ## Case evidence
+
+### csv.two-records
+
+CSV field parsing: two-records
+
+The first record is data because the profile declares no header.
+
+- [guidance] https://www.rfc-editor.org/rfc/rfc4180.html#section-2 — RFC 4180 section 2, points 1-3 and file production (accessed 2026-12-10): Records use CRLF. The last record can have an ending line break. A header is optional, and the project profile declares that no header is present.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md — String-table contract, revision 1 (accessed 2026-12-10): Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record.
+
+### csv.quoted-comma
+
+CSV field parsing: quoted-comma
+
+A comma inside quotes is field text, not a separator.
+
+- [guidance] https://www.rfc-editor.org/rfc/rfc4180.html#section-2 — RFC 4180 section 2, points 5-7 and escaped production (accessed 2026-12-10): Double quotes enclose fields containing commas or CRLF. A literal quote inside a quoted field is doubled.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md — String-table contract, revision 1 (accessed 2026-12-10): Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record.
+
+### csv.escaped-quote
+
+CSV field parsing: escaped-quote
+
+Two quotes inside a quoted field represent one literal quote.
+
+- [guidance] https://www.rfc-editor.org/rfc/rfc4180.html#section-2 — RFC 4180 section 2, points 5-7 and escaped production (accessed 2026-12-10): Double quotes enclose fields containing commas or CRLF. A literal quote inside a quoted field is doubled.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md — String-table contract, revision 1 (accessed 2026-12-10): Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record.
+
+### csv.embedded-crlf
+
+CSV field parsing: embedded-crlf
+
+CRLF inside a quoted field remains within that field.
+
+- [guidance] https://www.rfc-editor.org/rfc/rfc4180.html#section-2 — RFC 4180 section 2, points 5-7 and escaped production (accessed 2026-12-10): Double quotes enclose fields containing commas or CRLF. A literal quote inside a quoted field is doubled.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md — String-table contract, revision 1 (accessed 2026-12-10): Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record.
+
+### csv.leading-zeroes
+
+CSV field parsing: leading-zeroes
+
+String parsing must not turn zero-prefixed fields into numbers.
+
+- [guidance] https://www.rfc-editor.org/rfc/rfc4180.html#section-2 — RFC 4180 section 2, point 4 and field production (accessed 2026-12-10): Spaces belong to field content. The documented field grammar does not assign numbers, null values, or executable expressions.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md — String-table contract, revision 1 (accessed 2026-12-10): Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record.
+
+### csv.large-integer-text
+
+CSV field parsing: large-integer-text
+
+Numeric-looking text must not pass through binary64 conversion.
+
+- [guidance] https://www.rfc-editor.org/rfc/rfc4180.html#section-2 — RFC 4180 section 2, point 4 and field production (accessed 2026-12-10): Spaces belong to field content. The documented field grammar does not assign numbers, null values, or executable expressions.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md — String-table contract, revision 1 (accessed 2026-12-10): Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record.
+
+### csv.null-and-empty
+
+CSV field parsing: null-and-empty
+
+Literal NULL, empty text, and mixed-case Null remain distinct string values.
+
+- [guidance] https://www.rfc-editor.org/rfc/rfc4180.html#section-2 — RFC 4180 section 2, point 4 and field production (accessed 2026-12-10): Spaces belong to field content. The documented field grammar does not assign numbers, null values, or executable expressions.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md — String-table contract, revision 1 (accessed 2026-12-10): Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record.
+
+### csv.spaces
+
+CSV field parsing: spaces
+
+Unquoted leading and trailing spaces are field content.
+
+- [guidance] https://www.rfc-editor.org/rfc/rfc4180.html#section-2 — RFC 4180 section 2, point 4 and field production (accessed 2026-12-10): Spaces belong to field content. The documented field grammar does not assign numbers, null values, or executable expressions.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md — String-table contract, revision 1 (accessed 2026-12-10): Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record.
+
+### csv.empty-quoted
+
+CSV field parsing: empty-quoted
+
+A quoted empty field becomes an empty string, not null.
+
+- [guidance] https://www.rfc-editor.org/rfc/rfc4180.html#section-2 — RFC 4180 section 2, point 4 and field production (accessed 2026-12-10): Spaces belong to field content. The documented field grammar does not assign numbers, null values, or executable expressions.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md — String-table contract, revision 1 (accessed 2026-12-10): Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record.
+
+### csv.final-crlf
+
+CSV field parsing: final-crlf
+
+One final CRLF terminates the existing record without adding a record.
+
+- [guidance] https://www.rfc-editor.org/rfc/rfc4180.html#section-2 — RFC 4180 section 2, points 1-3 and file production (accessed 2026-12-10): Records use CRLF. The last record can have an ending line break. A header is optional, and the project profile declares that no header is present.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md — String-table contract, revision 1 (accessed 2026-12-10): Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record.
+
+### csv.two-records-final-crlf
+
+CSV field parsing: two-records-final-crlf
+
+An optional final terminator does not change the number of records.
+
+- [guidance] https://www.rfc-editor.org/rfc/rfc4180.html#section-2 — RFC 4180 section 2, points 1-3 and file production (accessed 2026-12-10): Records use CRLF. The last record can have an ending line break. A header is optional, and the project profile declares that no header is present.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md — String-table contract, revision 1 (accessed 2026-12-10): Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record.
+
+### csv.formula-text
+
+CSV field parsing: formula-text
+
+The parser returns text without evaluation. This does not establish safety when opening exported data in a spreadsheet.
+
+- [guidance] https://www.rfc-editor.org/rfc/rfc4180.html#section-2 — RFC 4180 section 2, point 4 and field production (accessed 2026-12-10): Spaces belong to field content. The documented field grammar does not assign numbers, null values, or executable expressions.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md — String-table contract, revision 1 (accessed 2026-12-10): Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record.
 
 ### date.boundary-day-zero
 
@@ -1358,6 +1602,168 @@ UTC noon December 31 to noon January 1 spans 24 hours on the ECMAScript timeline
 - [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add: calendar and time arithmetic (accessed 2026-12-10): Date duration components use calendar arithmetic; time components use elapsed time. Adding one day can differ from adding 24 hours.
 - [standard] https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262: Time Values and Time Range (accessed 2026-12-10): ECMAScript time models days with 86,400 seconds and omits leap seconds; UTC has no daylight-saving offset transition.
 
+### decimal.add-tenths
+
+Add tenths
+
+Align decimal places and add the signed integer coefficients. No preliminary binary conversion is part of the expected operation.
+
+- [standard] https://speleotrove.com/decimal/daops.html#refadd — Arithmetic operations: add (accessed 2026-12-10): Addition aligns decimal coefficients and adds their signed values before applying the chosen precision. The bounded project inputs fit within the configured 50-digit precision.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md — Bounded decimal arithmetic profile (accessed 2026-12-10): Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied.
+
+### decimal.add-seven-tenths
+
+Add seven tenths
+
+Align decimal places and add the signed integer coefficients. No preliminary binary conversion is part of the expected operation.
+
+- [standard] https://speleotrove.com/decimal/daops.html#refadd — Arithmetic operations: add (accessed 2026-12-10): Addition aligns decimal coefficients and adds their signed values before applying the chosen precision. The bounded project inputs fit within the configured 50-digit precision.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md — Bounded decimal arithmetic profile (accessed 2026-12-10): Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied.
+
+### decimal.add-negative-tenths
+
+Add negative tenths
+
+Align decimal places and add the signed integer coefficients. No preliminary binary conversion is part of the expected operation.
+
+- [standard] https://speleotrove.com/decimal/daops.html#refadd — Arithmetic operations: add (accessed 2026-12-10): Addition aligns decimal coefficients and adds their signed values before applying the chosen precision. The bounded project inputs fit within the configured 50-digit precision.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md — Bounded decimal arithmetic profile (accessed 2026-12-10): Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied.
+
+### decimal.add-integer-successor
+
+Add integer successor
+
+Align decimal places and add the signed integer coefficients. No preliminary binary conversion is part of the expected operation.
+
+- [standard] https://speleotrove.com/decimal/daops.html#refadd — Arithmetic operations: add (accessed 2026-12-10): Addition aligns decimal coefficients and adds their signed values before applying the chosen precision. The bounded project inputs fit within the configured 50-digit precision.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md — Bounded decimal arithmetic profile (accessed 2026-12-10): Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied.
+
+### decimal.add-integer-cancellation
+
+Add integer cancellation
+
+Align decimal places and add the signed integer coefficients. No preliminary binary conversion is part of the expected operation.
+
+- [standard] https://speleotrove.com/decimal/daops.html#refadd — Arithmetic operations: add (accessed 2026-12-10): Addition aligns decimal coefficients and adds their signed values before applying the chosen precision. The bounded project inputs fit within the configured 50-digit precision.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md — Bounded decimal arithmetic profile (accessed 2026-12-10): Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied.
+
+### decimal.add-trailing-zeroes
+
+Add trailing zeroes
+
+Align decimal places and add the signed integer coefficients. No preliminary binary conversion is part of the expected operation.
+
+- [standard] https://speleotrove.com/decimal/daops.html#refadd — Arithmetic operations: add (accessed 2026-12-10): Addition aligns decimal coefficients and adds their signed values before applying the chosen precision. The bounded project inputs fit within the configured 50-digit precision.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md — Bounded decimal arithmetic profile (accessed 2026-12-10): Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied.
+
+### decimal.round-positive-1005
+
+Round positive 1005
+
+Round the exact decimal text to 2 fractional places with half-up. The decimal input is not first approximated by a binary64 value.
+
+- [standard] https://speleotrove.com/decimal/damodel.html — Arithmetic context: rounding algorithms (accessed 2026-12-10): The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md — Bounded decimal arithmetic profile (accessed 2026-12-10): Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied.
+
+### decimal.round-positive-2675
+
+Round positive 2675
+
+Round the exact decimal text to 2 fractional places with half-up. The decimal input is not first approximated by a binary64 value.
+
+- [standard] https://speleotrove.com/decimal/damodel.html — Arithmetic context: rounding algorithms (accessed 2026-12-10): The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md — Bounded decimal arithmetic profile (accessed 2026-12-10): Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied.
+
+### decimal.round-negative-1005
+
+Round negative 1005
+
+Round the exact decimal text to 2 fractional places with half-up. The decimal input is not first approximated by a binary64 value.
+
+- [standard] https://speleotrove.com/decimal/damodel.html — Arithmetic context: rounding algorithms (accessed 2026-12-10): The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md — Bounded decimal arithmetic profile (accessed 2026-12-10): Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied.
+
+### decimal.round-negative-2675
+
+Round negative 2675
+
+Round the exact decimal text to 2 fractional places with half-up. The decimal input is not first approximated by a binary64 value.
+
+- [standard] https://speleotrove.com/decimal/damodel.html — Arithmetic context: rounding algorithms (accessed 2026-12-10): The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md — Bounded decimal arithmetic profile (accessed 2026-12-10): Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied.
+
+### decimal.round-positive-half-up
+
+Round positive half up
+
+Round the exact decimal text to 0 fractional places with half-up. The decimal input is not first approximated by a binary64 value.
+
+- [standard] https://speleotrove.com/decimal/damodel.html — Arithmetic context: rounding algorithms (accessed 2026-12-10): The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md — Bounded decimal arithmetic profile (accessed 2026-12-10): Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied.
+
+### decimal.round-negative-half-up
+
+Round negative half up
+
+Round the exact decimal text to 0 fractional places with half-up. The decimal input is not first approximated by a binary64 value.
+
+- [standard] https://speleotrove.com/decimal/damodel.html — Arithmetic context: rounding algorithms (accessed 2026-12-10): The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md — Bounded decimal arithmetic profile (accessed 2026-12-10): Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied.
+
+### decimal.round-even-lower
+
+Round even lower
+
+Round the exact decimal text to 0 fractional places with half-even. The decimal input is not first approximated by a binary64 value.
+
+- [standard] https://speleotrove.com/decimal/damodel.html — Arithmetic context: rounding algorithms (accessed 2026-12-10): The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md — Bounded decimal arithmetic profile (accessed 2026-12-10): Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied.
+
+### decimal.round-even-upper
+
+Round even upper
+
+Round the exact decimal text to 0 fractional places with half-even. The decimal input is not first approximated by a binary64 value.
+
+- [standard] https://speleotrove.com/decimal/damodel.html — Arithmetic context: rounding algorithms (accessed 2026-12-10): The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md — Bounded decimal arithmetic profile (accessed 2026-12-10): Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied.
+
+### decimal.round-negative-even-lower
+
+Round negative even lower
+
+Round the exact decimal text to 0 fractional places with half-even. The decimal input is not first approximated by a binary64 value.
+
+- [standard] https://speleotrove.com/decimal/damodel.html — Arithmetic context: rounding algorithms (accessed 2026-12-10): The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md — Bounded decimal arithmetic profile (accessed 2026-12-10): Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied.
+
+### decimal.round-negative-even-upper
+
+Round negative even upper
+
+Round the exact decimal text to 0 fractional places with half-even. The decimal input is not first approximated by a binary64 value.
+
+- [standard] https://speleotrove.com/decimal/damodel.html — Arithmetic context: rounding algorithms (accessed 2026-12-10): The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md — Bounded decimal arithmetic profile (accessed 2026-12-10): Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied.
+
+### decimal.round-positive-truncate
+
+Round positive truncate
+
+Round the exact decimal text to 2 fractional places with down. The decimal input is not first approximated by a binary64 value.
+
+- [standard] https://speleotrove.com/decimal/damodel.html — Arithmetic context: rounding algorithms (accessed 2026-12-10): The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md — Bounded decimal arithmetic profile (accessed 2026-12-10): Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied.
+
+### decimal.round-negative-truncate
+
+Round negative truncate
+
+Round the exact decimal text to 2 fractional places with down. The decimal input is not first approximated by a binary64 value.
+
+- [standard] https://speleotrove.com/decimal/damodel.html — Arithmetic context: rounding algorithms (accessed 2026-12-10): The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md — Bounded decimal arithmetic profile (accessed 2026-12-10): Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied.
+
 ### email.quoted-escaped-quote
 
 Email syntax: quoted-escaped-quote
@@ -1634,6 +2040,331 @@ The SMTP Domain production excludes underscore within hostname labels.
 
 - [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
 - [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### identifier.lei-official-example
+
+LEI: official example
+
+The GLEIF identifier has the selected raw shape and expected check digits.
+
+- [official] https://www.leiroc.org/lei.htm — The LEI: code structure, characters 1-20 (accessed 2026-12-10): The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.
+- [official] https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/ — Generating a Check Digit, steps 1-5 and Table I (accessed 2026-12-10): This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md — Strict offline identifier profile (accessed 2026-12-10): Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.
+- [official] https://api.gleif.org/api/v1/lei-records/506700GE1G29325QX363 — data.attributes.lei (accessed 2026-12-10): GLEIF API supplies its own LEI 506700GE1G29325QX363. The fixture reuses only the identifier; no current registry-status expectation is evaluated.
+
+### identifier.lei-altered-check
+
+LEI: altered check
+
+Changing one check digit no longer agrees with MOD 97-10.
+
+- [official] https://www.leiroc.org/lei.htm — The LEI: code structure, characters 1-20 (accessed 2026-12-10): The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.
+- [official] https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/ — Generating a Check Digit, steps 1-5 and Table I (accessed 2026-12-10): This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md — Strict offline identifier profile (accessed 2026-12-10): Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.
+
+### identifier.lei-short
+
+LEI: short
+
+Nineteen characters cannot satisfy the selected 20-character shape.
+
+- [official] https://www.leiroc.org/lei.htm — The LEI: code structure, characters 1-20 (accessed 2026-12-10): The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.
+- [official] https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/ — Generating a Check Digit, steps 1-5 and Table I (accessed 2026-12-10): This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md — Strict offline identifier profile (accessed 2026-12-10): Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.
+
+### identifier.lei-long
+
+LEI: long
+
+Twenty-one characters cannot satisfy the selected 20-character shape.
+
+- [official] https://www.leiroc.org/lei.htm — The LEI: code structure, characters 1-20 (accessed 2026-12-10): The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.
+- [official] https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/ — Generating a Check Digit, steps 1-5 and Table I (accessed 2026-12-10): This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md — Strict offline identifier profile (accessed 2026-12-10): Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.
+
+### identifier.lei-lowercase
+
+LEI: lowercase
+
+The raw-input policy requires uppercase ASCII; automatic case conversion is a different input policy.
+
+- [official] https://www.leiroc.org/lei.htm — The LEI: code structure, characters 1-20 (accessed 2026-12-10): The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.
+- [official] https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/ — Generating a Check Digit, steps 1-5 and Table I (accessed 2026-12-10): This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md — Strict offline identifier profile (accessed 2026-12-10): Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.
+
+### identifier.lei-padded
+
+LEI: padded
+
+Surrounding spaces fail the exact raw-input contract even when a library trims them.
+
+- [official] https://www.leiroc.org/lei.htm — The LEI: code structure, characters 1-20 (accessed 2026-12-10): The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.
+- [official] https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/ — Generating a Check Digit, steps 1-5 and Table I (accessed 2026-12-10): This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md — Strict offline identifier profile (accessed 2026-12-10): Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.
+
+### identifier.lei-reserved-position
+
+LEI: reserved position
+
+The checksum was recomputed, but position 6 is 1 instead of the reserved 0 required by this ROC allocation profile.
+
+- [official] https://www.leiroc.org/lei.htm — The LEI: code structure, characters 1-20 (accessed 2026-12-10): The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.
+- [official] https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/ — Generating a Check Digit, steps 1-5 and Table I (accessed 2026-12-10): This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md — Strict offline identifier profile (accessed 2026-12-10): Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.
+
+### identifier.lei-check-99
+
+LEI: check 99
+
+The generated check digits are 02, not 99. Adding 97 leaves the full-code remainder unchanged, so a remainder-only verifier misses this noncanonical check pair.
+
+- [official] https://www.leiroc.org/lei.htm — The LEI: code structure, characters 1-20 (accessed 2026-12-10): The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.
+- [official] https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/ — Generating a Check Digit, steps 1-5 and Table I (accessed 2026-12-10): This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md — Strict offline identifier profile (accessed 2026-12-10): Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.
+
+### identifier.lei-synthetic-checksum
+
+LEI: synthetic checksum
+
+This synthetic string satisfies shape and arithmetic. No claim is made that its prefix is assigned or any entity exists.
+
+- [official] https://www.leiroc.org/lei.htm — The LEI: code structure, characters 1-20 (accessed 2026-12-10): The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.
+- [official] https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/ — Generating a Check Digit, steps 1-5 and Table I (accessed 2026-12-10): This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md — Strict offline identifier profile (accessed 2026-12-10): Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.
+
+### identifier.lei-all-zero
+
+LEI: all zero
+
+Twenty zeroes have check digits 00, not the computed 98.
+
+- [official] https://www.leiroc.org/lei.htm — The LEI: code structure, characters 1-20 (accessed 2026-12-10): The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.
+- [official] https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/ — Generating a Check Digit, steps 1-5 and Table I (accessed 2026-12-10): This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md — Strict offline identifier profile (accessed 2026-12-10): Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.
+
+### identifier.jp-official-example
+
+Japanese corporate number: official example
+
+The NTA example gives check digit 8 for base 700110005901.
+
+- [official] https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf — Page 1, check-digit formula and symbol definitions (accessed 2026-12-10): The 13-digit number has a leading check digit and a 12-digit base. Starting at the rightmost base digit, weights alternate 1 and 2; check digit is 9 minus weighted sum modulo 9.
+- [official] https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf — Page 1, assumed base 700110005901 (accessed 2026-12-10): NTA gives the illustrative base 700110005901 and calculates check digit 8, producing 8700110005901. This is an arithmetic example, not an assertion about a current company.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md — Strict offline identifier profile (accessed 2026-12-10): Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.
+
+### identifier.jp-altered-check
+
+Japanese corporate number: altered check
+
+The leading digit 7 differs from the independently calculated check digit 8.
+
+- [official] https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf — Page 1, check-digit formula and symbol definitions (accessed 2026-12-10): The 13-digit number has a leading check digit and a 12-digit base. Starting at the rightmost base digit, weights alternate 1 and 2; check digit is 9 minus weighted sum modulo 9.
+- [official] https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf — Page 1, assumed base 700110005901 (accessed 2026-12-10): NTA gives the illustrative base 700110005901 and calculates check digit 8, producing 8700110005901. This is an arithmetic example, not an assertion about a current company.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md — Strict offline identifier profile (accessed 2026-12-10): Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.
+
+### identifier.jp-registration-number
+
+Japanese corporate number: registration number
+
+The 12-digit company registration number is not the 13-digit corporate number.
+
+- [official] https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf — Page 1, check-digit formula and symbol definitions (accessed 2026-12-10): The 13-digit number has a leading check digit and a 12-digit base. Starting at the rightmost base digit, weights alternate 1 and 2; check digit is 9 minus weighted sum modulo 9.
+- [official] https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf — Page 1, assumed base 700110005901 (accessed 2026-12-10): NTA gives the illustrative base 700110005901 and calculates check digit 8, producing 8700110005901. This is an arithmetic example, not an assertion about a current company.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md — Strict offline identifier profile (accessed 2026-12-10): Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.
+
+### identifier.jp-too-long
+
+Japanese corporate number: too long
+
+An extra leading zero changes the length to 14; digits are not parsed as a number.
+
+- [official] https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf — Page 1, check-digit formula and symbol definitions (accessed 2026-12-10): The 13-digit number has a leading check digit and a 12-digit base. Starting at the rightmost base digit, weights alternate 1 and 2; check digit is 9 minus weighted sum modulo 9.
+- [official] https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf — Page 1, assumed base 700110005901 (accessed 2026-12-10): NTA gives the illustrative base 700110005901 and calculates check digit 8, producing 8700110005901. This is an arithmetic example, not an assertion about a current company.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md — Strict offline identifier profile (accessed 2026-12-10): Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.
+
+### identifier.jp-fullwidth
+
+Japanese corporate number: fullwidth
+
+Fullwidth characters are outside the declared raw ASCII input policy.
+
+- [official] https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf — Page 1, check-digit formula and symbol definitions (accessed 2026-12-10): The 13-digit number has a leading check digit and a 12-digit base. Starting at the rightmost base digit, weights alternate 1 and 2; check digit is 9 minus weighted sum modulo 9.
+- [official] https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf — Page 1, assumed base 700110005901 (accessed 2026-12-10): NTA gives the illustrative base 700110005901 and calculates check digit 8, producing 8700110005901. This is an arithmetic example, not an assertion about a current company.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md — Strict offline identifier profile (accessed 2026-12-10): Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.
+
+### identifier.jp-whitespace
+
+Japanese corporate number: whitespace
+
+Trailing whitespace is not silently trimmed under the raw-input policy.
+
+- [official] https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf — Page 1, check-digit formula and symbol definitions (accessed 2026-12-10): The 13-digit number has a leading check digit and a 12-digit base. Starting at the rightmost base digit, weights alternate 1 and 2; check digit is 9 minus weighted sum modulo 9.
+- [official] https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf — Page 1, assumed base 700110005901 (accessed 2026-12-10): NTA gives the illustrative base 700110005901 and calculates check digit 8, producing 8700110005901. This is an arithmetic example, not an assertion about a current company.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md — Strict offline identifier profile (accessed 2026-12-10): Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.
+
+### identifier.jp-zero-base
+
+Japanese corporate number: zero base
+
+The weighted sum of a zero base is 0, giving check digit 9. This arithmetic-only fixture does not claim an assigned corporate number.
+
+- [official] https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf — Page 1, check-digit formula and symbol definitions (accessed 2026-12-10): The 13-digit number has a leading check digit and a 12-digit base. Starting at the rightmost base digit, weights alternate 1 and 2; check digit is 9 minus weighted sum modulo 9.
+- [official] https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf — Page 1, assumed base 700110005901 (accessed 2026-12-10): NTA gives the illustrative base 700110005901 and calculates check digit 8, producing 8700110005901. This is an arithmetic example, not an assertion about a current company.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md — Strict offline identifier profile (accessed 2026-12-10): Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.
+
+### identifier.jp-all-zero
+
+Japanese corporate number: all zero
+
+Check digit 0 cannot result from 9 minus a remainder in 0..8.
+
+- [official] https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf — Page 1, check-digit formula and symbol definitions (accessed 2026-12-10): The 13-digit number has a leading check digit and a 12-digit base. Starting at the rightmost base digit, weights alternate 1 and 2; check digit is 9 minus weighted sum modulo 9.
+- [official] https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf — Page 1, assumed base 700110005901 (accessed 2026-12-10): NTA gives the illustrative base 700110005901 and calculates check digit 8, producing 8700110005901. This is an arithmetic example, not an assertion about a current company.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md — Strict offline identifier profile (accessed 2026-12-10): Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.
+
+### json.integer-zero
+
+JSON integer: zero
+
+Zero is a control case.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-6 — RFC 8259 section 6 Numbers (accessed 2026-12-10): JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md — Exact integer value contract, revision 1 (accessed 2026-12-10): Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.
+
+### json.integer-negative-zero
+
+JSON integer: negative-zero
+
+The contract compares mathematical integer values, so negative zero is rendered as 0.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-6 — RFC 8259 section 6 Numbers (accessed 2026-12-10): JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md — Exact integer value contract, revision 1 (accessed 2026-12-10): Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.
+
+### json.integer-safe-before
+
+JSON integer: safe-before
+
+Two below 2^53 remains inside the interoperable range.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-6 — RFC 8259 section 6 Numbers (accessed 2026-12-10): JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md — Exact integer value contract, revision 1 (accessed 2026-12-10): Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.
+
+### json.integer-safe-max
+
+JSON integer: safe-max
+
+2^53 minus one is the positive end of the interoperable range.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-6 — RFC 8259 section 6 Numbers (accessed 2026-12-10): JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md — Exact integer value contract, revision 1 (accessed 2026-12-10): Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.
+
+### json.integer-two53
+
+JSON integer: two53
+
+2^53 is exactly representable even though not every adjacent integer is.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-6 — RFC 8259 section 6 Numbers (accessed 2026-12-10): JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md — Exact integer value contract, revision 1 (accessed 2026-12-10): Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.
+
+### json.integer-two53-after
+
+JSON integer: two53-after
+
+The integer immediately above 2^53 requires one more bit of precision.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-6 — RFC 8259 section 6 Numbers (accessed 2026-12-10): JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md — Exact integer value contract, revision 1 (accessed 2026-12-10): Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.
+
+### json.integer-two53-plus-two
+
+JSON integer: two53-plus-two
+
+An even integer above the safe range can still be exactly representable.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-6 — RFC 8259 section 6 Numbers (accessed 2026-12-10): JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md — Exact integer value contract, revision 1 (accessed 2026-12-10): Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.
+
+### json.integer-negative-safe-min
+
+JSON integer: negative-safe-min
+
+The negative end of the interoperable range remains exact.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-6 — RFC 8259 section 6 Numbers (accessed 2026-12-10): JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md — Exact integer value contract, revision 1 (accessed 2026-12-10): Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.
+
+### json.integer-negative-two53
+
+JSON integer: negative-two53
+
+Negative 2^53 is exactly representable.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-6 — RFC 8259 section 6 Numbers (accessed 2026-12-10): JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md — Exact integer value contract, revision 1 (accessed 2026-12-10): Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.
+
+### json.integer-negative-two53-after
+
+JSON integer: negative-two53-after
+
+The negative odd integer just beyond -2^53 exposes rounding.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-6 — RFC 8259 section 6 Numbers (accessed 2026-12-10): JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md — Exact integer value contract, revision 1 (accessed 2026-12-10): Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.
+
+### json.integer-int64-max
+
+JSON integer: int64-max
+
+2^63 minus one is a common signed 64-bit maximum that cannot fit exactly in binary64.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-6 — RFC 8259 section 6 Numbers (accessed 2026-12-10): JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md — Exact integer value contract, revision 1 (accessed 2026-12-10): Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.
+
+### json.integer-two63
+
+JSON integer: two63
+
+The power of two 2^63 is exactly representable; exact rendering avoids shortest-decimal notation differences.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-6 — RFC 8259 section 6 Numbers (accessed 2026-12-10): JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md — Exact integer value contract, revision 1 (accessed 2026-12-10): Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.
+
+### json.integer-two63-after
+
+JSON integer: two63-after
+
+The integer immediately after 2^63 must remain distinct from 2^63.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-6 — RFC 8259 section 6 Numbers (accessed 2026-12-10): JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md — Exact integer value contract, revision 1 (accessed 2026-12-10): Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.
+
+### json.integer-negative-two63
+
+JSON integer: negative-two63
+
+Negative 2^63 is an exact representable control case.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-6 — RFC 8259 section 6 Numbers (accessed 2026-12-10): JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md — Exact integer value contract, revision 1 (accessed 2026-12-10): Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.
+
+### json.integer-negative-two63-after
+
+JSON integer: negative-two63-after
+
+The negative neighbor below -2^63 must remain distinct.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-6 — RFC 8259 section 6 Numbers (accessed 2026-12-10): JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md — Exact integer value contract, revision 1 (accessed 2026-12-10): Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.
+
+### json.integer-uint64-max
+
+JSON integer: uint64-max
+
+The unsigned 64-bit maximum requires more precision than binary64. These are synthetic values, not real identifiers.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-6 — RFC 8259 section 6 Numbers (accessed 2026-12-10): JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md — Exact integer value contract, revision 1 (accessed 2026-12-10): Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.
 
 ### name.boundary-ascii-19
 

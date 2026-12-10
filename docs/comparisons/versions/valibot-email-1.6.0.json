@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "concurrency": 4,
-  "generatedAt": "2026-12-10T21:29:21.177Z",
+  "generatedAt": "2026-12-10T21:49:11.499Z",
   "environment": {
     "node": "v24.22.1",
     "executableSha256": "0443f59be2459c191da8719eae15b66e904c2bc8588a1cf7b267a01227021af6",
@@ -14,13 +14,14 @@
   },
   "revision": "unavailable",
   "dirty": false,
-  "buildHash": "64d546966ebd9b784edabe15cfa2fd43dd441be8a3878500209cbba34839b48a",
-  "lockHash": "412763253fd450d8f6f20496730d3731d4274f84e74748eab87cbd5b1126549d",
-  "datasetHash": "21a5ee660e5659845934bb745d2ff13b5f71de116a47da3ab01a36076036fd5f",
-  "rulesHash": "319cef38bb05d9a80f44cb1986b1b8b485b5c6d2986de3a158a74251dfe6ffe0",
+  "buildHash": "d33208ee5b96b39e68db7b0d640fdee75305c1bfc797ec7257f196075b0df505",
+  "lockHash": "06963b4f832991f3603992886078d90b523567b673d13ac98b71b243d4383f4b",
+  "datasetHash": "6e4647ea37aa00863af3ba4508b6a58a235e78d34f5ba8839a3db89a0e4a6ee1",
+  "rulesHash": "6368c0ca22ac2d970bf1ad41b7edc66659c337bc7b37c41792bc4964104bf902",
   "rules": [
     {
       "id": "email.ascii-mailbox-syntax",
+      "revision": "1",
       "title": "ASCII SMTP mailbox profile",
       "kind": "policy",
       "assertion": "Validate an ASCII mailbox with a DNS-name domain under the selected SMTP grammar. Accept permitted atom punctuation and quoted local-parts; reject empty dot atoms and invalid hostname edges.",
@@ -62,6 +63,7 @@
     },
     {
       "id": "email.smtp-local-length",
+      "revision": "1",
       "title": "SMTP local-part octet boundary",
       "kind": "standard",
       "assertion": "The selected unextended SMTP local-part must fit within 64 octets; ASCII fixtures test the exact limit and one octet above it.",
@@ -88,6 +90,7 @@
     },
     {
       "id": "email.smtp-path-length",
+      "revision": "1",
       "title": "SMTP path octet boundary",
       "kind": "standard",
       "assertion": "A non-source-routed mailbox inside angle brackets must fit the 256-octet SMTP path limit, leaving at most 254 octets for the mailbox text.",
@@ -114,6 +117,7 @@
     },
     {
       "id": "email.dns-label-length",
+      "revision": "1",
       "title": "DNS label octet boundary in a mailbox domain",
       "kind": "standard",
       "assertion": "Each DNS label in the selected mailbox domain is limited to 63 octets. Test 63 and 64 ASCII octets without querying DNS.",
@@ -140,6 +144,7 @@
     },
     {
       "id": "email.smtp-quoted-local",
+      "revision": "1",
       "title": "SMTP quoted local-parts and control characters",
       "kind": "standard",
       "assertion": "Within the selected ASCII SMTP mailbox profile, accept the tested escaped printable characters and quoted at sign. Reject literal or escaped tab and CR/LF in a local-part.",
@@ -167,6 +172,7 @@
     },
     {
       "id": "email.smtp-domain-label-syntax",
+      "revision": "1",
       "title": "SMTP domain label character placement",
       "kind": "standard",
       "assertion": "Within the selected ASCII SMTP mailbox profile, accept internal hyphens and leading digits in domain labels. Reject trailing hyphens and empty labels.",
@@ -220,6 +226,7 @@
       "schemaVersion": 1,
       "id": "email.quoted-escaped-quote",
       "ruleId": "email.smtp-quoted-local",
+      "ruleRevision": "1",
       "title": "Email syntax: quoted-escaped-quote",
       "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
       "rationale": "An escaped double quote is permitted inside a quoted local-part.",
@@ -264,6 +271,7 @@
       "schemaVersion": 1,
       "id": "email.quoted-escaped-backslash",
       "ruleId": "email.smtp-quoted-local",
+      "ruleRevision": "1",
       "title": "Email syntax: quoted-escaped-backslash",
       "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
       "rationale": "An escaped backslash is permitted inside a quoted local-part.",
@@ -308,6 +316,7 @@
       "schemaVersion": 1,
       "id": "email.quoted-escaped-space",
       "ruleId": "email.smtp-quoted-local",
+      "ruleRevision": "1",
       "title": "Email syntax: quoted-escaped-space",
       "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
       "rationale": "The quoted-pair production allows backslash followed by ASCII space.",
@@ -352,6 +361,7 @@
       "schemaVersion": 1,
       "id": "email.quoted-at-sign",
       "ruleId": "email.smtp-quoted-local",
+      "ruleRevision": "1",
       "title": "Email syntax: quoted-at-sign",
       "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
       "rationale": "An at sign inside the quoted local-part is content, not the mailbox separator.",
@@ -396,6 +406,7 @@
       "schemaVersion": 1,
       "id": "email.quoted-tab",
       "ruleId": "email.smtp-quoted-local",
+      "ruleRevision": "1",
       "title": "Email syntax: quoted-tab",
       "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
       "rationale": "A literal tab is ASCII control 9 and is not permitted by SMTP quoted-string syntax.",
@@ -440,6 +451,7 @@
       "schemaVersion": 1,
       "id": "email.quoted-crlf",
       "ruleId": "email.smtp-quoted-local",
+      "ruleRevision": "1",
       "title": "Email syntax: quoted-crlf",
       "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
       "rationale": "CR and LF are excluded controls; mail-header folding is not SMTP mailbox syntax.",
@@ -484,6 +496,7 @@
       "schemaVersion": 1,
       "id": "email.quoted-escaped-tab",
       "ruleId": "email.smtp-quoted-local",
+      "ruleRevision": "1",
       "title": "Email syntax: quoted-escaped-tab",
       "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
       "rationale": "Backslash does not make a tab permissible: quoted-pairSMTP only permits the following character in ASCII 32 through 126.",
@@ -528,6 +541,7 @@
       "schemaVersion": 1,
       "id": "email.domain-internal-hyphen",
       "ruleId": "email.smtp-domain-label-syntax",
+      "ruleRevision": "1",
       "title": "Email syntax: domain-internal-hyphen",
       "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
       "rationale": "A hyphen between letters is permitted within a domain label.",
@@ -572,6 +586,7 @@
       "schemaVersion": 1,
       "id": "email.domain-trailing-hyphen",
       "ruleId": "email.smtp-domain-label-syntax",
+      "ruleRevision": "1",
       "title": "Email syntax: domain-trailing-hyphen",
       "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
       "rationale": "A domain label cannot end in a hyphen.",
@@ -616,6 +631,7 @@
       "schemaVersion": 1,
       "id": "email.domain-leading-digit",
       "ruleId": "email.smtp-domain-label-syntax",
+      "ruleRevision": "1",
       "title": "Email syntax: domain-leading-digit",
       "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
       "rationale": "A digit is permitted at the beginning of an SMTP domain label.",
@@ -660,6 +676,7 @@
       "schemaVersion": 1,
       "id": "email.domain-empty-label",
       "ruleId": "email.smtp-domain-label-syntax",
+      "ruleRevision": "1",
       "title": "Email syntax: domain-empty-label",
       "assumption": "Quoting or a familiar domain shape makes every character placement valid.",
       "rationale": "Adjacent domain dots create an empty label, which the Domain production does not permit.",
@@ -704,6 +721,7 @@
       "schemaVersion": 1,
       "id": "email.empty-input",
       "ruleId": "email.ascii-mailbox-syntax",
+      "ruleRevision": "1",
       "title": "Email syntax: empty-input",
       "assumption": "An optional empty field is a syntactically valid mailbox.",
       "rationale": "An empty field is not a Mailbox. Optional-field acceptance is a separate application policy.",
@@ -748,6 +766,7 @@
       "schemaVersion": 1,
       "id": "email.simple",
       "ruleId": "email.ascii-mailbox-syntax",
+      "ruleRevision": "1",
       "title": "Email syntax: simple",
       "assumption": "A common email regex implements every SMTP syntax and length rule.",
       "rationale": "A conventional mailbox matches the selected syntax.",
@@ -791,6 +810,7 @@
       "schemaVersion": 1,
       "id": "email.plus-tag",
       "ruleId": "email.ascii-mailbox-syntax",
+      "ruleRevision": "1",
       "title": "Email syntax: plus-tag",
       "assumption": "A common email regex implements every SMTP syntax and length rule.",
       "rationale": "Plus is allowed in an atom. Acceptance does not mean every provider treats it as an alias.",
@@ -842,6 +862,7 @@
       "schemaVersion": 1,
       "id": "email.special-atom",
       "ruleId": "email.ascii-mailbox-syntax",
+      "ruleRevision": "1",
       "title": "Email syntax: special-atom",
       "assumption": "A common email regex implements every SMTP syntax and length rule.",
       "rationale": "Caret and underscore are atext characters, even when a practical form regex excludes them.",
@@ -892,6 +913,7 @@
       "schemaVersion": 1,
       "id": "email.quoted-space",
       "ruleId": "email.ascii-mailbox-syntax",
+      "ruleRevision": "1",
       "title": "Email syntax: quoted-space",
       "assumption": "A common email regex implements every SMTP syntax and length rule.",
       "rationale": "A space is permitted inside the quoted local-part under this SMTP grammar.",
@@ -935,6 +957,7 @@
       "schemaVersion": 1,
       "id": "email.quoted-leading-dot",
       "ruleId": "email.ascii-mailbox-syntax",
+      "ruleRevision": "1",
       "title": "Email syntax: quoted-leading-dot",
       "assumption": "A common email regex implements every SMTP syntax and length rule.",
       "rationale": "A leading dot inside a quoted local-part is not an empty atom in a dot-string.",
@@ -978,6 +1001,7 @@
       "schemaVersion": 1,
       "id": "email.local-64",
       "ruleId": "email.smtp-local-length",
+      "ruleRevision": "1",
       "title": "Email syntax: local-64",
       "assumption": "A common email regex implements every SMTP syntax and length rule.",
       "rationale": "The ASCII local-part is exactly 64 octets.",
@@ -1022,6 +1046,7 @@
       "schemaVersion": 1,
       "id": "email.local-65",
       "ruleId": "email.smtp-local-length",
+      "ruleRevision": "1",
       "title": "Email syntax: local-65",
       "assumption": "A common email regex implements every SMTP syntax and length rule.",
       "rationale": "The ASCII local-part exceeds the 64-octet boundary by one.",
@@ -1066,6 +1091,7 @@
       "schemaVersion": 1,
       "id": "email.leading-dot",
       "ruleId": "email.ascii-mailbox-syntax",
+      "ruleRevision": "1",
       "title": "Email syntax: leading-dot",
       "assumption": "A common email regex implements every SMTP syntax and length rule.",
       "rationale": "An unquoted dot-string cannot begin with an empty atom.",
@@ -1110,6 +1136,7 @@
       "schemaVersion": 1,
       "id": "email.trailing-dot",
       "ruleId": "email.ascii-mailbox-syntax",
+      "ruleRevision": "1",
       "title": "Email syntax: trailing-dot",
       "assumption": "A common email regex implements every SMTP syntax and length rule.",
       "rationale": "An unquoted dot-string cannot end with an empty atom.",
@@ -1154,6 +1181,7 @@
       "schemaVersion": 1,
       "id": "email.consecutive-dots",
       "ruleId": "email.ascii-mailbox-syntax",
+      "ruleRevision": "1",
       "title": "Email syntax: consecutive-dots",
       "assumption": "A common email regex implements every SMTP syntax and length rule.",
       "rationale": "Consecutive unquoted dots leave an empty atom.",
@@ -1198,6 +1226,7 @@
       "schemaVersion": 1,
       "id": "email.empty-local",
       "ruleId": "email.ascii-mailbox-syntax",
+      "ruleRevision": "1",
       "title": "Email syntax: empty-local",
       "assumption": "A common email regex implements every SMTP syntax and length rule.",
       "rationale": "An absent local-part does not satisfy the Mailbox production.",
@@ -1242,6 +1271,7 @@
       "schemaVersion": 1,
       "id": "email.domain-label-63",
       "ruleId": "email.dns-label-length",
+      "ruleRevision": "1",
       "title": "Email syntax: domain-label-63",
       "assumption": "A common email regex implements every SMTP syntax and length rule.",
       "rationale": "The first ASCII domain label is exactly 63 octets.",
@@ -1286,6 +1316,7 @@
       "schemaVersion": 1,
       "id": "email.domain-label-64",
       "ruleId": "email.dns-label-length",
+      "ruleRevision": "1",
       "title": "Email syntax: domain-label-64",
       "assumption": "A common email regex implements every SMTP syntax and length rule.",
       "rationale": "The first ASCII domain label exceeds the 63-octet limit by one.",
@@ -1330,6 +1361,7 @@
       "schemaVersion": 1,
       "id": "email.mailbox-254",
       "ruleId": "email.smtp-path-length",
+      "ruleRevision": "1",
       "title": "Email syntax: mailbox-254",
       "assumption": "A common email regex implements every SMTP syntax and length rule.",
       "rationale": "The 254-octet mailbox plus two angle brackets fits the 256-octet non-source-routed path limit. Every label is within 63 octets.",
@@ -1388,6 +1420,7 @@
       "schemaVersion": 1,
       "id": "email.mailbox-255",
       "ruleId": "email.smtp-path-length",
+      "ruleRevision": "1",
       "title": "Email syntax: mailbox-255",
       "assumption": "A common email regex implements every SMTP syntax and length rule.",
       "rationale": "The 255-octet mailbox plus two angle brackets exceeds this SMTP path limit, although local-part and label lengths separately fit.",
@@ -1446,6 +1479,7 @@
       "schemaVersion": 1,
       "id": "email.non-ascii-local",
       "ruleId": "email.ascii-mailbox-syntax",
+      "ruleRevision": "1",
       "title": "Email syntax: non-ascii-local",
       "assumption": "A common email regex implements every SMTP syntax and length rule.",
       "rationale": "The profile excludes SMTPUTF8. Rejection here does not mean an internationalized mailbox is universally invalid.",
@@ -1497,6 +1531,7 @@
       "schemaVersion": 1,
       "id": "email.domain-leading-hyphen",
       "ruleId": "email.ascii-mailbox-syntax",
+      "ruleRevision": "1",
       "title": "Email syntax: domain-leading-hyphen",
       "assumption": "A common email regex implements every SMTP syntax and length rule.",
       "rationale": "The first domain label starts with a hyphen rather than a letter or digit.",
@@ -1541,6 +1576,7 @@
       "schemaVersion": 1,
       "id": "email.domain-underscore",
       "ruleId": "email.ascii-mailbox-syntax",
+      "ruleRevision": "1",
       "title": "Email syntax: domain-underscore",
       "assumption": "A common email regex implements every SMTP syntax and length rule.",
       "rationale": "The SMTP Domain production excludes underscore within hostname labels.",
@@ -1585,7 +1621,7 @@
     {
       "caseId": "email.quoted-escaped-quote",
       "ruleId": "email.smtp-quoted-local",
-      "caseHash": "ab5e5b47226e805f2f1f86e2058c0211d717bb2a112794b70851cbf5a8d06bd8",
+      "caseHash": "620c26e9cc40540bb8ac52d0a10290874731cb3b687fe6ecef0a564f44e93073",
       "adapter": "valibot-email",
       "state": "mismatch",
       "expected": {
@@ -1596,12 +1632,44 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 19
+      "durationMs": 17
     },
     {
       "caseId": "email.quoted-escaped-backslash",
       "ruleId": "email.smtp-quoted-local",
-      "caseHash": "2c060e8f341a415f448773b0a9a40807d6b4ecf9d67b23f52e4c1a7a10f8cd65",
+      "caseHash": "fb80bf50035d2764a96584370fc6bfe84ee9c45b3164e95ab5435e47d8cfcb8b",
+      "adapter": "valibot-email",
+      "state": "mismatch",
+      "expected": {
+        "kind": "equals",
+        "value": true
+      },
+      "outcome": {
+        "kind": "value",
+        "value": false
+      },
+      "durationMs": 16
+    },
+    {
+      "caseId": "email.quoted-escaped-space",
+      "ruleId": "email.smtp-quoted-local",
+      "caseHash": "f7dfe67b9123960c236dfa6a4329e05a9efcbfe5005fcc3418d6176a7cb49e7c",
+      "adapter": "valibot-email",
+      "state": "mismatch",
+      "expected": {
+        "kind": "equals",
+        "value": true
+      },
+      "outcome": {
+        "kind": "value",
+        "value": false
+      },
+      "durationMs": 17
+    },
+    {
+      "caseId": "email.quoted-at-sign",
+      "ruleId": "email.smtp-quoted-local",
+      "caseHash": "6d5f16c3a92f8f0f8a9e880786e67da45b2513bd03ac620523094377f02fa80c",
       "adapter": "valibot-email",
       "state": "mismatch",
       "expected": {
@@ -1615,41 +1683,9 @@
       "durationMs": 19
     },
     {
-      "caseId": "email.quoted-escaped-space",
-      "ruleId": "email.smtp-quoted-local",
-      "caseHash": "83ce0b284f2e781aee77ef522e77cf19522c444aa8747346b0a16306308d3b5d",
-      "adapter": "valibot-email",
-      "state": "mismatch",
-      "expected": {
-        "kind": "equals",
-        "value": true
-      },
-      "outcome": {
-        "kind": "value",
-        "value": false
-      },
-      "durationMs": 24
-    },
-    {
-      "caseId": "email.quoted-at-sign",
-      "ruleId": "email.smtp-quoted-local",
-      "caseHash": "b53c9f16bb26e4bf4f447c5ddf9e00f3733236656031f575038f0a75e349abe2",
-      "adapter": "valibot-email",
-      "state": "mismatch",
-      "expected": {
-        "kind": "equals",
-        "value": true
-      },
-      "outcome": {
-        "kind": "value",
-        "value": false
-      },
-      "durationMs": 18
-    },
-    {
       "caseId": "email.quoted-tab",
       "ruleId": "email.smtp-quoted-local",
-      "caseHash": "bc8e4c18249e7a2a002370bb4dad0a91220f3e3c25cec90ce81dc26ba785d6b3",
+      "caseHash": "8adb767aec1ea917f2403e55f22b8fc0a0bfcad29b73038417a0ffd66d0837c6",
       "adapter": "valibot-email",
       "state": "match",
       "expected": {
@@ -1660,12 +1696,12 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 23
+      "durationMs": 16
     },
     {
       "caseId": "email.quoted-crlf",
       "ruleId": "email.smtp-quoted-local",
-      "caseHash": "d3d60dfca6c1a4abc5816b38a288e67750c56d0a1c115fee4078a4ff21b4277c",
+      "caseHash": "4c9f304e5d713196d6f35c724302931b63e0da57557573d715c5cfee7646f906",
       "adapter": "valibot-email",
       "state": "match",
       "expected": {
@@ -1676,12 +1712,12 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 18
+      "durationMs": 17
     },
     {
       "caseId": "email.quoted-escaped-tab",
       "ruleId": "email.smtp-quoted-local",
-      "caseHash": "6acba44990faa1978791102bae21bcd8cd567c8275ff066eab2cbb981b08def8",
+      "caseHash": "f0e5ac13cf6fb4614e333113533d3cd1801513e8718c3454ffc00e282a719b23",
       "adapter": "valibot-email",
       "state": "match",
       "expected": {
@@ -1692,12 +1728,12 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 18
+      "durationMs": 17
     },
     {
       "caseId": "email.domain-internal-hyphen",
       "ruleId": "email.smtp-domain-label-syntax",
-      "caseHash": "ab3cbe7bfe1877f8a080b5b19def1428ab460e4f21a1bf9072f828545fa73872",
+      "caseHash": "ab44b3c4f75dde9a55ee9d549073480995b638ffd833776dde671766137318e3",
       "adapter": "valibot-email",
       "state": "match",
       "expected": {
@@ -1713,7 +1749,7 @@
     {
       "caseId": "email.domain-trailing-hyphen",
       "ruleId": "email.smtp-domain-label-syntax",
-      "caseHash": "20165e13558860a1a1e14c4ac2db6ae7ae869bb4055f3cdd2c2f21cc8d1e1505",
+      "caseHash": "605d8c6f10b3bc50ec65a4cd91c3967bc3511271a12727d5c1662c70f2687ddd",
       "adapter": "valibot-email",
       "state": "match",
       "expected": {
@@ -1724,12 +1760,12 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 19
+      "durationMs": 21
     },
     {
       "caseId": "email.domain-leading-digit",
       "ruleId": "email.smtp-domain-label-syntax",
-      "caseHash": "0c4276156a8a62ab7544bc50cf7999f592e5209167a3ab9d1c4cc350a9b4242a",
+      "caseHash": "878bd1b191a2b2e30fd21b536284413a00d95726e1d4443bb2d94b501b4a2209",
       "adapter": "valibot-email",
       "state": "match",
       "expected": {
@@ -1740,12 +1776,12 @@
         "kind": "value",
         "value": true
       },
-      "durationMs": 21
+      "durationMs": 25
     },
     {
       "caseId": "email.domain-empty-label",
       "ruleId": "email.smtp-domain-label-syntax",
-      "caseHash": "734c5f1e342b116aef30cd0e6d9d4a9f2cc1d93db8532745d87edb659bf34c2d",
+      "caseHash": "ef0e87840828f0bf4737431f3c346f9f5263dfb6806775c1fdef0c5982e4bc81",
       "adapter": "valibot-email",
       "state": "match",
       "expected": {
@@ -1755,61 +1791,61 @@
       "outcome": {
         "kind": "value",
         "value": false
-      },
-      "durationMs": 23
-    },
-    {
-      "caseId": "email.empty-input",
-      "ruleId": "email.ascii-mailbox-syntax",
-      "caseHash": "bbc1f9afe4fded4d7f6434699d8712034f45fcdd0cb1bbc9c7a56ee2cb08cc75",
-      "adapter": "valibot-email",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": false
-      },
-      "outcome": {
-        "kind": "value",
-        "value": false
-      },
-      "durationMs": 19
-    },
-    {
-      "caseId": "email.simple",
-      "ruleId": "email.ascii-mailbox-syntax",
-      "caseHash": "9f39ece4ce9829d07c3362ddeb6619118e2f405c08f3d7ec6f8327ade9d2540a",
-      "adapter": "valibot-email",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": true
-      },
-      "outcome": {
-        "kind": "value",
-        "value": true
-      },
-      "durationMs": 15
-    },
-    {
-      "caseId": "email.plus-tag",
-      "ruleId": "email.ascii-mailbox-syntax",
-      "caseHash": "d3ba982b7618ee585d5cd49ace9a21a2907334173994af1014f73d83c5a55589",
-      "adapter": "valibot-email",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": true
-      },
-      "outcome": {
-        "kind": "value",
-        "value": true
       },
       "durationMs": 21
     },
     {
+      "caseId": "email.empty-input",
+      "ruleId": "email.ascii-mailbox-syntax",
+      "caseHash": "2a9951e11ca9ef12e93004d8e1d60b13fb299ba163bf78246f41b4c9a2619679",
+      "adapter": "valibot-email",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": false
+      },
+      "outcome": {
+        "kind": "value",
+        "value": false
+      },
+      "durationMs": 22
+    },
+    {
+      "caseId": "email.simple",
+      "ruleId": "email.ascii-mailbox-syntax",
+      "caseHash": "ca60629716447dc2c2747851b5d87e346565138f0fb0f8e2f1b4613db9a9333a",
+      "adapter": "valibot-email",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": true
+      },
+      "outcome": {
+        "kind": "value",
+        "value": true
+      },
+      "durationMs": 25
+    },
+    {
+      "caseId": "email.plus-tag",
+      "ruleId": "email.ascii-mailbox-syntax",
+      "caseHash": "8dd9dbbbb550dfbf4569782c6058dfa14f375687099921087e8e4bc3683b6502",
+      "adapter": "valibot-email",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": true
+      },
+      "outcome": {
+        "kind": "value",
+        "value": true
+      },
+      "durationMs": 25
+    },
+    {
       "caseId": "email.special-atom",
       "ruleId": "email.ascii-mailbox-syntax",
-      "caseHash": "e7524c9d6edd993fe7cb0ba1eebccd09dc068d993fab56084982d27bc73e7467",
+      "caseHash": "2a1c778f69621266b5b72a62cf462e13d8cc25383dc16d5b928e092f07f56387",
       "adapter": "valibot-email",
       "state": "mismatch",
       "expected": {
@@ -1825,7 +1861,7 @@
     {
       "caseId": "email.quoted-space",
       "ruleId": "email.ascii-mailbox-syntax",
-      "caseHash": "ca86fcccd3c7f11880c9650c0c2fb8670600df582260f8988be317a4754a7020",
+      "caseHash": "1e26ad8e378350ab1b2f36c8a954d50a88aeaa1964b1052c95355fa9395f5492",
       "adapter": "valibot-email",
       "state": "mismatch",
       "expected": {
@@ -1836,12 +1872,12 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 20
+      "durationMs": 18
     },
     {
       "caseId": "email.quoted-leading-dot",
       "ruleId": "email.ascii-mailbox-syntax",
-      "caseHash": "dc64b16ef06e6972490b59e2e1080c62e59cdf95040abfb9899442f697973e45",
+      "caseHash": "d1e8101f4a8a9b69fcb5bf600a5714a91b61a20075f0f1473b4022d970704a50",
       "adapter": "valibot-email",
       "state": "mismatch",
       "expected": {
@@ -1852,12 +1888,12 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 22
+      "durationMs": 25
     },
     {
       "caseId": "email.local-64",
       "ruleId": "email.smtp-local-length",
-      "caseHash": "8022d23a8a44a0f5fd9d0f6a0b905e9625eaffbaa7c2973c218ae75936790121",
+      "caseHash": "b9cd168625723618744ab44c353bfd3c2a7c92c6f6b8c6f473c9b879070718b8",
       "adapter": "valibot-email",
       "state": "match",
       "expected": {
@@ -1868,12 +1904,12 @@
         "kind": "value",
         "value": true
       },
-      "durationMs": 18
+      "durationMs": 22
     },
     {
       "caseId": "email.local-65",
       "ruleId": "email.smtp-local-length",
-      "caseHash": "b8a3808f923641a5c0dfbb9b4e83984f2301cc9023d2598ffbd657e74a436bc2",
+      "caseHash": "8e779065b285d0003754fd284fdf7a8805e1b6d299409254f984b5b038726632",
       "adapter": "valibot-email",
       "state": "mismatch",
       "expected": {
@@ -1889,135 +1925,7 @@
     {
       "caseId": "email.leading-dot",
       "ruleId": "email.ascii-mailbox-syntax",
-      "caseHash": "0cd86ea6ad84d99bd36d34b47880704606529ded34dc4ea65fcfba3b1b4c6996",
-      "adapter": "valibot-email",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": false
-      },
-      "outcome": {
-        "kind": "value",
-        "value": false
-      },
-      "durationMs": 16
-    },
-    {
-      "caseId": "email.trailing-dot",
-      "ruleId": "email.ascii-mailbox-syntax",
-      "caseHash": "d9ef8cff7ec2cb5fb5d556dea32dd44956c5c26778b2050c015f1d8079ee5caf",
-      "adapter": "valibot-email",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": false
-      },
-      "outcome": {
-        "kind": "value",
-        "value": false
-      },
-      "durationMs": 22
-    },
-    {
-      "caseId": "email.consecutive-dots",
-      "ruleId": "email.ascii-mailbox-syntax",
-      "caseHash": "0db8da00988d3a4bbee6c269529da6dd0d85728e169b728c1bf033f62c3bd693",
-      "adapter": "valibot-email",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": false
-      },
-      "outcome": {
-        "kind": "value",
-        "value": false
-      },
-      "durationMs": 17
-    },
-    {
-      "caseId": "email.empty-local",
-      "ruleId": "email.ascii-mailbox-syntax",
-      "caseHash": "32e26f90ffb687a456a082b02f3df8ff5f6271158b68d0779501a41e8fa98ac3",
-      "adapter": "valibot-email",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": false
-      },
-      "outcome": {
-        "kind": "value",
-        "value": false
-      },
-      "durationMs": 15
-    },
-    {
-      "caseId": "email.domain-label-63",
-      "ruleId": "email.dns-label-length",
-      "caseHash": "50c8ee0a2d138b2e7ea46613a2824ffebff881d8c2290b20c3bb1993c527e63c",
-      "adapter": "valibot-email",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": true
-      },
-      "outcome": {
-        "kind": "value",
-        "value": true
-      },
-      "durationMs": 19
-    },
-    {
-      "caseId": "email.domain-label-64",
-      "ruleId": "email.dns-label-length",
-      "caseHash": "e76c4c38dd4b8f76aaf66f32d2757efb56b3accdc93d67ba778bccd38d0a6bc0",
-      "adapter": "valibot-email",
-      "state": "mismatch",
-      "expected": {
-        "kind": "equals",
-        "value": false
-      },
-      "outcome": {
-        "kind": "value",
-        "value": true
-      },
-      "durationMs": 17
-    },
-    {
-      "caseId": "email.mailbox-254",
-      "ruleId": "email.smtp-path-length",
-      "caseHash": "e5d9323967d21934e7790e03cf70650f68de2135edb75048b1852314723f8098",
-      "adapter": "valibot-email",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": true
-      },
-      "outcome": {
-        "kind": "value",
-        "value": true
-      },
-      "durationMs": 16
-    },
-    {
-      "caseId": "email.mailbox-255",
-      "ruleId": "email.smtp-path-length",
-      "caseHash": "d6aaf865dc925d2f609145b5f31b0cd8af7615d9dbc29d57c57f7573003064d6",
-      "adapter": "valibot-email",
-      "state": "mismatch",
-      "expected": {
-        "kind": "equals",
-        "value": false
-      },
-      "outcome": {
-        "kind": "value",
-        "value": true
-      },
-      "durationMs": 22
-    },
-    {
-      "caseId": "email.non-ascii-local",
-      "ruleId": "email.ascii-mailbox-syntax",
-      "caseHash": "2bf55ab63f658a180867f9ae91a4cae589ade3f166b571c6ab795c34899782db",
+      "caseHash": "ffbeb7bb34a169cfec3246157861dc5cd835215f72fa0b38e2fdd2e88cf1e261",
       "adapter": "valibot-email",
       "state": "match",
       "expected": {
@@ -2031,9 +1939,121 @@
       "durationMs": 20
     },
     {
-      "caseId": "email.domain-leading-hyphen",
+      "caseId": "email.trailing-dot",
       "ruleId": "email.ascii-mailbox-syntax",
-      "caseHash": "4c035df31e5897dfff70bddd41d3a4c2dfc387bd7016a0160479b4ec1d00f802",
+      "caseHash": "ea4eec552fe980f2efe2598bd8db3a27f16a144cf363077b7fe2dc006b052340",
+      "adapter": "valibot-email",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": false
+      },
+      "outcome": {
+        "kind": "value",
+        "value": false
+      },
+      "durationMs": 21
+    },
+    {
+      "caseId": "email.consecutive-dots",
+      "ruleId": "email.ascii-mailbox-syntax",
+      "caseHash": "0a84973cb8e316ae921881f9c9e91ebecb3108adef02424ac5de78e045aeabd5",
+      "adapter": "valibot-email",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": false
+      },
+      "outcome": {
+        "kind": "value",
+        "value": false
+      },
+      "durationMs": 22
+    },
+    {
+      "caseId": "email.empty-local",
+      "ruleId": "email.ascii-mailbox-syntax",
+      "caseHash": "4a5de0767555ea02fac116ebcfcc1c726e86d9a1e10c0670dca5afc9f44be188",
+      "adapter": "valibot-email",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": false
+      },
+      "outcome": {
+        "kind": "value",
+        "value": false
+      },
+      "durationMs": 16
+    },
+    {
+      "caseId": "email.domain-label-63",
+      "ruleId": "email.dns-label-length",
+      "caseHash": "28184dd6a4c15cb916e4ceba6e1ca0eaf2a436386fc25994c0ab063a9d1b4048",
+      "adapter": "valibot-email",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": true
+      },
+      "outcome": {
+        "kind": "value",
+        "value": true
+      },
+      "durationMs": 18
+    },
+    {
+      "caseId": "email.domain-label-64",
+      "ruleId": "email.dns-label-length",
+      "caseHash": "463a44054889013d0e86798ab01b4b7d06e3b5b43e8683ccf2a874548b9ce70e",
+      "adapter": "valibot-email",
+      "state": "mismatch",
+      "expected": {
+        "kind": "equals",
+        "value": false
+      },
+      "outcome": {
+        "kind": "value",
+        "value": true
+      },
+      "durationMs": 23
+    },
+    {
+      "caseId": "email.mailbox-254",
+      "ruleId": "email.smtp-path-length",
+      "caseHash": "b7e7335fc1ddb14082fa475a912906609425b75e69c98df3317b3f63b65989fb",
+      "adapter": "valibot-email",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": true
+      },
+      "outcome": {
+        "kind": "value",
+        "value": true
+      },
+      "durationMs": 17
+    },
+    {
+      "caseId": "email.mailbox-255",
+      "ruleId": "email.smtp-path-length",
+      "caseHash": "0300b192c26abeacd2da8037d649f2cec4116dc2b7b70daae1c1fe1d5d480bb8",
+      "adapter": "valibot-email",
+      "state": "mismatch",
+      "expected": {
+        "kind": "equals",
+        "value": false
+      },
+      "outcome": {
+        "kind": "value",
+        "value": true
+      },
+      "durationMs": 20
+    },
+    {
+      "caseId": "email.non-ascii-local",
+      "ruleId": "email.ascii-mailbox-syntax",
+      "caseHash": "cb15f2acb2162f351ba663b9d7147f5bf9b2245a52612425fe5e75ac708a072f",
       "adapter": "valibot-email",
       "state": "match",
       "expected": {
@@ -2047,9 +2067,9 @@
       "durationMs": 18
     },
     {
-      "caseId": "email.domain-underscore",
+      "caseId": "email.domain-leading-hyphen",
       "ruleId": "email.ascii-mailbox-syntax",
-      "caseHash": "103359ab6ad7b1d002a926bdcfde85b7b81d7f2b5ecfb033372e375a916c1633",
+      "caseHash": "281061f88afc921c4a0ff96596d4a759912110e0cd435106e5bb63444e0ddb83",
       "adapter": "valibot-email",
       "state": "match",
       "expected": {
@@ -2060,7 +2080,23 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 17
+      "durationMs": 20
+    },
+    {
+      "caseId": "email.domain-underscore",
+      "ruleId": "email.ascii-mailbox-syntax",
+      "caseHash": "1b5141c967e29018224d9f057417656f9f0b24474518f73ae7f349c7e9f9ba99",
+      "adapter": "valibot-email",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": false
+      },
+      "outcome": {
+        "kind": "value",
+        "value": false
+      },
+      "durationMs": 15
     }
   ],
   "commandExitCode": 0,
@@ -2074,14 +2110,14 @@
         "name": "bpl-version-check",
         "version": "0.0.0",
         "dependencies": {
-          "bad-pattern-list": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HjN72w/bad-pattern-list-0.2.0.tgz",
+          "bad-pattern-list": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-r95zsL/bad-pattern-list-0.2.0.tgz",
           "valibot": "1.6.0"
         }
       },
       "node_modules/bad-pattern-list": {
         "version": "0.2.0",
-        "resolved": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HjN72w/bad-pattern-list-0.2.0.tgz",
-        "integrity": "sha512-hZ6Pl3/zObA85xkz+VHOX0fm80EZ8nLjv/1ApNZDuuU228Q8GO3JB4krL1CttD5rUMrEvAIzsoh6VS7YTdOOgQ==",
+        "resolved": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-r95zsL/bad-pattern-list-0.2.0.tgz",
+        "integrity": "sha512-9dK8ssXBhlp626aXtaph/HacXguRujTVgeQknvOdGza5ckzyyWJdRrLGC39CR82+Wm2ldH1a6f44/UKYumHXOQ==",
         "license": "MIT",
         "bin": {
           "bad-pattern-list": "dist/cli.js",
@@ -2113,7 +2149,7 @@
     "dependencies": {
       "bad-pattern-list": {
         "version": "0.2.0",
-        "resolved": "file:/var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HjN72w/bad-pattern-list-0.2.0.tgz",
+        "resolved": "file:/var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-r95zsL/bad-pattern-list-0.2.0.tgz",
         "overridden": false
       },
       "valibot": {
@@ -2127,8 +2163,8 @@
     }
   },
   "versionExperiment": {
-    "referenceRevision": "52df8fae0728c395fe8e063ceb4b8f2007ee1be4",
-    "packedProjectSha256": "c93b3ca981b61d056f201ce00f15fbd59505858d400412922508f432a6ef7a80",
+    "referenceRevision": "4b61285f01bdbacd214f5c88a12d2ee12ed21cd5",
+    "packedProjectSha256": "1f6d25d0f253dacc4027872181fdfb27fab136991fb637323380b9f94e70bb17",
     "package": "valibot",
     "version": "1.6.0",
     "adapter": "valibot-email",

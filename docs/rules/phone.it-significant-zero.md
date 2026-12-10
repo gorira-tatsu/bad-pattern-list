@@ -22,6 +22,7 @@ When representing the selected Italian geographic input internationally, retain 
 
 - Countries/territories: IT.
 - Operations: `e164`.
+- Rule revision: 1
 - Period or edition: AGCOM 8/15/CIR Article 7 and dated ITU structural references in the case.
 
 - The deliberately short synthetic input is invalid as a subscriber number despite being representable.

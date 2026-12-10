@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T21:49:15.276Z",
+  "report": {
+    "inputFile": "report.json",
+    "generatedAt": "2026-12-10T21:49:15.163Z",
+    "revision": "unavailable",
+    "sha256": "4b5105d4df2292129498c7e193b8382452ccda3bb89a5c5be76f975ea90deaf2",
+    "datasetHash": "5d56cedc68046cd9fc8f40ce8d2af50643e1a64a28d78129c659577da3d6a18d",
+    "rulesHash": "3fedeb2b6299eda3583d93daf151773d90dac5d74bb623c97fc3feab35c6380c",
+    "buildHash": "d33208ee5b96b39e68db7b0d640fdee75305c1bfc797ec7257f196075b0df505"
+  },
+  "referenceLock": {
+    "sha256": "4111cb2ad9b65edee24bca1f6c8191ec322c9f6f08b8b8a2bd5fba38ca58f8cc",
+    "matchesReportLockHash": true
+  },
+  "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
+  "packages": [
+    {
+      "name": "decimal.js",
+      "version": "10.6.0",
+      "packageURL": "https://www.npmjs.com/package/decimal.js/v/10.6.0",
+      "homepage": "https://github.com/MikeMcl/decimal.js#readme",
+      "repository": "https://github.com/MikeMcl/decimal.js",
+      "sourceCommit": "f1ee2f404d6bf96d59c04db80c1f404742afa3fa",
+      "sourceCommitURL": "https://github.com/MikeMcl/decimal.js/commit/f1ee2f404d6bf96d59c04db80c1f404742afa3fa",
+      "tag": {
+        "name": "v10.6.0",
+        "ref": "refs/tags/v10.6.0",
+        "commit": "1a6e845004b29a3b7dcef78fe92b8d786634f4e2",
+        "url": "https://github.com/MikeMcl/decimal.js/tree/v10.6.0",
+        "matchesGitHead": false
+      },
+      "reason": "Tag exists but does not match npm gitHead; do not treat it as the package source commit.",
+      "publishedAt": "2025-07-06T22:50:38.844Z",
+      "deprecated": null,
+      "engines": null,
+      "distTags": {
+        "version4": "4.0.4",
+        "latest": "10.6.0"
+      },
+      "latestVersion": "10.6.0",
+      "latestPublishedAt": "2025-07-06T22:50:38.844Z",
+      "latestIsTestedVersion": true,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/decimal.js/-/decimal.js-10.6.0.tgz",
+        "bytes": 69924,
+        "sha256": "433210122e8149972f64054c54b0ce0872e5f15a3c5835aab57ff1a8e6d071b1",
+        "npmIntegrity": "sha512-YpgQiITW3JXGntzdUmyUR1V812Hn8T1YVXhCu+wO3OpS4eU9l4YdD3qjyiKdV6mvV29zapkMeD390UVEf2lkUg==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "10.6.0",
+        "referenceLockVersionMatches": true,
+        "referenceLockIntegrityVerified": true
+      }
+    }
+  ],
+  "natives": []
+}

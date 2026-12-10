@@ -10,7 +10,16 @@ for (const file of files)
     JSON.parse(await readFile("cases/" + file, "utf8")),
   ))
     entries.push({ file, test });
-const domains = ["phone", "date", "name", "email"];
+const domains = [
+  "phone",
+  "date",
+  "name",
+  "email",
+  "json",
+  "decimal",
+  "identifier",
+  "csv",
+];
 const codes = [
   ...new Set(entries.flatMap(({ test }) => test.countries)),
 ].sort();

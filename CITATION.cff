@@ -3,7 +3,8 @@ message: "If you use this project, cite the package version and the rule IDs or 
 title: "bad-pattern-list: Evidence-backed edge cases and library comparisons"
 type: software
 authors:
-  - name: gorira-tatsu
+  - family-names: Akiyama
+    given-names: Tatsuhiko
 version: 0.2.0
 date-released: 2026-12-10
 repository-code: https://github.com/gorira-tatsu/bad-pattern-list

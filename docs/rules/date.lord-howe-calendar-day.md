@@ -22,6 +22,7 @@ Advance one local calendar day in Australia/Lord_Howe and account for the select
 
 - Countries/territories: AU.
 - Operations: `calendar-day-hours`.
+- Rule revision: 1
 - Period or edition: October 5-6, 2024, using tzdb 2024b LH rules.
 
 - The half-hour transition is specific to the cited zone and interval, not every Australian zone.

@@ -24,6 +24,7 @@ Reject the five-digit Milan synthetic input and the thirteen-digit geographic in
 
 - 国・地域: IT.
 - 操作: `validate`.
+- ルール改訂: 1
 - 期間・版（原文）: Milan minimum from AGCOM June 25, 2012 notification; maximum and exception from AGCOM 8/15/CIR Article 7.
 
 - The ordinary eleven-digit maximum has a one-extra-digit private-switchboard exception.

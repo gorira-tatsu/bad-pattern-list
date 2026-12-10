@@ -1,6 +1,6 @@
 # Aviation and legal-entity identifiers
 
-Research checked on 2026-12-10. These are candidates and proposed contracts, **not implemented adapters or passing tests**. Company identifiers here mean LEIs and national corporate numbers, not airline designators or internal customer codes.
+Research checked on 2026-12-10. Offline LEI and Japanese corporate-number checks are now [implemented with explicit scope](identifiers.md). Aviation and registry lookup remain research candidates. Company identifiers here mean LEIs and national corporate numbers, not airline designators or internal customer codes.
 
 ## Separate the operations
 
@@ -13,11 +13,11 @@ Research checked on 2026-12-10. These are candidates and proposed contracts, **n
 
 Store an identifier as a string with its scheme and jurisdiction. Include dataset edition, retrieval time, and status fields in lookup results. A single `companyCode: string` without a scheme cannot distinguish a Japanese corporate number from an LEI.
 
-## Legal entities: the next practical addition
+## Legal entities: implemented offline checks
 
 ### LEI
 
-[GLEIF's LEI overview](https://www.gleif.org/en/organizational-identity/lei-vlei/the-legal-entity-identifier-lei/) identifies ISO 17442 as the governing standard. The [GLEIF data-quality rules, version 3.4, glossary entry `ISO_17442_COMPLIANT`](https://www.gleif.org/lei-data/gleif-data-quality-management/data-quality-checks/2024-12-03_dqc_rulesetting_3.4_v1.2_final.pdf#page=204) describe the 20-character structure and final two check digits. The entity-specific portion has no embedded business meaning.
+[GLEIF's LEI overview](https://www.gleif.org/en/organizational-identity/lei-vlei/the-legal-entity-identifier-lei/) identifies ISO 17442 as the governing standard. The [ROC LEI structure](https://www.leiroc.org/lei.htm) describes the 20-character allocation shape and final two check digits. The implemented [identifier profile](identifiers.md) records the exact scope, arithmetic sources, and source byte hashes. The entity-specific portion has no embedded business meaning.
 
 Proposed cases: 19/20/21 characters, invalid characters, changed check digits, a valid checksum without a registry record, and separate entity/registration statuses. Do not infer jurisdiction or legal status from the code's characters. Pin the standard and data-quality-rule edition before creating executable expectations.
 
@@ -63,7 +63,7 @@ Registry versions and repository status were checked on 2026-12-10. The download
 
 ## Suggested order
 
-1. Implement offline Japanese corporate-number and LEI shape/checksum contracts with official positive examples and deliberate single-field mutations.
+1. Use the implemented [offline identifier cases](identifiers.md) for shape/checksum checks.
 2. Add recorded registry lookup/status contracts as separate operations, with dated fixtures and no live-network requirement in the default suite.
 3. Add airport/airline dataset freshness and missing/multiple-assignment tests after establishing a permitted, versioned dataset.
 4. Add seat-map and passenger-name serialization tests only for explicitly named provider schemas and versions.

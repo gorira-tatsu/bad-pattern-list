@@ -24,6 +24,7 @@ Map the selected fullwidth decimal digits to ASCII and normalize the UK fixture 
 
 - 国・地域: GB.
 - 操作: `e164`.
+- ルール改訂: 1
 - 期間・版（原文）: Unicode 18.0 compatibility mappings and version 1 project input policy.
 
 - Unicode compatibility mappings do not require every phone parser to accept fullwidth input.

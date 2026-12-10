@@ -66,7 +66,8 @@
       "kind": "equals",
       "value": 23
     },
-    "ruleId": "date.eu-calendar-day"
+    "ruleId": "date.eu-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -135,7 +136,8 @@
       "kind": "equals",
       "value": 25
     },
-    "ruleId": "date.eu-calendar-day"
+    "ruleId": "date.eu-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -204,7 +206,8 @@
       "kind": "equals",
       "value": 24
     },
-    "ruleId": "date.elapsed-day-duration"
+    "ruleId": "date.elapsed-day-duration",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -273,7 +276,8 @@
       "kind": "equals",
       "value": 23
     },
-    "ruleId": "date.eu-calendar-day"
+    "ruleId": "date.eu-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -342,7 +346,8 @@
       "kind": "equals",
       "value": 25
     },
-    "ruleId": "date.eu-calendar-day"
+    "ruleId": "date.eu-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -411,7 +416,8 @@
       "kind": "equals",
       "value": 23
     },
-    "ruleId": "date.eu-calendar-day"
+    "ruleId": "date.eu-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -480,7 +486,8 @@
       "kind": "equals",
       "value": 25
     },
-    "ruleId": "date.eu-calendar-day"
+    "ruleId": "date.eu-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -549,7 +556,8 @@
       "kind": "equals",
       "value": 23
     },
-    "ruleId": "date.eu-calendar-day"
+    "ruleId": "date.eu-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -618,7 +626,8 @@
       "kind": "equals",
       "value": 25
     },
-    "ruleId": "date.eu-calendar-day"
+    "ruleId": "date.eu-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -694,7 +703,8 @@
       "kind": "equals",
       "value": 23
     },
-    "ruleId": "date.eu-calendar-day"
+    "ruleId": "date.eu-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -770,7 +780,8 @@
       "kind": "equals",
       "value": 25
     },
-    "ruleId": "date.eu-calendar-day"
+    "ruleId": "date.eu-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -839,7 +850,8 @@
       "kind": "equals",
       "value": 23
     },
-    "ruleId": "date.eu-calendar-day"
+    "ruleId": "date.eu-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -908,7 +920,8 @@
       "kind": "equals",
       "value": 25
     },
-    "ruleId": "date.eu-calendar-day"
+    "ruleId": "date.eu-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -977,7 +990,8 @@
       "kind": "equals",
       "value": 23
     },
-    "ruleId": "date.eu-calendar-day"
+    "ruleId": "date.eu-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -1039,7 +1053,8 @@
       "kind": "equals",
       "value": 23
     },
-    "ruleId": "date.north-america-calendar-day"
+    "ruleId": "date.north-america-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -1101,7 +1116,8 @@
       "kind": "equals",
       "value": 25
     },
-    "ruleId": "date.north-america-calendar-day"
+    "ruleId": "date.north-america-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -1163,7 +1179,8 @@
       "kind": "equals",
       "value": 24
     },
-    "ruleId": "date.elapsed-day-duration"
+    "ruleId": "date.elapsed-day-duration",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -1225,7 +1242,8 @@
       "kind": "equals",
       "value": 23
     },
-    "ruleId": "date.north-america-calendar-day"
+    "ruleId": "date.north-america-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -1287,7 +1305,8 @@
       "kind": "equals",
       "value": 25
     },
-    "ruleId": "date.north-america-calendar-day"
+    "ruleId": "date.north-america-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -1342,7 +1361,8 @@
       "kind": "equals",
       "value": 24
     },
-    "ruleId": "date.north-america-calendar-day"
+    "ruleId": "date.north-america-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -1397,7 +1417,8 @@
       "kind": "equals",
       "value": 24
     },
-    "ruleId": "date.north-america-calendar-day"
+    "ruleId": "date.north-america-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -1466,7 +1487,8 @@
       "kind": "equals",
       "value": 23
     },
-    "ruleId": "date.east-asia-calendar-day"
+    "ruleId": "date.east-asia-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -1535,7 +1557,8 @@
       "kind": "equals",
       "value": 25
     },
-    "ruleId": "date.east-asia-calendar-day"
+    "ruleId": "date.east-asia-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -1597,7 +1620,8 @@
       "kind": "equals",
       "value": 24
     },
-    "ruleId": "date.east-asia-calendar-day"
+    "ruleId": "date.east-asia-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -1666,7 +1690,8 @@
       "kind": "equals",
       "value": 23
     },
-    "ruleId": "date.east-asia-calendar-day"
+    "ruleId": "date.east-asia-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -1735,7 +1760,8 @@
       "kind": "equals",
       "value": 25
     },
-    "ruleId": "date.east-asia-calendar-day"
+    "ruleId": "date.east-asia-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -1797,7 +1823,8 @@
       "kind": "equals",
       "value": 24
     },
-    "ruleId": "date.east-asia-calendar-day"
+    "ruleId": "date.east-asia-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -1866,7 +1893,8 @@
       "kind": "equals",
       "value": 23
     },
-    "ruleId": "date.east-asia-calendar-day"
+    "ruleId": "date.east-asia-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -1935,7 +1963,8 @@
       "kind": "equals",
       "value": 25
     },
-    "ruleId": "date.east-asia-calendar-day"
+    "ruleId": "date.east-asia-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -1997,6 +2026,7 @@
       "kind": "equals",
       "value": 24
     },
-    "ruleId": "date.east-asia-calendar-day"
+    "ruleId": "date.east-asia-calendar-day",
+    "ruleRevision": "1"
   }
 ]

@@ -22,6 +22,7 @@ Advance to the same local time on the next calendar date in the selected Europea
 
 - Countries/territories: DE, FR, IT, ES, NL, IE.
 - Operations: `calendar-day-hours`.
+- Rule revision: 1
 - Period or edition: Selected 2024 dates; tzdb 2024b and Directive 2000/84/EC Articles 1-3.
 
 - The directive establishes seasonal timing, not each zone base offset.

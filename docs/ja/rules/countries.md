@@ -85,6 +85,7 @@
 **日本**
 
 - [東アジアの過去の日付にも当時の規則を使う](date.east-asia-calendar-day.md) — `date.east-asia-calendar-day`
+- [日本の法人番号の桁数とチェック桁](identifier.jp-corporate-checksum.md) — `identifier.jp-corporate-checksum`
 
 ## NL
 
@@ -125,5 +126,13 @@
 - [32ビット境界を越えてepochミリ秒を保持する](date.epoch-milliseconds.md) — `date.epoch-milliseconds`
 - [SMTPの引用符付きローカル部と制御文字を区別する](email.smtp-quoted-local.md) — `email.smtp-quoted-local`
 - [SMTPのドメインラベルで文字の位置を検証する](email.smtp-domain-label-syntax.md) — `email.smtp-domain-label-syntax`
+- [JSONの整数値を丸めずに保持する](json.exact-integer-value.md) — `json.exact-integer-value`
+- [十進数を二進数に変換せず加算する](decimal.exact-addition.md) — `decimal.exact-addition`
+- [丸めの境界でどちらを選ぶか明示する](decimal.nearest-ties.md) — `decimal.nearest-ties`
+- [切り捨ての方向を負数でも区別する](decimal.toward-zero.md) — `decimal.toward-zero`
+- [LEI の文字形式とチェック桁](identifier.lei-roc-checksum.md) — `identifier.lei-roc-checksum`
+- [CSVの引用符内の区切り文字を保持する](csv.quoted-fields.md) — `csv.quoted-fields`
+- [CSVの値を文字列として保持する](csv.preserve-field-text.md) — `csv.preserve-field-text`
+- [末尾の改行と空レコードを区別する](csv.record-terminator.md) — `csv.record-terminator`
 
 CLI の --region は指定国のみを選びます。地域共通のケースを含める場合は --include-global を付けます。

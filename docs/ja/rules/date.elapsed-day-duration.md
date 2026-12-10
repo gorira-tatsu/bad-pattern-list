@@ -24,6 +24,7 @@ Add 24 elapsed hours and report the elapsed duration as 24 hours, even when the 
 
 - 国・地域: 地域共通.
 - 操作: `elapsed-day-hours`.
+- ルール改訂: 1
 - 期間・版（原文）: Selected historical 2024 fixtures; Temporal add semantics as accessed 2026-12-10.
 
 - This does not promise the same local hour on the next calendar date.

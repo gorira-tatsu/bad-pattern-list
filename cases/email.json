@@ -40,7 +40,8 @@
       "kind": "equals",
       "value": true
     },
-    "input": "user@example.com"
+    "input": "user@example.com",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -91,7 +92,8 @@
       "kind": "equals",
       "value": true
     },
-    "input": "user+tag@example.com"
+    "input": "user+tag@example.com",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -141,7 +143,8 @@
       "kind": "equals",
       "value": true
     },
-    "input": "^_^@example.com"
+    "input": "^_^@example.com",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -184,7 +187,8 @@
       "kind": "equals",
       "value": true
     },
-    "input": "\"a b\"@example.com"
+    "input": "\"a b\"@example.com",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -227,7 +231,8 @@
       "kind": "equals",
       "value": true
     },
-    "input": "\".user\"@example.com"
+    "input": "\".user\"@example.com",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -271,7 +276,8 @@
       "kind": "equals",
       "value": true
     },
-    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -315,7 +321,8 @@
       "kind": "equals",
       "value": false
     },
-    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -359,7 +366,8 @@
       "kind": "equals",
       "value": false
     },
-    "input": ".user@example.com"
+    "input": ".user@example.com",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -403,7 +411,8 @@
       "kind": "equals",
       "value": false
     },
-    "input": "user.@example.com"
+    "input": "user.@example.com",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -447,7 +456,8 @@
       "kind": "equals",
       "value": false
     },
-    "input": "a..b@example.com"
+    "input": "a..b@example.com",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -491,7 +501,8 @@
       "kind": "equals",
       "value": false
     },
-    "input": "@example.com"
+    "input": "@example.com",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -535,7 +546,8 @@
       "kind": "equals",
       "value": true
     },
-    "input": "user@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example.com"
+    "input": "user@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example.com",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -579,7 +591,8 @@
       "kind": "equals",
       "value": false
     },
-    "input": "user@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example.com"
+    "input": "user@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example.com",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -637,7 +650,8 @@
       "kind": "equals",
       "value": true
     },
-    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddd.example.com"
+    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddd.example.com",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -695,7 +709,8 @@
       "kind": "equals",
       "value": false
     },
-    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddd.example.com"
+    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddd.example.com",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -746,7 +761,8 @@
       "kind": "equals",
       "value": false
     },
-    "input": "é@example.com"
+    "input": "é@example.com",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -790,7 +806,8 @@
       "kind": "equals",
       "value": false
     },
-    "input": "user@-a.example.com"
+    "input": "user@-a.example.com",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -833,6 +850,7 @@
       "kind": "equals",
       "value": false
     },
-    "input": "user@a_b.example.com"
+    "input": "user@a_b.example.com",
+    "ruleRevision": "1"
   }
 ]

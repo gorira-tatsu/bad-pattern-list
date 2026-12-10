@@ -22,6 +22,7 @@ Advance one calendar date at the same UTC time and measure 24 elapsed hours in t
 
 - Countries/territories: general.
 - Operations: `calendar-day-hours`.
+- Rule revision: 1
 - Period or edition: ECMA-262 time model as accessed 2026-12-10; selected December 31, 2024 interval.
 
 - ECMAScript omits leap seconds.

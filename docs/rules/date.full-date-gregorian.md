@@ -22,6 +22,7 @@ Accept exactly the four-digit year, two-digit month, and two-digit day full-date
 
 - Countries/territories: general.
 - Operations: `validate-date`.
+- Rule revision: 1
 - Period or edition: RFC 3339 (July 2002), sections 5.6-5.7 and Appendix C; version 1 project format selection.
 
 - A bare date is not a complete RFC 3339 timestamp.

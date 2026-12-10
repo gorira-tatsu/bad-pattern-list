@@ -22,6 +22,7 @@ Add 24 elapsed hours and report the elapsed duration as 24 hours, even when the 
 
 - Countries/territories: general.
 - Operations: `elapsed-day-hours`.
+- Rule revision: 1
 - Period or edition: Selected historical 2024 fixtures; Temporal add semantics as accessed 2026-12-10.
 
 - This does not promise the same local hour on the next calendar date.

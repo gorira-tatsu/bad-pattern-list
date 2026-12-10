@@ -22,6 +22,7 @@ Return the exact national display punctuation declared by the selected UK or US 
 
 - Countries/territories: GB, US.
 - Operations: `national`.
+- Rule revision: 1
 - Period or edition: Version 1 project display contract, adopted 2026-12-10.
 
 - Exact spaces, parentheses, and hyphens are display choices rather than universal validity rules.

@@ -22,6 +22,7 @@ Reject the selected 210 fixed-category input outside eight digits, and the selec
 
 - Countries/territories: HK.
 - Operations: `validate`.
+- Rule revision: 1
 - Period or edition: OFCA numbering plan issue December 1, 2026, page 16 and FAQ (7).
 
 - Hong Kong numbers are not universally eight digits across every service category.

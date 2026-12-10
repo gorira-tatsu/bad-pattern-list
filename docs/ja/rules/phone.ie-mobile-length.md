@@ -24,6 +24,7 @@ Reject the selected 089 subscriber input when it lacks one of the seven subscrib
 
 - 国・地域: IE.
 - 操作: `validate`.
+- ルール改訂: 1
 - 期間・版（原文）: ComReg 15136R4, April 2024, Appendix 10 Table 3.
 
 - Eight-digit mailbox numbers are a separate category.

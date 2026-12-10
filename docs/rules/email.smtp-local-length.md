@@ -22,6 +22,7 @@ The selected unextended SMTP local-part must fit within 64 octets; ASCII fixture
 
 - Countries/territories: general.
 - Operations: `validate-email`.
+- Rule revision: 1
 - Period or edition: RFC 5321 section 4.5.3.1.1, October 2008.
 
 - Octets are not JavaScript UTF-16 code units.

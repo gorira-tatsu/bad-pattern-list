@@ -1,6 +1,6 @@
 # Add an adapter
 
-The CLI ships two Node.js reference adapters and twelve optional library adapters in one package. Production dependencies are empty. The development comparison graph is pinned by `npm-shrinkwrap.json`.
+The CLI ships five native/project reference adapters and seventeen optional library adapters in one package. Production dependencies are empty. The development comparison graph is pinned by `npm-shrinkwrap.json`.
 
 | ID | Package | Comparison contract |
 | --- | --- | --- |
@@ -18,6 +18,14 @@ The CLI ships two Node.js reference adapters and twelve optional library adapter
 | zod-email | zod | Unchanged practical email regex compared against the declared SMTP profile |
 | valibot-email | valibot | Unchanged `email()` common-address pattern compared against the declared SMTP profile |
 | yup-email | yup | Unchanged HTML form email pattern, strict input validation, optional empty string |
+| native-json-number | Node.js | Parse a JSON integer to Number, then render the already-parsed integer exactly |
+| lossless-json | lossless-json | Parse a bare JSON integer without a Number conversion |
+| native-number | Node.js | Number addition and fixed-place rounding; other modes unsupported |
+| decimal-js | decimal.js | Exact bounded decimal addition and explicit rounding modes |
+| native-identifier | Project reference | Strict scoped LEI and Japanese corporate-number syntax/checksum |
+| parse-lei | @credentum/parse-lei | Unchanged LEI validation; no Japanese corporate-number support |
+| csv-parse | csv-parse | Parse comma-separated string tables with explicit CRLF settings |
+| papaparse | papaparse | Same CSV contract; retain output differences including final empty rows |
 
 Phone adapters share Google numbering data/lineage; they are not independent sources of truth. Temporal and Luxon use host timezone data. Names are deliberately tested as string-preservation policies: neither schema library claims to determine whether a person's name is authentic.
 

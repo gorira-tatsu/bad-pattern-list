@@ -22,6 +22,7 @@ Convert an explicit-offset ISO instant to its exact finite Unix-epoch millisecon
 
 - Countries/territories: general.
 - Operations: `epoch-milliseconds`.
+- Rule revision: 1
 - Period or edition: ECMA-262 2024 time-value contract; synthetic boundary instants in 1901, 1970, 2038 and 2106.
 
 - This operation requires an explicit offset; the date context timeZone does not override the instant.

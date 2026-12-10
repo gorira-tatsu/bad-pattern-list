@@ -1,26 +1,26 @@
 # Test inventory
 
-168 executable cases across 14 country/territory labels, plus geographically general cases. This is coverage of the listed operations and examples, not complete validation of any country.
+232 executable cases across 14 country/territory labels, plus geographically general cases. This is coverage of the listed operations and examples, not complete validation of any country.
 
 Every asserted case carries source URLs, specific sections, access dates, and an explanation. Source completeness here means evidence for that case, not evidence for every local rule. A shared numbering system or time zone does not establish independent implementation evidence.
 
 | Country / territory | Code | Phone | Date | Name | Email |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Australia | AU | 0 | 1 | 0 | 0 |
-| Canada | CA | 3 | 6 | 0 | 0 |
-| China | CN | 3 | 3 | 0 | 0 |
-| Germany | DE | 3 | 3 | 0 | 0 |
-| Spain | ES | 2 | 3 | 0 | 0 |
-| France | FR | 3 | 2 | 0 | 0 |
-| United Kingdom | GB | 11 | 0 | 0 | 0 |
-| Hong Kong | HK | 3 | 3 | 0 | 0 |
-| Ireland | IE | 3 | 2 | 0 | 0 |
-| Italy | IT | 3 | 2 | 0 | 0 |
-| Japan | JP | 0 | 1 | 0 | 0 |
-| Netherlands | NL | 2 | 2 | 0 | 0 |
-| Taiwan | TW | 3 | 3 | 0 | 0 |
-| United States | US | 5 | 4 | 0 | 0 |
-| Geographically general | none | 0 | 33 | 26 | 30 |
+| Australia | AU | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Canada | CA | 3 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| China | CN | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Germany | DE | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Spain | ES | 2 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| France | FR | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| United Kingdom | GB | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Hong Kong | HK | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ireland | IE | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Italy | IT | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Japan | JP | 0 | 1 | 0 | 0 | 0 | 0 | 8 | 0 |
+| Netherlands | NL | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Taiwan | TW | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| United States | US | 5 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Geographically general | none | 0 | 33 | 26 | 30 | 16 | 18 | 10 | 12 |
 
 Names remain general unless their policy is explicitly country-specific. A script never determines nationality. Negative phone length cases do not establish valid-range coverage. Date tests identify particular zones and dates, not all zones in the country.
 
@@ -39,6 +39,18 @@ Previews below may be shortened. Open the case file for exact inputs, expectatio
 
 | Case / data file | Rule | Countries | Operation | Input preview | Expected | Primary reference |
 | --- | --- | --- | --- | --- | --- | --- |
+| [csv.two-records](../cases/csv.json) | [csv.record-terminator](rules/csv.record-terminator.md) | general | parse-csv | "a,b\r\nc,d" | "[[\"a\",\"b\"],[\"c\",\"d\"]]" | [guidance](https://www.rfc-editor.org/rfc/rfc4180.html#section-2) |
+| [csv.quoted-comma](../cases/csv.json) | [csv.quoted-fields](rules/csv.quoted-fields.md) | general | parse-csv | "\"a,b\",c" | "[[\"a,b\",\"c\"]]" | [guidance](https://www.rfc-editor.org/rfc/rfc4180.html#section-2) |
+| [csv.escaped-quote](../cases/csv.json) | [csv.quoted-fields](rules/csv.quoted-fields.md) | general | parse-csv | "\"a\"\"b\",c" | "[[\"a\\\"b\",\"c\"]]" | [guidance](https://www.rfc-editor.org/rfc/rfc4180.html#section-2) |
+| [csv.embedded-crlf](../cases/csv.json) | [csv.quoted-fields](rules/csv.quoted-fields.md) | general | parse-csv | "\"a\r\nb\",c" | "[[\"a\\r\\nb\",\"c\"]]" | [guidance](https://www.rfc-editor.org/rfc/rfc4180.html#section-2) |
+| [csv.leading-zeroes](../cases/csv.json) | [csv.preserve-field-text](rules/csv.preserve-field-text.md) | general | parse-csv | "007,00012" | "[[\"007\",\"00012\"]]" | [guidance](https://www.rfc-editor.org/rfc/rfc4180.html#section-2) |
+| [csv.large-integer-text](../cases/csv.json) | [csv.preserve-field-text](rules/csv.preserve-field-text.md) | general | parse-csv | "9007199254740993,18446744073709551615" | "[[\"9007199254740993\",\"18446744073709551615\"]]" | [guidance](https://www.rfc-editor.org/rfc/rfc4180.html#section-2) |
+| [csv.null-and-empty](../cases/csv.json) | [csv.preserve-field-text](rules/csv.preserve-field-text.md) | general | parse-csv | "NULL,,Null" | "[[\"NULL\",\"\",\"Null\"]]" | [guidance](https://www.rfc-editor.org/rfc/rfc4180.html#section-2) |
+| [csv.spaces](../cases/csv.json) | [csv.preserve-field-text](rules/csv.preserve-field-text.md) | general | parse-csv | " a , b " | "[[\" a \",\" b \"]]" | [guidance](https://www.rfc-editor.org/rfc/rfc4180.html#section-2) |
+| [csv.empty-quoted](../cases/csv.json) | [csv.preserve-field-text](rules/csv.preserve-field-text.md) | general | parse-csv | "\"\",x" | "[[\"\",\"x\"]]" | [guidance](https://www.rfc-editor.org/rfc/rfc4180.html#section-2) |
+| [csv.final-crlf](../cases/csv.json) | [csv.record-terminator](rules/csv.record-terminator.md) | general | parse-csv | "a,b\r\n" | "[[\"a\",\"b\"]]" | [guidance](https://www.rfc-editor.org/rfc/rfc4180.html#section-2) |
+| [csv.two-records-final-crlf](../cases/csv.json) | [csv.record-terminator](rules/csv.record-terminator.md) | general | parse-csv | "a,b\r\nc,d\r\n" | "[[\"a\",\"b\"],[\"c\",\"d\"]]" | [guidance](https://www.rfc-editor.org/rfc/rfc4180.html#section-2) |
+| [csv.formula-text](../cases/csv.json) | [csv.preserve-field-text](rules/csv.preserve-field-text.md) | general | parse-csv | "\"=1+1\",safe" | "[[\"=1+1\",\"safe\"]]" | [guidance](https://www.rfc-editor.org/rfc/rfc4180.html#section-2) |
 | [date.boundary-day-zero](../cases/date-boundaries.json) | [date.full-date-gregorian](rules/date.full-date-gregorian.md) | general | validate-date | "2024-01-00" | false | [standard](https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6) |
 | [date.boundary-day-one](../cases/date-boundaries.json) | [date.full-date-gregorian](rules/date.full-date-gregorian.md) | general | validate-date | "2024-01-01" | true | [standard](https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6) |
 | [date.boundary-day-31](../cases/date-boundaries.json) | [date.full-date-gregorian](rules/date.full-date-gregorian.md) | general | validate-date | "2024-01-31" | true | [standard](https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6) |
@@ -107,6 +119,24 @@ Previews below may be shortened. Open the case file for exact inputs, expectatio
 | [date.tokyo-day](../cases/date.json) | [date.east-asia-calendar-day](rules/date.east-asia-calendar-day.md) | JP | calendar-day-hours | "2024-03-09T12:00:00" | 24 | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy) |
 | [date.half-hour-dst](../cases/date.json) | [date.lord-howe-calendar-day](rules/date.lord-howe-calendar-day.md) | AU | calendar-day-hours | "2024-10-05T12:00:00" | 23.5 | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy) |
 | [date.utc-day](../cases/date.json) | [date.utc-calendar-day](rules/date.utc-calendar-day.md) | general | calendar-day-hours | "2024-12-31T12:00:00" | 24 | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy) |
+| [decimal.add-tenths](../cases/decimal.json) | [decimal.exact-addition](rules/decimal.exact-addition.md) | general | decimal-add | "0.1" | "0.3" | [standard](https://speleotrove.com/decimal/daops.html#refadd) |
+| [decimal.add-seven-tenths](../cases/decimal.json) | [decimal.exact-addition](rules/decimal.exact-addition.md) | general | decimal-add | "0.7" | "0.8" | [standard](https://speleotrove.com/decimal/daops.html#refadd) |
+| [decimal.add-negative-tenths](../cases/decimal.json) | [decimal.exact-addition](rules/decimal.exact-addition.md) | general | decimal-add | "-0.1" | "-0.3" | [standard](https://speleotrove.com/decimal/daops.html#refadd) |
+| [decimal.add-integer-successor](../cases/decimal.json) | [decimal.exact-addition](rules/decimal.exact-addition.md) | general | decimal-add | "9007199254740992" | "9007199254740993" | [standard](https://speleotrove.com/decimal/daops.html#refadd) |
+| [decimal.add-integer-cancellation](../cases/decimal.json) | [decimal.exact-addition](rules/decimal.exact-addition.md) | general | decimal-add | "9007199254740993" | "1" | [standard](https://speleotrove.com/decimal/daops.html#refadd) |
+| [decimal.add-trailing-zeroes](../cases/decimal.json) | [decimal.exact-addition](rules/decimal.exact-addition.md) | general | decimal-add | "1.20" | "3.5" | [standard](https://speleotrove.com/decimal/daops.html#refadd) |
+| [decimal.round-positive-1005](../cases/decimal.json) | [decimal.nearest-ties](rules/decimal.nearest-ties.md) | general | decimal-round | "1.005" | "1.01" | [standard](https://speleotrove.com/decimal/damodel.html) |
+| [decimal.round-positive-2675](../cases/decimal.json) | [decimal.nearest-ties](rules/decimal.nearest-ties.md) | general | decimal-round | "2.675" | "2.68" | [standard](https://speleotrove.com/decimal/damodel.html) |
+| [decimal.round-negative-1005](../cases/decimal.json) | [decimal.nearest-ties](rules/decimal.nearest-ties.md) | general | decimal-round | "-1.005" | "-1.01" | [standard](https://speleotrove.com/decimal/damodel.html) |
+| [decimal.round-negative-2675](../cases/decimal.json) | [decimal.nearest-ties](rules/decimal.nearest-ties.md) | general | decimal-round | "-2.675" | "-2.68" | [standard](https://speleotrove.com/decimal/damodel.html) |
+| [decimal.round-positive-half-up](../cases/decimal.json) | [decimal.nearest-ties](rules/decimal.nearest-ties.md) | general | decimal-round | "2.5" | "3" | [standard](https://speleotrove.com/decimal/damodel.html) |
+| [decimal.round-negative-half-up](../cases/decimal.json) | [decimal.nearest-ties](rules/decimal.nearest-ties.md) | general | decimal-round | "-2.5" | "-3" | [standard](https://speleotrove.com/decimal/damodel.html) |
+| [decimal.round-even-lower](../cases/decimal.json) | [decimal.nearest-ties](rules/decimal.nearest-ties.md) | general | decimal-round | "2.5" | "2" | [standard](https://speleotrove.com/decimal/damodel.html) |
+| [decimal.round-even-upper](../cases/decimal.json) | [decimal.nearest-ties](rules/decimal.nearest-ties.md) | general | decimal-round | "3.5" | "4" | [standard](https://speleotrove.com/decimal/damodel.html) |
+| [decimal.round-negative-even-lower](../cases/decimal.json) | [decimal.nearest-ties](rules/decimal.nearest-ties.md) | general | decimal-round | "-2.5" | "-2" | [standard](https://speleotrove.com/decimal/damodel.html) |
+| [decimal.round-negative-even-upper](../cases/decimal.json) | [decimal.nearest-ties](rules/decimal.nearest-ties.md) | general | decimal-round | "-3.5" | "-4" | [standard](https://speleotrove.com/decimal/damodel.html) |
+| [decimal.round-positive-truncate](../cases/decimal.json) | [decimal.toward-zero](rules/decimal.toward-zero.md) | general | decimal-round | "1.239" | "1.23" | [standard](https://speleotrove.com/decimal/damodel.html) |
+| [decimal.round-negative-truncate](../cases/decimal.json) | [decimal.toward-zero](rules/decimal.toward-zero.md) | general | decimal-round | "-1.239" | "-1.23" | [standard](https://speleotrove.com/decimal/damodel.html) |
 | [email.quoted-escaped-quote](../cases/email-syntax-boundaries.json) | [email.smtp-quoted-local](rules/email.smtp-quoted-local.md) | general | validate-email | "\"a\\\"b\"@example.com" | true | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
 | [email.quoted-escaped-backslash](../cases/email-syntax-boundaries.json) | [email.smtp-quoted-local](rules/email.smtp-quoted-local.md) | general | validate-email | "\"a\\\\b\"@example.com" | true | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
 | [email.quoted-escaped-space](../cases/email-syntax-boundaries.json) | [email.smtp-quoted-local](rules/email.smtp-quoted-local.md) | general | validate-email | "\"a\\ b\"@example.com" | true | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
@@ -137,6 +167,40 @@ Previews below may be shortened. Open the case file for exact inputs, expectatio
 | [email.non-ascii-local](../cases/email.json) | [email.ascii-mailbox-syntax](rules/email.ascii-mailbox-syntax.md) | general | validate-email | "é@example.com" | false | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/email.md) |
 | [email.domain-leading-hyphen](../cases/email.json) | [email.ascii-mailbox-syntax](rules/email.ascii-mailbox-syntax.md) | general | validate-email | "user@-a.example.com" | false | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
 | [email.domain-underscore](../cases/email.json) | [email.ascii-mailbox-syntax](rules/email.ascii-mailbox-syntax.md) | general | validate-email | "user@a_b.example.com" | false | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [identifier.lei-official-example](../cases/identifiers.json) | [identifier.lei-roc-checksum](rules/identifier.lei-roc-checksum.md) | general | validate-lei | "506700GE1G29325QX363" | true | [official](https://www.leiroc.org/lei.htm) |
+| [identifier.lei-altered-check](../cases/identifiers.json) | [identifier.lei-roc-checksum](rules/identifier.lei-roc-checksum.md) | general | validate-lei | "506700GE1G29325QX364" | false | [official](https://www.leiroc.org/lei.htm) |
+| [identifier.lei-short](../cases/identifiers.json) | [identifier.lei-roc-checksum](rules/identifier.lei-roc-checksum.md) | general | validate-lei | "506700GE1G29325QX36" | false | [official](https://www.leiroc.org/lei.htm) |
+| [identifier.lei-long](../cases/identifiers.json) | [identifier.lei-roc-checksum](rules/identifier.lei-roc-checksum.md) | general | validate-lei | "506700GE1G29325QX3630" | false | [official](https://www.leiroc.org/lei.htm) |
+| [identifier.lei-lowercase](../cases/identifiers.json) | [identifier.lei-roc-checksum](rules/identifier.lei-roc-checksum.md) | general | validate-lei | "506700ge1g29325qx363" | false | [official](https://www.leiroc.org/lei.htm) |
+| [identifier.lei-padded](../cases/identifiers.json) | [identifier.lei-roc-checksum](rules/identifier.lei-roc-checksum.md) | general | validate-lei | " 506700GE1G29325QX363 " | false | [official](https://www.leiroc.org/lei.htm) |
+| [identifier.lei-reserved-position](../cases/identifiers.json) | [identifier.lei-roc-checksum](rules/identifier.lei-roc-checksum.md) | general | validate-lei | "99990100000000000034" | false | [official](https://www.leiroc.org/lei.htm) |
+| [identifier.lei-check-99](../cases/identifiers.json) | [identifier.lei-roc-checksum](rules/identifier.lei-roc-checksum.md) | general | validate-lei | "99990000000000009399" | false | [official](https://www.leiroc.org/lei.htm) |
+| [identifier.lei-synthetic-checksum](../cases/identifiers.json) | [identifier.lei-roc-checksum](rules/identifier.lei-roc-checksum.md) | general | validate-lei | "99990000000000000087" | true | [official](https://www.leiroc.org/lei.htm) |
+| [identifier.lei-all-zero](../cases/identifiers.json) | [identifier.lei-roc-checksum](rules/identifier.lei-roc-checksum.md) | general | validate-lei | "00000000000000000000" | false | [official](https://www.leiroc.org/lei.htm) |
+| [identifier.jp-official-example](../cases/identifiers.json) | [identifier.jp-corporate-checksum](rules/identifier.jp-corporate-checksum.md) | JP | validate-jp-corporate-number | "8700110005901" | true | [official](https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf) |
+| [identifier.jp-altered-check](../cases/identifiers.json) | [identifier.jp-corporate-checksum](rules/identifier.jp-corporate-checksum.md) | JP | validate-jp-corporate-number | "7700110005901" | false | [official](https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf) |
+| [identifier.jp-registration-number](../cases/identifiers.json) | [identifier.jp-corporate-checksum](rules/identifier.jp-corporate-checksum.md) | JP | validate-jp-corporate-number | "700110005901" | false | [official](https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf) |
+| [identifier.jp-too-long](../cases/identifiers.json) | [identifier.jp-corporate-checksum](rules/identifier.jp-corporate-checksum.md) | JP | validate-jp-corporate-number | "08700110005901" | false | [official](https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf) |
+| [identifier.jp-fullwidth](../cases/identifiers.json) | [identifier.jp-corporate-checksum](rules/identifier.jp-corporate-checksum.md) | JP | validate-jp-corporate-number | "８７００１１０００５９０１" | false | [official](https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf) |
+| [identifier.jp-whitespace](../cases/identifiers.json) | [identifier.jp-corporate-checksum](rules/identifier.jp-corporate-checksum.md) | JP | validate-jp-corporate-number | "8700110005901 " | false | [official](https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf) |
+| [identifier.jp-zero-base](../cases/identifiers.json) | [identifier.jp-corporate-checksum](rules/identifier.jp-corporate-checksum.md) | JP | validate-jp-corporate-number | "9000000000000" | true | [official](https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf) |
+| [identifier.jp-all-zero](../cases/identifiers.json) | [identifier.jp-corporate-checksum](rules/identifier.jp-corporate-checksum.md) | JP | validate-jp-corporate-number | "0000000000000" | false | [official](https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf) |
+| [json.integer-zero](../cases/json-integers.json) | [json.exact-integer-value](rules/json.exact-integer-value.md) | general | parse-integer | "0" | "0" | [standard](https://www.rfc-editor.org/rfc/rfc8259.html#section-6) |
+| [json.integer-negative-zero](../cases/json-integers.json) | [json.exact-integer-value](rules/json.exact-integer-value.md) | general | parse-integer | "-0" | "0" | [standard](https://www.rfc-editor.org/rfc/rfc8259.html#section-6) |
+| [json.integer-safe-before](../cases/json-integers.json) | [json.exact-integer-value](rules/json.exact-integer-value.md) | general | parse-integer | "9007199254740990" | "9007199254740990" | [standard](https://www.rfc-editor.org/rfc/rfc8259.html#section-6) |
+| [json.integer-safe-max](../cases/json-integers.json) | [json.exact-integer-value](rules/json.exact-integer-value.md) | general | parse-integer | "9007199254740991" | "9007199254740991" | [standard](https://www.rfc-editor.org/rfc/rfc8259.html#section-6) |
+| [json.integer-two53](../cases/json-integers.json) | [json.exact-integer-value](rules/json.exact-integer-value.md) | general | parse-integer | "9007199254740992" | "9007199254740992" | [standard](https://www.rfc-editor.org/rfc/rfc8259.html#section-6) |
+| [json.integer-two53-after](../cases/json-integers.json) | [json.exact-integer-value](rules/json.exact-integer-value.md) | general | parse-integer | "9007199254740993" | "9007199254740993" | [standard](https://www.rfc-editor.org/rfc/rfc8259.html#section-6) |
+| [json.integer-two53-plus-two](../cases/json-integers.json) | [json.exact-integer-value](rules/json.exact-integer-value.md) | general | parse-integer | "9007199254740994" | "9007199254740994" | [standard](https://www.rfc-editor.org/rfc/rfc8259.html#section-6) |
+| [json.integer-negative-safe-min](../cases/json-integers.json) | [json.exact-integer-value](rules/json.exact-integer-value.md) | general | parse-integer | "-9007199254740991" | "-9007199254740991" | [standard](https://www.rfc-editor.org/rfc/rfc8259.html#section-6) |
+| [json.integer-negative-two53](../cases/json-integers.json) | [json.exact-integer-value](rules/json.exact-integer-value.md) | general | parse-integer | "-9007199254740992" | "-9007199254740992" | [standard](https://www.rfc-editor.org/rfc/rfc8259.html#section-6) |
+| [json.integer-negative-two53-after](../cases/json-integers.json) | [json.exact-integer-value](rules/json.exact-integer-value.md) | general | parse-integer | "-9007199254740993" | "-9007199254740993" | [standard](https://www.rfc-editor.org/rfc/rfc8259.html#section-6) |
+| [json.integer-int64-max](../cases/json-integers.json) | [json.exact-integer-value](rules/json.exact-integer-value.md) | general | parse-integer | "9223372036854775807" | "9223372036854775807" | [standard](https://www.rfc-editor.org/rfc/rfc8259.html#section-6) |
+| [json.integer-two63](../cases/json-integers.json) | [json.exact-integer-value](rules/json.exact-integer-value.md) | general | parse-integer | "9223372036854775808" | "9223372036854775808" | [standard](https://www.rfc-editor.org/rfc/rfc8259.html#section-6) |
+| [json.integer-two63-after](../cases/json-integers.json) | [json.exact-integer-value](rules/json.exact-integer-value.md) | general | parse-integer | "9223372036854775809" | "9223372036854775809" | [standard](https://www.rfc-editor.org/rfc/rfc8259.html#section-6) |
+| [json.integer-negative-two63](../cases/json-integers.json) | [json.exact-integer-value](rules/json.exact-integer-value.md) | general | parse-integer | "-9223372036854775808" | "-9223372036854775808" | [standard](https://www.rfc-editor.org/rfc/rfc8259.html#section-6) |
+| [json.integer-negative-two63-after](../cases/json-integers.json) | [json.exact-integer-value](rules/json.exact-integer-value.md) | general | parse-integer | "-9223372036854775809" | "-9223372036854775809" | [standard](https://www.rfc-editor.org/rfc/rfc8259.html#section-6) |
+| [json.integer-uint64-max](../cases/json-integers.json) | [json.exact-integer-value](rules/json.exact-integer-value.md) | general | parse-integer | "18446744073709551615" | "18446744073709551615" | [standard](https://www.rfc-editor.org/rfc/rfc8259.html#section-6) |
 | [name.boundary-ascii-19](../cases/name-boundaries.json) | [name.preserve-original](rules/name.preserve-original.md) | general | preserve | "xxxxxxxxxxxxxxxxxxx" | "xxxxxxxxxxxxxxxxxxx" | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md) |
 | [name.boundary-ascii-20](../cases/name-boundaries.json) | [name.preserve-original](rules/name.preserve-original.md) | general | preserve | "xxxxxxxxxxxxxxxxxxxx" | "xxxxxxxxxxxxxxxxxxxx" | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md) |
 | [name.boundary-ascii-21](../cases/name-boundaries.json) | [name.preserve-original](rules/name.preserve-original.md) | general | preserve | "xxxxxxxxxxxxxxxxxxxxx" | "xxxxxxxxxxxxxxxxxxxxx" | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md) |
@@ -241,9 +305,15 @@ Previews below may be shortened. Open the case file for exact inputs, expectatio
 - [bounded concurrency preserves case/adapter order and results](../test/concurrency.test.mjs)
 - [concurrency rejects unbounded or non-integer limits](../test/concurrency.test.mjs)
 - [parallel timeouts produce a result for each selected case](../test/concurrency.test.mjs)
+- [CSV parsing preserves quoted boundaries and string values](../test/csv.test.mjs)
+- [CSV final terminator differences remain visible without deleting rows](../test/csv.test.mjs)
+- [CSV parse errors cannot be published as successful partial data](../test/csv.test.mjs)
 - [optional date parsers preserve invalid dates and the observed year-zero difference](../test/date-libraries.test.mjs)
 - [optional date parsers preserve epoch boundaries and require explicit offsets](../test/date-libraries.test.mjs)
 - [unimplemented timezone arithmetic remains unsupported instead of borrowing another library](../test/date-libraries.test.mjs)
+- [decimal string arithmetic preserves reviewed exact sums and rounding modes](../test/decimal.test.mjs)
+- [native Number differences remain visible and unsupported rounding is explicit](../test/decimal.test.mjs)
+- [decimal adapters reject invalid text and trailing newlines without coercion](../test/decimal.test.mjs)
 - [doctor reports actual selected adapters without running cases](../test/diagnostics.test.mjs)
 - [structured usage errors preserve stdout and offer available alternatives](../test/diagnostics.test.mjs)
 - [missing optional packages have exact install remedies and remain unsupported](../test/diagnostics.test.mjs)
@@ -253,6 +323,16 @@ Previews below may be shortened. Open the case file for exact inputs, expectatio
 - [country-only rule selection excludes general rules unless requested](../test/email.test.mjs)
 - [epoch conversion preserves exact values across signed and unsigned 32-bit second boundaries](../test/epoch.test.mjs)
 - [epoch conversion uses the explicit offset and rejects ambiguous local input](../test/epoch.test.mjs)
+- [offline identifier arithmetic reproduces official examples and boundary expectations](../test/identifiers.test.mjs)
+- [parse-lei keeps normalization, reserved-position, and check-pair differences visible](../test/identifiers.test.mjs)
+- [native identifier checks reject a trailing line terminator](../test/identifiers.test.mjs)
+- [integer parsing preserves exact output without comparing shortest decimal spellings](../test/json-integers.test.mjs)
+- [integer fixtures keep mathematical expectations as strings](../test/json-integers.test.mjs)
+- [integer operation rejects out-of-contract tokens instead of comparing formatting](../test/json-integers.test.mjs)
+- [rule revisions detect stale expectations independently of library versions](../test/rule-revisions.test.mjs)
+- [unversioned external inputs remain readable and can be migrated explicitly](../test/rule-revisions.test.mjs)
+- [source editions and byte hashes survive parsing and reject malformed revisions](../test/rule-revisions.test.mjs)
+- [CI detects changed contracts without a revision increment but permits source refreshes](../test/rule-revisions.test.mjs)
 - [rule lint checks references, operation and all country labels](../test/rules.test.mjs)
 - [rule parser rejects duplicate IDs, malformed metadata and unsupported scopes](../test/rules.test.mjs)
 - [lint CLI distinguishes errors, warnings, strict mode, and malformed input](../test/rules.test.mjs)

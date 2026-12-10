@@ -22,6 +22,7 @@ Within the selected ASCII SMTP mailbox profile, accept the tested escaped printa
 
 - Countries/territories: general.
 - Operations: `validate-email`.
+- Rule revision: 1
 - Period or edition: RFC 5321 section 4.1.2, October 2008; selected ASCII SMTP mailbox profile.
 
 - This checks SMTP mailbox syntax, not folding or obsolete syntax in message headers.

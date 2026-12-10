@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "concurrency": 4,
-  "generatedAt": "2026-12-10T21:29:13.234Z",
+  "generatedAt": "2026-12-10T21:49:03.346Z",
   "environment": {
     "node": "v24.22.1",
     "executableSha256": "0443f59be2459c191da8719eae15b66e904c2bc8588a1cf7b267a01227021af6",
@@ -14,13 +14,14 @@
   },
   "revision": "unavailable",
   "dirty": false,
-  "buildHash": "64d546966ebd9b784edabe15cfa2fd43dd441be8a3878500209cbba34839b48a",
-  "lockHash": "412763253fd450d8f6f20496730d3731d4274f84e74748eab87cbd5b1126549d",
-  "datasetHash": "5d01059852e249ebec4f9f588cf4ed146e77c9eeb493a5b73d546b47df12c844",
-  "rulesHash": "5ccaf56106617a27c612f3619009bae5a94a277f76ad8baed0f14b0de2f9e9ca",
+  "buildHash": "d33208ee5b96b39e68db7b0d640fdee75305c1bfc797ec7257f196075b0df505",
+  "lockHash": "06963b4f832991f3603992886078d90b523567b673d13ac98b71b243d4383f4b",
+  "datasetHash": "f4e04e233b31ad587ae28808c535a74065d5c11ddb9ee9aaa81c6f24cb5d0f1f",
+  "rulesHash": "ab57a0c6fd9c043cf8f844f20023bb6bf1e7705b0102064e68aeb62ff5616ccd",
   "rules": [
     {
       "id": "name.preserve-original",
+      "revision": "1",
       "title": "Preserve the original string",
       "kind": "policy",
       "assertion": "Return the identical UTF-16 code-unit sequence without trimming, splitting, truncation, or normalization.",
@@ -103,6 +104,7 @@
     },
     {
       "id": "name.nonempty-code-units",
+      "revision": "1",
       "title": "Measure nonempty without trimming",
       "kind": "policy",
       "assertion": "Return true exactly when the input has at least one UTF-16 code unit.",
@@ -176,6 +178,7 @@
       "schemaVersion": 1,
       "id": "name.boundary-ascii-19",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "String boundary: ascii-19",
       "assumption": "A 20-character limit or a truthy string is a universal name rule.",
       "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
@@ -220,6 +223,7 @@
       "schemaVersion": 1,
       "id": "name.boundary-ascii-20",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "String boundary: ascii-20",
       "assumption": "A 20-character limit or a truthy string is a universal name rule.",
       "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
@@ -264,6 +268,7 @@
       "schemaVersion": 1,
       "id": "name.boundary-ascii-21",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "String boundary: ascii-21",
       "assumption": "A 20-character limit or a truthy string is a universal name rule.",
       "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
@@ -308,6 +313,7 @@
       "schemaVersion": 1,
       "id": "name.boundary-multibyte-20",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "String boundary: multibyte-20",
       "assumption": "A 20-character limit or a truthy string is a universal name rule.",
       "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
@@ -352,6 +358,7 @@
       "schemaVersion": 1,
       "id": "name.boundary-supplementary-10",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "String boundary: supplementary-10",
       "assumption": "A 20-character limit or a truthy string is a universal name rule.",
       "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
@@ -396,6 +403,7 @@
       "schemaVersion": 1,
       "id": "name.boundary-combining-20",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "String boundary: combining-20",
       "assumption": "A 20-character limit or a truthy string is a universal name rule.",
       "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
@@ -440,6 +448,7 @@
       "schemaVersion": 1,
       "id": "name.boundary-space-only",
       "ruleId": "name.nonempty-code-units",
+      "ruleRevision": "1",
       "title": "String boundary: space-only",
       "assumption": "A 20-character limit or a truthy string is a universal name rule.",
       "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
@@ -484,6 +493,7 @@
       "schemaVersion": 1,
       "id": "name.boundary-empty-nonempty",
       "ruleId": "name.nonempty-code-units",
+      "ruleRevision": "1",
       "title": "String boundary: empty-nonempty",
       "assumption": "A 20-character limit or a truthy string is a universal name rule.",
       "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
@@ -528,6 +538,7 @@
       "schemaVersion": 1,
       "id": "name.boundary-nul-roundtrip",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "String boundary: nul-roundtrip",
       "assumption": "A 20-character limit or a truthy string is a universal name rule.",
       "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
@@ -572,6 +583,7 @@
       "schemaVersion": 1,
       "id": "name.boundary-line-break-roundtrip",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "String boundary: line-break-roundtrip",
       "assumption": "A 20-character limit or a truthy string is a universal name rule.",
       "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
@@ -616,6 +628,7 @@
       "schemaVersion": 1,
       "id": "name.literal-null-title",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "Preserve the literal string 'Null'",
       "assumption": "A string that resembles a missing-value marker means the value is absent.",
       "rationale": "The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.",
@@ -667,6 +680,7 @@
       "schemaVersion": 1,
       "id": "name.literal-null-upper",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "Preserve the literal string 'NULL'",
       "assumption": "A string that resembles a missing-value marker means the value is absent.",
       "rationale": "The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.",
@@ -718,6 +732,7 @@
       "schemaVersion": 1,
       "id": "name.literal-undefined",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "Preserve the literal string 'undefined'",
       "assumption": "A string that resembles a missing-value marker means the value is absent.",
       "rationale": "The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.",
@@ -769,6 +784,7 @@
       "schemaVersion": 1,
       "id": "name.empty-preserve",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "Preserve the literal string ''",
       "assumption": "A string that resembles a missing-value marker means the value is absent.",
       "rationale": "The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.",
@@ -820,6 +836,7 @@
       "schemaVersion": 1,
       "id": "name.mononym",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "A name need not have two parts",
       "assumption": "Names fit a fixed ASCII first/last-name shape",
       "rationale": "Keep the single supplied component; requiring a second component would violate preservation.",
@@ -864,6 +881,7 @@
       "schemaVersion": 1,
       "id": "name.diacritic",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "ASCII-only validation rejects diacritics",
       "assumption": "Names fit a fixed ASCII first/last-name shape",
       "rationale": "Keep the supplied U+00EB character rather than rejecting or replacing it with ASCII.",
@@ -908,6 +926,7 @@
       "schemaVersion": 1,
       "id": "name.decomposed",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "Preservation must not silently normalize combining marks",
       "assumption": "Names fit a fixed ASCII first/last-name shape",
       "rationale": "Keep U+0065 U+0308 as supplied; canonical equivalence to U+00EB does not make the strings identical.",
@@ -959,6 +978,7 @@
       "schemaVersion": 1,
       "id": "name.apostrophe",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "Punctuation is not automatically invalid",
       "assumption": "Names fit a fixed ASCII first/last-name shape",
       "rationale": "Keep the supplied apostrophe and every other code unit; punctuation is not a reason to rewrite this string.",
@@ -1003,6 +1023,7 @@
       "schemaVersion": 1,
       "id": "name.hyphen",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "A hyphen need not separate different people",
       "assumption": "Names fit a fixed ASCII first/last-name shape",
       "rationale": "Keep the supplied hyphen; the operation does not split the string into people or name components.",
@@ -1047,6 +1068,7 @@
       "schemaVersion": 1,
       "id": "name.arabic",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "Non-Latin scripts must be preserved",
       "assumption": "Names fit a fixed ASCII first/last-name shape",
       "rationale": "Keep the supplied Arabic characters and their logical order, without transliteration.",
@@ -1091,6 +1113,7 @@
       "schemaVersion": 1,
       "id": "name.japanese",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "The script does not determine a first/last split",
       "assumption": "Names fit a fixed ASCII first/last-name shape",
       "rationale": "Keep the supplied Japanese characters and space, without inferring or rearranging name components.",
@@ -1142,6 +1165,7 @@
       "schemaVersion": 1,
       "id": "name.multiple-parts",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "Spaces do not determine component boundaries",
       "assumption": "Names fit a fixed ASCII first/last-name shape",
       "rationale": "Keep all supplied components and spaces; a two-token reconstruction would lose information.",
@@ -1186,6 +1210,7 @@
       "schemaVersion": 1,
       "id": "name.long",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "A small arbitrary length limit can reject names",
       "assumption": "Names fit a fixed ASCII first/last-name shape",
       "rationale": "Keep all 84 ASCII characters. This artificial stress string tests truncation, not whether it is a real or legally accepted name.",
@@ -1230,6 +1255,7 @@
       "schemaVersion": 1,
       "id": "name.surrounding-space",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "Preserve-original explicitly avoids trimming",
       "assumption": "Names fit a fixed ASCII first/last-name shape",
       "rationale": "Keep both leading and trailing spaces because preserve-original forbids trimming. This is project policy, not a W3C requirement.",
@@ -1274,6 +1300,7 @@
       "schemaVersion": 1,
       "id": "name.supplementary",
       "ruleId": "name.preserve-original",
+      "ruleRevision": "1",
       "title": "Supplementary code points must survive",
       "assumption": "Names fit a fixed ASCII first/last-name shape",
       "rationale": "Keep U+20BB7 and its UTF-16 surrogate pair intact; splitting or discarding one code unit would corrupt the string.",
@@ -1318,6 +1345,7 @@
       "schemaVersion": 1,
       "id": "name.empty",
       "ruleId": "name.nonempty-code-units",
+      "ruleRevision": "1",
       "title": "An explicit nonempty policy rejects an empty string",
       "assumption": "Names fit a fixed ASCII first/last-name shape",
       "rationale": "The selected nonempty operation returns false for zero code units. Neither Unicode nor W3C establishes this application requirement.",
@@ -1363,7 +1391,7 @@
     {
       "caseId": "name.boundary-ascii-19",
       "ruleId": "name.preserve-original",
-      "caseHash": "f18a6d4048f05fef1c8b93487733ea18228dc27c3533a0f7ad7ffa0919616e90",
+      "caseHash": "1f309864fa4247a5ae371dc5fa6a2387d961ac642de1b7ab93ee0d1edc7b82b6",
       "adapter": "valibot",
       "state": "match",
       "expected": {
@@ -1373,29 +1401,29 @@
       "outcome": {
         "kind": "value",
         "value": "xxxxxxxxxxxxxxxxxxx"
-      },
-      "durationMs": 18
-    },
-    {
-      "caseId": "name.boundary-ascii-20",
-      "ruleId": "name.preserve-original",
-      "caseHash": "280a2308fe303f248833617419bedabf1300d5ebf2bf98a20a2742c2a1ceaa47",
-      "adapter": "valibot",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": "xxxxxxxxxxxxxxxxxxxx"
-      },
-      "outcome": {
-        "kind": "value",
-        "value": "xxxxxxxxxxxxxxxxxxxx"
       },
       "durationMs": 17
     },
     {
+      "caseId": "name.boundary-ascii-20",
+      "ruleId": "name.preserve-original",
+      "caseHash": "a1363bb73ae7ead8a90124971eacddbb47292ae21f265b4d60a4cb482d21761d",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "xxxxxxxxxxxxxxxxxxxx"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "xxxxxxxxxxxxxxxxxxxx"
+      },
+      "durationMs": 16
+    },
+    {
       "caseId": "name.boundary-ascii-21",
       "ruleId": "name.preserve-original",
-      "caseHash": "242d2454e451d94d5627d2a71ecea3a012dfecb5599d4e24c3ed2a880e074a3b",
+      "caseHash": "cea4942f41c0ef656ee156dd76acb0b9c7b5916aed6590bbdc9c5b5a647f4ffc",
       "adapter": "valibot",
       "state": "match",
       "expected": {
@@ -1411,7 +1439,7 @@
     {
       "caseId": "name.boundary-multibyte-20",
       "ruleId": "name.preserve-original",
-      "caseHash": "37ec2350d3d684123363f90cb17ee6b0f23673951a4982788473930c2b133871",
+      "caseHash": "62c3e14158a0e92af46af32bc63a7b3b0a868a4770af7b72d47a884553362c7a",
       "adapter": "valibot",
       "state": "match",
       "expected": {
@@ -1422,12 +1450,12 @@
         "kind": "value",
         "value": "名名名名名名名名名名名名名名名名名名名名"
       },
-      "durationMs": 17
+      "durationMs": 16
     },
     {
       "caseId": "name.boundary-supplementary-10",
       "ruleId": "name.preserve-original",
-      "caseHash": "27c0fbda047d33666a37f7a2cede1131092b1d68d105da9bc213cbe6ee8096e9",
+      "caseHash": "5c35af087cd7dd594e3b0b8b2e6d2d5fc3ecef1dd317acc35abb6b34a7264089",
       "adapter": "valibot",
       "state": "match",
       "expected": {
@@ -1438,12 +1466,12 @@
         "kind": "value",
         "value": "𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷"
       },
-      "durationMs": 17
+      "durationMs": 15
     },
     {
       "caseId": "name.boundary-combining-20",
       "ruleId": "name.preserve-original",
-      "caseHash": "e9ca821b309e8c695c2bd1baf94f397565a3982a0d054e7f1956387cbd289fa1",
+      "caseHash": "6a1ac5d5e2c556614fcb3bfcba15efbabee84e45ec28c2df1a73e22047237d3c",
       "adapter": "valibot",
       "state": "match",
       "expected": {
@@ -1454,12 +1482,12 @@
         "kind": "value",
         "value": "éééééééééééééééééééé"
       },
-      "durationMs": 20
+      "durationMs": 14
     },
     {
       "caseId": "name.boundary-space-only",
       "ruleId": "name.nonempty-code-units",
-      "caseHash": "61edb280113e8682039489679b13ee4a6d638b0c63440f6966b81c8519507000",
+      "caseHash": "32d50410028034af3d25ae6ffbd0fb37049c49a06ce6869247838a483441dad7",
       "adapter": "valibot",
       "state": "match",
       "expected": {
@@ -1475,7 +1503,7 @@
     {
       "caseId": "name.boundary-empty-nonempty",
       "ruleId": "name.nonempty-code-units",
-      "caseHash": "df8175f8ee5b63a9d7d960bc17ed15697f685735c7feb94bbd62aabf54952916",
+      "caseHash": "55d0d976183fdab62d0f9e1aa2ee164ca84f53ef94cdf32885d9df1a7afb4fc1",
       "adapter": "valibot",
       "state": "match",
       "expected": {
@@ -1485,189 +1513,189 @@
       "outcome": {
         "kind": "value",
         "value": false
-      },
-      "durationMs": 19
-    },
-    {
-      "caseId": "name.boundary-nul-roundtrip",
-      "ruleId": "name.preserve-original",
-      "caseHash": "61d2956d6617526eb2ee49d5aaf3502324faa2b9519f741caf766a67ac2bd286",
-      "adapter": "valibot",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": "A\u0000B"
-      },
-      "outcome": {
-        "kind": "value",
-        "value": "A\u0000B"
-      },
-      "durationMs": 15
-    },
-    {
-      "caseId": "name.boundary-line-break-roundtrip",
-      "ruleId": "name.preserve-original",
-      "caseHash": "858a4d82dba5e145c8acb36f8f50e1931f029b803c2844a46c90cd08a1fc2d83",
-      "adapter": "valibot",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": "A\nB"
-      },
-      "outcome": {
-        "kind": "value",
-        "value": "A\nB"
-      },
-      "durationMs": 18
-    },
-    {
-      "caseId": "name.literal-null-title",
-      "ruleId": "name.preserve-original",
-      "caseHash": "5b1748c9a772a4f06a52fe95c5ed45966b76c0c4e6c89a0dea61ddbd8063dd2b",
-      "adapter": "valibot",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": "Null"
-      },
-      "outcome": {
-        "kind": "value",
-        "value": "Null"
-      },
-      "durationMs": 18
-    },
-    {
-      "caseId": "name.literal-null-upper",
-      "ruleId": "name.preserve-original",
-      "caseHash": "22890ee22cfd81e3ffd85f6e63e356f5f507b94a994e1a864c99f8131e98ac76",
-      "adapter": "valibot",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": "NULL"
-      },
-      "outcome": {
-        "kind": "value",
-        "value": "NULL"
-      },
-      "durationMs": 18
-    },
-    {
-      "caseId": "name.literal-undefined",
-      "ruleId": "name.preserve-original",
-      "caseHash": "c491675746de0d4fa68f6297c5d3064dc3235da46423c5d42d9c9c0dfadc8f51",
-      "adapter": "valibot",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": "undefined"
-      },
-      "outcome": {
-        "kind": "value",
-        "value": "undefined"
-      },
-      "durationMs": 19
-    },
-    {
-      "caseId": "name.empty-preserve",
-      "ruleId": "name.preserve-original",
-      "caseHash": "4721903bc8657ac53544232f820c17fd2140f030032b40d11b0b5357037b60eb",
-      "adapter": "valibot",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": ""
-      },
-      "outcome": {
-        "kind": "value",
-        "value": ""
-      },
-      "durationMs": 18
-    },
-    {
-      "caseId": "name.mononym",
-      "ruleId": "name.preserve-original",
-      "caseHash": "70c0a145597a70612840970be2e26977e8b75bc8ad84ee06a4741185488565ab",
-      "adapter": "valibot",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": "Sora"
-      },
-      "outcome": {
-        "kind": "value",
-        "value": "Sora"
-      },
-      "durationMs": 16
-    },
-    {
-      "caseId": "name.diacritic",
-      "ruleId": "name.preserve-original",
-      "caseHash": "f0268db6a72ec4ed1d6974971c8342c298f67a563667ae3a021544ea92c746e5",
-      "adapter": "valibot",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": "Zoë Example"
-      },
-      "outcome": {
-        "kind": "value",
-        "value": "Zoë Example"
-      },
-      "durationMs": 13
-    },
-    {
-      "caseId": "name.decomposed",
-      "ruleId": "name.preserve-original",
-      "caseHash": "1df1e0e3773f6bee6dd0fb65a42d908f60de99084295b591ac1805bb6e5f854a",
-      "adapter": "valibot",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": "Zoë Example"
-      },
-      "outcome": {
-        "kind": "value",
-        "value": "Zoë Example"
-      },
-      "durationMs": 18
-    },
-    {
-      "caseId": "name.apostrophe",
-      "ruleId": "name.preserve-original",
-      "caseHash": "e1a50c78ea0d504dd38df4b0f303ae340b0125eda4ea2e21aa55ad555c7206ca",
-      "adapter": "valibot",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": "Ari O'Example"
-      },
-      "outcome": {
-        "kind": "value",
-        "value": "Ari O'Example"
-      },
-      "durationMs": 19
-    },
-    {
-      "caseId": "name.hyphen",
-      "ruleId": "name.preserve-original",
-      "caseHash": "731626bc86f2d5afe36c0cbf85ffb5c5eeea6a8e52d67d99f831c6bef6804b84",
-      "adapter": "valibot",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": "Ari-Lin Example"
-      },
-      "outcome": {
-        "kind": "value",
-        "value": "Ari-Lin Example"
       },
       "durationMs": 14
     },
     {
+      "caseId": "name.boundary-nul-roundtrip",
+      "ruleId": "name.preserve-original",
+      "caseHash": "2f354b26973c7a642d3d8a2d5b99748553290670ecf45fc442b281589761db71",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "A\u0000B"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "A\u0000B"
+      },
+      "durationMs": 14
+    },
+    {
+      "caseId": "name.boundary-line-break-roundtrip",
+      "ruleId": "name.preserve-original",
+      "caseHash": "a395413c7113efd1babce212b84ee2399f01847e92a365bc540abe8cbff5240d",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "A\nB"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "A\nB"
+      },
+      "durationMs": 14
+    },
+    {
+      "caseId": "name.literal-null-title",
+      "ruleId": "name.preserve-original",
+      "caseHash": "dd4645e4a4d972fc6028e76d0ff37be0b3a5e10fb4585d55960cd6aa56de36ec",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "Null"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "Null"
+      },
+      "durationMs": 14
+    },
+    {
+      "caseId": "name.literal-null-upper",
+      "ruleId": "name.preserve-original",
+      "caseHash": "a2314b92165dd7f983718ccf535f8241b6d3254dd41a73b6b271b34e150cebe1",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "NULL"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "NULL"
+      },
+      "durationMs": 14
+    },
+    {
+      "caseId": "name.literal-undefined",
+      "ruleId": "name.preserve-original",
+      "caseHash": "26c65f0fcc0b12b1c34f0e4ce863495613e788f5cd983242dd1e4a0e4c52a49b",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "undefined"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "undefined"
+      },
+      "durationMs": 16
+    },
+    {
+      "caseId": "name.empty-preserve",
+      "ruleId": "name.preserve-original",
+      "caseHash": "2b7dcc96c63d996159c86a5ec16292885a001bf2d223c0c37004af20a72a8b48",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": ""
+      },
+      "outcome": {
+        "kind": "value",
+        "value": ""
+      },
+      "durationMs": 14
+    },
+    {
+      "caseId": "name.mononym",
+      "ruleId": "name.preserve-original",
+      "caseHash": "f3931a8119e1b98d89546d8fba5d29972401ba9e28b8f33ff34fe31cad94c0a7",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "Sora"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "Sora"
+      },
+      "durationMs": 17
+    },
+    {
+      "caseId": "name.diacritic",
+      "ruleId": "name.preserve-original",
+      "caseHash": "9c3975d3173b3e92b0fcb51a87aeea45a8398f297d8e53e88d6797d5bc1dad99",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "Zoë Example"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "Zoë Example"
+      },
+      "durationMs": 16
+    },
+    {
+      "caseId": "name.decomposed",
+      "ruleId": "name.preserve-original",
+      "caseHash": "f39f63c5dd2c1d735924205598012bdb8f20c0e94d1c0514d55c1b4547e43d3a",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "Zoë Example"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "Zoë Example"
+      },
+      "durationMs": 19
+    },
+    {
+      "caseId": "name.apostrophe",
+      "ruleId": "name.preserve-original",
+      "caseHash": "27f5aae928329017fbcccb8a070961cd32492942947dea88bbae8f47a460eaaa",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "Ari O'Example"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "Ari O'Example"
+      },
+      "durationMs": 15
+    },
+    {
+      "caseId": "name.hyphen",
+      "ruleId": "name.preserve-original",
+      "caseHash": "51a251f5d9cf744c16161f87cca29d190402c27f277275f3cf7384296df73bfa",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "Ari-Lin Example"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "Ari-Lin Example"
+      },
+      "durationMs": 16
+    },
+    {
       "caseId": "name.arabic",
       "ruleId": "name.preserve-original",
-      "caseHash": "a214106f561429b454fa45105f766fce91d3282bcf857512bd8f9bf03e2a5d4e",
+      "caseHash": "e7ace6588c4afd6e9de71a92689cfb0d62578650a4f09d7ded25ddbf686b8849",
       "adapter": "valibot",
       "state": "match",
       "expected": {
@@ -1683,7 +1711,7 @@
     {
       "caseId": "name.japanese",
       "ruleId": "name.preserve-original",
-      "caseHash": "f2aba8b374e0e49e455af5d3069bd3a6ac28c60fa75700f409876c177d1d7a23",
+      "caseHash": "15e86d44d5d72b9fe37baeafcb1cd671cac30ce5c55c8a26e6a38b7718888e6c",
       "adapter": "valibot",
       "state": "match",
       "expected": {
@@ -1694,12 +1722,12 @@
         "kind": "value",
         "value": "例示 太郎"
       },
-      "durationMs": 14
+      "durationMs": 16
     },
     {
       "caseId": "name.multiple-parts",
       "ruleId": "name.preserve-original",
-      "caseHash": "84770abd4f60e4934a99d7e5853b783d521699bacc19f4fda02d703a08ed7cfe",
+      "caseHash": "36381420ddf36aa21d481cae9071b81c70f2885b96425d845d03f501379741af",
       "adapter": "valibot",
       "state": "match",
       "expected": {
@@ -1710,12 +1738,12 @@
         "kind": "value",
         "value": "Ana Luz de Ejemplo"
       },
-      "durationMs": 13
+      "durationMs": 15
     },
     {
       "caseId": "name.long",
       "ruleId": "name.preserve-original",
-      "caseHash": "59faba567cbc2a63e6a4ba4ae46c2790046a98aa26e6ea05152e7fb5f24d7970",
+      "caseHash": "ee00df46d92c16dc84291f02853c7d6fccfa7968c219489b3837505c120f54b0",
       "adapter": "valibot",
       "state": "match",
       "expected": {
@@ -1731,7 +1759,7 @@
     {
       "caseId": "name.surrounding-space",
       "ruleId": "name.preserve-original",
-      "caseHash": "63603265c3c1922326454620d1510bfbdfba7433b2550e8675b1cdf687ba2052",
+      "caseHash": "bbd77ae969b57019d174ef1aea92781e0e3c414b8940f0fa8b12f5559e0dd3ab",
       "adapter": "valibot",
       "state": "match",
       "expected": {
@@ -1742,12 +1770,12 @@
         "kind": "value",
         "value": "  Sora Example  "
       },
-      "durationMs": 17
+      "durationMs": 15
     },
     {
       "caseId": "name.supplementary",
       "ruleId": "name.preserve-original",
-      "caseHash": "698a7723c5ebafb54e6e03a4a14ef8229917ba33f6b8f2828c2327d9a2889998",
+      "caseHash": "ac33637ee8f7a62ccace1c01302a96c4dffefdd1ab80e4ee48541362dcc9cb64",
       "adapter": "valibot",
       "state": "match",
       "expected": {
@@ -1758,12 +1786,12 @@
         "kind": "value",
         "value": "𠮷野 例"
       },
-      "durationMs": 13
+      "durationMs": 14
     },
     {
       "caseId": "name.empty",
       "ruleId": "name.nonempty-code-units",
-      "caseHash": "2c85a9c31d927284046c45353a90385156922c3f4385dd0c1029378f558fb205",
+      "caseHash": "ba9e38cb6911d2b0266fc9877f670e6417a7a391f07c0fb5345ec713b17877bf",
       "adapter": "valibot",
       "state": "match",
       "expected": {
@@ -1774,7 +1802,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 13
+      "durationMs": 14
     }
   ],
   "commandExitCode": 0,
@@ -1788,14 +1816,14 @@
         "name": "bpl-version-check",
         "version": "0.0.0",
         "dependencies": {
-          "bad-pattern-list": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HjN72w/bad-pattern-list-0.2.0.tgz",
+          "bad-pattern-list": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-r95zsL/bad-pattern-list-0.2.0.tgz",
           "valibot": "0.42.1"
         }
       },
       "node_modules/bad-pattern-list": {
         "version": "0.2.0",
-        "resolved": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HjN72w/bad-pattern-list-0.2.0.tgz",
-        "integrity": "sha512-hZ6Pl3/zObA85xkz+VHOX0fm80EZ8nLjv/1ApNZDuuU228Q8GO3JB4krL1CttD5rUMrEvAIzsoh6VS7YTdOOgQ==",
+        "resolved": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-r95zsL/bad-pattern-list-0.2.0.tgz",
+        "integrity": "sha512-9dK8ssXBhlp626aXtaph/HacXguRujTVgeQknvOdGza5ckzyyWJdRrLGC39CR82+Wm2ldH1a6f44/UKYumHXOQ==",
         "license": "MIT",
         "bin": {
           "bad-pattern-list": "dist/cli.js",
@@ -1827,7 +1855,7 @@
     "dependencies": {
       "bad-pattern-list": {
         "version": "0.2.0",
-        "resolved": "file:/var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HjN72w/bad-pattern-list-0.2.0.tgz",
+        "resolved": "file:/var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-r95zsL/bad-pattern-list-0.2.0.tgz",
         "overridden": false
       },
       "valibot": {
@@ -1841,8 +1869,8 @@
     }
   },
   "versionExperiment": {
-    "referenceRevision": "52df8fae0728c395fe8e063ceb4b8f2007ee1be4",
-    "packedProjectSha256": "c93b3ca981b61d056f201ce00f15fbd59505858d400412922508f432a6ef7a80",
+    "referenceRevision": "4b61285f01bdbacd214f5c88a12d2ee12ed21cd5",
+    "packedProjectSha256": "1f6d25d0f253dacc4027872181fdfb27fab136991fb637323380b9f94e70bb17",
     "package": "valibot",
     "version": "0.42.1",
     "adapter": "valibot",

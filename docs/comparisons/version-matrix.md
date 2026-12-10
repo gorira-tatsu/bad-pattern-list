@@ -1,6 +1,6 @@
 # Multiple-version comparisons
 
-Measured 2026-12-10T21:29:23.049Z. 24 isolated adapter/version runs on v24.22.1. Each domain uses the same case and rule snapshot across its version pair.
+Measured 2026-12-10T21:49:18.625Z. 33 isolated adapter/version runs on v24.22.1. Each domain uses the same case and rule snapshot across its version pair.
 
 These are selected exact releases, not a supported version range or a claim that older data requires older software. Historical rule periods remain part of the case evidence. No dependency baseline is automatically accepted or rewritten.
 
@@ -30,8 +30,17 @@ These are selected exact releases, not a supported version range or a claim that
 | valibot-email / [valibot](https://www.npmjs.com/package/valibot/v/0.42.1) | 0.42.1 | [completed](versions/valibot-email-0.42.1.json) | 20 | 10 | 0 | 0 |
 | yup-email / [yup](https://www.npmjs.com/package/yup/v/1.7.1) | 1.7.1 | [completed](versions/yup-email-1.7.1.json) | 18 | 12 | 0 | 0 |
 | yup-email / [yup](https://www.npmjs.com/package/yup/v/1.4.0) | 1.4.0 | [completed](versions/yup-email-1.4.0.json) | 18 | 12 | 0 | 0 |
+| lossless-json / [lossless-json](https://www.npmjs.com/package/lossless-json/v/4.3.4) | 4.3.4 | [completed](versions/lossless-json-4.3.4.json) | 16 | 0 | 0 | 0 |
+| lossless-json / [lossless-json](https://www.npmjs.com/package/lossless-json/v/3.0.2) | 3.0.2 | [completed](versions/lossless-json-3.0.2.json) | 16 | 0 | 0 | 0 |
+| decimal-js / [decimal.js](https://www.npmjs.com/package/decimal.js/v/10.6.0) | 10.6.0 | [completed](versions/decimal-js-10.6.0.json) | 18 | 0 | 0 | 0 |
+| decimal-js / [decimal.js](https://www.npmjs.com/package/decimal.js/v/10.4.3) | 10.4.3 | [completed](versions/decimal-js-10.4.3.json) | 18 | 0 | 0 | 0 |
+| parse-lei / [@credentum/parse-lei](https://www.npmjs.com/package/@credentum/parse-lei/v/0.0.1) | 0.0.1 | [completed](versions/parse-lei-0.0.1.json) | 6 | 4 | 8 | 0 |
+| csv-parse / [csv-parse](https://www.npmjs.com/package/csv-parse/v/7.0.3) | 7.0.3 | [completed](versions/csv-parse-7.0.3.json) | 12 | 0 | 0 | 0 |
+| csv-parse / [csv-parse](https://www.npmjs.com/package/csv-parse/v/5.6.0) | 5.6.0 | [completed](versions/csv-parse-5.6.0.json) | 12 | 0 | 0 | 0 |
+| papaparse / [papaparse](https://www.npmjs.com/package/papaparse/v/5.7.1) | 5.7.1 | [completed](versions/papaparse-5.7.1.json) | 10 | 2 | 0 | 0 |
+| papaparse / [papaparse](https://www.npmjs.com/package/papaparse/v/5.4.1) | 5.4.1 | [completed](versions/papaparse-5.4.1.json) | 10 | 2 | 0 | 0 |
 
-One project tarball was packed and reused across two concurrent isolated workers. Total elapsed time: 19.557 seconds on this machine, including installs and artifact verification. This is a single-run observation, not a speedup benchmark.
+One project tarball was packed and reused across two concurrent isolated workers. Total elapsed time: 25.443 seconds on this machine, including installs and artifact verification. This is a single-run observation, not a speedup benchmark.
 
 ## Exact artifact hashes
 
@@ -180,6 +189,60 @@ SHA-256: `296196395b10ac29d5a4173171bf1c6a42a99541f0a363fc3a82e9cfed2252fa`
 [Exact npm version](https://www.npmjs.com/package/yup/v/1.4.0) · [Tarball](https://registry.npmjs.org/yup/-/yup-1.4.0.tgz) · [Artifact and tag records](versions/yup-email-1.4.0.artifacts.json)
 
 SHA-256: `443461cc2243804e564b1bca9603f9d4f07314195ec3f3a3387955ca62f039fa`
+
+### lossless-json 4.3.4
+
+[Exact npm version](https://www.npmjs.com/package/lossless-json/v/4.3.4) · [Tarball](https://registry.npmjs.org/lossless-json/-/lossless-json-4.3.4.tgz) · [Artifact and tag records](versions/lossless-json-4.3.4.artifacts.json)
+
+SHA-256: `fbd483fdbb243aae96fd8e3a47ca6efa060ca67ec9aa5595d99a4ce25203805c`
+
+### lossless-json 3.0.2
+
+[Exact npm version](https://www.npmjs.com/package/lossless-json/v/3.0.2) · [Tarball](https://registry.npmjs.org/lossless-json/-/lossless-json-3.0.2.tgz) · [Artifact and tag records](versions/lossless-json-3.0.2.artifacts.json)
+
+SHA-256: `7048ce7da0f125adf09491f32513abdb56eef3e1e703ddebdf37d4720edc5063`
+
+### decimal-js 10.6.0
+
+[Exact npm version](https://www.npmjs.com/package/decimal.js/v/10.6.0) · [Tarball](https://registry.npmjs.org/decimal.js/-/decimal.js-10.6.0.tgz) · [Artifact and tag records](versions/decimal-js-10.6.0.artifacts.json)
+
+SHA-256: `433210122e8149972f64054c54b0ce0872e5f15a3c5835aab57ff1a8e6d071b1`
+
+### decimal-js 10.4.3
+
+[Exact npm version](https://www.npmjs.com/package/decimal.js/v/10.4.3) · [Tarball](https://registry.npmjs.org/decimal.js/-/decimal.js-10.4.3.tgz) · [Artifact and tag records](versions/decimal-js-10.4.3.artifacts.json)
+
+SHA-256: `e1acfe92befb617934e9cb8d0461f22ca2f54696ed89577af70692351fa2f113`
+
+### parse-lei 0.0.1
+
+[Exact npm version](https://www.npmjs.com/package/@credentum/parse-lei/v/0.0.1) · [Tarball](https://registry.npmjs.org/@credentum/parse-lei/-/parse-lei-0.0.1.tgz) · [Artifact and tag records](versions/parse-lei-0.0.1.artifacts.json)
+
+SHA-256: `363ddc5b2edf2c9f7aed95c5ae1204830c2371bd27bc3dc9dfd24b587c10a6c1`
+
+### csv-parse 7.0.3
+
+[Exact npm version](https://www.npmjs.com/package/csv-parse/v/7.0.3) · [Tarball](https://registry.npmjs.org/csv-parse/-/csv-parse-7.0.3.tgz) · [Artifact and tag records](versions/csv-parse-7.0.3.artifacts.json)
+
+SHA-256: `7d30727d09622fc7d9483153e369a7b8f3a879a10733cb45cbd7ac7e067dc4b4`
+
+### csv-parse 5.6.0
+
+[Exact npm version](https://www.npmjs.com/package/csv-parse/v/5.6.0) · [Tarball](https://registry.npmjs.org/csv-parse/-/csv-parse-5.6.0.tgz) · [Artifact and tag records](versions/csv-parse-5.6.0.artifacts.json)
+
+SHA-256: `2c11496fd2d83a23f0274bf6b9a27096d937a6ba958ca1ec92052268e889c071`
+
+### papaparse 5.7.1
+
+[Exact npm version](https://www.npmjs.com/package/papaparse/v/5.7.1) · [Tarball](https://registry.npmjs.org/papaparse/-/papaparse-5.7.1.tgz) · [Artifact and tag records](versions/papaparse-5.7.1.artifacts.json)
+
+SHA-256: `c78b4aa4a792378059ebcfc71b91601a310e0456f431999c8e95b6f4b614b85c`
+
+### papaparse 5.4.1
+
+[Exact npm version](https://www.npmjs.com/package/papaparse/v/5.4.1) · [Tarball](https://registry.npmjs.org/papaparse/-/papaparse-5.4.1.tgz) · [Artifact and tag records](versions/papaparse-5.4.1.artifacts.json)
+
+SHA-256: `149cb54355704a4248d255912f2cfece7acbc98e8a0acd59b5e04a2dda08b5a9`
 
 ## Reproduce
 

@@ -79,7 +79,8 @@
         "section": "To split or not to split?",
         "note": "Allow enough space for longer names; character count and storage byte count are different limits."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "name.nonempty-code-units",
@@ -126,7 +127,8 @@
         "section": "ECMA-262 §6.1.4: The String Type",
         "note": "Strings are sequences of UTF-16 code units; supplementary characters use surrogate pairs, and empty strings have zero length."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "date.full-date-gregorian",
@@ -181,7 +183,8 @@
         "section": "Section 5.6: full-date, date-month, date-mday",
         "note": "full-date uses four-digit year, hyphen, two-digit month, hyphen, two-digit day; month range is 01 through 12."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "date.elapsed-day-duration",
@@ -270,7 +273,8 @@
         "section": "tzdb 2024b: US rules (lines 185–186); America/New_York (lines 338–343)",
         "note": "New York uses base UTC−05:00 and US rules: advance one hour on March 10, 2024; restore standard time on November 3, 2024."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "date.eu-calendar-day",
@@ -388,7 +392,8 @@
         "section": "tzdb 2024b, europe: Zone Atlantic/Canary",
         "note": "The Canary zone has base offset zero and follows EU saving rules in 2024."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "date.north-america-calendar-day",
@@ -481,7 +486,8 @@
         "section": "tzdb 2024b: US rules (lines 185–186); America/New_York (lines 338–343)",
         "note": "New York uses base UTC−05:00 and US rules: advance one hour on March 10, 2024; restore standard time on November 3, 2024."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "date.east-asia-calendar-day",
@@ -646,7 +652,8 @@
         "section": "tzdb 2024b: Japan rules and Asia/Tokyo",
         "note": "Tokyo has base UTC+09:00; the listed Japan daylight-saving rules end in 1951, so the 2024 fixture has no offset change."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "date.lord-howe-calendar-day",
@@ -688,7 +695,8 @@
         "section": "tzdb 2024b: LH rules and Australia/Lord_Howe",
         "note": "Lord Howe uses UTC+10:30 plus 30 minutes of daylight saving from the first Sunday in October: October 6 in 2024."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "date.utc-calendar-day",
@@ -728,7 +736,8 @@
         "section": "ECMA-262: Time Values and Time Range",
         "note": "ECMAScript time models days with 86,400 seconds and omits leap seconds; UTC has no daylight-saving offset transition."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "phone.gb-e164-representation",
@@ -798,7 +807,8 @@
         "section": "Other telephone numbers: Mobile; Notes",
         "note": "07700 900000-900999 is a reserved drama range."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "phone.nanp-e164-representation",
@@ -877,7 +887,8 @@
         "section": "Application policy",
         "note": "Whole-field input, allowed formatting, and exact output are project choices."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "phone.eu-trunk-representation",
@@ -943,7 +954,8 @@
         "section": "Dialling Procedures, Ireland row; TSB note 3 (15 December 2011 edition)",
         "note": "Historical reference for country code +353 and trunk conventions only; not used as a current allocation inventory."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "phone.it-significant-zero",
@@ -992,7 +1004,8 @@
         "section": "Operation contract",
         "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "phone.national-display",
@@ -1049,7 +1062,8 @@
         "section": "555 Line Numbers: fictitious non-working numbers",
         "note": "555-0100 through 555-0199 are reserved fictional numbers."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "phone.fullwidth-digits",
@@ -1091,7 +1105,8 @@
         "section": "Application policy",
         "note": "Whole-field input, allowed formatting, and exact output are project choices."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "phone.full-field-validation",
@@ -1124,7 +1139,8 @@
         "section": "Geographic area: London; Notes",
         "note": "020 7946 0000-0999 is a reserved drama range."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "phone.e164-geographic-length",
@@ -1157,7 +1173,8 @@
         "section": "Application policy",
         "note": "Whole-field input, allowed formatting, and exact output are project choices."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "phone.gb-numbering-shape",
@@ -1199,7 +1216,8 @@
         "section": "Application policy",
         "note": "Whole-field input, allowed formatting, and exact output are project choices."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "phone.nanp-structure",
@@ -1242,7 +1260,8 @@
         "section": "Scope",
         "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "phone.cn-mobile-length",
@@ -1277,7 +1296,8 @@
         "section": "Scope",
         "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "phone.hk-category-length",
@@ -1320,7 +1340,8 @@
         "section": "Issue 1.12.2026, FAQ (7), page 4: 900-prefixed Infoline rules, S=3",
         "note": "9003 mass-calling numbers have at most eight digits; the broader 900 category is not uniformly eight digits."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "phone.tw-geographic-length",
@@ -1355,7 +1376,8 @@
         "section": "Scope",
         "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "phone.de-area-subscriber",
@@ -1390,7 +1412,8 @@
         "section": "Operation contract",
         "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "phone.fr-selected-length",
@@ -1425,7 +1448,8 @@
         "section": "Operation contract",
         "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "phone.ie-mobile-length",
@@ -1460,7 +1484,8 @@
         "section": "Operation contract",
         "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "phone.it-geographic-length",
@@ -1502,7 +1527,8 @@
         "section": "Annex A to decision 8/15/CIR, Article 7(2)-(3)",
         "note": "Geographic numbering includes its initial 0. The 11-digit maximum has a one-extra-digit private-switchboard exception, so the overlength fixture uses 13 national digits."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "phone.es-geographic-length",
@@ -1537,7 +1563,8 @@
         "section": "Operation contract",
         "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "phone.nl-geographic-length",
@@ -1572,7 +1599,8 @@
         "section": "Operation contract",
         "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "email.ascii-mailbox-syntax",
@@ -1613,7 +1641,8 @@
         "note": "This profile checks an ASCII mailbox with a DNS-name domain. It excludes display names, comments, address literals and SMTPUTF8 without asserting that other email profiles are invalid.",
         "accessed": "2026-12-10"
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "email.smtp-local-length",
@@ -1639,7 +1668,8 @@
         "note": "The SMTP local-part limit is 64 octets. These fixtures use ASCII, so octets equal character count.",
         "accessed": "2026-12-10"
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "email.smtp-path-length",
@@ -1665,7 +1695,8 @@
         "note": "A path is at most 256 octets including punctuation. The selected non-source-routed mailbox leaves 254 octets after its enclosing angle brackets.",
         "accessed": "2026-12-10"
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "email.dns-label-length",
@@ -1691,7 +1722,8 @@
         "note": "An individual DNS label has at most 63 octets. These fixtures use ASCII labels beneath the reserved example.com domain.",
         "accessed": "2026-12-10"
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "date.epoch-milliseconds",
@@ -1732,7 +1764,8 @@
         "section": "Constructor; epochMilliseconds property",
         "note": "Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation."
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "email.smtp-quoted-local",
@@ -1759,7 +1792,8 @@
         "note": "Quoted local-parts permit printable ASCII and space; double quotes and backslashes need escaping. ASCII controls are excluded, including after a backslash.",
         "accessed": "2026-12-10"
       }
-    ]
+    ],
+    "revision": "1"
   },
   {
     "id": "email.smtp-domain-label-syntax",
@@ -1785,6 +1819,356 @@
         "section": "RFC 5321 section 4.1.2 Domain, sub-domain, Let-dig and Ldh-str",
         "note": "Every label is nonempty and starts and ends with a letter or digit. A hyphen is permitted inside a label.",
         "accessed": "2026-12-10"
+      }
+    ],
+    "revision": "1"
+  },
+  {
+    "id": "json.exact-integer-value",
+    "revision": "1",
+    "title": "Preserve the exact value of a JSON integer",
+    "kind": "policy",
+    "assertion": "Return the exact mathematical value of one bare JSON integer token as a canonical decimal string, including integers beyond binary64 precision. Render negative zero as zero.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "parse-integer"
+      ],
+      "period": "Project exact-integer contract revision 1, adopted 2026-12-10; RFC 8259 December 2017 supplies syntax and interoperability limits."
+    },
+    "exceptions": [
+      "This is an explicit application contract, not a claim that RFC 8259 requires arbitrary precision.",
+      "Fractions, exponents, whitespace, composite JSON values, and signed-zero preservation are outside this operation.",
+      "Results are strings so the report format cannot round the expected integer."
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6",
+        "kind": "standard",
+        "section": "RFC 8259 section 6 Numbers",
+        "note": "JSON permits implementation range and precision limits. Binary64 implementations agree on integer values in [-(2^53)+1, (2^53)-1]; this does not require arbitrary-precision parsing.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 8259, December 2017"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/json.md",
+        "kind": "policy",
+        "section": "Exact integer value contract, revision 1",
+        "note": "Parse one bare JSON integer token and return the exact mathematical integer as a decimal string. Canonicalize negative zero to zero. This application contract deliberately exceeds the universally interoperable binary64 range.",
+        "accessed": "2026-12-10",
+        "edition": "Project exact-integer contract revision 1"
+      }
+    ]
+  },
+  {
+    "id": "decimal.exact-addition",
+    "revision": "1",
+    "title": "Add decimal values without binary conversion",
+    "kind": "policy",
+    "assertion": "Return the exact sum of the two bounded decimal strings as a plain decimal string without redundant fractional zeroes.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "decimal-add"
+      ],
+      "period": "Project contract revision 1, adopted 2026-12-10, using General Decimal Arithmetic 1.70 rounding definitions."
+    },
+    "exceptions": [
+      "This is an arithmetic contract, not a currency-scale, accounting, invoice, or tax rule.",
+      "Signed-zero preservation, exponent notation and values outside the bounded plain-decimal profile are not covered."
+    ],
+    "sources": [
+      {
+        "url": "https://speleotrove.com/decimal/daops.html#refadd",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Arithmetic operations: add",
+        "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+        "note": "Addition aligns decimal coefficients and adds their signed values before applying the chosen precision. The bounded project inputs fit within the configured 50-digit precision."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Bounded decimal arithmetic profile",
+        "edition": "Project decimal arithmetic contract revision 1",
+        "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+      }
+    ]
+  },
+  {
+    "id": "decimal.nearest-ties",
+    "revision": "1",
+    "title": "Select the tie-breaking rule explicitly",
+    "kind": "policy",
+    "assertion": "Round the exact decimal value to the requested fractional places. half-up resolves exact ties away from zero; half-even resolves ties to an even retained digit.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "decimal-round"
+      ],
+      "period": "Project contract revision 1, adopted 2026-12-10, using General Decimal Arithmetic 1.70 rounding definitions."
+    },
+    "exceptions": [
+      "This is an arithmetic contract, not a currency-scale, accounting, invoice, or tax rule.",
+      "Signed-zero preservation, exponent notation and values outside the bounded plain-decimal profile are not covered."
+    ],
+    "sources": [
+      {
+        "url": "https://speleotrove.com/decimal/damodel.html",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Arithmetic context: rounding algorithms",
+        "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+        "note": "The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Bounded decimal arithmetic profile",
+        "edition": "Project decimal arithmetic contract revision 1",
+        "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+      }
+    ]
+  },
+  {
+    "id": "decimal.toward-zero",
+    "revision": "1",
+    "title": "Truncate toward zero, not toward negative infinity",
+    "kind": "policy",
+    "assertion": "Discard fractional digits beyond the requested places without increasing the magnitude, including for negative values.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "decimal-round"
+      ],
+      "period": "Project contract revision 1, adopted 2026-12-10, using General Decimal Arithmetic 1.70 rounding definitions."
+    },
+    "exceptions": [
+      "This is an arithmetic contract, not a currency-scale, accounting, invoice, or tax rule.",
+      "Signed-zero preservation, exponent notation and values outside the bounded plain-decimal profile are not covered."
+    ],
+    "sources": [
+      {
+        "url": "https://speleotrove.com/decimal/damodel.html",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Arithmetic context: rounding algorithms",
+        "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+        "note": "The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Bounded decimal arithmetic profile",
+        "edition": "Project decimal arithmetic contract revision 1",
+        "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+      }
+    ]
+  },
+  {
+    "id": "identifier.lei-roc-checksum",
+    "revision": "1",
+    "title": "LEI raw ROC allocation shape and check digits",
+    "kind": "policy",
+    "assertion": "Accept exactly 20 uppercase ASCII alphanumeric characters with positions 5-6 equal to 00 and final two decimal digits equal to the generated ISO 7064 MOD 97-10 check pair. Do not normalize or query a registry.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "validate-lei"
+      ],
+      "period": "Project revision 1, adopted 2026-12-10; ROC allocation shape only, not a validator for all historical LEI assignments."
+    },
+    "exceptions": [
+      "Legacy assignments outside this selected 00-reserved allocation profile are not covered.",
+      "Prefix assignment, entity existence, registration status, and ownership require separate registry evidence.",
+      "The uppercase/no-trimming rule is a declared input policy."
+    ],
+    "sources": [
+      {
+        "url": "https://www.leiroc.org/lei.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "The LEI: code structure, characters 1-20",
+        "note": "The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.",
+        "contentSha256": "69afae127cc14ca9397913ee2c198c6c2c18c45c21b3d303692ae66d50406f2d"
+      },
+      {
+        "url": "https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Generating a Check Digit, steps 1-5 and Table I",
+        "note": "This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.",
+        "edition": "12 CFR 1003 Appendix C, 2026-01-07 version; ISO/IEC 7064:2003 algorithm",
+        "contentSha256": "8c8f41e7935f7dd2229c48b91ffabf27fd56855cfca2afe8a0ff32b896a7f246"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      }
+    ]
+  },
+  {
+    "id": "identifier.jp-corporate-checksum",
+    "revision": "1",
+    "title": "Japanese corporate-number length and check digit",
+    "kind": "official",
+    "assertion": "Accept 13 raw ASCII digits when the first digit equals 9 minus the weighted sum of the following 12 digits modulo 9; weights alternate 1 and 2 from the rightmost digit.",
+    "scope": {
+      "countries": [
+        "JP"
+      ],
+      "operations": [
+        "validate-jp-corporate-number"
+      ],
+      "period": "NTA formula snapshot retrieved 2026-12-10; source PDFs do not state an edition date."
+    },
+    "exceptions": [
+      "No assignment or organization-type validation is performed.",
+      "The 12-digit company registration number is a different identifier.",
+      "Fullwidth normalization and whitespace trimming are excluded by the declared input policy."
+    ],
+    "sources": [
+      {
+        "url": "https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Page 1, check-digit formula and symbol definitions",
+        "note": "The 13-digit number has a leading check digit and a 12-digit base. Starting at the rightmost base digit, weights alternate 1 and 2; check digit is 9 minus weighted sum modulo 9.",
+        "contentSha256": "f4f8a52e05ed4afb7f18bb0a301bf56918b9c3c6461cb3b95964718a833c1079"
+      },
+      {
+        "url": "https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Page 1, assumed base 700110005901",
+        "note": "NTA gives the illustrative base 700110005901 and calculates check digit 8, producing 8700110005901. This is an arithmetic example, not an assertion about a current company.",
+        "contentSha256": "f792b5ff121dd152204058dfa31d976326a33ac6219a5f3aa1bb483567e7a5a7"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      }
+    ]
+  },
+  {
+    "id": "csv.quoted-fields",
+    "revision": "1",
+    "title": "Parse quoted CSV fields without splitting their contents",
+    "kind": "policy",
+    "assertion": "Preserve commas and CRLF inside quoted fields and decode doubled quotes as one literal quote.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "parse-csv"
+      ],
+      "period": "Project rfc4180-table contract revision 1 adopted 2026-12-10; RFC 4180 October 2005 format reference."
+    },
+    "exceptions": [
+      "RFC 4180 is Informational and does not define every CSV dialect.",
+      "This profile fixes comma delimiters, CRLF record separators, no header, and string values.",
+      "No malformed CSV, streaming, character-set decoding, or spreadsheet-export security guarantee is tested."
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2",
+        "kind": "guidance",
+        "section": "RFC 4180 section 2, points 5-7 and escaped production",
+        "note": "Double quotes enclose fields containing commas or CRLF. A literal quote inside a quoted field is doubled.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 4180, October 2005 (Informational)"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md",
+        "kind": "policy",
+        "section": "String-table contract, revision 1",
+        "note": "Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record.",
+        "accessed": "2026-12-10",
+        "edition": "Project rfc4180-table contract revision 1"
+      }
+    ]
+  },
+  {
+    "id": "csv.preserve-field-text",
+    "revision": "1",
+    "title": "Preserve CSV field values as strings",
+    "kind": "policy",
+    "assertion": "Return field strings without trimming, numeric or null conversion, or expression evaluation.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "parse-csv"
+      ],
+      "period": "Project rfc4180-table contract revision 1 adopted 2026-12-10; RFC 4180 October 2005 format reference."
+    },
+    "exceptions": [
+      "RFC 4180 is Informational and does not define every CSV dialect.",
+      "This profile fixes comma delimiters, CRLF record separators, no header, and string values.",
+      "No malformed CSV, streaming, character-set decoding, or spreadsheet-export security guarantee is tested."
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2",
+        "kind": "guidance",
+        "section": "RFC 4180 section 2, point 4 and field production",
+        "note": "Spaces belong to field content. The documented field grammar does not assign numbers, null values, or executable expressions.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 4180, October 2005 (Informational)"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md",
+        "kind": "policy",
+        "section": "String-table contract, revision 1",
+        "note": "Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record.",
+        "accessed": "2026-12-10",
+        "edition": "Project rfc4180-table contract revision 1"
+      }
+    ]
+  },
+  {
+    "id": "csv.record-terminator",
+    "revision": "1",
+    "title": "Treat a final CSV line break as a record terminator",
+    "kind": "policy",
+    "assertion": "Parse all records as data with no header. A single optional final CRLF terminates the last record without adding an empty record.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "parse-csv"
+      ],
+      "period": "Project rfc4180-table contract revision 1 adopted 2026-12-10; RFC 4180 October 2005 format reference."
+    },
+    "exceptions": [
+      "RFC 4180 is Informational and does not define every CSV dialect.",
+      "This profile fixes comma delimiters, CRLF record separators, no header, and string values.",
+      "No malformed CSV, streaming, character-set decoding, or spreadsheet-export security guarantee is tested."
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2",
+        "kind": "guidance",
+        "section": "RFC 4180 section 2, points 1-3 and file production",
+        "note": "Records use CRLF. The last record can have an ending line break. A header is optional, and the project profile declares that no header is present.",
+        "accessed": "2026-12-10",
+        "edition": "RFC 4180, October 2005 (Informational)"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md",
+        "kind": "policy",
+        "section": "String-table contract, revision 1",
+        "note": "Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record.",
+        "accessed": "2026-12-10",
+        "edition": "Project rfc4180-table contract revision 1"
       }
     ]
   }
