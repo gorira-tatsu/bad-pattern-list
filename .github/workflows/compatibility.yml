@@ -41,7 +41,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node scripts/compare-matrix.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: version-compatibility
