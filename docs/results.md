@@ -32,11 +32,15 @@ The [version matrix](comparisons/version-matrix.md) tests 24 selected adapter/ve
 
 ## Inspect or reproduce
 
+The site tracks `main`; its newest cases and adapters can be ahead of the npm release. To reproduce this snapshot from a repository clone:
+
 ```sh
-npx bpl run --domain email --adapter validator-email,zod-email,valibot-email,yup-email
+npm ci
+npm run build
+node dist/cli.js run --domain email --adapter validator-email,zod-email,valibot-email,yup-email
 ```
 
-Install the optional packages reported by `npx bpl doctor` first. Use `--strict` if every selected result must match; the documented mismatches will then produce a nonzero exit.
+For an installed npm release, inspect the adapters available in that release with `npx bpl doctor`. Use `--strict` if every selected result must match; the documented mismatches will then produce a nonzero exit.
 
 - [Full measured report](comparisons/latest.md), with a filter for large tables on this site.
 - [Exact versions, tags and SHA-256](comparisons/provenance.md).
