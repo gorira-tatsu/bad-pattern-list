@@ -1,0 +1,33 @@
+name: Test and compare
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run check
+      - run: node scripts/package-smoke.mjs
+      - if: ${{ !cancelled() }}
+        run: node dist/cli.js run --output results/comparison.json
+      - if: ${{ !cancelled() }}
+        run: node dist/cli.js run --format markdown --output results/comparison.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: comparison-node-${{ matrix.node }}
+          path: results/

@@ -20,7 +20,7 @@ body:
     id: expectation
     attributes:
       label: Expected behavior and evidence
-      description: Link sources and explain any uncertainty or application policy.
+      description: Link the source and exact section. Explain the rule, why it supports the expectation, and whether it is a standard, official data, guidance, or project policy.
     validations:
       required: true
   - type: textarea

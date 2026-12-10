@@ -12,4 +12,4 @@ Unexpected behavior in a third-party library is not necessarily a vulnerability 
 
 There are no released packages yet. Fixes currently target main.
 
-The future runner will process adversarial inputs. Run experiments only against software you own or are authorized to test, with resource limits and no production credentials. Test data must never trigger calls, SMS, email, payments, or external service requests without explicit authorization.
+The runner processes adversarial inputs in bounded workers. Workers are not an operating-system security sandbox. Run experiments only against software you own or are authorized to test, with resource limits and no production credentials. Test data must never trigger calls, SMS, email, payments, or external service requests without explicit authorization.

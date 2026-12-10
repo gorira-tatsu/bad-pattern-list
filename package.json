@@ -1,0 +1,59 @@
+{
+  "name": "bad-pattern-list",
+  "version": "0.1.0",
+  "description": "Real-world edge cases and reproducible TypeScript library comparisons.",
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "check": "tsc --noEmit && npm run format:check",
+    "bpl": "node dist/cli.js",
+    "compare": "node dist/cli.js run --format markdown",
+    "prepack": "npm run build",
+    "format:check": "prettier --check src test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gorira-tatsu/bad-pattern-list.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/gorira-tatsu/bad-pattern-list/issues"
+  },
+  "homepage": "https://github.com/gorira-tatsu/bad-pattern-list#readme",
+  "devDependencies": {
+    "@types/luxon": "3.7.6",
+    "@types/node": "26.6.12",
+    "prettier": "3.10.2",
+    "typescript": "7.0.2",
+    "@js-temporal/polyfill": "0.5.1",
+    "awesome-phonenumber": "7.8.0",
+    "libphonenumber-js": "1.13.18",
+    "luxon": "3.7.2",
+    "valibot": "1.6.0",
+    "zod": "4.6.7"
+  },
+  "bin": {
+    "bad-pattern-list": "dist/cli.js",
+    "bpl": "dist/cli.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist",
+    "cases",
+    "schema",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "npm-shrinkwrap.json",
+    "PLAN.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ]
+}

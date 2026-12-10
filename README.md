@@ -1,58 +1,75 @@
 # bad-pattern-list
 
-**Real-world edge cases. Reproducible tests. Honest library comparisons.**
+**Real-world edge cases and reproducible TypeScript library comparisons.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Status: planning](https://img.shields.io/badge/status-planning-orange.svg)](PLAN.md)
+[![Test and compare](https://github.com/gorira-tatsu/bad-pattern-list/actions/workflows/ci.yml/badge.svg)](https://github.com/gorira-tatsu/bad-pattern-list/actions/workflows/ci.yml)
 
-A growing collection of assumptions that break software, with test cases for TypeScript and JavaScript libraries.
+Names do not always have a family name. A calendar day is not always 24 hours. A phone number's format does not establish ownership.
 
-Names do not always have a first and last part. A day is not always 24 hours. A valid phone number does not prove ownership. This project turns those surprises into documented cases and reproducible comparisons.
+bad-pattern-list collects those assumptions as executable cases, with the rule, source section, expected behavior, and actual library output. "Bad" describes the assumption, not the person or their data.
 
-“Bad” describes the assumption, not the person or their data.
+## Try it
 
-## What you will find
+Use Node.js 22 or 24.
 
-- **Cases:** inputs, expected behavior, context, and sources.
-- **Adapters:** small integrations that exercise real library APIs.
-- **Reports:** actual outputs, versions, settings, and explicit coverage gaps.
+```sh
+git clone https://github.com/gorira-tatsu/bad-pattern-list.git
+cd bad-pattern-list
+npm ci
+npm run build
+node dist/cli.js run --format markdown
+```
 
-**Status:** project foundation and planning only. No runner, npm package, or measured library results exist yet. Phone numbers, dates/time zones, and personal names are all in the first milestone.
+The collection currently runs phone, date/timezone, and name cases. The [CLI guide](docs/CLI.md) covers files, stdin, imports, filters, and result comparisons. There is no npm registry release yet.
 
-## Scope
+## Pipe data in
 
-| Area | Examples |
-| --- | --- |
-| People and contact details | Names, addresses, phone numbers, email addresses |
-| Dates and calendars | Time zones, daylight saving, leap days, holidays, recurring schedules |
-| Numbers and money | Precision, large integers, currencies, rounding, units |
-| Text and interchange | Unicode, localization, JSON, CSV, URLs, identifiers |
-| Systems and state | Retries, duplicates, ordering, concurrency, filesystem behavior |
+```sh
+set -o pipefail
+curl -fsSL https://raw.githubusercontent.com/gorira-tatsu/bad-pattern-list/main/cases/date.json \
+  | node dist/cli.js run - --adapter temporal
+```
 
-The scope is open-ended. Each addition needs a concrete assumption and a reproducible check. See the [case catalog](docs/CATALOG.md) for the collection backlog.
+Or observe raw values before writing expectations:
 
-## Get involved
+```sh
+printf '%s\n' 'Sora' 'Zoë Example' \
+  | node dist/cli.js probe - --domain name --input-format lines
+```
 
-[Suggest a case](https://github.com/gorira-tatsu/bad-pattern-list/issues/new?template=case.yml), [propose a library](https://github.com/gorira-tatsu/bad-pattern-list/issues/new?template=library.yml), or help turn a documented surprise into a test.
+`probe` reports observations as unresolved. It does not invent a correct answer.
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md). The [plan](PLAN.md) describes the first implementation; the [methodology](docs/METHODOLOGY.md) explains how comparisons will work.
+## One package, optional comparisons
 
-## How to read results
+The CLI has **zero production dependencies**. Its parser, validation, reporting, and native reference adapters use Node.js.
 
-A result applies to a specific operation, library version, configuration, and environment. Unsupported behavior is not automatically a bug. An unresolved expectation is not a failure.
+The development install includes comparison libraries. A packaged production install does not require them. Missing libraries are reported explicitly; they never count as passes. See [adapters](docs/ADAPTERS.md) for optional installation and exact coverage.
 
-There is no universal “best library” score. We will show coverage and individual results, including changes across versions.
+Name comparisons test a declared string-preservation policy. They do not claim to recognize every person's name. The built-in date adapter handles ISO-date validation and UTC arithmetic; timezone arithmetic uses an optional comparison library.
 
-## Related projects
+## Evidence, then expectations
 
-- [awesome-falsehood](https://github.com/kdeldycke/awesome-falsehood): reading material about mistaken assumptions.
-- [Big List of Naughty Strings](https://github.com/minimaxir/big-list-of-naughty-strings): strings that expose input-handling problems.
-- [fast-check](https://github.com/dubzzz/fast-check): property-based testing for JavaScript and TypeScript.
+Every asserted case links to a specific source section and explains how it supports the expectation.
 
-bad-pattern-list aims to connect documented assumptions to contextual expectations and reproducible library results.
+- [Phone rules and policies](docs/evidence/phone.md)
+- [Date and timezone rules](docs/evidence/date.md)
+- [Name preservation and Unicode](docs/evidence/name.md)
+
+Sources distinguish standards, official data, guidance, and project policy. A display convention is not presented as a universal standard.
+
+Reports include exact library versions, settings, input context, expected and observed values, and runtime metadata. [Methodology](docs/METHODOLOGY.md) explains the result states. There is no universal accuracy ranking.
+
+## Scope and contributions
+
+The [catalog](docs/CATALOG.md) includes addresses, email, money, Unicode, JSON, CSV, URLs, units, filesystems, and stateful scenarios. These are a collection backlog, not claimed implementation coverage.
+
+[Suggest a case](https://github.com/gorira-tatsu/bad-pattern-list/issues/new?template=case.yml), [propose a library](https://github.com/gorira-tatsu/bad-pattern-list/issues/new?template=library.yml), or read [CONTRIBUTING.md](CONTRIBUTING.md). The [plan](PLAN.md) tracks the next work.
+
+Related projects include [awesome-falsehood](https://github.com/kdeldycke/awesome-falsehood), [Big List of Naughty Strings](https://github.com/minimaxir/big-list-of-naughty-strings), and [fast-check](https://github.com/dubzzz/fast-check).
 
 ## Community and license
 
-Follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities through the [security policy](SECURITY.md). Ask questions in [Issues](https://github.com/gorira-tatsu/bad-pattern-list/issues).
+Follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities through the [security policy](SECURITY.md).
 
-Original code and original cases use the [MIT license](LICENSE). External material keeps its own license; attribution and reuse permission are required. See [data provenance](docs/METHODOLOGY.md#sources-and-data).
+Original code and original cases use the [MIT license](LICENSE). External material retains its own license and attribution.

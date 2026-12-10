@@ -1,0 +1,618 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "date.leap-2024",
+    "title": "Leap day exists in a leap year",
+    "assumption": "Every date parses the same way and every day lasts 24 hours",
+    "rationale": "2024 is divisible by four and not by 100, so February 29 is accepted.",
+    "tags": [
+      "gregorian",
+      "strict-format"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-2",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Section 2: Gregorian calendar; Appendix C: leap years",
+        "note": "A Gregorian leap year is divisible by four, except centuries must also be divisible by 400."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.7",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Section 5.7: Restrictions",
+        "note": "The month table limits April to 30 days and February to 28 or 29 according to leap-year status."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "date",
+    "operation": "validate-date",
+    "input": "2024-02-29",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.not-leap-2023",
+    "title": "February does not always have 29 days",
+    "assumption": "Every date parses the same way and every day lasts 24 hours",
+    "rationale": "2023 is not divisible by four, so February 29 is rejected.",
+    "tags": [
+      "gregorian",
+      "strict-format"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-2",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Section 2: Gregorian calendar; Appendix C: leap years",
+        "note": "A Gregorian leap year is divisible by four, except centuries must also be divisible by 400."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.7",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Section 5.7: Restrictions",
+        "note": "The month table limits April to 30 days and February to 28 or 29 according to leap-year status."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "date",
+    "operation": "validate-date",
+    "input": "2023-02-29",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.century-1900",
+    "title": "Divisibility by four alone is insufficient",
+    "assumption": "Every date parses the same way and every day lasts 24 hours",
+    "rationale": "1900 is divisible by 100 but not by 400, so February 29 is rejected.",
+    "tags": [
+      "gregorian",
+      "strict-format"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-2",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Section 2: Gregorian calendar; Appendix C: leap years",
+        "note": "A Gregorian leap year is divisible by four, except centuries must also be divisible by 400."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.7",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Section 5.7: Restrictions",
+        "note": "The month table limits April to 30 days and February to 28 or 29 according to leap-year status."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "date",
+    "operation": "validate-date",
+    "input": "1900-02-29",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.century-2000",
+    "title": "A century divisible by 400 is a leap year",
+    "assumption": "Every date parses the same way and every day lasts 24 hours",
+    "rationale": "2000 is divisible by 400, so February 29 is accepted.",
+    "tags": [
+      "gregorian",
+      "strict-format"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-2",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Section 2: Gregorian calendar; Appendix C: leap years",
+        "note": "A Gregorian leap year is divisible by four, except centuries must also be divisible by 400."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.7",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Section 5.7: Restrictions",
+        "note": "The month table limits April to 30 days and February to 28 or 29 according to leap-year status."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "date",
+    "operation": "validate-date",
+    "input": "2000-02-29",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": true
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.april-31",
+    "title": "Months have different lengths",
+    "assumption": "Every date parses the same way and every day lasts 24 hours",
+    "rationale": "April has 30 days; the strict validation contract rejects April 31 instead of rolling it into May.",
+    "tags": [
+      "gregorian",
+      "strict-format"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.7",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Section 5.7: Restrictions",
+        "note": "The month table limits April to 30 days and February to 28 or 29 according to leap-year status."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "date",
+    "operation": "validate-date",
+    "input": "2024-04-31",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.month-13",
+    "title": "Overflowing calendar fields must not normalize silently",
+    "assumption": "Every date parses the same way and every day lasts 24 hours",
+    "rationale": "The full-date month range is 01–12; month 13 is rejected instead of overflowing into the next year.",
+    "tags": [
+      "gregorian",
+      "strict-format"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Section 5.6: full-date, date-month, date-mday",
+        "note": "full-date uses four-digit year, hyphen, two-digit month, hyphen, two-digit day; month range is 01 through 12."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "date",
+    "operation": "validate-date",
+    "input": "2024-13-01",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.ambiguous-slashes",
+    "title": "This contract accepts the full-date format only",
+    "assumption": "Every date parses the same way and every day lasts 24 hours",
+    "rationale": "03/04/2024 does not match the selected full-date grammar. Rejection is this input-format policy, not a claim that localized dates are invalid.",
+    "tags": [
+      "gregorian",
+      "strict-format"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Section 5.6: full-date, date-month, date-mday",
+        "note": "full-date uses four-digit year, hyphen, two-digit month, hyphen, two-digit day; month range is 01 through 12."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "date",
+    "operation": "validate-date",
+    "input": "03/04/2024",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.spring-day",
+    "title": "A spring calendar day can take 23 elapsed hours",
+    "assumption": "Every date parses the same way and every day lasts 24 hours",
+    "rationale": "New York noon March 9 (UTC−05:00) to noon March 10 (UTC−04:00) is 24 − 1 = 23 elapsed hours.",
+    "tags": [
+      "time-zone",
+      "calendar-vs-elapsed"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Temporal.ZonedDateTime.add: calendar and time arithmetic",
+        "note": "Date duration components use calendar arithmetic; time components use elapsed time. Adding one day can differ from adding 24 hours."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/northamerica#L185-L186",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b: US rules (lines 185–186); America/New_York (lines 338–343)",
+        "note": "New York uses base UTC−05:00 and US rules: advance one hour on March 10, 2024; restore standard time on November 3, 2024."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "date",
+    "operation": "calendar-day-hours",
+    "input": "2024-03-09T12:00:00",
+    "context": {
+      "timeZone": "America/New_York"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.autumn-day",
+    "title": "An autumn calendar day can take 25 elapsed hours",
+    "assumption": "Every date parses the same way and every day lasts 24 hours",
+    "rationale": "New York noon November 2 (UTC−04:00) to noon November 3 (UTC−05:00) is 24 + 1 = 25 elapsed hours.",
+    "tags": [
+      "time-zone",
+      "calendar-vs-elapsed"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Temporal.ZonedDateTime.add: calendar and time arithmetic",
+        "note": "Date duration components use calendar arithmetic; time components use elapsed time. Adding one day can differ from adding 24 hours."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/northamerica#L185-L186",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b: US rules (lines 185–186); America/New_York (lines 338–343)",
+        "note": "New York uses base UTC−05:00 and US rules: advance one hour on March 10, 2024; restore standard time on November 3, 2024."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "date",
+    "operation": "calendar-day-hours",
+    "input": "2024-11-02T12:00:00",
+    "context": {
+      "timeZone": "America/New_York"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.spring-elapsed",
+    "title": "24 elapsed hours remain 24 hours across DST",
+    "assumption": "Every date parses the same way and every day lasts 24 hours",
+    "rationale": "Adding 24 elapsed hours ends at 13:00 local time after the spring transition; the measured duration remains 24 hours.",
+    "tags": [
+      "time-zone",
+      "calendar-vs-elapsed"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Temporal.ZonedDateTime.add: calendar and time arithmetic",
+        "note": "Date duration components use calendar arithmetic; time components use elapsed time. Adding one day can differ from adding 24 hours."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/northamerica#L185-L186",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b: US rules (lines 185–186); America/New_York (lines 338–343)",
+        "note": "New York uses base UTC−05:00 and US rules: advance one hour on March 10, 2024; restore standard time on November 3, 2024."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "date",
+    "operation": "elapsed-day-hours",
+    "input": "2024-03-09T12:00:00",
+    "context": {
+      "timeZone": "America/New_York"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.tokyo-day",
+    "title": "A non-transition day is 24 hours",
+    "assumption": "Every date parses the same way and every day lasts 24 hours",
+    "rationale": "Tokyo remains at UTC+09:00 from noon March 9 to noon March 10, so the calendar-day increment takes 24 elapsed hours.",
+    "tags": [
+      "time-zone",
+      "calendar-vs-elapsed"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Temporal.ZonedDateTime.add: calendar and time arithmetic",
+        "note": "Date duration components use calendar arithmetic; time components use elapsed time. Adding one day can differ from adding 24 hours."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/asia#L2141-L2148",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b: Japan rules and Asia/Tokyo",
+        "note": "Tokyo has base UTC+09:00; the listed Japan daylight-saving rules end in 1951, so the 2024 fixture has no offset change."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "date",
+    "operation": "calendar-day-hours",
+    "input": "2024-03-09T12:00:00",
+    "context": {
+      "timeZone": "Asia/Tokyo"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.half-hour-dst",
+    "title": "DST changes need not be a whole hour",
+    "assumption": "Every date parses the same way and every day lasts 24 hours",
+    "rationale": "Lord Howe noon October 5 (UTC+10:30) to noon October 6 (UTC+11:00) is 24 − 0.5 = 23.5 elapsed hours.",
+    "tags": [
+      "time-zone",
+      "calendar-vs-elapsed"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Temporal.ZonedDateTime.add: calendar and time arithmetic",
+        "note": "Date duration components use calendar arithmetic; time components use elapsed time. Adding one day can differ from adding 24 hours."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/australasia#L208-L213",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b: LH rules and Australia/Lord_Howe",
+        "note": "Lord Howe uses UTC+10:30 plus 30 minutes of daylight saving from the first Sunday in October: October 6 in 2024."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "date",
+    "operation": "calendar-day-hours",
+    "input": "2024-10-05T12:00:00",
+    "context": {
+      "timeZone": "Australia/Lord_Howe"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": 23.5
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.utc-day",
+    "title": "Year boundaries preserve ordinary UTC calendar-day duration",
+    "assumption": "Every date parses the same way and every day lasts 24 hours",
+    "rationale": "UTC noon December 31 to noon January 1 spans 24 hours on the ECMAScript timeline used by this contract.",
+    "tags": [
+      "time-zone",
+      "calendar-vs-elapsed"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Temporal.ZonedDateTime.add: calendar and time arithmetic",
+        "note": "Date duration components use calendar arithmetic; time components use elapsed time. Adding one day can differ from adding 24 hours."
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-time-values-and-time-range",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ECMA-262: Time Values and Time Range",
+        "note": "ECMAScript time models days with 86,400 seconds and omits leap seconds; UTC has no daylight-saving offset transition."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "date",
+    "operation": "calendar-day-hours",
+    "input": "2024-12-31T12:00:00",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    }
+  }
+]

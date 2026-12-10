@@ -7,3 +7,8 @@ Notable changes will be recorded here. No release has been published.
 - Established the project, MIT license, and contribution guidelines.
 - Expanded the scope beyond phone numbers to dates, names, and other real-world assumptions.
 - Defined a case catalog and reproducible comparison methodology.
+
+- Added a zero-production-dependency TypeScript CLI with JSON, NDJSON, file, directory, and stdin inputs.
+- Added source-backed phone, date/timezone, and name cases with exact rule sections.
+- Added native references, optional library comparisons, report differences, and bounded workers.
+- Added CI checks and isolated production-package verification.
