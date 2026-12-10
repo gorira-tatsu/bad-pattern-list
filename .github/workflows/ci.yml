@@ -25,10 +25,13 @@ jobs:
         run: |
           if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
             echo "runtime=true" >> "$GITHUB_OUTPUT"
-          elif git diff --name-only "$BASE_SHA" "$GITHUB_SHA" | grep -Eq '^(src/|cases/|rules/|test/|scripts/|package.json$|npm-shrinkwrap.json$|tsconfig.json$|.github/workflows/(ci|release).yml$)'; then
-            echo "runtime=true" >> "$GITHUB_OUTPUT"
           else
-            echo "runtime=false" >> "$GITHUB_OUTPUT"
+            git diff --name-only "$BASE_SHA" "$GITHUB_SHA" > "$RUNNER_TEMP/changed-paths"
+            if grep -Eq '^(src/|cases/|rules/|test/|scripts/|package.json$|npm-shrinkwrap.json$|tsconfig.json$|\.github/workflows/(ci|release).yml$)' "$RUNNER_TEMP/changed-paths"; then
+              echo "runtime=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "runtime=false" >> "$GITHUB_OUTPUT"
+            fi
           fi
   compare:
     needs: changes
@@ -77,6 +80,11 @@ jobs:
         env:
           CHANGES_RESULT: ${{ needs.changes.result }}
           TEST_RESULT: ${{ needs.compare.result }}
+          RUNTIME_CHANGED: ${{ needs.changes.outputs.runtime }}
         run: |
           test "$CHANGES_RESULT" = success
-          test "$TEST_RESULT" = success || test "$TEST_RESULT" = skipped
+          if [ "$RUNTIME_CHANGED" = true ]; then
+            test "$TEST_RESULT" = success
+          else
+            test "$TEST_RESULT" = success || test "$TEST_RESULT" = skipped
+          fi
