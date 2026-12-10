@@ -2,19 +2,7 @@ name: Test and compare
 on:
   push:
     branches: [main]
-    paths: &test-paths
-      - 'src/**'
-      - 'cases/**'
-      - 'rules/**'
-      - 'test/**'
-      - 'scripts/**'
-      - 'package.json'
-      - 'npm-shrinkwrap.json'
-      - 'tsconfig.json'
-      - '.github/workflows/ci.yml'
-      - '.github/workflows/release.yml'
   pull_request:
-    paths: *test-paths
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,7 +10,32 @@ concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      runtime: ${{ steps.paths.outputs.runtime }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: paths
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            echo "runtime=true" >> "$GITHUB_OUTPUT"
+          else
+            git diff --name-only "$BASE_SHA" "$GITHUB_SHA" > "$RUNNER_TEMP/changed-paths"
+            if grep -Eq '^(src/|cases/|rules/|test/|scripts/|package.json$|npm-shrinkwrap.json$|tsconfig.json$|\.github/workflows/(ci|release).yml$)' "$RUNNER_TEMP/changed-paths"; then
+              echo "runtime=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "runtime=false" >> "$GITHUB_OUTPUT"
+            fi
+          fi
   compare:
+    needs: changes
+    if: needs.changes.outputs.runtime == 'true'
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -56,3 +69,22 @@ jobs:
         with:
           name: comparison-node-${{ matrix.node }}
           path: results/
+
+  quality-gate:
+    name: quality gate
+    if: always()
+    needs: [changes, compare]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the applicable checks
+        env:
+          CHANGES_RESULT: ${{ needs.changes.result }}
+          TEST_RESULT: ${{ needs.compare.result }}
+          RUNTIME_CHANGED: ${{ needs.changes.outputs.runtime }}
+        run: |
+          test "$CHANGES_RESULT" = success
+          if [ "$RUNTIME_CHANGED" = true ]; then
+            test "$TEST_RESULT" = success
+          else
+            test "$TEST_RESULT" = success || test "$TEST_RESULT" = skipped
+          fi

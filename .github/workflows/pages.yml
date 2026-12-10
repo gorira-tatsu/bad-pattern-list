@@ -17,20 +17,6 @@ on:
       - 'scripts/update-coverage.mjs'
       - '.github/workflows/pages.yml'
   pull_request:
-    paths:
-      - 'docs/**'
-      - 'docs-toolchain/**'
-      - 'src/**'
-      - 'package.json'
-      - 'npm-shrinkwrap.json'
-      - 'tsconfig.json'
-      - 'cases/**'
-      - 'rules/**'
-      - 'test/**'
-      - 'scripts/build-site.mjs'
-      - 'scripts/update-rules.mjs'
-      - 'scripts/update-coverage.mjs'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,6 +25,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
+    name: docs-check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6

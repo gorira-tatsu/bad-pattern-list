@@ -47,4 +47,4 @@ Use `standard`, `official`, `guidance`, and `policy` deliberately. A preferred d
 4. Run strict lint and the comparisons. Investigate differences rather than rewriting expectations to match a library.
 5. Regenerate rule pages and the test inventory with `node scripts/update-rules.mjs` and `node scripts/update-coverage.mjs`.
 
-Custom catalogs use the same format. Pass `--rules file.json` to `run` or `lint`, or supply parsed rule objects to the API. An imported draft can omit `ruleId` and still run, but it cannot pass strict lint. See [the API](API.md) and [release checks](RELEASING.md).
+Custom catalogs use the same format. Pass `--rules file.json` to `run` or `lint`, or supply parsed rule objects to the API. An imported draft can omit `ruleId` and still run, but it cannot pass strict lint. See [the API](API.md) for custom catalogs.

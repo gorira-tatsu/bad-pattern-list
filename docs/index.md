@@ -24,7 +24,7 @@ Each explanation shows the mistaken assumption, an actual sample, what to do in 
 
 [Read the results](results.md) for observed mismatches and their limits. A library can reject a deliberately broad SMTP address while correctly implementing its own narrower signup policy. A mismatch needs an explanation, not just a score.
 
-[Use the CLI](CLI.md) · [Import in TypeScript](API.md) · [Use in CI/CD](CI.md)
+[Use the CLI](CLI.md) · [Import in TypeScript](API.md)
 
 ## See it run
 

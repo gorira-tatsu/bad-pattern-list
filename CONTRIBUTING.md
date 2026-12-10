@@ -20,7 +20,7 @@ Use the library issue form. Link its repository, license, supported operations, 
 
 ## Open a pull request
 
-Keep changes focused. Write documentation, issue descriptions, code comments, and reports in English. Preserve non-English text when it is the actual test input.
+Keep changes focused. Keep English as the primary documentation language and maintain the Japanese guides alongside it. Write issue descriptions and code comments in English. Preserve non-English text when it is the actual test input.
 
 Use synthetic or officially reserved examples. Do not include customer data, personal contact details, credentials, or copied datasets without permission. Link sources and record applicable licenses.
 
@@ -31,3 +31,15 @@ Do not silently change expectations to make a library pass. Explain the evidence
 The maintainer reviews and merges contributions. Follow the [Code of Conduct](CODE_OF_CONDUCT.md) and [comparison methodology](docs/METHODOLOGY.md).
 
 Country-specific cases should include a `countries` array such as `["JP"]` or `["US", "CA"]`, backed by the cited example or rule. Use `[]` for geographically general cases. Do not infer nationality from a name or script. Record historical rules with their effective dates and distinguish article examples from current official requirements.
+
+## Trunk-based development
+
+`main` is the only long-lived development branch and must remain releasable. Start a small branch from current main, open a focused PR, and merge as soon as its checks pass. Prefer same-day branches; split work that would otherwise accumulate into a large batch. Do not create a permanent develop branch or a parallel release branch.
+
+Every main change goes through a PR and the required `quality gate` and `docs-check` checks. Runtime changes also run Node 22/24 tests; documentation-only changes skip that matrix. Use squash merges and delete the task branch after merge. Do not force-push main or move published tags.
+
+## Release deliberately
+
+Do not bump the package version for each feature, documentation edit, or internal cleanup. Accumulate compatible work on main. A dedicated release PR records the user-facing changes, compatibility impact, chosen version, and validation. Only after that PR merges should a maintainer create the matching `vX.Y.Z` tag.
+
+Documentation and refactoring alone do not normally justify a new npm release. Bug fixes justify a patch when users need them; new public behavior may justify a minor release. Review breaking changes explicitly, especially while the package is at 0.x. Published versions and tags are immutable; never reuse or retarget them. See the [release procedure](RELEASING.md).
