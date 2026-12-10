@@ -1,15 +1,15 @@
 # Library comparison
 
-Generated: 2026-12-10T20:43:01.257Z
+Generated: 2026-12-10T21:07:17.941Z
 
 Runtime: v24.22.1; ICU 78.3; tzdata 2026a
 Dataset SHA-256: 87d6efcfa19830fedfa1c2d1158fd2dd634812068b4960c2597ce9a2c510e9a0
 Rules SHA-256: fe73e4cc28766a2a62179fc058d228ef523473962cdf621cd4c569a358fb9930
-Lock SHA-256: 388b0b67c9e584a9ebc85c9e33fa1c113ba0ab9ff160207cfff2ab7fdd1eeccc
-Build SHA-256: 6490afcd0e6a05d2ab2655312f90905e255aa2122e1fa8f6daf0a3ecdc8524ba
-Source revision: 315032cd38ce19a633006df236b11d190f6de67b
+Lock SHA-256: 6b1d860ebd3f53e74b855dbb3e26d012574828327b05e9b0ec766e9e8c4cfd3c
+Build SHA-256: 0ef75df6eb2db7123794f46d8a48b37d6f5cd219ca2c669462e8f0ef27a61b52
+Source revision: 85add36a9c427dae18a1470158611a4feb8dd16d
 
-Counts: {"match":365,"mismatch":6,"unsupported":35,"execution-error":0,"unresolved":0}
+Counts: {"match":428,"mismatch":7,"unsupported":107,"execution-error":0,"unresolved":0}
 
 Names compare explicit string-preservation policies, not name validity. No global accuracy score is implied.
 
@@ -21,6 +21,8 @@ Names compare explicit string-preservation policies, not name validity. No globa
 | awesome-phonenumber | 7.8.0 | "default parser; explicit regionCode; E.164/national output if exposed" |
 | temporal | 0.5.1 | "ISO calendar; compatible DST disambiguation; strict YYYY-MM-DD validation; explicit-offset instant to epoch milliseconds" |
 | luxon | 3.7.2 | "explicit timezone; strict YYYY-MM-DD validation; default DST handling; explicit-offset instant to epoch milliseconds" |
+| dayjs | 1.11.23 | "UTC and CustomParseFormat plugins bundled with Day.js; strict YYYY-MM-DD parsing; explicit-offset instants via valueOf(); timezone arithmetic unsupported" |
+| date-fns | 4.4.0 | "YYYY-MM-DD syntax gate then parseISO/isValid; explicit-offset parseISO/getTime; timezone arithmetic unsupported" |
 | validator-email | 13.15.35 | "isEmail: allow_display_name:false, allow_utf8_local_part:false, require_tld:false, allow_ip_domain:false, ignore_max_length:false; no DNS" |
 | zod-email | 4.6.7 | "z.string().email() default practical email pattern; no custom regex, length gate, or DNS" |
 | zod | 4.6.7 | "z.string() for preserve; z.string().min(1) for nonempty; no trimming" |
@@ -31,207 +33,343 @@ Names compare explicit string-preservation policies, not name validity. No globa
 | date.boundary-day-zero | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-day-zero | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-day-zero | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-day-zero | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-day-zero | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-day-one | date.full-date-gregorian | native-date | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.boundary-day-one | date.full-date-gregorian | temporal | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.boundary-day-one | date.full-date-gregorian | luxon | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-day-one | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-day-one | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.boundary-day-31 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.boundary-day-31 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.boundary-day-31 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-day-31 | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-day-31 | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.boundary-day-32 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-day-32 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-day-32 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-day-32 | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-day-32 | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-month-zero | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-month-zero | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-month-zero | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-month-zero | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-month-zero | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-month-12 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.boundary-month-12 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.boundary-month-12 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-month-12 | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-month-12 | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.boundary-feb-28 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.boundary-feb-28 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.boundary-feb-28 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-feb-28 | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-feb-28 | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.boundary-feb-30 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-feb-30 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-feb-30 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-feb-30 | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-feb-30 | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-year-0000 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.boundary-year-0000 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.boundary-year-0000 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-year-0000 | date.full-date-gregorian | dayjs | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| date.boundary-year-0000 | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.boundary-year-9999 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.boundary-year-9999 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.boundary-year-9999 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-year-9999 | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-year-9999 | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.boundary-year-five-digits | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-year-five-digits | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-year-five-digits | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-year-five-digits | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-year-five-digits | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-year-negative | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-year-negative | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-year-negative | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-year-negative | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-year-negative | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-missing-zero | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-missing-zero | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-missing-zero | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-missing-zero | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-missing-zero | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-trailing-space | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-trailing-space | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-trailing-space | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-trailing-space | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-trailing-space | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-timestamp-in-date | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-timestamp-in-date | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.boundary-timestamp-in-date | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-timestamp-in-date | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-timestamp-in-date | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.epoch-epoch-zero | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":0} | {"kind":"value","value":0} |
 | date.epoch-epoch-zero | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":0} | {"kind":"value","value":0} |
 | date.epoch-epoch-zero | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":0} | {"kind":"value","value":0} |
+| date.epoch-epoch-zero | date.epoch-milliseconds | dayjs | match | {"kind":"equals","value":0} | {"kind":"value","value":0} |
+| date.epoch-epoch-zero | date.epoch-milliseconds | date-fns | match | {"kind":"equals","value":0} | {"kind":"value","value":0} |
 | date.epoch-2038-before | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":2147483646000} | {"kind":"value","value":2147483646000} |
 | date.epoch-2038-before | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":2147483646000} | {"kind":"value","value":2147483646000} |
 | date.epoch-2038-before | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":2147483646000} | {"kind":"value","value":2147483646000} |
+| date.epoch-2038-before | date.epoch-milliseconds | dayjs | match | {"kind":"equals","value":2147483646000} | {"kind":"value","value":2147483646000} |
+| date.epoch-2038-before | date.epoch-milliseconds | date-fns | match | {"kind":"equals","value":2147483646000} | {"kind":"value","value":2147483646000} |
 | date.epoch-2038-at | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":2147483647000} | {"kind":"value","value":2147483647000} |
 | date.epoch-2038-at | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":2147483647000} | {"kind":"value","value":2147483647000} |
 | date.epoch-2038-at | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":2147483647000} | {"kind":"value","value":2147483647000} |
+| date.epoch-2038-at | date.epoch-milliseconds | dayjs | match | {"kind":"equals","value":2147483647000} | {"kind":"value","value":2147483647000} |
+| date.epoch-2038-at | date.epoch-milliseconds | date-fns | match | {"kind":"equals","value":2147483647000} | {"kind":"value","value":2147483647000} |
 | date.epoch-2038-after | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":2147483648000} | {"kind":"value","value":2147483648000} |
 | date.epoch-2038-after | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":2147483648000} | {"kind":"value","value":2147483648000} |
 | date.epoch-2038-after | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":2147483648000} | {"kind":"value","value":2147483648000} |
+| date.epoch-2038-after | date.epoch-milliseconds | dayjs | match | {"kind":"equals","value":2147483648000} | {"kind":"value","value":2147483648000} |
+| date.epoch-2038-after | date.epoch-milliseconds | date-fns | match | {"kind":"equals","value":2147483648000} | {"kind":"value","value":2147483648000} |
 | date.epoch-1901-before | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":-2147483649000} | {"kind":"value","value":-2147483649000} |
 | date.epoch-1901-before | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":-2147483649000} | {"kind":"value","value":-2147483649000} |
 | date.epoch-1901-before | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":-2147483649000} | {"kind":"value","value":-2147483649000} |
+| date.epoch-1901-before | date.epoch-milliseconds | dayjs | match | {"kind":"equals","value":-2147483649000} | {"kind":"value","value":-2147483649000} |
+| date.epoch-1901-before | date.epoch-milliseconds | date-fns | match | {"kind":"equals","value":-2147483649000} | {"kind":"value","value":-2147483649000} |
 | date.epoch-1901-at | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":-2147483648000} | {"kind":"value","value":-2147483648000} |
 | date.epoch-1901-at | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":-2147483648000} | {"kind":"value","value":-2147483648000} |
 | date.epoch-1901-at | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":-2147483648000} | {"kind":"value","value":-2147483648000} |
+| date.epoch-1901-at | date.epoch-milliseconds | dayjs | match | {"kind":"equals","value":-2147483648000} | {"kind":"value","value":-2147483648000} |
+| date.epoch-1901-at | date.epoch-milliseconds | date-fns | match | {"kind":"equals","value":-2147483648000} | {"kind":"value","value":-2147483648000} |
 | date.epoch-1901-after | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":-2147483647000} | {"kind":"value","value":-2147483647000} |
 | date.epoch-1901-after | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":-2147483647000} | {"kind":"value","value":-2147483647000} |
 | date.epoch-1901-after | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":-2147483647000} | {"kind":"value","value":-2147483647000} |
+| date.epoch-1901-after | date.epoch-milliseconds | dayjs | match | {"kind":"equals","value":-2147483647000} | {"kind":"value","value":-2147483647000} |
+| date.epoch-1901-after | date.epoch-milliseconds | date-fns | match | {"kind":"equals","value":-2147483647000} | {"kind":"value","value":-2147483647000} |
 | date.epoch-2106-before | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":4294967294000} | {"kind":"value","value":4294967294000} |
 | date.epoch-2106-before | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":4294967294000} | {"kind":"value","value":4294967294000} |
 | date.epoch-2106-before | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":4294967294000} | {"kind":"value","value":4294967294000} |
+| date.epoch-2106-before | date.epoch-milliseconds | dayjs | match | {"kind":"equals","value":4294967294000} | {"kind":"value","value":4294967294000} |
+| date.epoch-2106-before | date.epoch-milliseconds | date-fns | match | {"kind":"equals","value":4294967294000} | {"kind":"value","value":4294967294000} |
 | date.epoch-2106-at | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":4294967295000} | {"kind":"value","value":4294967295000} |
 | date.epoch-2106-at | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":4294967295000} | {"kind":"value","value":4294967295000} |
 | date.epoch-2106-at | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":4294967295000} | {"kind":"value","value":4294967295000} |
+| date.epoch-2106-at | date.epoch-milliseconds | dayjs | match | {"kind":"equals","value":4294967295000} | {"kind":"value","value":4294967295000} |
+| date.epoch-2106-at | date.epoch-milliseconds | date-fns | match | {"kind":"equals","value":4294967295000} | {"kind":"value","value":4294967295000} |
 | date.epoch-2106-after | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":4294967296000} | {"kind":"value","value":4294967296000} |
 | date.epoch-2106-after | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":4294967296000} | {"kind":"value","value":4294967296000} |
 | date.epoch-2106-after | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":4294967296000} | {"kind":"value","value":4294967296000} |
+| date.epoch-2106-after | date.epoch-milliseconds | dayjs | match | {"kind":"equals","value":4294967296000} | {"kind":"value","value":4294967296000} |
+| date.epoch-2106-after | date.epoch-milliseconds | date-fns | match | {"kind":"equals","value":4294967296000} | {"kind":"value","value":4294967296000} |
 | date.de-spring | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.de-spring | date.eu-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
 | date.de-spring | date.eu-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.de-spring | date.eu-calendar-day | dayjs | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.de-spring | date.eu-calendar-day | date-fns | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.de-autumn | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.de-autumn | date.eu-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
 | date.de-autumn | date.eu-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.de-autumn | date.eu-calendar-day | dayjs | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.de-autumn | date.eu-calendar-day | date-fns | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.de-spring-elapsed | date.elapsed-day-duration | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.de-spring-elapsed | date.elapsed-day-duration | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
 | date.de-spring-elapsed | date.elapsed-day-duration | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.de-spring-elapsed | date.elapsed-day-duration | dayjs | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.de-spring-elapsed | date.elapsed-day-duration | date-fns | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.fr-spring | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.fr-spring | date.eu-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
 | date.fr-spring | date.eu-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.fr-spring | date.eu-calendar-day | dayjs | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.fr-spring | date.eu-calendar-day | date-fns | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.fr-autumn | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.fr-autumn | date.eu-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
 | date.fr-autumn | date.eu-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.fr-autumn | date.eu-calendar-day | dayjs | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.fr-autumn | date.eu-calendar-day | date-fns | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.it-spring | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.it-spring | date.eu-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
 | date.it-spring | date.eu-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.it-spring | date.eu-calendar-day | dayjs | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.it-spring | date.eu-calendar-day | date-fns | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.it-autumn | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.it-autumn | date.eu-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
 | date.it-autumn | date.eu-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.it-autumn | date.eu-calendar-day | dayjs | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.it-autumn | date.eu-calendar-day | date-fns | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.es-spring | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.es-spring | date.eu-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
 | date.es-spring | date.eu-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.es-spring | date.eu-calendar-day | dayjs | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.es-spring | date.eu-calendar-day | date-fns | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.es-autumn | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.es-autumn | date.eu-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
 | date.es-autumn | date.eu-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.es-autumn | date.eu-calendar-day | dayjs | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.es-autumn | date.eu-calendar-day | date-fns | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.nl-spring | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.nl-spring | date.eu-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
 | date.nl-spring | date.eu-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.nl-spring | date.eu-calendar-day | dayjs | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.nl-spring | date.eu-calendar-day | date-fns | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.nl-autumn | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.nl-autumn | date.eu-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
 | date.nl-autumn | date.eu-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.nl-autumn | date.eu-calendar-day | dayjs | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.nl-autumn | date.eu-calendar-day | date-fns | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.ie-spring | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.ie-spring | date.eu-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
 | date.ie-spring | date.eu-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.ie-spring | date.eu-calendar-day | dayjs | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.ie-spring | date.eu-calendar-day | date-fns | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.ie-autumn | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.ie-autumn | date.eu-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
 | date.ie-autumn | date.eu-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.ie-autumn | date.eu-calendar-day | dayjs | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.ie-autumn | date.eu-calendar-day | date-fns | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.es-canary-spring | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.es-canary-spring | date.eu-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
 | date.es-canary-spring | date.eu-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.es-canary-spring | date.eu-calendar-day | dayjs | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.es-canary-spring | date.eu-calendar-day | date-fns | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.ca-toronto-spring | date.north-america-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.ca-toronto-spring | date.north-america-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
 | date.ca-toronto-spring | date.north-america-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.ca-toronto-spring | date.north-america-calendar-day | dayjs | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.ca-toronto-spring | date.north-america-calendar-day | date-fns | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.ca-toronto-autumn | date.north-america-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.ca-toronto-autumn | date.north-america-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
 | date.ca-toronto-autumn | date.north-america-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.ca-toronto-autumn | date.north-america-calendar-day | dayjs | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.ca-toronto-autumn | date.north-america-calendar-day | date-fns | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.ca-toronto-spring-elapsed | date.elapsed-day-duration | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.ca-toronto-spring-elapsed | date.elapsed-day-duration | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
 | date.ca-toronto-spring-elapsed | date.elapsed-day-duration | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.ca-toronto-spring-elapsed | date.elapsed-day-duration | dayjs | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.ca-toronto-spring-elapsed | date.elapsed-day-duration | date-fns | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.ca-st-johns-spring | date.north-america-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.ca-st-johns-spring | date.north-america-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
 | date.ca-st-johns-spring | date.north-america-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.ca-st-johns-spring | date.north-america-calendar-day | dayjs | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.ca-st-johns-spring | date.north-america-calendar-day | date-fns | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.ca-st-johns-autumn | date.north-america-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.ca-st-johns-autumn | date.north-america-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
 | date.ca-st-johns-autumn | date.north-america-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.ca-st-johns-autumn | date.north-america-calendar-day | dayjs | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.ca-st-johns-autumn | date.north-america-calendar-day | date-fns | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.ca-regina-no-dst | date.north-america-calendar-day | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.ca-regina-no-dst | date.north-america-calendar-day | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
 | date.ca-regina-no-dst | date.north-america-calendar-day | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.ca-regina-no-dst | date.north-america-calendar-day | dayjs | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.ca-regina-no-dst | date.north-america-calendar-day | date-fns | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.us-phoenix-no-dst | date.north-america-calendar-day | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.us-phoenix-no-dst | date.north-america-calendar-day | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
 | date.us-phoenix-no-dst | date.north-america-calendar-day | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.us-phoenix-no-dst | date.north-america-calendar-day | dayjs | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.us-phoenix-no-dst | date.north-america-calendar-day | date-fns | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.cn-historical-spring | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.cn-historical-spring | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
 | date.cn-historical-spring | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.cn-historical-spring | date.east-asia-calendar-day | dayjs | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.cn-historical-spring | date.east-asia-calendar-day | date-fns | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.cn-historical-autumn | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.cn-historical-autumn | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
 | date.cn-historical-autumn | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.cn-historical-autumn | date.east-asia-calendar-day | dayjs | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.cn-historical-autumn | date.east-asia-calendar-day | date-fns | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.cn-year-boundary | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.cn-year-boundary | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
 | date.cn-year-boundary | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.cn-year-boundary | date.east-asia-calendar-day | dayjs | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.cn-year-boundary | date.east-asia-calendar-day | date-fns | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.hk-historical-spring | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.hk-historical-spring | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
 | date.hk-historical-spring | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.hk-historical-spring | date.east-asia-calendar-day | dayjs | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.hk-historical-spring | date.east-asia-calendar-day | date-fns | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.hk-historical-autumn | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.hk-historical-autumn | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
 | date.hk-historical-autumn | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.hk-historical-autumn | date.east-asia-calendar-day | dayjs | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.hk-historical-autumn | date.east-asia-calendar-day | date-fns | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.hk-year-boundary | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.hk-year-boundary | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
 | date.hk-year-boundary | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.hk-year-boundary | date.east-asia-calendar-day | dayjs | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.hk-year-boundary | date.east-asia-calendar-day | date-fns | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.tw-historical-spring | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.tw-historical-spring | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
 | date.tw-historical-spring | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.tw-historical-spring | date.east-asia-calendar-day | dayjs | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.tw-historical-spring | date.east-asia-calendar-day | date-fns | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.tw-historical-autumn | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.tw-historical-autumn | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
 | date.tw-historical-autumn | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.tw-historical-autumn | date.east-asia-calendar-day | dayjs | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.tw-historical-autumn | date.east-asia-calendar-day | date-fns | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.tw-year-boundary | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.tw-year-boundary | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
 | date.tw-year-boundary | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.tw-year-boundary | date.east-asia-calendar-day | dayjs | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.tw-year-boundary | date.east-asia-calendar-day | date-fns | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.leap-2024 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.leap-2024 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.leap-2024 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.leap-2024 | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.leap-2024 | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.not-leap-2023 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.not-leap-2023 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.not-leap-2023 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.not-leap-2023 | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.not-leap-2023 | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.century-1900 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.century-1900 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.century-1900 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.century-1900 | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.century-1900 | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.century-2000 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.century-2000 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.century-2000 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.century-2000 | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.century-2000 | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | date.april-31 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.april-31 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.april-31 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.april-31 | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.april-31 | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.month-13 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.month-13 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.month-13 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.month-13 | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.month-13 | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.ambiguous-slashes | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.ambiguous-slashes | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.ambiguous-slashes | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.ambiguous-slashes | date.full-date-gregorian | dayjs | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.ambiguous-slashes | date.full-date-gregorian | date-fns | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | date.spring-day | date.north-america-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.spring-day | date.north-america-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
 | date.spring-day | date.north-america-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.spring-day | date.north-america-calendar-day | dayjs | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.spring-day | date.north-america-calendar-day | date-fns | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.autumn-day | date.north-america-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.autumn-day | date.north-america-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
 | date.autumn-day | date.north-america-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.autumn-day | date.north-america-calendar-day | dayjs | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.autumn-day | date.north-america-calendar-day | date-fns | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.spring-elapsed | date.elapsed-day-duration | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.spring-elapsed | date.elapsed-day-duration | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
 | date.spring-elapsed | date.elapsed-day-duration | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.spring-elapsed | date.elapsed-day-duration | dayjs | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.spring-elapsed | date.elapsed-day-duration | date-fns | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.tokyo-day | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.tokyo-day | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
 | date.tokyo-day | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.tokyo-day | date.east-asia-calendar-day | dayjs | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.tokyo-day | date.east-asia-calendar-day | date-fns | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.half-hour-dst | date.lord-howe-calendar-day | native-date | unsupported | {"kind":"equals","value":23.5} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
 | date.half-hour-dst | date.lord-howe-calendar-day | temporal | match | {"kind":"equals","value":23.5} | {"kind":"value","value":23.5} |
 | date.half-hour-dst | date.lord-howe-calendar-day | luxon | match | {"kind":"equals","value":23.5} | {"kind":"value","value":23.5} |
+| date.half-hour-dst | date.lord-howe-calendar-day | dayjs | unsupported | {"kind":"equals","value":23.5} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.half-hour-dst | date.lord-howe-calendar-day | date-fns | unsupported | {"kind":"equals","value":23.5} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.utc-day | date.utc-calendar-day | native-date | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
 | date.utc-day | date.utc-calendar-day | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
 | date.utc-day | date.utc-calendar-day | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.utc-day | date.utc-calendar-day | dayjs | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| date.utc-day | date.utc-calendar-day | date-fns | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | email.simple | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | email.simple | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | email.plus-tag | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |

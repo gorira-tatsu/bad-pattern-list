@@ -1,6 +1,6 @@
 # Multiple-version comparisons
 
-Measured 2026-12-10T20:42:07.205Z. 16 isolated adapter/version runs on v24.22.1. Each domain uses the same case and rule snapshot across its version pair.
+Measured 2026-12-10T21:04:58.723Z. 20 isolated adapter/version runs on v24.22.1. Each domain uses the same case and rule snapshot across its version pair.
 
 These are selected exact releases, not a supported version range or a claim that older data requires older software. Historical rule periods remain part of the case evidence. No dependency baseline is automatically accepted or rewritten.
 
@@ -22,8 +22,12 @@ These are selected exact releases, not a supported version range or a claim that
 | validator-email / [validator](https://www.npmjs.com/package/validator/v/13.12.0) | 13.12.0 | [completed](versions/validator-email-13.12.0.json) | 18 | 0 | 0 | 0 |
 | zod-email / [zod](https://www.npmjs.com/package/zod/v/4.6.7) | 4.6.7 | [completed](versions/zod-email-4.6.7.json) | 12 | 6 | 0 | 0 |
 | zod-email / [zod](https://www.npmjs.com/package/zod/v/3.25.76) | 3.25.76 | [completed](versions/zod-email-3.25.76.json) | 12 | 6 | 0 | 0 |
+| dayjs / [dayjs](https://www.npmjs.com/package/dayjs/v/1.11.23) | 1.11.23 | [completed](versions/dayjs-1.11.23.json) | 31 | 1 | 36 | 0 |
+| dayjs / [dayjs](https://www.npmjs.com/package/dayjs/v/1.11.13) | 1.11.13 | [completed](versions/dayjs-1.11.13.json) | 31 | 1 | 36 | 0 |
+| date-fns / [date-fns](https://www.npmjs.com/package/date-fns/v/4.4.0) | 4.4.0 | [completed](versions/date-fns-4.4.0.json) | 32 | 0 | 36 | 0 |
+| date-fns / [date-fns](https://www.npmjs.com/package/date-fns/v/3.6.0) | 3.6.0 | [completed](versions/date-fns-3.6.0.json) | 32 | 0 | 36 | 0 |
 
-One project tarball was packed and reused across two concurrent isolated workers. Total elapsed time: 12.799 seconds on this machine, including installs and artifact verification. This is a single-run observation, not a speedup benchmark.
+One project tarball was packed and reused across two concurrent isolated workers. Total elapsed time: 17.56 seconds on this machine, including installs and artifact verification. This is a single-run observation, not a speedup benchmark.
 
 ## Exact artifact hashes
 
@@ -124,6 +128,30 @@ SHA-256: `84efd155bed93270286e793fc951be270b536cbd5b0eeb111f0fa3967201d698`
 [Exact npm version](https://www.npmjs.com/package/zod/v/3.25.76) · [Tarball](https://registry.npmjs.org/zod/-/zod-3.25.76.tgz) · [Artifact and tag records](versions/zod-email-3.25.76.artifacts.json)
 
 SHA-256: `9e1f1a05f0dd0c1dab64ee91ceb9bf55cd44d35368c70edda80a2fdc70a88377`
+
+### dayjs 1.11.23
+
+[Exact npm version](https://www.npmjs.com/package/dayjs/v/1.11.23) · [Tarball](https://registry.npmjs.org/dayjs/-/dayjs-1.11.23.tgz) · [Artifact and tag records](versions/dayjs-1.11.23.artifacts.json)
+
+SHA-256: `7da0ff55ddb6d4050b91ea0a11a8e9d92c048305155039387373f20be080e594`
+
+### dayjs 1.11.13
+
+[Exact npm version](https://www.npmjs.com/package/dayjs/v/1.11.13) · [Tarball](https://registry.npmjs.org/dayjs/-/dayjs-1.11.13.tgz) · [Artifact and tag records](versions/dayjs-1.11.13.artifacts.json)
+
+SHA-256: `be0396c0f91583421b68f9a034227fb552eb87d93e59add775d533a65f70e47e`
+
+### date-fns 4.4.0
+
+[Exact npm version](https://www.npmjs.com/package/date-fns/v/4.4.0) · [Tarball](https://registry.npmjs.org/date-fns/-/date-fns-4.4.0.tgz) · [Artifact and tag records](versions/date-fns-4.4.0.artifacts.json)
+
+SHA-256: `eb106d1e9276213d6144b221c103e4abb7d92186734f7505f5a3860427b41a06`
+
+### date-fns 3.6.0
+
+[Exact npm version](https://www.npmjs.com/package/date-fns/v/3.6.0) · [Tarball](https://registry.npmjs.org/date-fns/-/date-fns-3.6.0.tgz) · [Artifact and tag records](versions/date-fns-3.6.0.artifacts.json)
+
+SHA-256: `a8fe07bb86cfe3c75fbc6d4718816b0e5eb1ce6ba43930b961e9dbec73e68300`
 
 ## Reproduce
 

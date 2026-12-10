@@ -363,6 +363,9 @@ export async function run(
       await Promise.all(
         [
           "cli",
+          "cli-options",
+          "cli-cases",
+          "cli-diff",
           "schema",
           "adapters",
           "worker",

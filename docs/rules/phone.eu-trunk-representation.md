@@ -2,23 +2,60 @@
 
 `phone.eu-trunk-representation` · policy
 
+## Why this matters
+
+An initial zero can be a dialing prefix rather than part of the significant number. But “remove the zero from European numbers” is also wrong: Italy provides a counterexample. The conversion must depend on the selected numbering plan, not a continent-wide string replacement.
+
+## What to do
+
+Use the declared country context and a country-aware formatter. These cases cover particular German, French, and Irish national inputs. Keep the Italian significant-zero case alongside them as a regression guard. Do not remove digits before the library sees the input, and do not equate a parseable normalized string with a valid or assigned subscriber number.
+
+## Read the example
+
+`phone.de-drama-first` converts `030 23125 000` under DE context to `+493023125000`. Only the national trunk 0 and accepted separators are removed. The trailing zeroes are significant and must remain. The source establishes this Berlin drama-range endpoint, not the validity of every number sharing its prefix.
+
+## Contract
+
 For the selected German, French, and Irish fixtures, remove national trunk 0 and emit the cited country code with national significant digits.
 
-## Scope
+## Scope and limits
 
 - Countries/territories: DE, FR, IE.
 - Operations: `e164`.
 - Period or edition: DE drama reference accessed 2026-12-10; FR plan version January 1, 2026; IE ComReg 2024 R4; ITU 2011 used for structural dialing conventions only.
 
-The linter checks country and operation compatibility. The period is descriptive metadata for review; it is not an automatically evaluated legal applicability condition.
-
-## Exceptions and limits
-
 - This is not a rule that every European initial zero must be removed.
 - The selected endpoints are reserved fiction ranges; a different allocation needs its own evidence.
 - Normalization alone does not establish validity or reachability.
 
-## Evidence
+The linter checks reference, country and operation compatibility. Periods and exceptions require human review.
+
+## Cases
+
+Inputs and expectations come directly from the shared fixtures. Open a case file for full values and context.
+
+| Case | Input | Expected |
+| --- | --- | --- |
+| [phone.de-drama-first](../../cases/phone-eu.json) | `"030 23125 000"` | `{"kind":"equals","value":"+493023125000"}` |
+| [phone.de-drama-last](../../cases/phone-eu.json) | `"030 23125 999"` | `{"kind":"equals","value":"+493023125999"}` |
+| [phone.fr-drama-first](../../cases/phone-eu.json) | `"01 99 00 00 00"` | `{"kind":"equals","value":"+33199000000"}` |
+| [phone.fr-drama-last](../../cases/phone-eu.json) | `"01 99 00 99 99"` | `{"kind":"equals","value":"+33199009999"}` |
+| [phone.ie-mobile-drama-first](../../cases/phone-eu.json) | `"089 011 0000"` | `{"kind":"equals","value":"+353890110000"}` |
+| [phone.ie-mobile-drama-last](../../cases/phone-eu.json) | `"089 011 0999"` | `{"kind":"equals","value":"+353890110999"}` |
+
+## Observed failures
+
+In the published 2026-12-10 snapshot, this rule has 12 comparisons: 0 mismatches and 0 unsupported results.
+
+No mismatch was observed in this snapshot. Rejection examples and counterexamples explain the contract; they are not claims of defects in untested libraries.
+
+[Full report with versions and settings](../comparisons/latest.md).
+
+## Apply the guidance
+
+Read the primary sources below and check the jurisdiction, period and operation against your use case. Keep product policy separate from standards requirements. A formatting or syntax check does not establish real-world identity, ownership or delivery.
+
+## Sources
 
 - [official: Ortsnetzrufnummern, Berlin row](https://bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/DramaNumbers/artikel.html)
   Accessed 2026-12-10. Berlin drama range: (0)30 23125 000 through 999; permanently not assigned to subscribers.
@@ -33,17 +70,4 @@ The linter checks country and operation compatibility. The period is descriptive
 - [official: Dialling Procedures, Ireland row; TSB note 3 (15 December 2011 edition)](https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.164C-2011-PDF-E.pdf)
   Accessed 2026-12-10. Historical reference for country code +353 and trunk conventions only; not used as a current allocation inventory.
 
-## Executable cases
-
-| Case | Countries | Operation |
-| --- | --- | --- |
-| [phone.de-drama-first](../../cases/phone-eu.json) | DE | e164 |
-| [phone.de-drama-last](../../cases/phone-eu.json) | DE | e164 |
-| [phone.fr-drama-first](../../cases/phone-eu.json) | FR | e164 |
-| [phone.fr-drama-last](../../cases/phone-eu.json) | FR | e164 |
-| [phone.ie-mobile-drama-first](../../cases/phone-eu.json) | IE | e164 |
-| [phone.ie-mobile-drama-last](../../cases/phone-eu.json) | IE | e164 |
-
-Each case retains its exact input, expected output, provenance, and case-specific source explanation. A passing comparison establishes only the selected operation on that input.
-
-[Rule catalog](index.md) · [All tests](../TESTS.md)
+[All rules](index.md) · [Understand the results](../results.md)

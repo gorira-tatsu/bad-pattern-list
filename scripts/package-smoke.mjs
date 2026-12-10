@@ -2,19 +2,30 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
 const temporary = await mkdtemp(join(tmpdir(), "bpl-package-"));
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 try {
-  const packed = JSON.parse(
-    execFileSync(
-      npm,
-      ["pack", "--ignore-scripts", "--json", "--pack-destination", temporary],
-      { encoding: "utf8" },
-    ),
-  );
-  assert.equal(packed.length, 1);
+  let tarball;
+  if (process.argv[2]) {
+    assert.equal(
+      process.argv.length,
+      3,
+      "Usage: node scripts/package-smoke.mjs [tarball]",
+    );
+    tarball = resolve(process.argv[2]);
+  } else {
+    const packed = JSON.parse(
+      execFileSync(
+        npm,
+        ["pack", "--ignore-scripts", "--json", "--pack-destination", temporary],
+        { encoding: "utf8" },
+      ),
+    );
+    assert.equal(packed.length, 1);
+    tarball = join(temporary, packed[0].filename);
+  }
   await writeFile(
     join(temporary, "package.json"),
     JSON.stringify({ name: "bpl-smoke", version: "1.0.0", private: true }),
@@ -27,7 +38,7 @@ try {
       "--ignore-scripts",
       "--no-audit",
       "--no-fund",
-      join(temporary, packed[0].filename),
+      tarball,
     ],
     { cwd: temporary, stdio: "pipe" },
   );

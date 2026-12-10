@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T20:42:07.205Z",
+  "generatedAt": "2026-12-10T21:04:58.723Z",
   "config": "config/version-matrix.json",
   "execution": {
     "concurrency": 2,
     "packCount": 1,
-    "packedProjectSha256": "8877a8cf576c2ca278015d69a73433ab9501280e0d32a371d646775c89968a24",
-    "elapsedSeconds": 12.799
+    "packedProjectSha256": "78f739c2a85721c41ebeba71046acad08447c7b09a2ff35dfabc3c32a9c5afce",
+    "elapsedSeconds": 17.56
   },
   "policy": "Explicit pinned version sample. Mismatches are observed contract differences; execution/install/integrity failures fail the matrix. Old package versions and historical rule periods are separate dimensions.",
   "environment": {
@@ -972,6 +972,242 @@
       "rulesHash": "fd19717f2dfcb5bd537bc7fef53555ec25f30367cbe036e0870cdedbc3be35ad",
       "installationIntegrityVerified": true,
       "artifactRecord": "versions/zod-email-3.25.76.artifacts.json"
+    },
+    {
+      "key": "dayjs-1.11.23",
+      "adapter": "dayjs",
+      "package": "dayjs",
+      "domain": "date",
+      "version": "1.11.23",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/dayjs-1.11.23.json",
+      "artifact": {
+        "name": "dayjs",
+        "version": "1.11.23",
+        "packageURL": "https://www.npmjs.com/package/dayjs/v/1.11.23",
+        "homepage": "https://day.js.org",
+        "repository": "https://github.com/iamkun/dayjs",
+        "sourceCommit": "4549b8d03307891143e8a50d39fcdab1f16f77cf",
+        "sourceCommitURL": "https://github.com/iamkun/dayjs/commit/4549b8d03307891143e8a50d39fcdab1f16f77cf",
+        "tag": {
+          "name": "v1.11.23",
+          "ref": "refs/tags/v1.11.23",
+          "commit": "4549b8d03307891143e8a50d39fcdab1f16f77cf",
+          "url": "https://github.com/iamkun/dayjs/tree/v1.11.23",
+          "matchesGitHead": true
+        },
+        "reason": null,
+        "publishedAt": "2026-08-17T11:52:35.217Z",
+        "deprecated": null,
+        "engines": null,
+        "distTags": {
+          "alpha": "2.0.0-alpha.4",
+          "latest": "1.11.23"
+        },
+        "latestVersion": "1.11.23",
+        "latestPublishedAt": "2026-08-17T11:52:35.217Z",
+        "latestIsTestedVersion": true,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/dayjs/-/dayjs-1.11.23.tgz",
+          "bytes": 148204,
+          "sha256": "7da0ff55ddb6d4050b91ea0a11a8e9d92c048305155039387373f20be080e594",
+          "npmIntegrity": "sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "1.11.23",
+          "referenceLockVersionMatches": true,
+          "referenceLockIntegrityVerified": true
+        }
+      },
+      "summary": {
+        "match": 31,
+        "mismatch": 1,
+        "unsupported": 36,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "a3487613207683c1de7edcafb2926adb187233ff877890b11ab27510929dd41b",
+      "rulesHash": "871a7b71a2dc3e8ca93f7b3e43cbdd2d4965a0f283391ee55eb2b3377444d662",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/dayjs-1.11.23.artifacts.json"
+    },
+    {
+      "key": "dayjs-1.11.13",
+      "adapter": "dayjs",
+      "package": "dayjs",
+      "domain": "date",
+      "version": "1.11.13",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/dayjs-1.11.13.json",
+      "artifact": {
+        "name": "dayjs",
+        "version": "1.11.13",
+        "packageURL": "https://www.npmjs.com/package/dayjs/v/1.11.13",
+        "homepage": "https://day.js.org",
+        "repository": "https://github.com/iamkun/dayjs",
+        "sourceCommit": "93c8fd0f807b8a8252f4cd65083bb1d6a49b90e7",
+        "sourceCommitURL": "https://github.com/iamkun/dayjs/commit/93c8fd0f807b8a8252f4cd65083bb1d6a49b90e7",
+        "tag": {
+          "name": "v1.11.13",
+          "ref": "refs/tags/v1.11.13",
+          "commit": "93c8fd0f807b8a8252f4cd65083bb1d6a49b90e7",
+          "url": "https://github.com/iamkun/dayjs/tree/v1.11.13",
+          "matchesGitHead": true
+        },
+        "reason": null,
+        "publishedAt": "2024-08-20T14:59:52.917Z",
+        "deprecated": null,
+        "engines": null,
+        "distTags": {
+          "alpha": "2.0.0-alpha.4",
+          "latest": "1.11.23"
+        },
+        "latestVersion": "1.11.23",
+        "latestPublishedAt": "2026-08-17T11:52:35.217Z",
+        "latestIsTestedVersion": false,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/dayjs/-/dayjs-1.11.13.tgz",
+          "bytes": 145109,
+          "sha256": "be0396c0f91583421b68f9a034227fb552eb87d93e59add775d533a65f70e47e",
+          "npmIntegrity": "sha512-oaMBel6gjolK862uaPQOVTA7q3TZhuSvuMQAAglQDOWYO9A91IrAOUJEyKVlqJlHE0vq5p5UXxzdPfMH/x6xNg==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "1.11.23",
+          "referenceLockVersionMatches": false,
+          "referenceLockIntegrityVerified": null
+        }
+      },
+      "summary": {
+        "match": 31,
+        "mismatch": 1,
+        "unsupported": 36,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "a3487613207683c1de7edcafb2926adb187233ff877890b11ab27510929dd41b",
+      "rulesHash": "871a7b71a2dc3e8ca93f7b3e43cbdd2d4965a0f283391ee55eb2b3377444d662",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/dayjs-1.11.13.artifacts.json"
+    },
+    {
+      "key": "date-fns-4.4.0",
+      "adapter": "date-fns",
+      "package": "date-fns",
+      "domain": "date",
+      "version": "4.4.0",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/date-fns-4.4.0.json",
+      "artifact": {
+        "name": "date-fns",
+        "version": "4.4.0",
+        "packageURL": "https://www.npmjs.com/package/date-fns/v/4.4.0",
+        "homepage": null,
+        "repository": "https://github.com/date-fns/date-fns",
+        "sourceCommit": null,
+        "sourceCommitURL": null,
+        "tag": {
+          "name": "v4.4.0",
+          "ref": "refs/tags/v4.4.0",
+          "commit": "cd53d2538cfa318404eff7ade6449b49bf34562e",
+          "url": "https://github.com/date-fns/date-fns/tree/v4.4.0",
+          "matchesGitHead": null
+        },
+        "reason": null,
+        "publishedAt": "2026-05-29T23:23:42.628Z",
+        "deprecated": null,
+        "engines": null,
+        "distTags": {
+          "next": "5.0.0-alpha.0",
+          "latest": "4.4.0"
+        },
+        "latestVersion": "4.4.0",
+        "latestPublishedAt": "2026-05-29T23:23:42.628Z",
+        "latestIsTestedVersion": true,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/date-fns/-/date-fns-4.4.0.tgz",
+          "bytes": 1594616,
+          "sha256": "eb106d1e9276213d6144b221c103e4abb7d92186734f7505f5a3860427b41a06",
+          "npmIntegrity": "sha512-+1UMbeh68lH1SegH83CGWwpb6OHHbpSgr3+s5Eww5M4CAgswBpoWS0AjTOfEJ33HiYKz1hdj/KTFprzXHmq/6w==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "4.4.0",
+          "referenceLockVersionMatches": true,
+          "referenceLockIntegrityVerified": true
+        }
+      },
+      "summary": {
+        "match": 32,
+        "mismatch": 0,
+        "unsupported": 36,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "a3487613207683c1de7edcafb2926adb187233ff877890b11ab27510929dd41b",
+      "rulesHash": "871a7b71a2dc3e8ca93f7b3e43cbdd2d4965a0f283391ee55eb2b3377444d662",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/date-fns-4.4.0.artifacts.json"
+    },
+    {
+      "key": "date-fns-3.6.0",
+      "adapter": "date-fns",
+      "package": "date-fns",
+      "domain": "date",
+      "version": "3.6.0",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/date-fns-3.6.0.json",
+      "artifact": {
+        "name": "date-fns",
+        "version": "3.6.0",
+        "packageURL": "https://www.npmjs.com/package/date-fns/v/3.6.0",
+        "homepage": "https://github.com/date-fns/date-fns#readme",
+        "repository": "https://github.com/date-fns/date-fns",
+        "sourceCommit": "ddb34e0833f55020d90a1e6ccb682df3265337d6",
+        "sourceCommitURL": "https://github.com/date-fns/date-fns/commit/ddb34e0833f55020d90a1e6ccb682df3265337d6",
+        "tag": {
+          "name": "v3.6.0",
+          "ref": "refs/tags/v3.6.0",
+          "commit": "ddb34e0833f55020d90a1e6ccb682df3265337d6",
+          "url": "https://github.com/date-fns/date-fns/tree/v3.6.0",
+          "matchesGitHead": true
+        },
+        "reason": null,
+        "publishedAt": "2024-03-18T01:32:48.324Z",
+        "deprecated": null,
+        "engines": null,
+        "distTags": {
+          "next": "5.0.0-alpha.0",
+          "latest": "4.4.0"
+        },
+        "latestVersion": "4.4.0",
+        "latestPublishedAt": "2026-05-29T23:23:42.628Z",
+        "latestIsTestedVersion": false,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/date-fns/-/date-fns-3.6.0.tgz",
+          "bytes": 3102995,
+          "sha256": "a8fe07bb86cfe3c75fbc6d4718816b0e5eb1ce6ba43930b961e9dbec73e68300",
+          "npmIntegrity": "sha512-fRHTG8g/Gif+kSh50gaGEdToemgfj74aRX3swtiouboip5JDLAyDE9F11nHMIcvOaXeOC6D7SpNhi7uFyB7Uww==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "4.4.0",
+          "referenceLockVersionMatches": false,
+          "referenceLockIntegrityVerified": null
+        }
+      },
+      "summary": {
+        "match": 32,
+        "mismatch": 0,
+        "unsupported": 36,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "a3487613207683c1de7edcafb2926adb187233ff877890b11ab27510929dd41b",
+      "rulesHash": "871a7b71a2dc3e8ca93f7b3e43cbdd2d4965a0f283391ee55eb2b3377444d662",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/date-fns-3.6.0.artifacts.json"
     }
   ]
 }

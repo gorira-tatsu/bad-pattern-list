@@ -2,23 +2,57 @@
 
 `phone.nanp-e164-representation` · policy
 
+## Why this matters
+
+The +1 calling code does not mean that a number belongs to the United States. Canada also participates in the North American Numbering Plan. Hard-coding US as the country for every +1 value can therefore attach incorrect country metadata even when the formatted number looks right.
+
+## What to do
+
+Preserve the supplied country context for national input and let the numbering library interpret the shared calling code. Separate accepted entry punctuation from the stored international representation. Do not use a normalization result to infer nationality, a unique owner, or reachability. Keep Canadian and US examples in the test collection so a change cannot silently narrow coverage.
+
+## Read the example
+
+`phone.ca-fiction-lower` takes `(613) 555-0100` with CA context and expects `+16135550100`. Parentheses, spaces, and the hyphen disappear; the ten national digits follow +1. The Canadian fixture uses the lower endpoint of a documented fiction range, so no subscriber claim follows from this output.
+
+## Contract
+
 Produce +1 followed by ten national significant digits for the selected US and Canadian reserved-fiction examples.
 
-## Scope
+## Scope and limits
 
 - Countries/territories: US, CA.
 - Operations: `e164`.
 - Period or edition: NANPA and CNA references accessed 2026-12-10.
 
-The linter checks country and operation compatibility. The period is descriptive metadata for review; it is not an automatically evaluated legal applicability condition.
-
-## Exceptions and limits
-
 - Calling code 1 is shared and does not uniquely identify the United States.
 - The fixtures use documented reserved fiction numbers; acceptance does not establish reachability.
 - Field punctuation acceptance is project policy.
 
-## Evidence
+The linter checks reference, country and operation compatibility. Periods and exceptions require human review.
+
+## Cases
+
+Inputs and expectations come directly from the shared fixtures. Open a case file for full values and context.
+
+| Case | Input | Expected |
+| --- | --- | --- |
+| [phone.ca-fiction-lower](../../cases/phone-asia-na.json) | `"(613) 555-0100"` | `{"kind":"equals","value":"+16135550100"}` |
+| [phone.ca-fiction-upper](../../cases/phone-asia-na.json) | `"+16135550199"` | `{"kind":"equals","value":"+16135550199"}` |
+| [phone.us-parentheses](../../cases/phone.json) | `"(202) 555-0100"` | `{"kind":"equals","value":"+12025550100"}` |
+
+## Observed failures
+
+In the published 2026-12-10 snapshot, this rule has 6 comparisons: 0 mismatches and 0 unsupported results.
+
+No mismatch was observed in this snapshot. Rejection examples and counterexamples explain the contract; they are not claims of defects in untested libraries.
+
+[Full report with versions and settings](../comparisons/latest.md).
+
+## Apply the guidance
+
+Read the primary sources below and check the jurisdiction, period and operation against your use case. Keep product policy separate from standards requirements. A formatting or syntax check does not establish real-world identity, ownership or delivery.
+
+## Sources
 
 - [official: About the North American Numbering Plan, final two paragraphs](https://www.nanpa.com/about)
   Accessed 2026-12-10. Shared +1; ten digits; NXX-NXX-XXXX with N=2-9 and X=0-9.
@@ -37,14 +71,4 @@ The linter checks country and operation compatibility. The period is descriptive
 - [policy: Application policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone.md#application-policy)
   Accessed 2026-12-10. Whole-field input, allowed formatting, and exact output are project choices.
 
-## Executable cases
-
-| Case | Countries | Operation |
-| --- | --- | --- |
-| [phone.ca-fiction-lower](../../cases/phone-asia-na.json) | CA | e164 |
-| [phone.ca-fiction-upper](../../cases/phone-asia-na.json) | CA | e164 |
-| [phone.us-parentheses](../../cases/phone.json) | US | e164 |
-
-Each case retains its exact input, expected output, provenance, and case-specific source explanation. A passing comparison establishes only the selected operation on that input.
-
-[Rule catalog](index.md) · [All tests](../TESTS.md)
+[All rules](index.md) · [Understand the results](../results.md)

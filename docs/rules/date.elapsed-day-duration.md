@@ -2,22 +2,56 @@
 
 `date.elapsed-day-duration` · official
 
+## Why this matters
+
+A deadline “24 hours from now” and a meeting “at the same time tomorrow” do not always end at the same instant. Across a daylight-saving change, calendar arithmetic preserves the local hour while elapsed-time arithmetic preserves the duration. Using the wrong operation can move a timeout or shift a scheduled appointment.
+
+## What to do
+
+Choose the unit from the requirement: add hours for a fixed elapsed duration, and add a calendar day for the next local date. Retain the timezone when showing the result to the user. Do not infer correctness merely because an ordinary day gives 24 in both implementations. Pair elapsed-time tests with transition-day calendar tests. See the [regional date examples](../evidence/date-regions.md).
+
+## Read the example
+
+`date.de-spring-elapsed` starts at `"2024-03-30T12:00:00"` in `Europe/Berlin` and expects `24` elapsed hours after adding 24 hours. The next day's local clock reads 13:00 because the interval crosses the spring transition. Returning 23 would implement the neighboring calendar-day contract instead.
+
+## Contract
+
 Add 24 elapsed hours and report the elapsed duration as 24 hours, even when the local clock crosses a timezone transition.
 
-## Scope
+## Scope and limits
 
-- Countries/territories: geographically general.
+- Countries/territories: general.
 - Operations: `elapsed-day-hours`.
 - Period or edition: Selected historical 2024 fixtures; Temporal add semantics as accessed 2026-12-10.
-
-The linter checks country and operation compatibility. The period is descriptive metadata for review; it is not an automatically evaluated legal applicability condition.
-
-## Exceptions and limits
 
 - This does not promise the same local hour on the next calendar date.
 - The fixtures do not exercise leap-second time scales.
 
-## Evidence
+The linter checks reference, country and operation compatibility. Periods and exceptions require human review.
+
+## Cases
+
+Inputs and expectations come directly from the shared fixtures. Open a case file for full values and context.
+
+| Case | Input | Expected |
+| --- | --- | --- |
+| [date.de-spring-elapsed](../../cases/date-regions.json) | `"2024-03-30T12:00:00"` | `{"kind":"equals","value":24}` |
+| [date.ca-toronto-spring-elapsed](../../cases/date-regions.json) | `"2024-03-09T12:00:00"` | `{"kind":"equals","value":24}` |
+| [date.spring-elapsed](../../cases/date.json) | `"2024-03-09T12:00:00"` | `{"kind":"equals","value":24}` |
+
+## Observed failures
+
+In the published 2026-12-10 snapshot, this rule has 15 comparisons: 0 mismatches and 9 unsupported results.
+
+No mismatch was observed in this snapshot. Rejection examples and counterexamples explain the contract; they are not claims of defects in untested libraries.
+
+[Full report with versions and settings](../comparisons/latest.md).
+
+## Apply the guidance
+
+Read the primary sources below and check the jurisdiction, period and operation against your use case. Keep product policy separate from standards requirements. A formatting or syntax check does not establish real-world identity, ownership or delivery.
+
+## Sources
 
 - [policy: Project policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy)
   Accessed 2026-12-10. Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
@@ -40,14 +74,4 @@ The linter checks country and operation compatibility. The period is descriptive
 - [official: tzdb 2024b: US rules (lines 185–186); America/New_York (lines 338–343)](https://github.com/eggert/tz/blob/2024b/northamerica#L185-L186)
   Accessed 2026-12-10. New York uses base UTC−05:00 and US rules: advance one hour on March 10, 2024; restore standard time on November 3, 2024.
 
-## Executable cases
-
-| Case | Countries | Operation |
-| --- | --- | --- |
-| [date.de-spring-elapsed](../../cases/date-regions.json) | DE | elapsed-day-hours |
-| [date.ca-toronto-spring-elapsed](../../cases/date-regions.json) | CA | elapsed-day-hours |
-| [date.spring-elapsed](../../cases/date.json) | US | elapsed-day-hours |
-
-Each case retains its exact input, expected output, provenance, and case-specific source explanation. A passing comparison establishes only the selected operation on that input.
-
-[Rule catalog](index.md) · [All tests](../TESTS.md)
+[All rules](index.md) · [Understand the results](../results.md)

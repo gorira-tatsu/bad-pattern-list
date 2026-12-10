@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this project, cite the package version and the rule IDs or case IDs relevant to your work."
+title: "bad-pattern-list: Evidence-backed edge cases and library comparisons"
+type: software
+authors:
+  - name: gorira-tatsu
+version: 0.2.0
+date-released: 2026-12-10
+repository-code: https://github.com/gorira-tatsu/bad-pattern-list
+url: https://gorira-tatsu.github.io/bad-pattern-list/
+license: MIT
+keywords:
+  - TypeScript
+  - validation
+  - edge cases
+  - reproducible testing

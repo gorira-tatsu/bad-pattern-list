@@ -2,7 +2,7 @@
 
 Use the bundled runner when a supported adapter matches your operation. Use the data and validation imports when your application already has its own validator. Neither approach needs a new test framework.
 
-The package has not been published to npm yet. For a local consumer, run `npm pack` in this repository and install the resulting tarball with `npm install --save-dev /path/to/bad-pattern-list-0.1.0.tgz`.
+Install with `npm install --save-dev bad-pattern-list`. To test a local checkout, use `npm pack` and install the resulting tarball.
 
 ## Compare supported packages
 

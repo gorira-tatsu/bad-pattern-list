@@ -2,16 +2,14 @@
 
 This tutorial runs a country-specific comparison, checks the case collection, and examines raw input without inventing an expectation. Use Node.js 22 or 24.
 
-## 1. Build the CLI
+## 1. Install the CLI
 
 ```sh
-git clone https://github.com/gorira-tatsu/bad-pattern-list.git
-cd bad-pattern-list
-npm ci
-npm run build
+npm install --save-dev bad-pattern-list
+npx bpl doctor --format markdown
 ```
 
-The development install includes the comparison libraries. Production-only package installation keeps them optional.
+For the following examples, use `npx bpl` instead of `node dist/cli.js` when using the npm package. Repository contributors can run `npm ci && npm run build` to use the source commands shown below. Install only the optional packages reported by doctor that you want to compare.
 
 ## 2. Check the collection
 

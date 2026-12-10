@@ -1,6 +1,6 @@
 # bad-pattern-list
 
-> Evidence-backed edge cases and reproducible JavaScript/TypeScript library comparisons. One package, zero production dependencies; comparison packages are optional. Not yet published to npm.
+> Evidence-backed edge cases and reproducible JavaScript/TypeScript library comparisons. One package, zero production dependencies; comparison packages are optional. Published on npm as bad-pattern-list.
 
 ## Start
 
@@ -8,6 +8,10 @@
 - [CLI and structured diagnostics](https://gorira-tatsu.github.io/bad-pattern-list/CLI.html)
 - [API and lightweight imports](https://gorira-tatsu.github.io/bad-pattern-list/API.html)
 - [Integration recipes](https://gorira-tatsu.github.io/bad-pattern-list/INTEGRATIONS.html)
+
+- [Japanese edition](https://gorira-tatsu.github.io/bad-pattern-list/ja/index.html)
+- [Rules by country](https://gorira-tatsu.github.io/bad-pattern-list/rules/countries.html)
+- [Rule ID lookup](https://gorira-tatsu.github.io/bad-pattern-list/rules/ids.html)
 
 ## Evidence and results
 

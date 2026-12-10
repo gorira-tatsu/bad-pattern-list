@@ -45,6 +45,36 @@
     }
   },
   {
+    "caseId": "date.boundary-day-zero",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "cb043c8e1dd8844e37d33571e18d139072e55a51c041a1206d97e20fb1a1b4fd",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-day-zero",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "cb043c8e1dd8844e37d33571e18d139072e55a51c041a1206d97e20fb1a1b4fd",
+    "adapter": "date-fns",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
     "caseId": "date.boundary-day-one",
     "ruleId": "date.full-date-gregorian",
     "caseHash": "919b6a7e25a36ca32d9b51245e7b4b81765ac50c10da14f29c4c28f4b940cedd",
@@ -79,6 +109,36 @@
     "ruleId": "date.full-date-gregorian",
     "caseHash": "919b6a7e25a36ca32d9b51245e7b4b81765ac50c10da14f29c4c28f4b940cedd",
     "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-day-one",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "919b6a7e25a36ca32d9b51245e7b4b81765ac50c10da14f29c4c28f4b940cedd",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-day-one",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "919b6a7e25a36ca32d9b51245e7b4b81765ac50c10da14f29c4c28f4b940cedd",
+    "adapter": "date-fns",
     "state": "match",
     "expected": {
       "kind": "equals",
@@ -135,6 +195,36 @@
     }
   },
   {
+    "caseId": "date.boundary-day-31",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "6c7ee4438793a91e5cd1a1c42cd02f85852d2f819aed72865290d9259775ccee",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-day-31",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "6c7ee4438793a91e5cd1a1c42cd02f85852d2f819aed72865290d9259775ccee",
+    "adapter": "date-fns",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
     "caseId": "date.boundary-day-32",
     "ruleId": "date.full-date-gregorian",
     "caseHash": "82f30bf8a727301477f169337ad29992f5e528e797255e61f3b22d0eb0b55574",
@@ -169,6 +259,36 @@
     "ruleId": "date.full-date-gregorian",
     "caseHash": "82f30bf8a727301477f169337ad29992f5e528e797255e61f3b22d0eb0b55574",
     "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-day-32",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "82f30bf8a727301477f169337ad29992f5e528e797255e61f3b22d0eb0b55574",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-day-32",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "82f30bf8a727301477f169337ad29992f5e528e797255e61f3b22d0eb0b55574",
+    "adapter": "date-fns",
     "state": "match",
     "expected": {
       "kind": "equals",
@@ -225,6 +345,36 @@
     }
   },
   {
+    "caseId": "date.boundary-month-zero",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "072d9f1a556c8765dee98ca1b6dcc4cbf47c7827bb7934429a4187ea2f5711cf",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-month-zero",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "072d9f1a556c8765dee98ca1b6dcc4cbf47c7827bb7934429a4187ea2f5711cf",
+    "adapter": "date-fns",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
     "caseId": "date.boundary-month-12",
     "ruleId": "date.full-date-gregorian",
     "caseHash": "f1f533a87983fac5308b1a705cc089a86c8b34b655f60c2f7d4a830f99450793",
@@ -259,6 +409,36 @@
     "ruleId": "date.full-date-gregorian",
     "caseHash": "f1f533a87983fac5308b1a705cc089a86c8b34b655f60c2f7d4a830f99450793",
     "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-month-12",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "f1f533a87983fac5308b1a705cc089a86c8b34b655f60c2f7d4a830f99450793",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-month-12",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "f1f533a87983fac5308b1a705cc089a86c8b34b655f60c2f7d4a830f99450793",
+    "adapter": "date-fns",
     "state": "match",
     "expected": {
       "kind": "equals",
@@ -315,6 +495,36 @@
     }
   },
   {
+    "caseId": "date.boundary-feb-28",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "bb7726553c478983be258befbb761594596d4ff0ff09d436f39b5259816e7d6e",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-feb-28",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "bb7726553c478983be258befbb761594596d4ff0ff09d436f39b5259816e7d6e",
+    "adapter": "date-fns",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
     "caseId": "date.boundary-feb-30",
     "ruleId": "date.full-date-gregorian",
     "caseHash": "4e5da8748c1d61ede6948b057e6e85884a43e7a02a6a963b0f8e7cd568513c69",
@@ -349,6 +559,36 @@
     "ruleId": "date.full-date-gregorian",
     "caseHash": "4e5da8748c1d61ede6948b057e6e85884a43e7a02a6a963b0f8e7cd568513c69",
     "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-feb-30",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "4e5da8748c1d61ede6948b057e6e85884a43e7a02a6a963b0f8e7cd568513c69",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-feb-30",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "4e5da8748c1d61ede6948b057e6e85884a43e7a02a6a963b0f8e7cd568513c69",
+    "adapter": "date-fns",
     "state": "match",
     "expected": {
       "kind": "equals",
@@ -405,6 +645,36 @@
     }
   },
   {
+    "caseId": "date.boundary-year-0000",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "c36f1486b0094cfc28666ea1a913a33ada30b189f6cb9b4b4e1c419a52a1cb5e",
+    "adapter": "dayjs",
+    "state": "mismatch",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-year-0000",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "c36f1486b0094cfc28666ea1a913a33ada30b189f6cb9b4b4e1c419a52a1cb5e",
+    "adapter": "date-fns",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
     "caseId": "date.boundary-year-9999",
     "ruleId": "date.full-date-gregorian",
     "caseHash": "071174e23d43a346ee8113abd8c831f63d1fb651a0a019fc0ab455e085e94ab5",
@@ -439,6 +709,36 @@
     "ruleId": "date.full-date-gregorian",
     "caseHash": "071174e23d43a346ee8113abd8c831f63d1fb651a0a019fc0ab455e085e94ab5",
     "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-year-9999",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "071174e23d43a346ee8113abd8c831f63d1fb651a0a019fc0ab455e085e94ab5",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.boundary-year-9999",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "071174e23d43a346ee8113abd8c831f63d1fb651a0a019fc0ab455e085e94ab5",
+    "adapter": "date-fns",
     "state": "match",
     "expected": {
       "kind": "equals",
@@ -495,6 +795,36 @@
     }
   },
   {
+    "caseId": "date.boundary-year-five-digits",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "06b9fecba038485a7f705e3ebc88507b1f33996df10c844c817ce8fe0e26a783",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-year-five-digits",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "06b9fecba038485a7f705e3ebc88507b1f33996df10c844c817ce8fe0e26a783",
+    "adapter": "date-fns",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
     "caseId": "date.boundary-year-negative",
     "ruleId": "date.full-date-gregorian",
     "caseHash": "edb077725a17a637c686d3fd5f55b60bcc18490187b9966e206a468c58d4b4b5",
@@ -529,6 +859,36 @@
     "ruleId": "date.full-date-gregorian",
     "caseHash": "edb077725a17a637c686d3fd5f55b60bcc18490187b9966e206a468c58d4b4b5",
     "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-year-negative",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "edb077725a17a637c686d3fd5f55b60bcc18490187b9966e206a468c58d4b4b5",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-year-negative",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "edb077725a17a637c686d3fd5f55b60bcc18490187b9966e206a468c58d4b4b5",
+    "adapter": "date-fns",
     "state": "match",
     "expected": {
       "kind": "equals",
@@ -585,6 +945,36 @@
     }
   },
   {
+    "caseId": "date.boundary-missing-zero",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "8921de2fbd27a8008ecd25e14b326cb66f710f7f1a77bf3ee014dc069be9a665",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-missing-zero",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "8921de2fbd27a8008ecd25e14b326cb66f710f7f1a77bf3ee014dc069be9a665",
+    "adapter": "date-fns",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
     "caseId": "date.boundary-trailing-space",
     "ruleId": "date.full-date-gregorian",
     "caseHash": "45b6dd4874dfada540423c2cf3581571cae3612421ee74ecab5f54d3e0f8d5a1",
@@ -619,6 +1009,36 @@
     "ruleId": "date.full-date-gregorian",
     "caseHash": "45b6dd4874dfada540423c2cf3581571cae3612421ee74ecab5f54d3e0f8d5a1",
     "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-trailing-space",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "45b6dd4874dfada540423c2cf3581571cae3612421ee74ecab5f54d3e0f8d5a1",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-trailing-space",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "45b6dd4874dfada540423c2cf3581571cae3612421ee74ecab5f54d3e0f8d5a1",
+    "adapter": "date-fns",
     "state": "match",
     "expected": {
       "kind": "equals",
@@ -675,6 +1095,36 @@
     }
   },
   {
+    "caseId": "date.boundary-timestamp-in-date",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "667aa5fa71e4ddf2023d2e48a977b474882abfa053f32d3ac6ed3c93d1af16e9",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.boundary-timestamp-in-date",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "667aa5fa71e4ddf2023d2e48a977b474882abfa053f32d3ac6ed3c93d1af16e9",
+    "adapter": "date-fns",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
     "caseId": "date.epoch-epoch-zero",
     "ruleId": "date.epoch-milliseconds",
     "caseHash": "7c21d7cebc33c79cfe126c26ca12255d2beb6567a603f57f7e4f7d2f6de2f950",
@@ -709,6 +1159,36 @@
     "ruleId": "date.epoch-milliseconds",
     "caseHash": "7c21d7cebc33c79cfe126c26ca12255d2beb6567a603f57f7e4f7d2f6de2f950",
     "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 0
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 0
+    }
+  },
+  {
+    "caseId": "date.epoch-epoch-zero",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "7c21d7cebc33c79cfe126c26ca12255d2beb6567a603f57f7e4f7d2f6de2f950",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 0
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 0
+    }
+  },
+  {
+    "caseId": "date.epoch-epoch-zero",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "7c21d7cebc33c79cfe126c26ca12255d2beb6567a603f57f7e4f7d2f6de2f950",
+    "adapter": "date-fns",
     "state": "match",
     "expected": {
       "kind": "equals",
@@ -765,6 +1245,36 @@
     }
   },
   {
+    "caseId": "date.epoch-2038-before",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "57dcbe5420881e84f006e5f296e7552c86e8585df03374ce0e664955e57aa73d",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 2147483646000
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 2147483646000
+    }
+  },
+  {
+    "caseId": "date.epoch-2038-before",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "57dcbe5420881e84f006e5f296e7552c86e8585df03374ce0e664955e57aa73d",
+    "adapter": "date-fns",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 2147483646000
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 2147483646000
+    }
+  },
+  {
     "caseId": "date.epoch-2038-at",
     "ruleId": "date.epoch-milliseconds",
     "caseHash": "8465088b3ae5f924be88560b1f787416874084e317ef4231ca6ca0f346af8d06",
@@ -799,6 +1309,36 @@
     "ruleId": "date.epoch-milliseconds",
     "caseHash": "8465088b3ae5f924be88560b1f787416874084e317ef4231ca6ca0f346af8d06",
     "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 2147483647000
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 2147483647000
+    }
+  },
+  {
+    "caseId": "date.epoch-2038-at",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "8465088b3ae5f924be88560b1f787416874084e317ef4231ca6ca0f346af8d06",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 2147483647000
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 2147483647000
+    }
+  },
+  {
+    "caseId": "date.epoch-2038-at",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "8465088b3ae5f924be88560b1f787416874084e317ef4231ca6ca0f346af8d06",
+    "adapter": "date-fns",
     "state": "match",
     "expected": {
       "kind": "equals",
@@ -855,6 +1395,36 @@
     }
   },
   {
+    "caseId": "date.epoch-2038-after",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "f072d090e9ff5ef15d9e1436091706b86dde13b962fca587f2395f2cfb4ec855",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 2147483648000
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 2147483648000
+    }
+  },
+  {
+    "caseId": "date.epoch-2038-after",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "f072d090e9ff5ef15d9e1436091706b86dde13b962fca587f2395f2cfb4ec855",
+    "adapter": "date-fns",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 2147483648000
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 2147483648000
+    }
+  },
+  {
     "caseId": "date.epoch-1901-before",
     "ruleId": "date.epoch-milliseconds",
     "caseHash": "e44155e6997241adef87cf2884a8f2a6a7b9a14dddacd77b06cdf5a6b6620fb1",
@@ -889,6 +1459,36 @@
     "ruleId": "date.epoch-milliseconds",
     "caseHash": "e44155e6997241adef87cf2884a8f2a6a7b9a14dddacd77b06cdf5a6b6620fb1",
     "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": -2147483649000
+    },
+    "outcome": {
+      "kind": "value",
+      "value": -2147483649000
+    }
+  },
+  {
+    "caseId": "date.epoch-1901-before",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "e44155e6997241adef87cf2884a8f2a6a7b9a14dddacd77b06cdf5a6b6620fb1",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": -2147483649000
+    },
+    "outcome": {
+      "kind": "value",
+      "value": -2147483649000
+    }
+  },
+  {
+    "caseId": "date.epoch-1901-before",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "e44155e6997241adef87cf2884a8f2a6a7b9a14dddacd77b06cdf5a6b6620fb1",
+    "adapter": "date-fns",
     "state": "match",
     "expected": {
       "kind": "equals",
@@ -945,6 +1545,36 @@
     }
   },
   {
+    "caseId": "date.epoch-1901-at",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "a9a1f22acd7551a48ec13c8462b70fae96abc751d04e31ea39eeffe6d39f1175",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": -2147483648000
+    },
+    "outcome": {
+      "kind": "value",
+      "value": -2147483648000
+    }
+  },
+  {
+    "caseId": "date.epoch-1901-at",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "a9a1f22acd7551a48ec13c8462b70fae96abc751d04e31ea39eeffe6d39f1175",
+    "adapter": "date-fns",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": -2147483648000
+    },
+    "outcome": {
+      "kind": "value",
+      "value": -2147483648000
+    }
+  },
+  {
     "caseId": "date.epoch-1901-after",
     "ruleId": "date.epoch-milliseconds",
     "caseHash": "85cb348c941e10758be76524d8a89cd29ae6729256549b347646de30536fe15f",
@@ -979,6 +1609,36 @@
     "ruleId": "date.epoch-milliseconds",
     "caseHash": "85cb348c941e10758be76524d8a89cd29ae6729256549b347646de30536fe15f",
     "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": -2147483647000
+    },
+    "outcome": {
+      "kind": "value",
+      "value": -2147483647000
+    }
+  },
+  {
+    "caseId": "date.epoch-1901-after",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "85cb348c941e10758be76524d8a89cd29ae6729256549b347646de30536fe15f",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": -2147483647000
+    },
+    "outcome": {
+      "kind": "value",
+      "value": -2147483647000
+    }
+  },
+  {
+    "caseId": "date.epoch-1901-after",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "85cb348c941e10758be76524d8a89cd29ae6729256549b347646de30536fe15f",
+    "adapter": "date-fns",
     "state": "match",
     "expected": {
       "kind": "equals",
@@ -1035,6 +1695,36 @@
     }
   },
   {
+    "caseId": "date.epoch-2106-before",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "a8b24e32eefc238db313942f498a18c0c335b4e4aed70ed4d2b7df721cd1db21",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 4294967294000
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 4294967294000
+    }
+  },
+  {
+    "caseId": "date.epoch-2106-before",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "a8b24e32eefc238db313942f498a18c0c335b4e4aed70ed4d2b7df721cd1db21",
+    "adapter": "date-fns",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 4294967294000
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 4294967294000
+    }
+  },
+  {
     "caseId": "date.epoch-2106-at",
     "ruleId": "date.epoch-milliseconds",
     "caseHash": "39a94b76852b5acd9189b643485b4bb405565f6796b256c5f6d003551eacfb88",
@@ -1069,6 +1759,36 @@
     "ruleId": "date.epoch-milliseconds",
     "caseHash": "39a94b76852b5acd9189b643485b4bb405565f6796b256c5f6d003551eacfb88",
     "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 4294967295000
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 4294967295000
+    }
+  },
+  {
+    "caseId": "date.epoch-2106-at",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "39a94b76852b5acd9189b643485b4bb405565f6796b256c5f6d003551eacfb88",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 4294967295000
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 4294967295000
+    }
+  },
+  {
+    "caseId": "date.epoch-2106-at",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "39a94b76852b5acd9189b643485b4bb405565f6796b256c5f6d003551eacfb88",
+    "adapter": "date-fns",
     "state": "match",
     "expected": {
       "kind": "equals",
@@ -1125,6 +1845,36 @@
     }
   },
   {
+    "caseId": "date.epoch-2106-after",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "8599517326b89f852b2247d70b14ec5e8a617177becfb97b9b08e338c50223be",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 4294967296000
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 4294967296000
+    }
+  },
+  {
+    "caseId": "date.epoch-2106-after",
+    "ruleId": "date.epoch-milliseconds",
+    "caseHash": "8599517326b89f852b2247d70b14ec5e8a617177becfb97b9b08e338c50223be",
+    "adapter": "date-fns",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 4294967296000
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 4294967296000
+    }
+  },
+  {
     "caseId": "date.de-spring",
     "ruleId": "date.eu-calendar-day",
     "caseHash": "d1c61fda16be8ac5e38a7320217b511b224e00ae79e4680923cb849d6e178ee3",
@@ -1167,6 +1917,36 @@
     "outcome": {
       "kind": "value",
       "value": 23
+    }
+  },
+  {
+    "caseId": "date.de-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "d1c61fda16be8ac5e38a7320217b511b224e00ae79e4680923cb849d6e178ee3",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.de-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "d1c61fda16be8ac5e38a7320217b511b224e00ae79e4680923cb849d6e178ee3",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
     }
   },
   {
@@ -1215,6 +1995,36 @@
     }
   },
   {
+    "caseId": "date.de-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "9a3b1054e9ce99779adb7df8178b2e1672ea2a0134a8a818eb46e2b1c1edfcac",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.de-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "9a3b1054e9ce99779adb7df8178b2e1672ea2a0134a8a818eb46e2b1c1edfcac",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.de-spring-elapsed",
     "ruleId": "date.elapsed-day-duration",
     "caseHash": "b11e9b4c8e192460dfb74ad2ed7199dfed676a361ab1d86c04b1a49eef490c85",
@@ -1257,6 +2067,36 @@
     "outcome": {
       "kind": "value",
       "value": 24
+    }
+  },
+  {
+    "caseId": "date.de-spring-elapsed",
+    "ruleId": "date.elapsed-day-duration",
+    "caseHash": "b11e9b4c8e192460dfb74ad2ed7199dfed676a361ab1d86c04b1a49eef490c85",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.de-spring-elapsed",
+    "ruleId": "date.elapsed-day-duration",
+    "caseHash": "b11e9b4c8e192460dfb74ad2ed7199dfed676a361ab1d86c04b1a49eef490c85",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
     }
   },
   {
@@ -1305,6 +2145,36 @@
     }
   },
   {
+    "caseId": "date.fr-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "95a5046425e088d2d2d3aaf8302a2293351dc12f92250af197f616d2ae9b3099",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.fr-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "95a5046425e088d2d2d3aaf8302a2293351dc12f92250af197f616d2ae9b3099",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.fr-autumn",
     "ruleId": "date.eu-calendar-day",
     "caseHash": "3de968e4aeadf269bc9cf3133f1f1593409ec1c6a5fb5dd47aaa3f5d11bdcbd2",
@@ -1347,6 +2217,36 @@
     "outcome": {
       "kind": "value",
       "value": 25
+    }
+  },
+  {
+    "caseId": "date.fr-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "3de968e4aeadf269bc9cf3133f1f1593409ec1c6a5fb5dd47aaa3f5d11bdcbd2",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.fr-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "3de968e4aeadf269bc9cf3133f1f1593409ec1c6a5fb5dd47aaa3f5d11bdcbd2",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
     }
   },
   {
@@ -1395,6 +2295,36 @@
     }
   },
   {
+    "caseId": "date.it-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "84bc83478fa4761b7edfc3bf909c7a9cea1e2ea0caac74ef7c58f55185673dca",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.it-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "84bc83478fa4761b7edfc3bf909c7a9cea1e2ea0caac74ef7c58f55185673dca",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.it-autumn",
     "ruleId": "date.eu-calendar-day",
     "caseHash": "b0123f2ef73f2bec9fe573d1482ccc68fc26879a92689aef3fd114981c440253",
@@ -1437,6 +2367,36 @@
     "outcome": {
       "kind": "value",
       "value": 25
+    }
+  },
+  {
+    "caseId": "date.it-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b0123f2ef73f2bec9fe573d1482ccc68fc26879a92689aef3fd114981c440253",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.it-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b0123f2ef73f2bec9fe573d1482ccc68fc26879a92689aef3fd114981c440253",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
     }
   },
   {
@@ -1485,6 +2445,36 @@
     }
   },
   {
+    "caseId": "date.es-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "ddec453122c82c899f3537e9c0c104e9640bbf4269241b1b9e21986c6a5897ab",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.es-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "ddec453122c82c899f3537e9c0c104e9640bbf4269241b1b9e21986c6a5897ab",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.es-autumn",
     "ruleId": "date.eu-calendar-day",
     "caseHash": "af66de1e617ed5083ed117f40fb6fe71d60e3e6f953d287b4790c8c8ddab263f",
@@ -1527,6 +2517,36 @@
     "outcome": {
       "kind": "value",
       "value": 25
+    }
+  },
+  {
+    "caseId": "date.es-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "af66de1e617ed5083ed117f40fb6fe71d60e3e6f953d287b4790c8c8ddab263f",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.es-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "af66de1e617ed5083ed117f40fb6fe71d60e3e6f953d287b4790c8c8ddab263f",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
     }
   },
   {
@@ -1575,6 +2595,36 @@
     }
   },
   {
+    "caseId": "date.nl-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "2ab05695fabc63977fedef5d90263ccff773e233204292fa09ac465975c528c0",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.nl-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "2ab05695fabc63977fedef5d90263ccff773e233204292fa09ac465975c528c0",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.nl-autumn",
     "ruleId": "date.eu-calendar-day",
     "caseHash": "6b4b785ff21fa7c7668f032dd3d3db5d520d9c5b524a2c17fd161d809a7ce775",
@@ -1617,6 +2667,36 @@
     "outcome": {
       "kind": "value",
       "value": 25
+    }
+  },
+  {
+    "caseId": "date.nl-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "6b4b785ff21fa7c7668f032dd3d3db5d520d9c5b524a2c17fd161d809a7ce775",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.nl-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "6b4b785ff21fa7c7668f032dd3d3db5d520d9c5b524a2c17fd161d809a7ce775",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
     }
   },
   {
@@ -1665,6 +2745,36 @@
     }
   },
   {
+    "caseId": "date.ie-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b3bb57abeb2f212a8dbe61487f53e88d1e91114c2759fb4dc7ccdebd4fc50f30",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.ie-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b3bb57abeb2f212a8dbe61487f53e88d1e91114c2759fb4dc7ccdebd4fc50f30",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.ie-autumn",
     "ruleId": "date.eu-calendar-day",
     "caseHash": "b389dc046e69f71b8ee6a7df03342a818b973072a3a988aa4b6fda0907922c06",
@@ -1707,6 +2817,36 @@
     "outcome": {
       "kind": "value",
       "value": 25
+    }
+  },
+  {
+    "caseId": "date.ie-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b389dc046e69f71b8ee6a7df03342a818b973072a3a988aa4b6fda0907922c06",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.ie-autumn",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b389dc046e69f71b8ee6a7df03342a818b973072a3a988aa4b6fda0907922c06",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
     }
   },
   {
@@ -1755,6 +2895,36 @@
     }
   },
   {
+    "caseId": "date.es-canary-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b05d0cea354723251b7107ccf547febd7c190490508c30b6b7dcf3fa73817884",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.es-canary-spring",
+    "ruleId": "date.eu-calendar-day",
+    "caseHash": "b05d0cea354723251b7107ccf547febd7c190490508c30b6b7dcf3fa73817884",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.ca-toronto-spring",
     "ruleId": "date.north-america-calendar-day",
     "caseHash": "52a29089e97877ca8ad8231807f0f6156ed7ff81d23191c0bfb2438e9632b3dc",
@@ -1797,6 +2967,36 @@
     "outcome": {
       "kind": "value",
       "value": 23
+    }
+  },
+  {
+    "caseId": "date.ca-toronto-spring",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "52a29089e97877ca8ad8231807f0f6156ed7ff81d23191c0bfb2438e9632b3dc",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.ca-toronto-spring",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "52a29089e97877ca8ad8231807f0f6156ed7ff81d23191c0bfb2438e9632b3dc",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
     }
   },
   {
@@ -1845,6 +3045,36 @@
     }
   },
   {
+    "caseId": "date.ca-toronto-autumn",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "1fb8b4d89bcceff63e571387abc112c0d5bc8837bc7316931a4b8dd5c204d46a",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.ca-toronto-autumn",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "1fb8b4d89bcceff63e571387abc112c0d5bc8837bc7316931a4b8dd5c204d46a",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.ca-toronto-spring-elapsed",
     "ruleId": "date.elapsed-day-duration",
     "caseHash": "e35f25109d28676ee6b551c9135eea2d78385dbd74d3b952d9f9be56105eed59",
@@ -1887,6 +3117,36 @@
     "outcome": {
       "kind": "value",
       "value": 24
+    }
+  },
+  {
+    "caseId": "date.ca-toronto-spring-elapsed",
+    "ruleId": "date.elapsed-day-duration",
+    "caseHash": "e35f25109d28676ee6b551c9135eea2d78385dbd74d3b952d9f9be56105eed59",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.ca-toronto-spring-elapsed",
+    "ruleId": "date.elapsed-day-duration",
+    "caseHash": "e35f25109d28676ee6b551c9135eea2d78385dbd74d3b952d9f9be56105eed59",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
     }
   },
   {
@@ -1935,6 +3195,36 @@
     }
   },
   {
+    "caseId": "date.ca-st-johns-spring",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "16cddbde6104fa59e16fd3aeeabee86991aabcdbcbbd9988831a538e8f3c342e",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.ca-st-johns-spring",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "16cddbde6104fa59e16fd3aeeabee86991aabcdbcbbd9988831a538e8f3c342e",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.ca-st-johns-autumn",
     "ruleId": "date.north-america-calendar-day",
     "caseHash": "c61ed8294fd2d503449d1f5ae41db25b4a3db6fe06cbcb620e0ac8a49b3d63ce",
@@ -1977,6 +3267,36 @@
     "outcome": {
       "kind": "value",
       "value": 25
+    }
+  },
+  {
+    "caseId": "date.ca-st-johns-autumn",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "c61ed8294fd2d503449d1f5ae41db25b4a3db6fe06cbcb620e0ac8a49b3d63ce",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.ca-st-johns-autumn",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "c61ed8294fd2d503449d1f5ae41db25b4a3db6fe06cbcb620e0ac8a49b3d63ce",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
     }
   },
   {
@@ -2025,6 +3345,36 @@
     }
   },
   {
+    "caseId": "date.ca-regina-no-dst",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "00b65ffae0984020afe06c4eac26f7c57271293adeb582aa98327a67aae7c60c",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.ca-regina-no-dst",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "00b65ffae0984020afe06c4eac26f7c57271293adeb582aa98327a67aae7c60c",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.us-phoenix-no-dst",
     "ruleId": "date.north-america-calendar-day",
     "caseHash": "d79318052dd1c12969e63fc46292bc4fd3cb95229f522ea65afb672492ae997c",
@@ -2067,6 +3417,36 @@
     "outcome": {
       "kind": "value",
       "value": 24
+    }
+  },
+  {
+    "caseId": "date.us-phoenix-no-dst",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "d79318052dd1c12969e63fc46292bc4fd3cb95229f522ea65afb672492ae997c",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.us-phoenix-no-dst",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "d79318052dd1c12969e63fc46292bc4fd3cb95229f522ea65afb672492ae997c",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
     }
   },
   {
@@ -2115,6 +3495,36 @@
     }
   },
   {
+    "caseId": "date.cn-historical-spring",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "5f709f63dd7db4b9c6d2c3bedde1ee0384981102731011eafb376f691ce0e0fd",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.cn-historical-spring",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "5f709f63dd7db4b9c6d2c3bedde1ee0384981102731011eafb376f691ce0e0fd",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.cn-historical-autumn",
     "ruleId": "date.east-asia-calendar-day",
     "caseHash": "3d017f1c8403803f111386b0bb8cd41395d77d9f81e5d7ec811fcc8e6a0fb6bb",
@@ -2157,6 +3567,36 @@
     "outcome": {
       "kind": "value",
       "value": 25
+    }
+  },
+  {
+    "caseId": "date.cn-historical-autumn",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "3d017f1c8403803f111386b0bb8cd41395d77d9f81e5d7ec811fcc8e6a0fb6bb",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.cn-historical-autumn",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "3d017f1c8403803f111386b0bb8cd41395d77d9f81e5d7ec811fcc8e6a0fb6bb",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
     }
   },
   {
@@ -2205,6 +3645,36 @@
     }
   },
   {
+    "caseId": "date.cn-year-boundary",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "39b22371061ae54d309d5ff389f6470fd5516a6c18c80d751bf9ae5e230113c0",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.cn-year-boundary",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "39b22371061ae54d309d5ff389f6470fd5516a6c18c80d751bf9ae5e230113c0",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.hk-historical-spring",
     "ruleId": "date.east-asia-calendar-day",
     "caseHash": "321f40d3afc6fffaa1bc32b8b8c7f9b0c13fb2d22b09dc47a29c7c1cf5826a9f",
@@ -2247,6 +3717,36 @@
     "outcome": {
       "kind": "value",
       "value": 23
+    }
+  },
+  {
+    "caseId": "date.hk-historical-spring",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "321f40d3afc6fffaa1bc32b8b8c7f9b0c13fb2d22b09dc47a29c7c1cf5826a9f",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.hk-historical-spring",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "321f40d3afc6fffaa1bc32b8b8c7f9b0c13fb2d22b09dc47a29c7c1cf5826a9f",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
     }
   },
   {
@@ -2295,6 +3795,36 @@
     }
   },
   {
+    "caseId": "date.hk-historical-autumn",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "465122a59cc47cb74e161b9c491d4d35daf7bea7b4ed37b79b055d32252a4875",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.hk-historical-autumn",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "465122a59cc47cb74e161b9c491d4d35daf7bea7b4ed37b79b055d32252a4875",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.hk-year-boundary",
     "ruleId": "date.east-asia-calendar-day",
     "caseHash": "46fc416a6ce79065ba528bff6436d6e981ac37f8168c1c2c779e6c5bd32e72ca",
@@ -2337,6 +3867,36 @@
     "outcome": {
       "kind": "value",
       "value": 24
+    }
+  },
+  {
+    "caseId": "date.hk-year-boundary",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "46fc416a6ce79065ba528bff6436d6e981ac37f8168c1c2c779e6c5bd32e72ca",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.hk-year-boundary",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "46fc416a6ce79065ba528bff6436d6e981ac37f8168c1c2c779e6c5bd32e72ca",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
     }
   },
   {
@@ -2385,6 +3945,36 @@
     }
   },
   {
+    "caseId": "date.tw-historical-spring",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "756e511d4bca714ecdbebc99df7a3b61b684b888e0e5ae1f3bf47bf2fbf03902",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.tw-historical-spring",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "756e511d4bca714ecdbebc99df7a3b61b684b888e0e5ae1f3bf47bf2fbf03902",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.tw-historical-autumn",
     "ruleId": "date.east-asia-calendar-day",
     "caseHash": "09f6ae873b35bea3d8e446d5a5b9cc160dab722df003163b4ce67491edf005ad",
@@ -2430,6 +4020,36 @@
     }
   },
   {
+    "caseId": "date.tw-historical-autumn",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "09f6ae873b35bea3d8e446d5a5b9cc160dab722df003163b4ce67491edf005ad",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.tw-historical-autumn",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "09f6ae873b35bea3d8e446d5a5b9cc160dab722df003163b4ce67491edf005ad",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.tw-year-boundary",
     "ruleId": "date.east-asia-calendar-day",
     "caseHash": "25c6021fa9cac96a0896ada2dc4bb071b1aa454dd415efc547dc9b1612876a3d",
@@ -2475,6 +4095,36 @@
     }
   },
   {
+    "caseId": "date.tw-year-boundary",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "25c6021fa9cac96a0896ada2dc4bb071b1aa454dd415efc547dc9b1612876a3d",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.tw-year-boundary",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "25c6021fa9cac96a0896ada2dc4bb071b1aa454dd415efc547dc9b1612876a3d",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.leap-2024",
     "ruleId": "date.full-date-gregorian",
     "caseHash": "92e91c60b912dedb2f6e141b4aab687e2b2cca2b60d1ff4ae19ef9df977304c0",
@@ -2509,6 +4159,36 @@
     "ruleId": "date.full-date-gregorian",
     "caseHash": "92e91c60b912dedb2f6e141b4aab687e2b2cca2b60d1ff4ae19ef9df977304c0",
     "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.leap-2024",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "92e91c60b912dedb2f6e141b4aab687e2b2cca2b60d1ff4ae19ef9df977304c0",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.leap-2024",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "92e91c60b912dedb2f6e141b4aab687e2b2cca2b60d1ff4ae19ef9df977304c0",
+    "adapter": "date-fns",
     "state": "match",
     "expected": {
       "kind": "equals",
@@ -2565,6 +4245,36 @@
     }
   },
   {
+    "caseId": "date.not-leap-2023",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "64a1068aee8a0cbfada576c68d1eae4bacebef4ea1023d99c1c54185cbb5a297",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.not-leap-2023",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "64a1068aee8a0cbfada576c68d1eae4bacebef4ea1023d99c1c54185cbb5a297",
+    "adapter": "date-fns",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
     "caseId": "date.century-1900",
     "ruleId": "date.full-date-gregorian",
     "caseHash": "8465be0d80c9c3e70573e3882e616d15ab9a49bfe09891101bfed7736cd43a67",
@@ -2599,6 +4309,36 @@
     "ruleId": "date.full-date-gregorian",
     "caseHash": "8465be0d80c9c3e70573e3882e616d15ab9a49bfe09891101bfed7736cd43a67",
     "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.century-1900",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "8465be0d80c9c3e70573e3882e616d15ab9a49bfe09891101bfed7736cd43a67",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.century-1900",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "8465be0d80c9c3e70573e3882e616d15ab9a49bfe09891101bfed7736cd43a67",
+    "adapter": "date-fns",
     "state": "match",
     "expected": {
       "kind": "equals",
@@ -2655,6 +4395,36 @@
     }
   },
   {
+    "caseId": "date.century-2000",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "d785df5110634e4b7bce6bb812c2a5d4782f49f49cc806e4c5e28d6a75993792",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.century-2000",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "d785df5110634e4b7bce6bb812c2a5d4782f49f49cc806e4c5e28d6a75993792",
+    "adapter": "date-fns",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
     "caseId": "date.april-31",
     "ruleId": "date.full-date-gregorian",
     "caseHash": "ddfa768b6256281b9a24757563f15aee972c2367a66afbc6a6aceba7fa544c89",
@@ -2689,6 +4459,36 @@
     "ruleId": "date.full-date-gregorian",
     "caseHash": "ddfa768b6256281b9a24757563f15aee972c2367a66afbc6a6aceba7fa544c89",
     "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.april-31",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "ddfa768b6256281b9a24757563f15aee972c2367a66afbc6a6aceba7fa544c89",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.april-31",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "ddfa768b6256281b9a24757563f15aee972c2367a66afbc6a6aceba7fa544c89",
+    "adapter": "date-fns",
     "state": "match",
     "expected": {
       "kind": "equals",
@@ -2745,6 +4545,36 @@
     }
   },
   {
+    "caseId": "date.month-13",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "cba5f84c8ea45133c0fdaa819f4473ebc8f98924339cea74979d8a21b4e8b63b",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.month-13",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "cba5f84c8ea45133c0fdaa819f4473ebc8f98924339cea74979d8a21b4e8b63b",
+    "adapter": "date-fns",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
     "caseId": "date.ambiguous-slashes",
     "ruleId": "date.full-date-gregorian",
     "caseHash": "f7a83a9c14b633ba1b1ebce518f77474da43261fc414c864411a682e6e5c1576",
@@ -2779,6 +4609,36 @@
     "ruleId": "date.full-date-gregorian",
     "caseHash": "f7a83a9c14b633ba1b1ebce518f77474da43261fc414c864411a682e6e5c1576",
     "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.ambiguous-slashes",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "f7a83a9c14b633ba1b1ebce518f77474da43261fc414c864411a682e6e5c1576",
+    "adapter": "dayjs",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.ambiguous-slashes",
+    "ruleId": "date.full-date-gregorian",
+    "caseHash": "f7a83a9c14b633ba1b1ebce518f77474da43261fc414c864411a682e6e5c1576",
+    "adapter": "date-fns",
     "state": "match",
     "expected": {
       "kind": "equals",
@@ -2835,6 +4695,36 @@
     }
   },
   {
+    "caseId": "date.spring-day",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "9f664e7d86bbbef6690f1e0e8c578efa961c422fdb5b4a24dc4b57c8fb21e5d7",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.spring-day",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "9f664e7d86bbbef6690f1e0e8c578efa961c422fdb5b4a24dc4b57c8fb21e5d7",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.autumn-day",
     "ruleId": "date.north-america-calendar-day",
     "caseHash": "b69d6ebe04931a20770b66f3164421da406010552099a2710c6947d3e5782174",
@@ -2877,6 +4767,36 @@
     "outcome": {
       "kind": "value",
       "value": 25
+    }
+  },
+  {
+    "caseId": "date.autumn-day",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "b69d6ebe04931a20770b66f3164421da406010552099a2710c6947d3e5782174",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.autumn-day",
+    "ruleId": "date.north-america-calendar-day",
+    "caseHash": "b69d6ebe04931a20770b66f3164421da406010552099a2710c6947d3e5782174",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
     }
   },
   {
@@ -2925,6 +4845,36 @@
     }
   },
   {
+    "caseId": "date.spring-elapsed",
+    "ruleId": "date.elapsed-day-duration",
+    "caseHash": "9ab4092767d7ea13118e8d3c18c06f04c7ad892874191554f166a7734e1998fa",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.spring-elapsed",
+    "ruleId": "date.elapsed-day-duration",
+    "caseHash": "9ab4092767d7ea13118e8d3c18c06f04c7ad892874191554f166a7734e1998fa",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.tokyo-day",
     "ruleId": "date.east-asia-calendar-day",
     "caseHash": "a5193022ade5456c54f6ffe98d4c54d144ba71afb1cadfd740aedf030bb0e914",
@@ -2970,6 +4920,36 @@
     }
   },
   {
+    "caseId": "date.tokyo-day",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "a5193022ade5456c54f6ffe98d4c54d144ba71afb1cadfd740aedf030bb0e914",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.tokyo-day",
+    "ruleId": "date.east-asia-calendar-day",
+    "caseHash": "a5193022ade5456c54f6ffe98d4c54d144ba71afb1cadfd740aedf030bb0e914",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.half-hour-dst",
     "ruleId": "date.lord-howe-calendar-day",
     "caseHash": "26b1c780b06aa660e112c0b1a853cc546c121726500b662174c994c60dc2b495",
@@ -3015,6 +4995,36 @@
     }
   },
   {
+    "caseId": "date.half-hour-dst",
+    "ruleId": "date.lord-howe-calendar-day",
+    "caseHash": "26b1c780b06aa660e112c0b1a853cc546c121726500b662174c994c60dc2b495",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23.5
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.half-hour-dst",
+    "ruleId": "date.lord-howe-calendar-day",
+    "caseHash": "26b1c780b06aa660e112c0b1a853cc546c121726500b662174c994c60dc2b495",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23.5
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
     "caseId": "date.utc-day",
     "ruleId": "date.utc-calendar-day",
     "caseHash": "c25d866187e2eb4d69c56e41db7c42af8db5bb37acc504c302406dfceb99a59a",
@@ -3057,6 +5067,36 @@
     "outcome": {
       "kind": "value",
       "value": 24
+    }
+  },
+  {
+    "caseId": "date.utc-day",
+    "ruleId": "date.utc-calendar-day",
+    "caseHash": "c25d866187e2eb4d69c56e41db7c42af8db5bb37acc504c302406dfceb99a59a",
+    "adapter": "dayjs",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
+    }
+  },
+  {
+    "caseId": "date.utc-day",
+    "ruleId": "date.utc-calendar-day",
+    "caseHash": "c25d866187e2eb4d69c56e41db7c42af8db5bb37acc504c302406dfceb99a59a",
+    "adapter": "date-fns",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
     }
   },
   {

@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-10T20:41:58.105Z",
+  "checkedAt": "2026-12-10T21:04:44.855Z",
   "report": {
     "inputFile": "report.json",
-    "generatedAt": "2026-12-10T20:41:57.990Z",
+    "generatedAt": "2026-12-10T21:04:44.749Z",
     "revision": "unavailable",
-    "sha256": "c2fadbe0b5b9129212283b5e5b97b84adaa421ab5674f895a94876755905e261",
+    "sha256": "514033f2585a15e39a51e5c03c51a4144bed82f6e5cf02e432067042b5548780",
     "datasetHash": "bd5a0d36adbb73e79b106ea949b0c5ef0b849ab26535768069231e203143afb3",
     "rulesHash": "560807e0d023a3e77a065a23211568c2c0734b1ddb23da94d49224e46cfe4e99",
-    "buildHash": "b0dae4548f92c2db6b123de35503c7451cf772932fe11d82949f76619350f7da"
+    "buildHash": "0ef75df6eb2db7123794f46d8a48b37d6f5cd219ca2c669462e8f0ef27a61b52"
   },
   "referenceLock": {
-    "sha256": "690e8c032242e8ba4afa89f98cd1a384be7bde60bbd090a71ac013e939402bf4",
+    "sha256": "5addaa39480a21680fc2599c2caa27552ebc7bf2e4a1e7c8c96ef6d70091e451",
     "matchesReportLockHash": true
   },
   "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",

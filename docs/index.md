@@ -1,34 +1,37 @@
-# Evidence-backed rule testing
+# Test the assumptions in your code
 
-bad-pattern-list connects a rule to its source, its test cases, and observed library behavior. Use it to challenge assumptions about phone numbers, dates, time zones, personal-name strings, and email syntax.
+Names, phone numbers, dates and email addresses rarely fit a simple universal rule. bad-pattern-list turns those assumptions into sourced test cases you can run against real libraries.
 
-[Get started](getting-started.md) · [Explore the rules](rules/index.md) · [See measured results](comparisons/latest.md)
+## Start in one minute
 
-![Country selection, stdin input, and phone library comparison](assets/cli-demo.gif)
+```sh
+npm install --save-dev bad-pattern-list
+npx bpl doctor
+npx bpl run --domain name --adapter native-json
+```
 
-The animation replays actual CLI results with illustrative timing. A [static transcript](DEMO.md) is available.
+The core has **zero production dependencies**. Install optional comparison libraries only when you need them. [Continue the quickstart](getting-started.md).
 
-## Find the right document
+## Find a rule
 
-| You want to… | Start here |
-| --- | --- |
-| Run a comparison or pipe in data | [Getting started](getting-started.md), then [CLI guide](CLI.md) |
-| Check rule links and missing evidence | [Lint guide](LINT.md) |
-| Import cases into a TypeScript project | [API reference](API.md) and [integration recipes](INTEGRATIONS.md) |
-| Check a rule's conditions, exceptions, and sources | [Rule reference](rules/index.md) |
-| See exactly which countries and boundaries are tested | [Test inventory](TESTS.md) |
-| Compare library versions and outputs | [Measured results](comparisons/latest.md), [multiple versions](comparisons/version-matrix.md), [versions and SHA-256](comparisons/provenance.md), and [adapter settings](ADAPTERS.md) |
-| Understand what a match proves | [Methodology](METHODOLOGY.md) |
-| Add a case or suggest another domain | [Contribution guide](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/CONTRIBUTING.md) and [coverage backlog](CATALOG.md) |
+- [Browse by topic](rules/index.md): phone numbers, dates, names and email.
+- [Browse by country](rules/countries.md): local examples with explicit scope.
+- [Look up a rule ID](rules/ids.md): stable IDs used in cases and reports.
 
-AI agents can start with the [machine-readable documentation index](llms.txt) and use `doctor` plus `--error-format json`.
+Each explanation shows the mistaken assumption, an actual sample, what to do in your application, and the supporting sources. The English edition is the primary reference; [日本語版はこちら](ja/index.md).
 
-See [release preparation](RELEASING.md) for the npm packaging checks and publication status.
+## Check what libraries actually do
 
-## Read the results in context
+[Read the results](results.md) for observed mismatches and their limits. A library can reject a deliberately broad SMTP address while correctly implementing its own narrower signup policy. A mismatch needs an explanation, not just a score.
 
-A rule states a condition and its scope. Cases exercise that condition with explicit inputs and expectations. An adapter runs a particular library operation. The report preserves versions, settings, evidence, and observed output.
+[Use the CLI](CLI.md) · [Import in TypeScript](API.md) · [Use in CI/CD](CI.md)
 
-Country labels describe a test's jurisdiction or location. They do not imply complete national coverage. Name tests exercise declared string policies, not a universal grammar for human names. Phone parsing does not establish ownership or delivery.
+## See it run
 
-The CLI has zero production dependencies. Comparison libraries are optional. The package is available from this repository; there is no npm registry release yet.
+![Country selection, stdin input and library comparison](assets/cli-demo.gif)
+
+The animation replays actual CLI output; timing is illustrative. [Static transcript](DEMO.md).
+
+## Go further
+
+[Support and compatibility](SUPPORT.md) · [Contribute](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/CONTRIBUTING.md) · [Machine-readable documentation index](llms.txt)

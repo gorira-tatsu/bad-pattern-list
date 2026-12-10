@@ -1,6 +1,6 @@
 {
   "name": "bad-pattern-list",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Real-world edge cases and reproducible TypeScript library comparisons.",
   "scripts": {
     "build": "tsc",
@@ -9,7 +9,7 @@
     "bpl": "node dist/cli.js",
     "compare": "node dist/cli.js run --format markdown",
     "prepack": "npm run build",
-    "format:check": "prettier --check src test",
+    "format:check": "prettier --check src test scripts docs/assets/site.js",
     "lint:cases": "npm run build && node dist/cli.js lint --strict",
     "prepublishOnly": "npm test && npm run format:check && node dist/cli.js lint --strict && node scripts/package-smoke.mjs"
   },
@@ -31,13 +31,15 @@
   "bugs": {
     "url": "https://github.com/gorira-tatsu/bad-pattern-list/issues"
   },
-  "homepage": "https://github.com/gorira-tatsu/bad-pattern-list#readme",
+  "homepage": "https://gorira-tatsu.github.io/bad-pattern-list/",
   "devDependencies": {
     "@js-temporal/polyfill": "0.5.1",
     "@types/luxon": "3.7.6",
     "@types/node": "26.6.12",
     "@types/validator": "13.15.11",
     "awesome-phonenumber": "7.8.0",
+    "date-fns": "4.4.0",
+    "dayjs": "1.11.23",
     "libphonenumber-js": "1.13.18",
     "luxon": "3.7.2",
     "prettier": "3.10.2",
@@ -66,7 +68,8 @@
     "CONTRIBUTING.md",
     "CODE_OF_CONDUCT.md",
     "SECURITY.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "CITATION.cff"
   ],
   "types": "./dist/index.d.ts",
   "exports": {

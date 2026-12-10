@@ -61,10 +61,13 @@ if (process.argv.includes("--check")) {
   await rm(staged, { recursive: true, force: true });
   await mkdir(dirname(staged), { recursive: true });
   await cp(docs, staged, { recursive: true });
+  await rm(join(staged, "rule-notes"), { recursive: true, force: true });
+  const documentFiles = (await files(docs)).filter(
+    (path) => !path.startsWith(join(docs, "rule-notes") + sep),
+  );
+  const documentSet = new Set(documentFiles);
   let pages = 0;
-  for (const file of (await files(docs)).filter((path) =>
-    path.endsWith(".md"),
-  )) {
+  for (const file of documentFiles.filter((path) => path.endsWith(".md"))) {
     let text = await readFile(file, "utf8");
     const rewrite = async (target) => {
       if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\/)/i.test(target)) return target;
@@ -97,7 +100,17 @@ if (process.argv.includes("--check")) {
     }
     if (!text.startsWith("---\n")) {
       const title = text.match(/^#\s+(.+)$/m)?.[1] ?? relative(docs, file);
-      text = `---\ntitle: ${JSON.stringify(title)}\n---\n\n` + text;
+      const local = relative(docs, file).split(sep).join("/");
+      const japanese = local.startsWith("ja/");
+      const counterpart = japanese ? local.slice(3) : "ja/" + local;
+      const alternate = documentSet.has(join(docs, counterpart))
+        ? "/" + counterpart.replace(/\.md$/, ".html")
+        : japanese
+          ? "/index.html"
+          : "/ja/index.html";
+      text =
+        `---\ntitle: ${JSON.stringify(title)}\nlang: ${japanese ? "ja" : "en"}\nalternate: ${JSON.stringify(alternate)}\n---\n\n` +
+        text;
     }
     await writeFile(join(staged, relative(docs, file)), text);
     pages++;

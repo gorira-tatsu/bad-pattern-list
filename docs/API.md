@@ -2,15 +2,13 @@
 
 [Generated API reference](https://gorira-tatsu.github.io/bad-pattern-list/api/index.html) is built from the public declaration files with [TypeDoc](https://typedoc.org/). The documentation toolchain is isolated from CLI runtime dependencies.
 
-The package exposes a Node.js ESM API with TypeScript declarations. The hyphenated package name is a quoted module specifier, so it does not affect import syntax. There is no npm registry release yet. Install a local tarball from this repository to try the API in another project:
+The package exposes a Node.js ESM API with TypeScript declarations. Install it in the project that will use the cases:
 
 ```sh
-npm ci
-npm run build
-npm pack
-# In your application:
-npm install /path/to/bad-pattern-list/bad-pattern-list-0.1.0.tgz
+npm install --save-dev bad-pattern-list
 ```
+
+Contributors can also run `npm pack` in a checkout and install the generated tarball to test local changes.
 
 ```ts
 import { getCases, runCases, type Case } from 'bad-pattern-list';

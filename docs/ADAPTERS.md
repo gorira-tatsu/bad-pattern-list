@@ -1,6 +1,6 @@
 # Add an adapter
 
-The CLI ships two Node.js reference adapters and eight optional library adapters in one package. Production dependencies are empty. The development comparison graph is pinned by `npm-shrinkwrap.json`.
+The CLI ships two Node.js reference adapters and ten optional library adapters in one package. Production dependencies are empty. The development comparison graph is pinned by `npm-shrinkwrap.json`.
 
 | ID | Package | Comparison contract |
 | --- | --- | --- |
@@ -10,6 +10,8 @@ The CLI ships two Node.js reference adapters and eight optional library adapters
 | awesome-phonenumber | awesome-phonenumber | Default parser, explicit region code |
 | temporal | @js-temporal/polyfill | ISO dates and timezone-aware day arithmetic |
 | luxon | luxon | ISO dates and timezone-aware day arithmetic |
+| dayjs | dayjs | Strict custom-format UTC date validation and explicit-offset epoch conversion |
+| date-fns | date-fns | parseISO date validation and explicit-offset epoch conversion |
 | zod | zod | Preserve strings or apply an explicit nonempty policy |
 | valibot | valibot | Preserve strings or apply an explicit nonempty policy |
 | validator-email | validator | ASCII SMTP mailbox profile, explicit isEmail options |
@@ -49,3 +51,5 @@ The report uses the installed package version, not merely the version listed in 
 ## Epoch conversion
 
 The date adapters also implement `epoch-milliseconds`: native `Date.parse`, `Temporal.Instant.from(...).epochMilliseconds`, and Luxon `DateTime.fromISO(..., { setZone: true }).toMillis()`. Inputs require an explicit offset; invalid/nonfinite results are execution errors. The [epoch evidence](evidence/epoch.md) explains the 1901, 2038 and 2106 boundaries and why these library tests do not establish OS or database compatibility.
+
+[Day.js and date-fns profiles](evidence/date-libraries.md) document strict parsing, year-zero behavior, and intentionally unsupported timezone arithmetic.

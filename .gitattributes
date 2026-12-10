@@ -1,0 +1,6 @@
+docs/comparisons/** linguist-generated=true
+docs/rules/** linguist-generated=true
+docs/ja/rules/** linguist-generated=true
+docs/TESTS.md linguist-generated=true
+docs/assets/demo-transcript.json linguist-generated=true
+test/baseline.json linguist-generated=true
