@@ -29,3 +29,5 @@ Describe what changed and how you checked it. Run `npm test` and `npm run check`
 Do not silently change expectations to make a library pass. Explain the evidence for each expectation change.
 
 The maintainer reviews and merges contributions. Follow the [Code of Conduct](CODE_OF_CONDUCT.md) and [comparison methodology](docs/METHODOLOGY.md).
+
+Country-specific cases should include a `countries` array such as `["JP"]` or `["US", "CA"]`, backed by the cited example or rule. Use `[]` for geographically general cases. Do not infer nationality from a name or script. Record historical rules with their effective dates and distinguish article examples from current official requirements.

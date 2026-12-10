@@ -46,7 +46,8 @@
     "expected": {
       "kind": "equals",
       "value": true
-    }
+    },
+    "countries": []
   },
   {
     "schemaVersion": 1,
@@ -95,7 +96,8 @@
     "expected": {
       "kind": "equals",
       "value": false
-    }
+    },
+    "countries": []
   },
   {
     "schemaVersion": 1,
@@ -144,7 +146,8 @@
     "expected": {
       "kind": "equals",
       "value": false
-    }
+    },
+    "countries": []
   },
   {
     "schemaVersion": 1,
@@ -193,7 +196,8 @@
     "expected": {
       "kind": "equals",
       "value": true
-    }
+    },
+    "countries": []
   },
   {
     "schemaVersion": 1,
@@ -235,7 +239,8 @@
     "expected": {
       "kind": "equals",
       "value": false
-    }
+    },
+    "countries": []
   },
   {
     "schemaVersion": 1,
@@ -277,7 +282,8 @@
     "expected": {
       "kind": "equals",
       "value": false
-    }
+    },
+    "countries": []
   },
   {
     "schemaVersion": 1,
@@ -319,7 +325,8 @@
     "expected": {
       "kind": "equals",
       "value": false
-    }
+    },
+    "countries": []
   },
   {
     "schemaVersion": 1,
@@ -368,7 +375,10 @@
     "expected": {
       "kind": "equals",
       "value": 23
-    }
+    },
+    "countries": [
+      "US"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -417,7 +427,10 @@
     "expected": {
       "kind": "equals",
       "value": 25
-    }
+    },
+    "countries": [
+      "US"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -466,7 +479,10 @@
     "expected": {
       "kind": "equals",
       "value": 24
-    }
+    },
+    "countries": [
+      "US"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -515,7 +531,10 @@
     "expected": {
       "kind": "equals",
       "value": 24
-    }
+    },
+    "countries": [
+      "JP"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -564,7 +583,10 @@
     "expected": {
       "kind": "equals",
       "value": 23.5
-    }
+    },
+    "countries": [
+      "AU"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -613,6 +635,7 @@
     "expected": {
       "kind": "equals",
       "value": 24
-    }
+    },
+    "countries": []
   }
 ]

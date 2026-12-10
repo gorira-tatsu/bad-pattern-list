@@ -49,3 +49,7 @@ The links below are research starting points, checked on 2026-12-10. They do not
 | Country identifiers | [ISO 3166 Maintenance Agency](https://www.iso.org/iso-3166-country-codes.html) | Country and subdivision codes and maintenance; not a person's identity |
 
 Keep citations versioned where a standard or dataset changes. Read the rule's scope before generalizing it to another operation.
+
+## Country-specific research queue
+
+[Geographic coverage and evidence](evidence/geography.md) tracks country-specific address forms, holidays, era boundaries, and invoice rounding. These need dedicated operations before they can become executable comparisons. Falsehoods articles identify assumptions to investigate; primary rules or declared product policies establish expected results. Historical examples must retain their dates.

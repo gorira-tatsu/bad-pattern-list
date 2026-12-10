@@ -397,3 +397,101 @@ test("raw lines preserve whitespace-only values and NDJSON diagnostics keep orig
   assert.equal(invalid.status, 2);
   assert.match(JSON.parse(invalid.stderr).error, /line 2/);
 });
+
+test("region filters select metadata across domains and optionally include general cases", () => {
+  const input = [
+    { ...fixture[0], id: "local.jp", countries: ["JP"] },
+    { ...fixture[0], id: "local.gb-jp", countries: ["GB", "JP"] },
+    { ...fixture[0], id: "local.us", countries: ["US"] },
+    { ...fixture[0], id: "general", countries: [] },
+  ];
+  const select = (args) =>
+    parsed(
+      invoke(
+        ["run", "-", "--adapter", "native-json", ...args],
+        JSON.stringify(input),
+      ),
+    );
+  assert.deepEqual(
+    select(["--region", "JP"]).cases.map((c) => c.id),
+    ["local.jp", "local.gb-jp"],
+  );
+  assert.deepEqual(
+    select(["--region", "GB,US"]).cases.map((c) => c.id),
+    ["local.gb-jp", "local.us"],
+  );
+  assert.deepEqual(
+    select(["--region", "JP", "--include-global"]).cases.map((c) => c.id),
+    ["local.jp", "local.gb-jp", "general"],
+  );
+  assert.equal(
+    invoke(["run", "-", "--region", "DE"], JSON.stringify(input)).status,
+    2,
+  );
+  for (const args of [
+    ["run", "--region", "jp"],
+    ["cases", "--region", "JP,"],
+    ["cases", "--region", ""],
+    ["cases", "--include-global"],
+    ["probe", "--domain", "name", "--region", "JP"],
+    ["run", "--country", "JP"],
+  ])
+    assert.equal(invoke(args).status, 2);
+  assert.deepEqual(
+    parsed(invoke(["template", "--domain", "phone"])).countries,
+    [],
+  );
+  assert.deepEqual(
+    parsed(
+      invoke(
+        [
+          "probe",
+          "-",
+          "--domain",
+          "phone",
+          "--country",
+          "GB",
+          "--adapter",
+          "libphonenumber-js",
+        ],
+        '"020 7946 0018"',
+      ),
+    ).cases[0].countries,
+    [],
+  );
+});
+
+test("country labels survive import and export and reject malformed or duplicate values", async (t) => {
+  for (const countries of [["jp"], ["JPN"], ["JP", "JP"], [1], "JP", null]) {
+    assert.equal(
+      invoke(["validate", "-"], JSON.stringify({ ...fixture[0], countries }))
+        .status,
+      2,
+    );
+  }
+  const { countries, ...legacy } = fixture[0];
+  assert.deepEqual(parseCases([legacy])[0].countries, []);
+  const dir = await temporary(t);
+  parsed(
+    invoke(
+      ["import", "-", "--into", dir],
+      JSON.stringify({ ...fixture[0], countries: ["JP", "GB"] }),
+    ),
+  );
+  assert.deepEqual(
+    JSON.parse(await readFile(join(dir, fixture[0].id + ".json"))).countries,
+    ["JP", "GB"],
+  );
+  const exported = parsed(invoke(["cases"]));
+  const country = exported.flatMap((c) => c.countries)[0];
+  assert.ok(country, "Bundled cases must include country-specific examples");
+  const selected = parsed(invoke(["cases", "--region", country]));
+  assert.deepEqual(
+    selected,
+    exported.filter((c) => c.countries.includes(country)),
+  );
+  assert.equal(
+    parsed(invoke(["schema"])).oneOf[0].properties.countries.uniqueItems,
+    true,
+  );
+});

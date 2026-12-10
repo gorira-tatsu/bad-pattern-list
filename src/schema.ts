@@ -19,6 +19,7 @@ type Common = {
   assumption: string;
   rationale: string;
   tags: string[];
+  countries: string[];
   sources: Source[];
   provenance: {
     kind: "synthetic" | "reserved" | "imported";
@@ -170,6 +171,7 @@ export const caseSchema = schema<Case>((value) => {
     "assumption",
     "rationale",
     "tags",
+    "countries",
     "sources",
     "provenance",
     "expected",
@@ -183,12 +185,27 @@ export const caseSchema = schema<Case>((value) => {
   if (!/^[a-z0-9][a-z0-9._-]{0,99}$/.test(id))
     throw new Error("Invalid case ID");
   const p = object(v.provenance, ["kind", "license", "attribution"]);
+  const countries = array(
+    v.countries === undefined ? [] : v.countries,
+    "countries",
+    250,
+  ).map((value) => {
+    const code = string(value, "countries entry");
+    if (!/^[A-Z]{2}$/.test(code))
+      throw new Error(
+        "countries entries must be two-letter uppercase region codes",
+      );
+    return code;
+  });
+  if (new Set(countries).size !== countries.length)
+    throw new Error("countries must not contain duplicate entries");
   const common: Common = {
     schemaVersion: 1,
     id,
     title: string(v.title, "title", 1, 300),
     assumption: string(v.assumption, "assumption", 1, 2000),
     rationale: string(v.rationale, "rationale", 1, 4000),
+    countries,
     tags: array(v.tags ?? [], "tags", 30).map((t) => string(t, "tag", 1, 100)),
     sources: array(v.sources, "sources", 20).map(parseSource),
     provenance: {

@@ -40,6 +40,16 @@ printf '%s\n' 'Sora' 'Zoë Example' \
 
 `probe` reports observations as unresolved. It does not invent a correct answer.
 
+## Select countries
+
+```sh
+node dist/cli.js run --region JP
+node dist/cli.js run --region JP,GB --include-global
+node dist/cli.js cases --region US --format ndjson
+```
+
+`--region` selects documented example jurisdictions. `--include-global` also includes geographically general cases. A name's script never determines a person's nationality. See [geographic coverage and research](docs/evidence/geography.md).
+
 ## One package, optional comparisons
 
 The CLI has **zero production dependencies**. Its parser, validation, reporting, and native reference adapters use Node.js.

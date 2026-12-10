@@ -191,6 +191,17 @@
             }
           },
           "additionalProperties": false
+        },
+        "countries": {
+          "type": "array",
+          "default": [],
+          "maxItems": 250,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "description": "Countries or territories associated with this example. Empty means geographically general. These labels are not nationality or universal validity rules."
         }
       },
       "required": [
@@ -404,6 +415,17 @@
             "timeZone"
           ],
           "additionalProperties": false
+        },
+        "countries": {
+          "type": "array",
+          "default": [],
+          "maxItems": 250,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "description": "Countries or territories associated with this example. Empty means geographically general. These labels are not nationality or universal validity rules."
         }
       },
       "required": [
@@ -615,6 +637,17 @@
             "policy"
           ],
           "additionalProperties": false
+        },
+        "countries": {
+          "type": "array",
+          "default": [],
+          "maxItems": 250,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "description": "Countries or territories associated with this example. Empty means geographically general. These labels are not nationality or universal validity rules."
         }
       },
       "required": [

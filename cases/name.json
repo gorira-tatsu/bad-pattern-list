@@ -39,7 +39,8 @@
     "expected": {
       "kind": "equals",
       "value": "Sora"
-    }
+    },
+    "countries": []
   },
   {
     "schemaVersion": 1,
@@ -81,7 +82,8 @@
     "expected": {
       "kind": "equals",
       "value": "Zoë Example"
-    }
+    },
+    "countries": []
   },
   {
     "schemaVersion": 1,
@@ -130,7 +132,8 @@
     "expected": {
       "kind": "equals",
       "value": "Zoë Example"
-    }
+    },
+    "countries": []
   },
   {
     "schemaVersion": 1,
@@ -172,7 +175,8 @@
     "expected": {
       "kind": "equals",
       "value": "Ari O'Example"
-    }
+    },
+    "countries": []
   },
   {
     "schemaVersion": 1,
@@ -214,7 +218,8 @@
     "expected": {
       "kind": "equals",
       "value": "Ari-Lin Example"
-    }
+    },
+    "countries": []
   },
   {
     "schemaVersion": 1,
@@ -256,7 +261,8 @@
     "expected": {
       "kind": "equals",
       "value": "نور مثال"
-    }
+    },
+    "countries": []
   },
   {
     "schemaVersion": 1,
@@ -305,7 +311,8 @@
     "expected": {
       "kind": "equals",
       "value": "例示 太郎"
-    }
+    },
+    "countries": []
   },
   {
     "schemaVersion": 1,
@@ -347,7 +354,8 @@
     "expected": {
       "kind": "equals",
       "value": "Ana Luz de Ejemplo"
-    }
+    },
+    "countries": []
   },
   {
     "schemaVersion": 1,
@@ -389,7 +397,8 @@
     "expected": {
       "kind": "equals",
       "value": "ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"
-    }
+    },
+    "countries": []
   },
   {
     "schemaVersion": 1,
@@ -431,7 +440,8 @@
     "expected": {
       "kind": "equals",
       "value": "  Sora Example  "
-    }
+    },
+    "countries": []
   },
   {
     "schemaVersion": 1,
@@ -473,7 +483,8 @@
     "expected": {
       "kind": "equals",
       "value": "𠮷野 例"
-    }
+    },
+    "countries": []
   },
   {
     "schemaVersion": 1,
@@ -515,6 +526,7 @@
     "expected": {
       "kind": "equals",
       "value": false
-    }
+    },
+    "countries": []
   }
 ]

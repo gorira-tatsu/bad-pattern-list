@@ -28,6 +28,8 @@ Options:
   --format json|markdown|ndjson      Default json; run/probe output
   --output PATH                     Write atomically; stdout by default
   --case ID                         Select a single case (run/cases)
+  --region CODE,...                 Select countries metadata (run/cases)
+  --include-global                  Also select general cases; requires --region
   --country CODE                    Probe phone context (e.g. GB)
   --time-zone ID                    Probe date context (default UTC)
   --operation OP                    Probe operation (see docs/CLI.md)
@@ -48,6 +50,7 @@ function template(domain: string): Case {
     assumption: "Describe the mistaken assumption",
     rationale: "Explain the expected behavior with evidence",
     tags: [],
+    countries: [],
     sources: [],
     provenance: {
       kind: "synthetic",
@@ -101,6 +104,8 @@ async function main() {
       output: { type: "string" },
       into: { type: "string" },
       country: { type: "string" },
+      region: { type: "string" },
+      "include-global": { type: "boolean" },
       "time-zone": { type: "string" },
       operation: { type: "string" },
       "timeout-ms": { type: "string" },
@@ -115,6 +120,8 @@ async function main() {
     throw new Error("Unexpected positional argument");
   const allowed: Record<string, string[]> = {
     run: [
+      "region",
+      "include-global",
       "case",
       "domain",
       "adapter",
@@ -136,7 +143,7 @@ async function main() {
       "time-zone",
       "operation",
     ],
-    cases: ["domain", "case", "format", "output"],
+    cases: ["domain", "case", "format", "output", "region", "include-global"],
     validate: ["input-format", "output"],
     import: ["input-format", "into", "output"],
     template: ["domain", "output"],
@@ -150,6 +157,13 @@ async function main() {
       throw new Error("Option --" + key + " is not supported by " + command);
   if (["template", "schema", "list", "cases"].includes(command) && path)
     throw new Error("This command does not take a path");
+  if (values["include-global"] && values.region === undefined)
+    throw new Error("--include-global requires --region");
+  const regions = values.region?.split(",");
+  if (regions?.some((code) => !/^[A-Z]{2}$/.test(code)))
+    throw new Error(
+      "--region requires comma-separated two-letter uppercase codes",
+    );
   const json = (value: unknown) => JSON.stringify(value, null, 2) + "\n";
   if (command === "schema") {
     await emit(
@@ -299,6 +313,12 @@ async function main() {
       throw new Error("Unknown domain: " + values.domain);
     cases = cases.filter((c) => c.domain === values.domain);
   }
+  if (regions)
+    cases = cases.filter(
+      (c) =>
+        c.countries.some((code) => regions.includes(code)) ||
+        (values["include-global"] && c.countries.length === 0),
+    );
   if (values.case) cases = cases.filter((c) => c.id === values.case);
   if (!cases.length) throw new Error("No cases selected");
   if (command === "cases") {

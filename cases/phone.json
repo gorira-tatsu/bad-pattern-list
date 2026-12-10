@@ -45,7 +45,10 @@
     "expected": {
       "kind": "equals",
       "value": "+442079460018"
-    }
+    },
+    "countries": [
+      "GB"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -107,7 +110,10 @@
     "expected": {
       "kind": "equals",
       "value": "+442079460018"
-    }
+    },
+    "countries": [
+      "GB"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -162,7 +168,10 @@
     "expected": {
       "kind": "equals",
       "value": "+442079460018"
-    }
+    },
+    "countries": [
+      "GB"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -217,7 +226,10 @@
     "expected": {
       "kind": "equals",
       "value": "+447700900123"
-    }
+    },
+    "countries": [
+      "GB"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -272,7 +284,10 @@
     "expected": {
       "kind": "equals",
       "value": "+12025550100"
-    }
+    },
+    "countries": [
+      "US"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -320,7 +335,10 @@
     "expected": {
       "kind": "equals",
       "value": "020 7946 0018"
-    }
+    },
+    "countries": [
+      "GB"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -368,7 +386,10 @@
     "expected": {
       "kind": "equals",
       "value": "(202) 555-0100"
-    }
+    },
+    "countries": [
+      "US"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -416,7 +437,10 @@
     "expected": {
       "kind": "equals",
       "value": true
-    }
+    },
+    "countries": [
+      "GB"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -457,7 +481,10 @@
     "expected": {
       "kind": "equals",
       "value": false
-    }
+    },
+    "countries": [
+      "GB"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -498,7 +525,10 @@
     "expected": {
       "kind": "equals",
       "value": false
-    }
+    },
+    "countries": [
+      "GB"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -532,7 +562,10 @@
     "expected": {
       "kind": "equals",
       "value": false
-    }
+    },
+    "countries": [
+      "GB"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -580,7 +613,10 @@
     "expected": {
       "kind": "equals",
       "value": "+442079460018"
-    }
+    },
+    "countries": [
+      "GB"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -621,6 +657,9 @@
     "expected": {
       "kind": "equals",
       "value": false
-    }
+    },
+    "countries": [
+      "GB"
+    ]
   }
 ]

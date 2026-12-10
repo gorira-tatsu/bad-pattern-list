@@ -14,6 +14,19 @@ node dist/cli.js list
 
 Default selection runs native adapters and installed comparison adapters for each domain. If a domain has no available implementation, missing comparison adapters produce `unsupported` rows instead of an empty success. Explicitly selecting a missing adapter or another domain also records `unsupported`.
 
+## Select country-specific cases
+
+```sh
+node dist/cli.js run --region JP
+node dist/cli.js run --region US,AU --domain date --adapter temporal,luxon
+node dist/cli.js run --region JP --include-global
+node dist/cli.js cases --region GB --format ndjson | node dist/cli.js run - --input-format ndjson
+```
+
+Cases carry a `countries` array of uppercase two-letter jurisdiction codes. Multiple codes are allowed. Omitted or empty arrays mean geographically general cases. The codes describe the example and its evidence, not a person's nationality or exclusive applicability. Code syntax is validated; this is not a complete ISO country registry.
+
+`--region` selects any of its comma-separated codes. General cases are included only with `--include-global`, which requires `--region`. Other filters intersect this selection. An empty selection exits 2 rather than claiming a passing run. `--country` remains the phone parser context for `probe`; it does not filter cases. See [coverage and evidence](evidence/geography.md).
+
 ## Pipe cases from curl
 
 The CLI does not fetch URLs itself. Use your normal HTTP tooling. These examples require Bash or another shell with `pipefail`.
