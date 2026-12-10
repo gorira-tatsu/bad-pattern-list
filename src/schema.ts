@@ -12,9 +12,10 @@ export type Source = {
   section: string;
   note: string;
 };
-type Common = {
+export type Common = {
   schemaVersion: 1;
   id: string;
+  ruleId?: string;
   title: string;
   assumption: string;
   rationale: string;
@@ -38,8 +39,17 @@ export type Case = Common &
       }
     | {
         domain: "date";
-        operation: "validate-date" | "calendar-day-hours" | "elapsed-day-hours";
+        operation:
+          | "validate-date"
+          | "calendar-day-hours"
+          | "elapsed-day-hours"
+          | "epoch-milliseconds";
         context: { timeZone: string };
+      }
+    | {
+        domain: "email";
+        operation: "validate-email";
+        context: { policy: "ascii-smtp-mailbox" };
       }
     | {
         domain: "name";
@@ -139,7 +149,7 @@ export const outcomeSchema = schema<Outcome>((value) => {
   object(v, ["kind", "message"]);
   return { kind, message: string(v.message, "outcome.message", 1) };
 });
-function parseSource(value: unknown): Source {
+export function parseSource(value: unknown): Source {
   const v = object(value, ["url", "accessed", "kind", "section", "note"]);
   const url = string(v.url, "source.url", 1, 4000);
   if (!["https:", "http:"].includes(new URL(url).protocol))
@@ -167,6 +177,7 @@ export const caseSchema = schema<Case>((value) => {
   const v = object(value, [
     "schemaVersion",
     "id",
+    "ruleId",
     "title",
     "assumption",
     "rationale",
@@ -184,6 +195,12 @@ export const caseSchema = schema<Case>((value) => {
   const id = string(v.id, "id");
   if (!/^[a-z0-9][a-z0-9._-]{0,99}$/.test(id))
     throw new Error("Invalid case ID");
+  let ruleId: string | undefined;
+  if (v.ruleId !== undefined) {
+    ruleId = string(v.ruleId, "ruleId");
+    if (!/^[a-z0-9][a-z0-9._-]{0,99}$/.test(ruleId))
+      throw new Error("Invalid rule ID");
+  }
   const p = object(v.provenance, ["kind", "license", "attribution"]);
   const countries = array(
     v.countries === undefined ? [] : v.countries,
@@ -202,6 +219,7 @@ export const caseSchema = schema<Case>((value) => {
   const common: Common = {
     schemaVersion: 1,
     id,
+    ...(ruleId === undefined ? {} : { ruleId }),
     title: string(v.title, "title", 1, 300),
     assumption: string(v.assumption, "assumption", 1, 2000),
     rationale: string(v.rationale, "rationale", 1, 4000),
@@ -224,12 +242,17 @@ export const caseSchema = schema<Case>((value) => {
     if (!common.sources.length)
       throw new Error("Reviewed expectations require at least one source");
     const actual = common.expected.value;
-    const boolean = ["validate", "validate-date", "nonempty"].includes(
-      String(v.operation),
-    );
-    const number = ["calendar-day-hours", "elapsed-day-hours"].includes(
-      String(v.operation),
-    );
+    const boolean = [
+      "validate",
+      "validate-email",
+      "validate-date",
+      "nonempty",
+    ].includes(String(v.operation));
+    const number = [
+      "calendar-day-hours",
+      "elapsed-day-hours",
+      "epoch-milliseconds",
+    ].includes(String(v.operation));
     if (
       boolean
         ? typeof actual !== "boolean"
@@ -239,7 +262,7 @@ export const caseSchema = schema<Case>((value) => {
     )
       throw new Error("Expected value has the wrong type for this operation");
   }
-  const domain = choice(v.domain, ["phone", "date", "name"], "domain");
+  const domain = choice(v.domain, ["phone", "date", "name", "email"], "domain");
   if (domain === "phone") {
     const context = object(v.context, ["country"]);
     let country: string | undefined;
@@ -266,10 +289,26 @@ export const caseSchema = schema<Case>((value) => {
       domain,
       operation: choice(
         v.operation,
-        ["validate-date", "calendar-day-hours", "elapsed-day-hours"],
+        [
+          "validate-date",
+          "calendar-day-hours",
+          "elapsed-day-hours",
+          "epoch-milliseconds",
+        ],
         "operation",
       ),
       context: { timeZone: string(context.timeZone, "timeZone", 1, 100) },
+    };
+  }
+  if (domain === "email") {
+    const context = object(v.context, ["policy"]);
+    return {
+      ...common,
+      domain,
+      operation: choice(v.operation, ["validate-email"], "operation"),
+      context: {
+        policy: choice(context.policy, ["ascii-smtp-mailbox"], "policy"),
+      },
     };
   }
   const context = object(v.context, ["policy"]);

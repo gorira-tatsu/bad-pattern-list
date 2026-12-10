@@ -1,0 +1,838 @@
+[
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.simple",
+    "ruleId": "email.ascii-mailbox-syntax",
+    "title": "Email syntax: simple",
+    "assumption": "A common email regex implements every SMTP syntax and length rule.",
+    "rationale": "A conventional mailbox matches the selected syntax.",
+    "tags": [
+      "syntax"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions",
+        "note": "SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "user@example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.plus-tag",
+    "ruleId": "email.ascii-mailbox-syntax",
+    "title": "Email syntax: plus-tag",
+    "assumption": "A common email regex implements every SMTP syntax and length rule.",
+    "rationale": "Plus is allowed in an atom. Acceptance does not mean every provider treats it as an alias.",
+    "tags": [
+      "syntax",
+      "provider-policy"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions",
+        "note": "SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5322.html#section-3.2.3",
+        "kind": "standard",
+        "section": "RFC 5322 section 3.2.3 atext",
+        "note": "The atext production includes plus, caret and underscore, among other ASCII punctuation.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "user+tag@example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.special-atom",
+    "ruleId": "email.ascii-mailbox-syntax",
+    "title": "Email syntax: special-atom",
+    "assumption": "A common email regex implements every SMTP syntax and length rule.",
+    "rationale": "Caret and underscore are atext characters, even when a practical form regex excludes them.",
+    "tags": [
+      "syntax"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions",
+        "note": "SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5322.html#section-3.2.3",
+        "kind": "standard",
+        "section": "RFC 5322 section 3.2.3 atext",
+        "note": "The atext production includes plus, caret and underscore, among other ASCII punctuation.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "^_^@example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.quoted-space",
+    "ruleId": "email.ascii-mailbox-syntax",
+    "title": "Email syntax: quoted-space",
+    "assumption": "A common email regex implements every SMTP syntax and length rule.",
+    "rationale": "A space is permitted inside the quoted local-part under this SMTP grammar.",
+    "tags": [
+      "quoted-local"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions",
+        "note": "SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "\"a b\"@example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.quoted-leading-dot",
+    "ruleId": "email.ascii-mailbox-syntax",
+    "title": "Email syntax: quoted-leading-dot",
+    "assumption": "A common email regex implements every SMTP syntax and length rule.",
+    "rationale": "A leading dot inside a quoted local-part is not an empty atom in a dot-string.",
+    "tags": [
+      "quoted-local"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions",
+        "note": "SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "\".user\"@example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.local-64",
+    "ruleId": "email.smtp-local-length",
+    "title": "Email syntax: local-64",
+    "assumption": "A common email regex implements every SMTP syntax and length rule.",
+    "rationale": "The ASCII local-part is exactly 64 octets.",
+    "tags": [
+      "boundary",
+      "length"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.1",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.5.3.1.1 Local-part",
+        "note": "The SMTP local-part limit is 64 octets. These fixtures use ASCII, so octets equal character count.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.local-65",
+    "ruleId": "email.smtp-local-length",
+    "title": "Email syntax: local-65",
+    "assumption": "A common email regex implements every SMTP syntax and length rule.",
+    "rationale": "The ASCII local-part exceeds the 64-octet boundary by one.",
+    "tags": [
+      "boundary",
+      "length"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.1",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.5.3.1.1 Local-part",
+        "note": "The SMTP local-part limit is 64 octets. These fixtures use ASCII, so octets equal character count.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.leading-dot",
+    "ruleId": "email.ascii-mailbox-syntax",
+    "title": "Email syntax: leading-dot",
+    "assumption": "A common email regex implements every SMTP syntax and length rule.",
+    "rationale": "An unquoted dot-string cannot begin with an empty atom.",
+    "tags": [
+      "boundary",
+      "dot-string"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions",
+        "note": "SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": ".user@example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.trailing-dot",
+    "ruleId": "email.ascii-mailbox-syntax",
+    "title": "Email syntax: trailing-dot",
+    "assumption": "A common email regex implements every SMTP syntax and length rule.",
+    "rationale": "An unquoted dot-string cannot end with an empty atom.",
+    "tags": [
+      "boundary",
+      "dot-string"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions",
+        "note": "SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "user.@example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.consecutive-dots",
+    "ruleId": "email.ascii-mailbox-syntax",
+    "title": "Email syntax: consecutive-dots",
+    "assumption": "A common email regex implements every SMTP syntax and length rule.",
+    "rationale": "Consecutive unquoted dots leave an empty atom.",
+    "tags": [
+      "boundary",
+      "dot-string"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions",
+        "note": "SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "a..b@example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.empty-local",
+    "ruleId": "email.ascii-mailbox-syntax",
+    "title": "Email syntax: empty-local",
+    "assumption": "A common email regex implements every SMTP syntax and length rule.",
+    "rationale": "An absent local-part does not satisfy the Mailbox production.",
+    "tags": [
+      "boundary",
+      "empty"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions",
+        "note": "SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "@example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.domain-label-63",
+    "ruleId": "email.dns-label-length",
+    "title": "Email syntax: domain-label-63",
+    "assumption": "A common email regex implements every SMTP syntax and length rule.",
+    "rationale": "The first ASCII domain label is exactly 63 octets.",
+    "tags": [
+      "boundary",
+      "length"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc1035.html#section-2.3.4",
+        "kind": "standard",
+        "section": "RFC 1035 sections 2.3.4 and 3.1 DNS labels",
+        "note": "An individual DNS label has at most 63 octets. These fixtures use ASCII labels beneath the reserved example.com domain.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "user@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.domain-label-64",
+    "ruleId": "email.dns-label-length",
+    "title": "Email syntax: domain-label-64",
+    "assumption": "A common email regex implements every SMTP syntax and length rule.",
+    "rationale": "The first ASCII domain label exceeds the 63-octet limit by one.",
+    "tags": [
+      "boundary",
+      "length"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc1035.html#section-2.3.4",
+        "kind": "standard",
+        "section": "RFC 1035 sections 2.3.4 and 3.1 DNS labels",
+        "note": "An individual DNS label has at most 63 octets. These fixtures use ASCII labels beneath the reserved example.com domain.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "user@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.mailbox-254",
+    "ruleId": "email.smtp-path-length",
+    "title": "Email syntax: mailbox-254",
+    "assumption": "A common email regex implements every SMTP syntax and length rule.",
+    "rationale": "The 254-octet mailbox plus two angle brackets fits the 256-octet non-source-routed path limit. Every label is within 63 octets.",
+    "tags": [
+      "boundary",
+      "length"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.3",
+        "kind": "standard",
+        "section": "RFC 5321 sections 4.1.2 Path and 4.5.3.1.3 Path limit",
+        "note": "A path is at most 256 octets including punctuation. The selected non-source-routed mailbox leaves 254 octets after its enclosing angle brackets.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc1035.html#section-2.3.4",
+        "kind": "standard",
+        "section": "RFC 1035 sections 2.3.4 and 3.1 DNS labels",
+        "note": "An individual DNS label has at most 63 octets. These fixtures use ASCII labels beneath the reserved example.com domain.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.1",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.5.3.1.1 Local-part",
+        "note": "The SMTP local-part limit is 64 octets. These fixtures use ASCII, so octets equal character count.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddd.example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.mailbox-255",
+    "ruleId": "email.smtp-path-length",
+    "title": "Email syntax: mailbox-255",
+    "assumption": "A common email regex implements every SMTP syntax and length rule.",
+    "rationale": "The 255-octet mailbox plus two angle brackets exceeds this SMTP path limit, although local-part and label lengths separately fit.",
+    "tags": [
+      "boundary",
+      "length"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.3",
+        "kind": "standard",
+        "section": "RFC 5321 sections 4.1.2 Path and 4.5.3.1.3 Path limit",
+        "note": "A path is at most 256 octets including punctuation. The selected non-source-routed mailbox leaves 254 octets after its enclosing angle brackets.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc1035.html#section-2.3.4",
+        "kind": "standard",
+        "section": "RFC 1035 sections 2.3.4 and 3.1 DNS labels",
+        "note": "An individual DNS label has at most 63 octets. These fixtures use ASCII labels beneath the reserved example.com domain.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.1",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.5.3.1.1 Local-part",
+        "note": "The SMTP local-part limit is 64 octets. These fixtures use ASCII, so octets equal character count.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddd.example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.non-ascii-local",
+    "ruleId": "email.ascii-mailbox-syntax",
+    "title": "Email syntax: non-ascii-local",
+    "assumption": "A common email regex implements every SMTP syntax and length rule.",
+    "rationale": "The profile excludes SMTPUTF8. Rejection here does not mean an internationalized mailbox is universally invalid.",
+    "tags": [
+      "profile",
+      "unicode"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/email.md",
+        "kind": "policy",
+        "section": "ASCII SMTP mailbox profile",
+        "note": "This profile checks an ASCII mailbox with a DNS-name domain. It excludes display names, comments, address literals and SMTPUTF8 without asserting that other email profiles are invalid.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions",
+        "note": "SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "é@example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.domain-leading-hyphen",
+    "ruleId": "email.ascii-mailbox-syntax",
+    "title": "Email syntax: domain-leading-hyphen",
+    "assumption": "A common email regex implements every SMTP syntax and length rule.",
+    "rationale": "The first domain label starts with a hyphen rather than a letter or digit.",
+    "tags": [
+      "boundary",
+      "hostname"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions",
+        "note": "SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "user@-a.example.com"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "email",
+    "operation": "validate-email",
+    "context": {
+      "policy": "ascii-smtp-mailbox"
+    },
+    "countries": [],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic mailbox under the RFC 2606 reserved example.com domain; no messages or DNS queries sent."
+    },
+    "id": "email.domain-underscore",
+    "ruleId": "email.ascii-mailbox-syntax",
+    "title": "Email syntax: domain-underscore",
+    "assumption": "A common email regex implements every SMTP syntax and length rule.",
+    "rationale": "The SMTP Domain production excludes underscore within hostname labels.",
+    "tags": [
+      "hostname"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions",
+        "note": "SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc2606.html#section-3",
+        "kind": "standard",
+        "section": "RFC 2606 section 3 Reserved Example Second Level Domain Names",
+        "note": "example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "user@a_b.example.com"
+  }
+]

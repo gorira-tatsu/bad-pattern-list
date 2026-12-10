@@ -1,0 +1,646 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "name.boundary-ascii-19",
+    "title": "String boundary: ascii-19",
+    "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+    "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+    "tags": [
+      "boundary",
+      "string-contract"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+        "kind": "policy",
+        "section": "String preservation and nonempty boundary",
+        "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "kind": "standard",
+        "section": "ECMA-262 section 6.1.4 The String Type",
+        "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "xxxxxxxxxxxxxxxxxxx"
+    },
+    "input": "xxxxxxxxxxxxxxxxxxx",
+    "domain": "name",
+    "operation": "preserve",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "ruleId": "name.preserve-original"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.boundary-ascii-20",
+    "title": "String boundary: ascii-20",
+    "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+    "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+    "tags": [
+      "boundary",
+      "string-contract"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+        "kind": "policy",
+        "section": "String preservation and nonempty boundary",
+        "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "kind": "standard",
+        "section": "ECMA-262 section 6.1.4 The String Type",
+        "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "xxxxxxxxxxxxxxxxxxxx"
+    },
+    "input": "xxxxxxxxxxxxxxxxxxxx",
+    "domain": "name",
+    "operation": "preserve",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "ruleId": "name.preserve-original"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.boundary-ascii-21",
+    "title": "String boundary: ascii-21",
+    "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+    "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+    "tags": [
+      "boundary",
+      "string-contract"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+        "kind": "policy",
+        "section": "String preservation and nonempty boundary",
+        "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "kind": "standard",
+        "section": "ECMA-262 section 6.1.4 The String Type",
+        "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "xxxxxxxxxxxxxxxxxxxxx"
+    },
+    "input": "xxxxxxxxxxxxxxxxxxxxx",
+    "domain": "name",
+    "operation": "preserve",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "ruleId": "name.preserve-original"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.boundary-multibyte-20",
+    "title": "String boundary: multibyte-20",
+    "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+    "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+    "tags": [
+      "boundary",
+      "string-contract"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+        "kind": "policy",
+        "section": "String preservation and nonempty boundary",
+        "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "kind": "standard",
+        "section": "ECMA-262 section 6.1.4 The String Type",
+        "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "名名名名名名名名名名名名名名名名名名名名"
+    },
+    "input": "名名名名名名名名名名名名名名名名名名名名",
+    "domain": "name",
+    "operation": "preserve",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "ruleId": "name.preserve-original"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.boundary-supplementary-10",
+    "title": "String boundary: supplementary-10",
+    "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+    "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+    "tags": [
+      "boundary",
+      "string-contract"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+        "kind": "policy",
+        "section": "String preservation and nonempty boundary",
+        "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "kind": "standard",
+        "section": "ECMA-262 section 6.1.4 The String Type",
+        "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷"
+    },
+    "input": "𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷",
+    "domain": "name",
+    "operation": "preserve",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "ruleId": "name.preserve-original"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.boundary-combining-20",
+    "title": "String boundary: combining-20",
+    "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+    "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+    "tags": [
+      "boundary",
+      "string-contract"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+        "kind": "policy",
+        "section": "String preservation and nonempty boundary",
+        "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "kind": "standard",
+        "section": "ECMA-262 section 6.1.4 The String Type",
+        "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "éééééééééééééééééééé"
+    },
+    "input": "éééééééééééééééééééé",
+    "domain": "name",
+    "operation": "preserve",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "ruleId": "name.preserve-original"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.boundary-space-only",
+    "title": "String boundary: space-only",
+    "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+    "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+    "tags": [
+      "boundary",
+      "string-contract"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+        "kind": "policy",
+        "section": "String preservation and nonempty boundary",
+        "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "kind": "standard",
+        "section": "ECMA-262 section 6.1.4 The String Type",
+        "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": " ",
+    "domain": "name",
+    "operation": "nonempty",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "ruleId": "name.nonempty-code-units"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.boundary-empty-nonempty",
+    "title": "String boundary: empty-nonempty",
+    "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+    "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+    "tags": [
+      "boundary",
+      "string-contract"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+        "kind": "policy",
+        "section": "String preservation and nonempty boundary",
+        "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "kind": "standard",
+        "section": "ECMA-262 section 6.1.4 The String Type",
+        "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "",
+    "domain": "name",
+    "operation": "nonempty",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "ruleId": "name.nonempty-code-units"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.boundary-nul-roundtrip",
+    "title": "String boundary: nul-roundtrip",
+    "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+    "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+    "tags": [
+      "boundary",
+      "string-contract"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+        "kind": "policy",
+        "section": "String preservation and nonempty boundary",
+        "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "kind": "standard",
+        "section": "ECMA-262 section 6.1.4 The String Type",
+        "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "A\u0000B"
+    },
+    "input": "A\u0000B",
+    "domain": "name",
+    "operation": "preserve",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "ruleId": "name.preserve-original"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.boundary-line-break-roundtrip",
+    "title": "String boundary: line-break-roundtrip",
+    "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+    "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+    "tags": [
+      "boundary",
+      "string-contract"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+        "kind": "policy",
+        "section": "String preservation and nonempty boundary",
+        "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "kind": "standard",
+        "section": "ECMA-262 section 6.1.4 The String Type",
+        "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "A\nB"
+    },
+    "input": "A\nB",
+    "domain": "name",
+    "operation": "preserve",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "ruleId": "name.preserve-original"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.literal-null-title",
+    "title": "Preserve the literal string 'Null'",
+    "assumption": "A string that resembles a missing-value marker means the value is absent.",
+    "rationale": "The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.",
+    "tags": [
+      "boundary",
+      "string-contract"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+        "kind": "policy",
+        "section": "String preservation and nonempty boundary",
+        "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "kind": "standard",
+        "section": "ECMA-262 section 6.1.4 The String Type",
+        "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-3",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "RFC 8259 sections 3 and 7",
+        "note": "JSON string values and the literal null are different value types; quoting changes the represented value."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "Null"
+    },
+    "input": "Null",
+    "domain": "name",
+    "operation": "preserve",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "ruleId": "name.preserve-original"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.literal-null-upper",
+    "title": "Preserve the literal string 'NULL'",
+    "assumption": "A string that resembles a missing-value marker means the value is absent.",
+    "rationale": "The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.",
+    "tags": [
+      "boundary",
+      "string-contract"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+        "kind": "policy",
+        "section": "String preservation and nonempty boundary",
+        "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "kind": "standard",
+        "section": "ECMA-262 section 6.1.4 The String Type",
+        "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-3",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "RFC 8259 sections 3 and 7",
+        "note": "JSON string values and the literal null are different value types; quoting changes the represented value."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "NULL"
+    },
+    "input": "NULL",
+    "domain": "name",
+    "operation": "preserve",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "ruleId": "name.preserve-original"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.literal-undefined",
+    "title": "Preserve the literal string 'undefined'",
+    "assumption": "A string that resembles a missing-value marker means the value is absent.",
+    "rationale": "The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.",
+    "tags": [
+      "boundary",
+      "string-contract"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+        "kind": "policy",
+        "section": "String preservation and nonempty boundary",
+        "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "kind": "standard",
+        "section": "ECMA-262 section 6.1.4 The String Type",
+        "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-3",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "RFC 8259 sections 3 and 7",
+        "note": "JSON string values and the literal null are different value types; quoting changes the represented value."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "undefined"
+    },
+    "input": "undefined",
+    "domain": "name",
+    "operation": "preserve",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "ruleId": "name.preserve-original"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.empty-preserve",
+    "title": "Preserve the literal string ''",
+    "assumption": "A string that resembles a missing-value marker means the value is absent.",
+    "rationale": "The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.",
+    "tags": [
+      "boundary",
+      "string-contract"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+        "kind": "policy",
+        "section": "String preservation and nonempty boundary",
+        "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "kind": "standard",
+        "section": "ECMA-262 section 6.1.4 The String Type",
+        "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-3",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "RFC 8259 sections 3 and 7",
+        "note": "JSON string values and the literal null are different value types; quoting changes the represented value."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": ""
+    },
+    "input": "",
+    "domain": "name",
+    "operation": "preserve",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "ruleId": "name.preserve-original"
+  }
+]

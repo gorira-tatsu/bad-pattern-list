@@ -40,7 +40,8 @@
       "kind": "equals",
       "value": "Sora"
     },
-    "countries": []
+    "countries": [],
+    "ruleId": "name.preserve-original"
   },
   {
     "schemaVersion": 1,
@@ -83,7 +84,8 @@
       "kind": "equals",
       "value": "Zoë Example"
     },
-    "countries": []
+    "countries": [],
+    "ruleId": "name.preserve-original"
   },
   {
     "schemaVersion": 1,
@@ -133,7 +135,8 @@
       "kind": "equals",
       "value": "Zoë Example"
     },
-    "countries": []
+    "countries": [],
+    "ruleId": "name.preserve-original"
   },
   {
     "schemaVersion": 1,
@@ -176,7 +179,8 @@
       "kind": "equals",
       "value": "Ari O'Example"
     },
-    "countries": []
+    "countries": [],
+    "ruleId": "name.preserve-original"
   },
   {
     "schemaVersion": 1,
@@ -219,7 +223,8 @@
       "kind": "equals",
       "value": "Ari-Lin Example"
     },
-    "countries": []
+    "countries": [],
+    "ruleId": "name.preserve-original"
   },
   {
     "schemaVersion": 1,
@@ -262,7 +267,8 @@
       "kind": "equals",
       "value": "نور مثال"
     },
-    "countries": []
+    "countries": [],
+    "ruleId": "name.preserve-original"
   },
   {
     "schemaVersion": 1,
@@ -312,7 +318,8 @@
       "kind": "equals",
       "value": "例示 太郎"
     },
-    "countries": []
+    "countries": [],
+    "ruleId": "name.preserve-original"
   },
   {
     "schemaVersion": 1,
@@ -355,7 +362,8 @@
       "kind": "equals",
       "value": "Ana Luz de Ejemplo"
     },
-    "countries": []
+    "countries": [],
+    "ruleId": "name.preserve-original"
   },
   {
     "schemaVersion": 1,
@@ -398,7 +406,8 @@
       "kind": "equals",
       "value": "ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"
     },
-    "countries": []
+    "countries": [],
+    "ruleId": "name.preserve-original"
   },
   {
     "schemaVersion": 1,
@@ -441,7 +450,8 @@
       "kind": "equals",
       "value": "  Sora Example  "
     },
-    "countries": []
+    "countries": [],
+    "ruleId": "name.preserve-original"
   },
   {
     "schemaVersion": 1,
@@ -484,7 +494,8 @@
       "kind": "equals",
       "value": "𠮷野 例"
     },
-    "countries": []
+    "countries": [],
+    "ruleId": "name.preserve-original"
   },
   {
     "schemaVersion": 1,
@@ -527,6 +538,7 @@
       "kind": "equals",
       "value": false
     },
-    "countries": []
+    "countries": [],
+    "ruleId": "name.nonempty-code-units"
   }
 ]

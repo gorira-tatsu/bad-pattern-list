@@ -1,0 +1,22 @@
+# bad-pattern-list
+
+> Evidence-backed edge cases and reproducible JavaScript/TypeScript library comparisons. One package, zero production dependencies; comparison packages are optional. Not yet published to npm.
+
+## Start
+
+- [Getting started](https://gorira-tatsu.github.io/bad-pattern-list/getting-started.html)
+- [CLI and structured diagnostics](https://gorira-tatsu.github.io/bad-pattern-list/CLI.html)
+- [API and lightweight imports](https://gorira-tatsu.github.io/bad-pattern-list/API.html)
+- [Integration recipes](https://gorira-tatsu.github.io/bad-pattern-list/INTEGRATIONS.html)
+
+## Evidence and results
+
+- [Rule registry](https://gorira-tatsu.github.io/bad-pattern-list/rules/index.html)
+- [Test inventory](https://gorira-tatsu.github.io/bad-pattern-list/TESTS.html)
+- [Measured results](https://gorira-tatsu.github.io/bad-pattern-list/comparisons/latest.json)
+- [Multiple-version matrix](https://gorira-tatsu.github.io/bad-pattern-list/comparisons/version-matrix.json)
+- [Provenance and exact artifact hashes](https://gorira-tatsu.github.io/bad-pattern-list/comparisons/provenance.json)
+
+## Execution contract
+
+Use `bpl doctor` to inspect installed adapters. Use `--error-format json` for stable diagnostic codes and suggestions on stderr. Keep stdout as the report. `--region CA` selects only cases labeled CA; `--include-global` is explicit. Use `--strict` when all selected checks must match. Exit 0 means the command completed under its selected policy; it does not imply every result matched. Inspect result states. Do not install suggested packages without the caller's authorization. Do not rewrite expectations to make a library pass. Preserve rule IDs, sources, package versions, and hashes when summarizing results.

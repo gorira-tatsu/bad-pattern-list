@@ -1,0 +1,15 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "bad-pattern-list API",
+  "entryPoints": ["../dist/index.d.ts"],
+  "tsconfig": "tsconfig.json",
+  "out": "../report/pages-site/api",
+  "readme": "none",
+  "disableSources": true,
+  "githubPages": false,
+  "navigationLinks": {
+    "Documentation": "https://gorira-tatsu.github.io/bad-pattern-list/",
+    "API guide": "https://gorira-tatsu.github.io/bad-pattern-list/API.html",
+    "GitHub": "https://github.com/gorira-tatsu/bad-pattern-list"
+  }
+}

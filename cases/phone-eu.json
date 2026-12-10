@@ -1,0 +1,781 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "phone.de-drama-first",
+    "title": "Berlin fiction-range first endpoint normalizes without trunk zero",
+    "assumption": "All leading zeroes belong to the international number",
+    "rationale": "The documented Berlin drama endpoint removes national prefix 0 and uses country code 49. Range membership is not subscriber assignment.",
+    "tags": [
+      "numbering-plan",
+      "boundary"
+    ],
+    "countries": [
+      "DE"
+    ],
+    "sources": [
+      {
+        "url": "https://bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/DramaNumbers/artikel.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Ortsnetzrufnummern, Berlin row",
+        "note": "Berlin drama range: (0)30 23125 000 through 999; permanently not assigned to subscribers."
+      },
+      {
+        "url": "https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.164C-2011-PDF-E.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Dialling Procedures, Germany row; TSB note 3 (15 December 2011 edition)",
+        "note": "Historical reference for country code +49 and trunk conventions only; not used as a current allocation inventory."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ],
+    "provenance": {
+      "kind": "reserved",
+      "license": "MIT",
+      "attribution": "Project-authored fixture using an official fiction range; no real subscriber record"
+    },
+    "domain": "phone",
+    "operation": "e164",
+    "input": "030 23125 000",
+    "context": {
+      "country": "DE"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "+493023125000"
+    },
+    "ruleId": "phone.eu-trunk-representation"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.de-drama-last",
+    "title": "Berlin fiction-range last endpoint normalizes without trunk zero",
+    "assumption": "All leading zeroes belong to the international number",
+    "rationale": "The documented Berlin drama endpoint removes national prefix 0 and uses country code 49. Range membership is not subscriber assignment.",
+    "tags": [
+      "numbering-plan",
+      "boundary"
+    ],
+    "countries": [
+      "DE"
+    ],
+    "sources": [
+      {
+        "url": "https://bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/DramaNumbers/artikel.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Ortsnetzrufnummern, Berlin row",
+        "note": "Berlin drama range: (0)30 23125 000 through 999; permanently not assigned to subscribers."
+      },
+      {
+        "url": "https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.164C-2011-PDF-E.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Dialling Procedures, Germany row; TSB note 3 (15 December 2011 edition)",
+        "note": "Historical reference for country code +49 and trunk conventions only; not used as a current allocation inventory."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ],
+    "provenance": {
+      "kind": "reserved",
+      "license": "MIT",
+      "attribution": "Project-authored fixture using an official fiction range; no real subscriber record"
+    },
+    "domain": "phone",
+    "operation": "e164",
+    "input": "030 23125 999",
+    "context": {
+      "country": "DE"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "+493023125999"
+    },
+    "ruleId": "phone.eu-trunk-representation"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.de-area-only",
+    "title": "An area code alone is not a subscriber number",
+    "assumption": "A recognized area code makes a complete telephone number",
+    "rationale": "030 supplies Berlin context but has no subscriber component. The published fiction examples illustrate the required distinction.",
+    "tags": [
+      "numbering-plan",
+      "boundary"
+    ],
+    "countries": [
+      "DE"
+    ],
+    "sources": [
+      {
+        "url": "https://bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/DramaNumbers/artikel.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Ortsnetzrufnummern, Berlin row",
+        "note": "Berlin drama range: (0)30 23125 000 through 999; permanently not assigned to subscribers."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored structurally invalid input; no subscriber record or reservation claim"
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "030",
+    "context": {
+      "country": "DE"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.de-area-subscriber"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.fr-drama-first",
+    "title": "French fiction-range first endpoint normalizes",
+    "assumption": "Reserved fiction numbers cannot have a canonical representation",
+    "rationale": "The 01 99 00 fiction root has a four-digit suffix. Preserve its endpoint digits and replace the national trunk prefix with +33.",
+    "tags": [
+      "numbering-plan",
+      "boundary"
+    ],
+    "countries": [
+      "FR"
+    ],
+    "sources": [
+      {
+        "url": "https://www.arcep.fr/uploads/tx_gsavis/25-2215.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Annex 1, plan version 1 January 2026, Numéros pour œuvres audiovisuelles, printed pages 54-55/67; general number formats",
+        "note": "The 01 99 00 root is reserved for audiovisual fiction. Metropolitan international notation uses +33 without the national prefix 0."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ],
+    "provenance": {
+      "kind": "reserved",
+      "license": "MIT",
+      "attribution": "Project-authored fixture using an official fiction range; no real subscriber record"
+    },
+    "domain": "phone",
+    "operation": "e164",
+    "input": "01 99 00 00 00",
+    "context": {
+      "country": "FR"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "+33199000000"
+    },
+    "ruleId": "phone.eu-trunk-representation"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.fr-drama-last",
+    "title": "French fiction-range last endpoint normalizes",
+    "assumption": "Reserved fiction numbers cannot have a canonical representation",
+    "rationale": "The 01 99 00 fiction root has a four-digit suffix. Preserve its endpoint digits and replace the national trunk prefix with +33.",
+    "tags": [
+      "numbering-plan",
+      "boundary"
+    ],
+    "countries": [
+      "FR"
+    ],
+    "sources": [
+      {
+        "url": "https://www.arcep.fr/uploads/tx_gsavis/25-2215.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Annex 1, plan version 1 January 2026, Numéros pour œuvres audiovisuelles, printed pages 54-55/67; general number formats",
+        "note": "The 01 99 00 root is reserved for audiovisual fiction. Metropolitan international notation uses +33 without the national prefix 0."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ],
+    "provenance": {
+      "kind": "reserved",
+      "license": "MIT",
+      "attribution": "Project-authored fixture using an official fiction range; no real subscriber record"
+    },
+    "domain": "phone",
+    "operation": "e164",
+    "input": "01 99 00 99 99",
+    "context": {
+      "country": "FR"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "+33199009999"
+    },
+    "ruleId": "phone.eu-trunk-representation"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.fr-truncated",
+    "title": "A truncated French geographic value fails validation",
+    "assumption": "A known prefix makes a shortened number valid",
+    "rationale": "This synthetic input has nine national digits instead of the ten-digit geographic representation; the 01 99 00 fiction root does not make a truncated suffix complete.",
+    "tags": [
+      "numbering-plan",
+      "boundary"
+    ],
+    "countries": [
+      "FR"
+    ],
+    "sources": [
+      {
+        "url": "https://www.arcep.fr/uploads/tx_gsavis/25-2215.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Annex 1, plan version 1 January 2026, Numéros pour œuvres audiovisuelles, printed pages 54-55/67; general number formats",
+        "note": "The 01 99 00 root is reserved for audiovisual fiction. Metropolitan international notation uses +33 without the national prefix 0."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored structurally invalid input; no subscriber record or reservation claim"
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "019900000",
+    "context": {
+      "country": "FR"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.fr-selected-length"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.ie-mobile-drama-first",
+    "title": "Irish mobile fiction-range first endpoint normalizes",
+    "assumption": "A canonical mobile number must identify a subscriber",
+    "rationale": "The 089 011 fiction range is explicitly reserved. National prefix 0 is excluded when forming +353 followed by the national significant number.",
+    "tags": [
+      "numbering-plan",
+      "boundary"
+    ],
+    "countries": [
+      "IE"
+    ],
+    "sources": [
+      {
+        "url": "https://www.comreg.ie/media/2024/04/ComReg-15136R4.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Appendix 10, Table 3, 089 row, page 65/91",
+        "note": "089 subscriber numbers have seven digits; 089 011 0000 through 089 011 0999 are reserved for drama. Eight-digit mailbox numbers are a separate category."
+      },
+      {
+        "url": "https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.164C-2011-PDF-E.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Dialling Procedures, Ireland row; TSB note 3 (15 December 2011 edition)",
+        "note": "Historical reference for country code +353 and trunk conventions only; not used as a current allocation inventory."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ],
+    "provenance": {
+      "kind": "reserved",
+      "license": "MIT",
+      "attribution": "Project-authored fixture using an official fiction range; no real subscriber record"
+    },
+    "domain": "phone",
+    "operation": "e164",
+    "input": "089 011 0000",
+    "context": {
+      "country": "IE"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "+353890110000"
+    },
+    "ruleId": "phone.eu-trunk-representation"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.ie-mobile-drama-last",
+    "title": "Irish mobile fiction-range last endpoint normalizes",
+    "assumption": "A canonical mobile number must identify a subscriber",
+    "rationale": "The 089 011 fiction range is explicitly reserved. National prefix 0 is excluded when forming +353 followed by the national significant number.",
+    "tags": [
+      "numbering-plan",
+      "boundary"
+    ],
+    "countries": [
+      "IE"
+    ],
+    "sources": [
+      {
+        "url": "https://www.comreg.ie/media/2024/04/ComReg-15136R4.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Appendix 10, Table 3, 089 row, page 65/91",
+        "note": "089 subscriber numbers have seven digits; 089 011 0000 through 089 011 0999 are reserved for drama. Eight-digit mailbox numbers are a separate category."
+      },
+      {
+        "url": "https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.164C-2011-PDF-E.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Dialling Procedures, Ireland row; TSB note 3 (15 December 2011 edition)",
+        "note": "Historical reference for country code +353 and trunk conventions only; not used as a current allocation inventory."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ],
+    "provenance": {
+      "kind": "reserved",
+      "license": "MIT",
+      "attribution": "Project-authored fixture using an official fiction range; no real subscriber record"
+    },
+    "domain": "phone",
+    "operation": "e164",
+    "input": "089 011 0999",
+    "context": {
+      "country": "IE"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "+353890110999"
+    },
+    "ruleId": "phone.eu-trunk-representation"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.ie-mobile-truncated",
+    "title": "An Irish subscriber component cannot lose a digit",
+    "assumption": "Mobile prefixes determine validity without length checks",
+    "rationale": "The 089 input has six subscriber digits; Table 3 requires seven for subscriber numbers, with mailbox numbers treated separately.",
+    "tags": [
+      "numbering-plan",
+      "boundary"
+    ],
+    "countries": [
+      "IE"
+    ],
+    "sources": [
+      {
+        "url": "https://www.comreg.ie/media/2024/04/ComReg-15136R4.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Appendix 10, Table 3, 089 row, page 65/91",
+        "note": "089 subscriber numbers have seven digits; 089 011 0000 through 089 011 0999 are reserved for drama. Eight-digit mailbox numbers are a separate category."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored structurally invalid input; no subscriber record or reservation claim"
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "089011000",
+    "context": {
+      "country": "IE"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.ie-mobile-length"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.it-leading-zero-representation",
+    "title": "Italian geographic zero survives normalization",
+    "assumption": "Every national leading zero should be stripped",
+    "rationale": "The initial 0 identifies geographic numbering and is retained after +39. The short fixture is intentionally invalid; its paired validation case demonstrates that normalization does not establish validity.",
+    "tags": [
+      "numbering-plan",
+      "leading-zero",
+      "normalization-not-validation"
+    ],
+    "countries": [
+      "IT"
+    ],
+    "sources": [
+      {
+        "url": "https://www.agcom.it/sites/default/files/migration/attachment/Allegato%2020-2-2015.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Annex A to decision 8/15/CIR, Article 7(2)-(3)",
+        "note": "Geographic numbering includes its initial 0. The 11-digit maximum has a one-extra-digit private-switchboard exception, so the overlength fixture uses 13 national digits."
+      },
+      {
+        "url": "https://www.itu.int/dms_pub/itu-t/oth/02/02/T020200006B0001PDFE.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "AGCOM communication 25 June 2012, numbering table, 02 Milano row, PDF page 3",
+        "note": "The Milan geographic row lists a six-digit minimum. The short synthetic fixture has only five national digits; no subscriber is represented."
+      },
+      {
+        "url": "https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.164C-2011-PDF-E.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Dialling Procedures, Italy row; TSB note 3 (15 December 2011 edition)",
+        "note": "Historical reference for country code +39 and trunk conventions only; not used as a current allocation inventory."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored structurally invalid input; no subscriber record or reservation claim"
+    },
+    "domain": "phone",
+    "operation": "e164",
+    "input": "02000",
+    "context": {
+      "country": "IT"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "+3902000"
+    },
+    "ruleId": "phone.it-significant-zero"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.it-too-short",
+    "title": "Normalization does not make the short Milan fixture valid",
+    "assumption": "Producing canonical text proves that a number is valid",
+    "rationale": "The synthetic 02000 input has five national digits, below the six-digit Milan minimum in the cited AGCOM communication.",
+    "tags": [
+      "numbering-plan",
+      "boundary"
+    ],
+    "countries": [
+      "IT"
+    ],
+    "sources": [
+      {
+        "url": "https://www.itu.int/dms_pub/itu-t/oth/02/02/T020200006B0001PDFE.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "AGCOM communication 25 June 2012, numbering table, 02 Milano row, PDF page 3",
+        "note": "The Milan geographic row lists a six-digit minimum. The short synthetic fixture has only five national digits; no subscriber is represented."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored structurally invalid input; no subscriber record or reservation claim"
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "02000",
+    "context": {
+      "country": "IT"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.it-geographic-length"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.it-beyond-switchboard-limit",
+    "title": "Thirteen geographic national digits exceed the switchboard exception",
+    "assumption": "Private-switchboard extensions have no numbering limit",
+    "rationale": "This 13-digit synthetic geographic input exceeds both the 11-digit ordinary maximum and the permitted one-extra-digit private-switchboard exception.",
+    "tags": [
+      "numbering-plan",
+      "boundary"
+    ],
+    "countries": [
+      "IT"
+    ],
+    "sources": [
+      {
+        "url": "https://www.agcom.it/sites/default/files/migration/attachment/Allegato%2020-2-2015.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Annex A to decision 8/15/CIR, Article 7(2)-(3)",
+        "note": "Geographic numbering includes its initial 0. The 11-digit maximum has a one-extra-digit private-switchboard exception, so the overlength fixture uses 13 national digits."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored structurally invalid input; no subscriber record or reservation claim"
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "0212345678901",
+    "context": {
+      "country": "IT"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.it-geographic-length"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.es-geographic-one-short",
+    "title": "A ES geographic value one digit too short is rejected",
+    "assumption": "Nearby lengths are interchangeable inside a known geographic prefix",
+    "rationale": "This synthetic geographic input has 8 national digits; the cited class requires 9. Other service classes are outside this assertion.",
+    "tags": [
+      "numbering-plan",
+      "boundary"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "sources": [
+      {
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-21841",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Annex, Plan nacional de numeración telefónica, sections 4.1-4.2, 5.1 and 6.1",
+        "note": "Ordinary geographic numbers use nine national digits. Short codes and separately designated services have exceptions; these fixtures use the geographic 91 prefix."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored structurally invalid input; no subscriber record or reservation claim"
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "91222222",
+    "context": {
+      "country": "ES"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.es-geographic-length"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.es-geographic-one-long",
+    "title": "A ES geographic value one digit too long is rejected",
+    "assumption": "Nearby lengths are interchangeable inside a known geographic prefix",
+    "rationale": "This synthetic geographic input has 10 national digits; the cited class requires 9. Other service classes are outside this assertion.",
+    "tags": [
+      "numbering-plan",
+      "boundary"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "sources": [
+      {
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-21841",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Annex, Plan nacional de numeración telefónica, sections 4.1-4.2, 5.1 and 6.1",
+        "note": "Ordinary geographic numbers use nine national digits. Short codes and separately designated services have exceptions; these fixtures use the geographic 91 prefix."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored structurally invalid input; no subscriber record or reservation claim"
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "9122222222",
+    "context": {
+      "country": "ES"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.es-geographic-length"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.nl-geographic-one-short",
+    "title": "A NL geographic value one digit too short is rejected",
+    "assumption": "Nearby lengths are interchangeable inside a known geographic prefix",
+    "rationale": "This synthetic geographic input has 9 national digits; the cited class requires 10. Other service classes are outside this assertion.",
+    "tags": [
+      "numbering-plan",
+      "boundary"
+    ],
+    "countries": [
+      "NL"
+    ],
+    "sources": [
+      {
+        "url": "https://www.acm.nl/system/files/documents/monitor-nummeruitgifte-2024.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Monitor Nummeruitgifte 2024, April 2025, section 4.1.1, printed page 8/19",
+        "note": "Geographic numbers have ten digits in national form including their area prefix. This is not a length rule for every Dutch service."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored structurally invalid input; no subscriber record or reservation claim"
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "020222222",
+    "context": {
+      "country": "NL"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.nl-geographic-length"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "phone.nl-geographic-one-long",
+    "title": "A NL geographic value one digit too long is rejected",
+    "assumption": "Nearby lengths are interchangeable inside a known geographic prefix",
+    "rationale": "This synthetic geographic input has 11 national digits; the cited class requires 10. Other service classes are outside this assertion.",
+    "tags": [
+      "numbering-plan",
+      "boundary"
+    ],
+    "countries": [
+      "NL"
+    ],
+    "sources": [
+      {
+        "url": "https://www.acm.nl/system/files/documents/monitor-nummeruitgifte-2024.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Monitor Nummeruitgifte 2024, April 2025, section 4.1.1, printed page 8/19",
+        "note": "Geographic numbers have ten digits in national form including their area prefix. This is not a length rule for every Dutch service."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored structurally invalid input; no subscriber record or reservation claim"
+    },
+    "domain": "phone",
+    "operation": "validate",
+    "input": "02022222222",
+    "context": {
+      "country": "NL"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "ruleId": "phone.nl-geographic-length"
+  }
+]

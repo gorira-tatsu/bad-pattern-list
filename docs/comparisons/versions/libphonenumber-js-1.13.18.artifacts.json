@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T20:41:56.260Z",
+  "report": {
+    "inputFile": "report.json",
+    "generatedAt": "2026-12-10T20:41:56.115Z",
+    "revision": "unavailable",
+    "sha256": "f2a5a0a5e6f00acf8eaefcd98ac4a1f54b8598c0c67e784ea458e7122a3fca13",
+    "datasetHash": "bd5a0d36adbb73e79b106ea949b0c5ef0b849ab26535768069231e203143afb3",
+    "rulesHash": "560807e0d023a3e77a065a23211568c2c0734b1ddb23da94d49224e46cfe4e99",
+    "buildHash": "b0dae4548f92c2db6b123de35503c7451cf772932fe11d82949f76619350f7da"
+  },
+  "referenceLock": {
+    "sha256": "690e8c032242e8ba4afa89f98cd1a384be7bde60bbd090a71ac013e939402bf4",
+    "matchesReportLockHash": true
+  },
+  "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
+  "packages": [
+    {
+      "name": "libphonenumber-js",
+      "version": "1.13.18",
+      "packageURL": "https://www.npmjs.com/package/libphonenumber-js/v/1.13.18",
+      "homepage": "https://gitlab.com/catamphetamine/libphonenumber-js#readme",
+      "repository": "https://gitlab.com/catamphetamine/libphonenumber-js",
+      "sourceCommit": "f3c424f0186b8f2b2f4252d9b106bc5aadd70a18",
+      "sourceCommitURL": "https://gitlab.com/catamphetamine/libphonenumber-js/-/commit/f3c424f0186b8f2b2f4252d9b106bc5aadd70a18",
+      "tag": {
+        "name": "v1.13.18",
+        "ref": "refs/tags/v1.13.18",
+        "commit": "f3c424f0186b8f2b2f4252d9b106bc5aadd70a18",
+        "url": "https://gitlab.com/catamphetamine/libphonenumber-js/-/tags/v1.13.18",
+        "matchesGitHead": true
+      },
+      "reason": null,
+      "publishedAt": "2026-12-03T09:11:18.946Z",
+      "deprecated": null,
+      "engines": null,
+      "distTags": {
+        "latest": "1.13.18"
+      },
+      "latestVersion": "1.13.18",
+      "latestPublishedAt": "2026-12-03T09:11:18.946Z",
+      "latestIsTestedVersion": true,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/libphonenumber-js/-/libphonenumber-js-1.13.18.tgz",
+        "bytes": 1908678,
+        "sha256": "858914165156c1ecaa95b405cec2c012227dc228ff904ee9cca8630366ade0d6",
+        "npmIntegrity": "sha512-2Llz3WJHYERXg0S23G9oSK2FX2eVDwjJlNiCaujI7CPedP44tFfChBv6f63hzuHQJnkIXoMOxQZ0M+XmEKjc3Q==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "1.13.18",
+        "referenceLockVersionMatches": true,
+        "referenceLockIntegrityVerified": true
+      }
+    }
+  ],
+  "natives": []
+}

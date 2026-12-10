@@ -4,7 +4,9 @@
 
 Use `--region JP,US` to select examples tagged with either code. Add `--include-global` to include cases whose `countries` array is empty. An empty array means the case has no geographical restriction in this corpus. Codes use uppercase two-letter country or territory identifiers. The CLI validates their shape, not membership in a current geopolitical registry.
 
-## Current executable coverage
+The [test inventory](../TESTS.md) lists the full current country and operation coverage. Additional sourced batches cover [EU phones](phone-eu.md), [North American and East Asian phones](phone-asia-na.md), and [regional date boundaries](date-regions.md).
+
+## Initial fixture coverage
 
 | Examples | Metadata | Evidence and scope |
 | --- | --- | --- |

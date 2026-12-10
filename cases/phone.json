@@ -48,7 +48,8 @@
     },
     "countries": [
       "GB"
-    ]
+    ],
+    "ruleId": "phone.gb-e164-representation"
   },
   {
     "schemaVersion": 1,
@@ -113,7 +114,8 @@
     },
     "countries": [
       "GB"
-    ]
+    ],
+    "ruleId": "phone.gb-e164-representation"
   },
   {
     "schemaVersion": 1,
@@ -171,7 +173,8 @@
     },
     "countries": [
       "GB"
-    ]
+    ],
+    "ruleId": "phone.gb-e164-representation"
   },
   {
     "schemaVersion": 1,
@@ -229,7 +232,8 @@
     },
     "countries": [
       "GB"
-    ]
+    ],
+    "ruleId": "phone.gb-e164-representation"
   },
   {
     "schemaVersion": 1,
@@ -287,7 +291,8 @@
     },
     "countries": [
       "US"
-    ]
+    ],
+    "ruleId": "phone.nanp-e164-representation"
   },
   {
     "schemaVersion": 1,
@@ -338,7 +343,8 @@
     },
     "countries": [
       "GB"
-    ]
+    ],
+    "ruleId": "phone.national-display"
   },
   {
     "schemaVersion": 1,
@@ -389,7 +395,8 @@
     },
     "countries": [
       "US"
-    ]
+    ],
+    "ruleId": "phone.national-display"
   },
   {
     "schemaVersion": 1,
@@ -440,7 +447,8 @@
     },
     "countries": [
       "GB"
-    ]
+    ],
+    "ruleId": "phone.gb-numbering-shape"
   },
   {
     "schemaVersion": 1,
@@ -484,7 +492,8 @@
     },
     "countries": [
       "GB"
-    ]
+    ],
+    "ruleId": "phone.gb-numbering-shape"
   },
   {
     "schemaVersion": 1,
@@ -528,7 +537,8 @@
     },
     "countries": [
       "GB"
-    ]
+    ],
+    "ruleId": "phone.e164-geographic-length"
   },
   {
     "schemaVersion": 1,
@@ -565,7 +575,8 @@
     },
     "countries": [
       "GB"
-    ]
+    ],
+    "ruleId": "phone.full-field-validation"
   },
   {
     "schemaVersion": 1,
@@ -616,7 +627,8 @@
     },
     "countries": [
       "GB"
-    ]
+    ],
+    "ruleId": "phone.fullwidth-digits"
   },
   {
     "schemaVersion": 1,
@@ -660,6 +672,7 @@
     },
     "countries": [
       "GB"
-    ]
+    ],
+    "ruleId": "phone.full-field-validation"
   }
 ]

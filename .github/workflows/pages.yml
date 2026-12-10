@@ -1,0 +1,85 @@
+name: Documentation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'docs-toolchain/**'
+      - 'src/**'
+      - 'package.json'
+      - 'npm-shrinkwrap.json'
+      - 'tsconfig.json'
+      - 'cases/**'
+      - 'rules/**'
+      - 'test/**'
+      - 'scripts/build-site.mjs'
+      - '.github/workflows/pages.yml'
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'docs-toolchain/**'
+      - 'src/**'
+      - 'package.json'
+      - 'npm-shrinkwrap.json'
+      - 'tsconfig.json'
+      - 'cases/**'
+      - 'rules/**'
+      - 'test/**'
+      - 'scripts/build-site.mjs'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            npm-shrinkwrap.json
+            docs-toolchain/package-lock.json
+      - name: Build public declarations
+        run: npm ci && npm run build
+      - name: Install isolated API documentation tools
+        run: npm ci --prefix docs-toolchain --ignore-scripts
+      - name: Prepare documentation
+        run: node scripts/build-site.mjs
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./report/pages-source
+          destination: ./report/pages-site
+      - name: Restore runner ownership after the Jekyll container
+        run: sudo chown -R "$(id -u):$(id -g)" report/pages-site
+      - name: Generate API reference with TypeDoc
+        run: npm run build --prefix docs-toolchain
+      - name: Check built links
+        run: node scripts/build-site.mjs --check
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./report/pages-site
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Deploy documentation
+        id: deployment
+        uses: actions/deploy-pages@v4

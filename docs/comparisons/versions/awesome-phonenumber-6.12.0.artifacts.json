@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T20:41:58.105Z",
+  "report": {
+    "inputFile": "report.json",
+    "generatedAt": "2026-12-10T20:41:57.990Z",
+    "revision": "unavailable",
+    "sha256": "c2fadbe0b5b9129212283b5e5b97b84adaa421ab5674f895a94876755905e261",
+    "datasetHash": "bd5a0d36adbb73e79b106ea949b0c5ef0b849ab26535768069231e203143afb3",
+    "rulesHash": "560807e0d023a3e77a065a23211568c2c0734b1ddb23da94d49224e46cfe4e99",
+    "buildHash": "b0dae4548f92c2db6b123de35503c7451cf772932fe11d82949f76619350f7da"
+  },
+  "referenceLock": {
+    "sha256": "690e8c032242e8ba4afa89f98cd1a384be7bde60bbd090a71ac013e939402bf4",
+    "matchesReportLockHash": true
+  },
+  "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
+  "packages": [
+    {
+      "name": "awesome-phonenumber",
+      "version": "6.12.0",
+      "packageURL": "https://www.npmjs.com/package/awesome-phonenumber/v/6.12.0",
+      "homepage": "https://github.com/grantila/awesome-phonenumber#readme",
+      "repository": "https://github.com/grantila/awesome-phonenumber",
+      "sourceCommit": "df36157e5d86e6c42baf329c204e3f0157dc0d52",
+      "sourceCommitURL": "https://github.com/grantila/awesome-phonenumber/commit/df36157e5d86e6c42baf329c204e3f0157dc0d52",
+      "tag": {
+        "name": "v6.12.0",
+        "ref": "refs/tags/v6.12.0",
+        "commit": "df36157e5d86e6c42baf329c204e3f0157dc0d52",
+        "url": "https://github.com/grantila/awesome-phonenumber/tree/v6.12.0",
+        "matchesGitHead": true
+      },
+      "reason": null,
+      "publishedAt": "2024-08-25T10:29:47.452Z",
+      "deprecated": null,
+      "engines": {
+        "node": ">=18"
+      },
+      "distTags": {
+        "latest": "7.8.0"
+      },
+      "latestVersion": "7.8.0",
+      "latestPublishedAt": "2026-02-18T13:40:51.704Z",
+      "latestIsTestedVersion": false,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/awesome-phonenumber/-/awesome-phonenumber-6.12.0.tgz",
+        "bytes": 163459,
+        "sha256": "16fa58aad251a71ec0ac26c5b68d7d80a0318c12cbd8f6b24c9733b0ea9314e4",
+        "npmIntegrity": "sha512-17Ts/ceWeWXzWZqTIRKA48y3+OyxYsAXYzuxYCn4n0+By+W0dcHk3fHszW6lLxAlCZt3VmVKY6n9AxOCU84qNw==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "7.8.0",
+        "referenceLockVersionMatches": false,
+        "referenceLockIntegrityVerified": null
+      }
+    }
+  ],
+  "natives": []
+}

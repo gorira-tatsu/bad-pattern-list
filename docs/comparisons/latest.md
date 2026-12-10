@@ -1,133 +1,1011 @@
 # Library comparison
 
-Generated: 2026-12-10T19:53:20.046Z
+Generated: 2026-12-10T20:43:01.257Z
 
 Runtime: v24.22.1; ICU 78.3; tzdata 2026a
-Dataset SHA-256: 4f33316ffd3b7a15a95f07ccbd9ea3038ee5687feadaec4cd4d8835c2cb5d586
-Lock SHA-256: dec0294fc56fd732efd524022d021cdc82f87ee3433c85e636e534a7994e120a
-Build SHA-256: 53c8394bbdabb10418a638e32924e2b81899c1ca345461437d784597af9a2543
-Source revision: 461a0c83e7903aa0fa6c5b12b2e6198aaac244b3
+Dataset SHA-256: 87d6efcfa19830fedfa1c2d1158fd2dd634812068b4960c2597ce9a2c510e9a0
+Rules SHA-256: fe73e4cc28766a2a62179fc058d228ef523473962cdf621cd4c569a358fb9930
+Lock SHA-256: 388b0b67c9e584a9ebc85c9e33fa1c113ba0ab9ff160207cfff2ab7fdd1eeccc
+Build SHA-256: 6490afcd0e6a05d2ab2655312f90905e255aa2122e1fa8f6daf0a3ecdc8524ba
+Source revision: 315032cd38ce19a633006df236b11d190f6de67b
 
-Counts: {"match":96,"mismatch":0,"unsupported":5,"execution-error":0,"unresolved":0}
+Counts: {"match":365,"mismatch":6,"unsupported":35,"execution-error":0,"unresolved":0}
 
 Names compare explicit string-preservation policies, not name validity. No global accuracy score is implied.
 
 | Adapter | Version | Settings |
 | --- | --- | --- |
 | native-json | v24.22.1 | "JSON stringify/parse roundtrip; nonempty means input.length &gt; 0; no trimming" |
-| native-date | v24.22.1 | "Strict ISO YYYY-MM-DD validity; arithmetic only in UTC/Etc/UTC" |
+| native-date | v24.22.1 | "Strict ISO YYYY-MM-DD validity; arithmetic only in UTC/Etc/UTC; explicit-offset instant to epoch milliseconds" |
 | libphonenumber-js | 1.13.18 | "max metadata; extract:false; explicit default country" |
 | awesome-phonenumber | 7.8.0 | "default parser; explicit regionCode; E.164/national output if exposed" |
-| temporal | 0.5.1 | "ISO calendar; compatible DST disambiguation; strict YYYY-MM-DD validation" |
-| luxon | 3.7.2 | "explicit timezone; strict YYYY-MM-DD validation; default DST handling" |
+| temporal | 0.5.1 | "ISO calendar; compatible DST disambiguation; strict YYYY-MM-DD validation; explicit-offset instant to epoch milliseconds" |
+| luxon | 3.7.2 | "explicit timezone; strict YYYY-MM-DD validation; default DST handling; explicit-offset instant to epoch milliseconds" |
+| validator-email | 13.15.35 | "isEmail: allow_display_name:false, allow_utf8_local_part:false, require_tld:false, allow_ip_domain:false, ignore_max_length:false; no DNS" |
+| zod-email | 4.6.7 | "z.string().email() default practical email pattern; no custom regex, length gate, or DNS" |
 | zod | 4.6.7 | "z.string() for preserve; z.string().min(1) for nonempty; no trimming" |
 | valibot | 1.6.0 | "string() for preserve; pipe(string(),minLength(1)) for nonempty; no trimming" |
 
-| Case | Adapter | State | Expected | Actual / reason |
-| --- | --- | --- | --- | --- |
-| date.leap-2024 | native-date | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
-| date.leap-2024 | temporal | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
-| date.leap-2024 | luxon | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
-| date.not-leap-2023 | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| date.not-leap-2023 | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| date.not-leap-2023 | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| date.century-1900 | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| date.century-1900 | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| date.century-1900 | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| date.century-2000 | native-date | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
-| date.century-2000 | temporal | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
-| date.century-2000 | luxon | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
-| date.april-31 | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| date.april-31 | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| date.april-31 | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| date.month-13 | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| date.month-13 | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| date.month-13 | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| date.ambiguous-slashes | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| date.ambiguous-slashes | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| date.ambiguous-slashes | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| date.spring-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
-| date.spring-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
-| date.spring-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
-| date.autumn-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
-| date.autumn-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
-| date.autumn-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
-| date.spring-elapsed | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
-| date.spring-elapsed | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
-| date.spring-elapsed | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
-| date.tokyo-day | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
-| date.tokyo-day | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
-| date.tokyo-day | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
-| date.half-hour-dst | native-date | unsupported | {"kind":"equals","value":23.5} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
-| date.half-hour-dst | temporal | match | {"kind":"equals","value":23.5} | {"kind":"value","value":23.5} |
-| date.half-hour-dst | luxon | match | {"kind":"equals","value":23.5} | {"kind":"value","value":23.5} |
-| date.utc-day | native-date | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
-| date.utc-day | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
-| date.utc-day | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
-| name.mononym | native-json | match | {"kind":"equals","value":"Sora"} | {"kind":"value","value":"Sora"} |
-| name.mononym | zod | match | {"kind":"equals","value":"Sora"} | {"kind":"value","value":"Sora"} |
-| name.mononym | valibot | match | {"kind":"equals","value":"Sora"} | {"kind":"value","value":"Sora"} |
-| name.diacritic | native-json | match | {"kind":"equals","value":"Zoë Example"} | {"kind":"value","value":"Zoë Example"} |
-| name.diacritic | zod | match | {"kind":"equals","value":"Zoë Example"} | {"kind":"value","value":"Zoë Example"} |
-| name.diacritic | valibot | match | {"kind":"equals","value":"Zoë Example"} | {"kind":"value","value":"Zoë Example"} |
-| name.decomposed | native-json | match | {"kind":"equals","value":"Zoë Example"} | {"kind":"value","value":"Zoë Example"} |
-| name.decomposed | zod | match | {"kind":"equals","value":"Zoë Example"} | {"kind":"value","value":"Zoë Example"} |
-| name.decomposed | valibot | match | {"kind":"equals","value":"Zoë Example"} | {"kind":"value","value":"Zoë Example"} |
-| name.apostrophe | native-json | match | {"kind":"equals","value":"Ari O'Example"} | {"kind":"value","value":"Ari O'Example"} |
-| name.apostrophe | zod | match | {"kind":"equals","value":"Ari O'Example"} | {"kind":"value","value":"Ari O'Example"} |
-| name.apostrophe | valibot | match | {"kind":"equals","value":"Ari O'Example"} | {"kind":"value","value":"Ari O'Example"} |
-| name.hyphen | native-json | match | {"kind":"equals","value":"Ari-Lin Example"} | {"kind":"value","value":"Ari-Lin Example"} |
-| name.hyphen | zod | match | {"kind":"equals","value":"Ari-Lin Example"} | {"kind":"value","value":"Ari-Lin Example"} |
-| name.hyphen | valibot | match | {"kind":"equals","value":"Ari-Lin Example"} | {"kind":"value","value":"Ari-Lin Example"} |
-| name.arabic | native-json | match | {"kind":"equals","value":"نور مثال"} | {"kind":"value","value":"نور مثال"} |
-| name.arabic | zod | match | {"kind":"equals","value":"نور مثال"} | {"kind":"value","value":"نور مثال"} |
-| name.arabic | valibot | match | {"kind":"equals","value":"نور مثال"} | {"kind":"value","value":"نور مثال"} |
-| name.japanese | native-json | match | {"kind":"equals","value":"例示 太郎"} | {"kind":"value","value":"例示 太郎"} |
-| name.japanese | zod | match | {"kind":"equals","value":"例示 太郎"} | {"kind":"value","value":"例示 太郎"} |
-| name.japanese | valibot | match | {"kind":"equals","value":"例示 太郎"} | {"kind":"value","value":"例示 太郎"} |
-| name.multiple-parts | native-json | match | {"kind":"equals","value":"Ana Luz de Ejemplo"} | {"kind":"value","value":"Ana Luz de Ejemplo"} |
-| name.multiple-parts | zod | match | {"kind":"equals","value":"Ana Luz de Ejemplo"} | {"kind":"value","value":"Ana Luz de Ejemplo"} |
-| name.multiple-parts | valibot | match | {"kind":"equals","value":"Ana Luz de Ejemplo"} | {"kind":"value","value":"Ana Luz de Ejemplo"} |
-| name.long | native-json | match | {"kind":"equals","value":"ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"} | {"kind":"value","value":"ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"} |
-| name.long | zod | match | {"kind":"equals","value":"ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"} | {"kind":"value","value":"ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"} |
-| name.long | valibot | match | {"kind":"equals","value":"ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"} | {"kind":"value","value":"ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"} |
-| name.surrounding-space | native-json | match | {"kind":"equals","value":"  Sora Example  "} | {"kind":"value","value":"  Sora Example  "} |
-| name.surrounding-space | zod | match | {"kind":"equals","value":"  Sora Example  "} | {"kind":"value","value":"  Sora Example  "} |
-| name.surrounding-space | valibot | match | {"kind":"equals","value":"  Sora Example  "} | {"kind":"value","value":"  Sora Example  "} |
-| name.supplementary | native-json | match | {"kind":"equals","value":"𠮷野 例"} | {"kind":"value","value":"𠮷野 例"} |
-| name.supplementary | zod | match | {"kind":"equals","value":"𠮷野 例"} | {"kind":"value","value":"𠮷野 例"} |
-| name.supplementary | valibot | match | {"kind":"equals","value":"𠮷野 例"} | {"kind":"value","value":"𠮷野 例"} |
-| name.empty | native-json | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| name.empty | zod | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| name.empty | valibot | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| phone.uk-international | libphonenumber-js | match | {"kind":"equals","value":"+442079460018"} | {"kind":"value","value":"+442079460018"} |
-| phone.uk-international | awesome-phonenumber | match | {"kind":"equals","value":"+442079460018"} | {"kind":"value","value":"+442079460018"} |
-| phone.uk-national | libphonenumber-js | match | {"kind":"equals","value":"+442079460018"} | {"kind":"value","value":"+442079460018"} |
-| phone.uk-national | awesome-phonenumber | match | {"kind":"equals","value":"+442079460018"} | {"kind":"value","value":"+442079460018"} |
-| phone.uk-hyphens | libphonenumber-js | match | {"kind":"equals","value":"+442079460018"} | {"kind":"value","value":"+442079460018"} |
-| phone.uk-hyphens | awesome-phonenumber | match | {"kind":"equals","value":"+442079460018"} | {"kind":"value","value":"+442079460018"} |
-| phone.uk-mobile | libphonenumber-js | match | {"kind":"equals","value":"+447700900123"} | {"kind":"value","value":"+447700900123"} |
-| phone.uk-mobile | awesome-phonenumber | match | {"kind":"equals","value":"+447700900123"} | {"kind":"value","value":"+447700900123"} |
-| phone.us-parentheses | libphonenumber-js | match | {"kind":"equals","value":"+12025550100"} | {"kind":"value","value":"+12025550100"} |
-| phone.us-parentheses | awesome-phonenumber | match | {"kind":"equals","value":"+12025550100"} | {"kind":"value","value":"+12025550100"} |
-| phone.uk-national-format | libphonenumber-js | match | {"kind":"equals","value":"020 7946 0018"} | {"kind":"value","value":"020 7946 0018"} |
-| phone.uk-national-format | awesome-phonenumber | match | {"kind":"equals","value":"020 7946 0018"} | {"kind":"value","value":"020 7946 0018"} |
-| phone.us-national-format | libphonenumber-js | match | {"kind":"equals","value":"(202) 555-0100"} | {"kind":"value","value":"(202) 555-0100"} |
-| phone.us-national-format | awesome-phonenumber | match | {"kind":"equals","value":"(202) 555-0100"} | {"kind":"value","value":"(202) 555-0100"} |
-| phone.uk-valid-pattern | libphonenumber-js | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
-| phone.uk-valid-pattern | awesome-phonenumber | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
-| phone.too-short | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| phone.too-short | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| phone.overlong-international | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| phone.overlong-international | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| phone.empty | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| phone.empty | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| phone.fullwidth | libphonenumber-js | match | {"kind":"equals","value":"+442079460018"} | {"kind":"value","value":"+442079460018"} |
-| phone.fullwidth | awesome-phonenumber | match | {"kind":"equals","value":"+442079460018"} | {"kind":"value","value":"+442079460018"} |
-| phone.prose-extraction | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
-| phone.prose-extraction | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| Case | Rule | Adapter | State | Expected | Actual / reason |
+| --- | --- | --- | --- | --- | --- |
+| date.boundary-day-zero | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-day-zero | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-day-zero | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-day-one | date.full-date-gregorian | native-date | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-day-one | date.full-date-gregorian | temporal | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-day-one | date.full-date-gregorian | luxon | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-day-31 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-day-31 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-day-31 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-day-32 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-day-32 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-day-32 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-month-zero | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-month-zero | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-month-zero | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-month-12 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-month-12 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-month-12 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-feb-28 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-feb-28 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-feb-28 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-feb-30 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-feb-30 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-feb-30 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-year-0000 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-year-0000 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-year-0000 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-year-9999 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-year-9999 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-year-9999 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.boundary-year-five-digits | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-year-five-digits | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-year-five-digits | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-year-negative | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-year-negative | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-year-negative | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-missing-zero | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-missing-zero | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-missing-zero | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-trailing-space | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-trailing-space | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-trailing-space | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-timestamp-in-date | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-timestamp-in-date | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.boundary-timestamp-in-date | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.epoch-epoch-zero | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":0} | {"kind":"value","value":0} |
+| date.epoch-epoch-zero | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":0} | {"kind":"value","value":0} |
+| date.epoch-epoch-zero | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":0} | {"kind":"value","value":0} |
+| date.epoch-2038-before | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":2147483646000} | {"kind":"value","value":2147483646000} |
+| date.epoch-2038-before | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":2147483646000} | {"kind":"value","value":2147483646000} |
+| date.epoch-2038-before | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":2147483646000} | {"kind":"value","value":2147483646000} |
+| date.epoch-2038-at | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":2147483647000} | {"kind":"value","value":2147483647000} |
+| date.epoch-2038-at | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":2147483647000} | {"kind":"value","value":2147483647000} |
+| date.epoch-2038-at | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":2147483647000} | {"kind":"value","value":2147483647000} |
+| date.epoch-2038-after | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":2147483648000} | {"kind":"value","value":2147483648000} |
+| date.epoch-2038-after | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":2147483648000} | {"kind":"value","value":2147483648000} |
+| date.epoch-2038-after | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":2147483648000} | {"kind":"value","value":2147483648000} |
+| date.epoch-1901-before | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":-2147483649000} | {"kind":"value","value":-2147483649000} |
+| date.epoch-1901-before | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":-2147483649000} | {"kind":"value","value":-2147483649000} |
+| date.epoch-1901-before | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":-2147483649000} | {"kind":"value","value":-2147483649000} |
+| date.epoch-1901-at | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":-2147483648000} | {"kind":"value","value":-2147483648000} |
+| date.epoch-1901-at | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":-2147483648000} | {"kind":"value","value":-2147483648000} |
+| date.epoch-1901-at | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":-2147483648000} | {"kind":"value","value":-2147483648000} |
+| date.epoch-1901-after | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":-2147483647000} | {"kind":"value","value":-2147483647000} |
+| date.epoch-1901-after | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":-2147483647000} | {"kind":"value","value":-2147483647000} |
+| date.epoch-1901-after | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":-2147483647000} | {"kind":"value","value":-2147483647000} |
+| date.epoch-2106-before | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":4294967294000} | {"kind":"value","value":4294967294000} |
+| date.epoch-2106-before | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":4294967294000} | {"kind":"value","value":4294967294000} |
+| date.epoch-2106-before | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":4294967294000} | {"kind":"value","value":4294967294000} |
+| date.epoch-2106-at | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":4294967295000} | {"kind":"value","value":4294967295000} |
+| date.epoch-2106-at | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":4294967295000} | {"kind":"value","value":4294967295000} |
+| date.epoch-2106-at | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":4294967295000} | {"kind":"value","value":4294967295000} |
+| date.epoch-2106-after | date.epoch-milliseconds | native-date | match | {"kind":"equals","value":4294967296000} | {"kind":"value","value":4294967296000} |
+| date.epoch-2106-after | date.epoch-milliseconds | temporal | match | {"kind":"equals","value":4294967296000} | {"kind":"value","value":4294967296000} |
+| date.epoch-2106-after | date.epoch-milliseconds | luxon | match | {"kind":"equals","value":4294967296000} | {"kind":"value","value":4294967296000} |
+| date.de-spring | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.de-spring | date.eu-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.de-spring | date.eu-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.de-autumn | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.de-autumn | date.eu-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.de-autumn | date.eu-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.de-spring-elapsed | date.elapsed-day-duration | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.de-spring-elapsed | date.elapsed-day-duration | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.de-spring-elapsed | date.elapsed-day-duration | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.fr-spring | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.fr-spring | date.eu-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.fr-spring | date.eu-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.fr-autumn | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.fr-autumn | date.eu-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.fr-autumn | date.eu-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.it-spring | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.it-spring | date.eu-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.it-spring | date.eu-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.it-autumn | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.it-autumn | date.eu-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.it-autumn | date.eu-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.es-spring | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.es-spring | date.eu-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.es-spring | date.eu-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.es-autumn | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.es-autumn | date.eu-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.es-autumn | date.eu-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.nl-spring | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.nl-spring | date.eu-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.nl-spring | date.eu-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.nl-autumn | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.nl-autumn | date.eu-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.nl-autumn | date.eu-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.ie-spring | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.ie-spring | date.eu-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.ie-spring | date.eu-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.ie-autumn | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.ie-autumn | date.eu-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.ie-autumn | date.eu-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.es-canary-spring | date.eu-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.es-canary-spring | date.eu-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.es-canary-spring | date.eu-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.ca-toronto-spring | date.north-america-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.ca-toronto-spring | date.north-america-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.ca-toronto-spring | date.north-america-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.ca-toronto-autumn | date.north-america-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.ca-toronto-autumn | date.north-america-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.ca-toronto-autumn | date.north-america-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.ca-toronto-spring-elapsed | date.elapsed-day-duration | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.ca-toronto-spring-elapsed | date.elapsed-day-duration | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.ca-toronto-spring-elapsed | date.elapsed-day-duration | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.ca-st-johns-spring | date.north-america-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.ca-st-johns-spring | date.north-america-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.ca-st-johns-spring | date.north-america-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.ca-st-johns-autumn | date.north-america-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.ca-st-johns-autumn | date.north-america-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.ca-st-johns-autumn | date.north-america-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.ca-regina-no-dst | date.north-america-calendar-day | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.ca-regina-no-dst | date.north-america-calendar-day | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.ca-regina-no-dst | date.north-america-calendar-day | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.us-phoenix-no-dst | date.north-america-calendar-day | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.us-phoenix-no-dst | date.north-america-calendar-day | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.us-phoenix-no-dst | date.north-america-calendar-day | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.cn-historical-spring | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.cn-historical-spring | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.cn-historical-spring | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.cn-historical-autumn | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.cn-historical-autumn | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.cn-historical-autumn | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.cn-year-boundary | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.cn-year-boundary | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.cn-year-boundary | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.hk-historical-spring | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.hk-historical-spring | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.hk-historical-spring | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.hk-historical-autumn | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.hk-historical-autumn | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.hk-historical-autumn | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.hk-year-boundary | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.hk-year-boundary | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.hk-year-boundary | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.tw-historical-spring | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.tw-historical-spring | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.tw-historical-spring | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.tw-historical-autumn | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.tw-historical-autumn | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.tw-historical-autumn | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.tw-year-boundary | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.tw-year-boundary | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.tw-year-boundary | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.leap-2024 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.leap-2024 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.leap-2024 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.not-leap-2023 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.not-leap-2023 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.not-leap-2023 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.century-1900 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.century-1900 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.century-1900 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.century-2000 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.century-2000 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.century-2000 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| date.april-31 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.april-31 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.april-31 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.month-13 | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.month-13 | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.month-13 | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.ambiguous-slashes | date.full-date-gregorian | native-date | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.ambiguous-slashes | date.full-date-gregorian | temporal | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.ambiguous-slashes | date.full-date-gregorian | luxon | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| date.spring-day | date.north-america-calendar-day | native-date | unsupported | {"kind":"equals","value":23} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.spring-day | date.north-america-calendar-day | temporal | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.spring-day | date.north-america-calendar-day | luxon | match | {"kind":"equals","value":23} | {"kind":"value","value":23} |
+| date.autumn-day | date.north-america-calendar-day | native-date | unsupported | {"kind":"equals","value":25} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.autumn-day | date.north-america-calendar-day | temporal | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.autumn-day | date.north-america-calendar-day | luxon | match | {"kind":"equals","value":25} | {"kind":"value","value":25} |
+| date.spring-elapsed | date.elapsed-day-duration | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.spring-elapsed | date.elapsed-day-duration | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.spring-elapsed | date.elapsed-day-duration | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.tokyo-day | date.east-asia-calendar-day | native-date | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.tokyo-day | date.east-asia-calendar-day | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.tokyo-day | date.east-asia-calendar-day | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.half-hour-dst | date.lord-howe-calendar-day | native-date | unsupported | {"kind":"equals","value":23.5} | {"kind":"unsupported","reason":"Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"} |
+| date.half-hour-dst | date.lord-howe-calendar-day | temporal | match | {"kind":"equals","value":23.5} | {"kind":"value","value":23.5} |
+| date.half-hour-dst | date.lord-howe-calendar-day | luxon | match | {"kind":"equals","value":23.5} | {"kind":"value","value":23.5} |
+| date.utc-day | date.utc-calendar-day | native-date | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.utc-day | date.utc-calendar-day | temporal | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| date.utc-day | date.utc-calendar-day | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
+| email.simple | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.simple | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.plus-tag | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.plus-tag | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.special-atom | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.special-atom | email.ascii-mailbox-syntax | zod-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-space | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.quoted-space | email.ascii-mailbox-syntax | zod-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-leading-dot | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.quoted-leading-dot | email.ascii-mailbox-syntax | zod-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.local-64 | email.smtp-local-length | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.local-64 | email.smtp-local-length | zod-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.local-65 | email.smtp-local-length | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.local-65 | email.smtp-local-length | zod-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| email.leading-dot | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.leading-dot | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.trailing-dot | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.trailing-dot | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.consecutive-dots | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.consecutive-dots | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.empty-local | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.empty-local | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-label-63 | email.dns-label-length | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.domain-label-63 | email.dns-label-length | zod-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.domain-label-64 | email.dns-label-length | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-label-64 | email.dns-label-length | zod-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| email.mailbox-254 | email.smtp-path-length | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.mailbox-254 | email.smtp-path-length | zod-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.mailbox-255 | email.smtp-path-length | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.mailbox-255 | email.smtp-path-length | zod-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| email.non-ascii-local | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.non-ascii-local | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-leading-hyphen | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-leading-hyphen | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-underscore | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-underscore | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| name.boundary-ascii-19 | name.preserve-original | native-json | match | {"kind":"equals","value":"xxxxxxxxxxxxxxxxxxx"} | {"kind":"value","value":"xxxxxxxxxxxxxxxxxxx"} |
+| name.boundary-ascii-19 | name.preserve-original | zod | match | {"kind":"equals","value":"xxxxxxxxxxxxxxxxxxx"} | {"kind":"value","value":"xxxxxxxxxxxxxxxxxxx"} |
+| name.boundary-ascii-19 | name.preserve-original | valibot | match | {"kind":"equals","value":"xxxxxxxxxxxxxxxxxxx"} | {"kind":"value","value":"xxxxxxxxxxxxxxxxxxx"} |
+| name.boundary-ascii-20 | name.preserve-original | native-json | match | {"kind":"equals","value":"xxxxxxxxxxxxxxxxxxxx"} | {"kind":"value","value":"xxxxxxxxxxxxxxxxxxxx"} |
+| name.boundary-ascii-20 | name.preserve-original | zod | match | {"kind":"equals","value":"xxxxxxxxxxxxxxxxxxxx"} | {"kind":"value","value":"xxxxxxxxxxxxxxxxxxxx"} |
+| name.boundary-ascii-20 | name.preserve-original | valibot | match | {"kind":"equals","value":"xxxxxxxxxxxxxxxxxxxx"} | {"kind":"value","value":"xxxxxxxxxxxxxxxxxxxx"} |
+| name.boundary-ascii-21 | name.preserve-original | native-json | match | {"kind":"equals","value":"xxxxxxxxxxxxxxxxxxxxx"} | {"kind":"value","value":"xxxxxxxxxxxxxxxxxxxxx"} |
+| name.boundary-ascii-21 | name.preserve-original | zod | match | {"kind":"equals","value":"xxxxxxxxxxxxxxxxxxxxx"} | {"kind":"value","value":"xxxxxxxxxxxxxxxxxxxxx"} |
+| name.boundary-ascii-21 | name.preserve-original | valibot | match | {"kind":"equals","value":"xxxxxxxxxxxxxxxxxxxxx"} | {"kind":"value","value":"xxxxxxxxxxxxxxxxxxxxx"} |
+| name.boundary-multibyte-20 | name.preserve-original | native-json | match | {"kind":"equals","value":"名名名名名名名名名名名名名名名名名名名名"} | {"kind":"value","value":"名名名名名名名名名名名名名名名名名名名名"} |
+| name.boundary-multibyte-20 | name.preserve-original | zod | match | {"kind":"equals","value":"名名名名名名名名名名名名名名名名名名名名"} | {"kind":"value","value":"名名名名名名名名名名名名名名名名名名名名"} |
+| name.boundary-multibyte-20 | name.preserve-original | valibot | match | {"kind":"equals","value":"名名名名名名名名名名名名名名名名名名名名"} | {"kind":"value","value":"名名名名名名名名名名名名名名名名名名名名"} |
+| name.boundary-supplementary-10 | name.preserve-original | native-json | match | {"kind":"equals","value":"𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷"} | {"kind":"value","value":"𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷"} |
+| name.boundary-supplementary-10 | name.preserve-original | zod | match | {"kind":"equals","value":"𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷"} | {"kind":"value","value":"𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷"} |
+| name.boundary-supplementary-10 | name.preserve-original | valibot | match | {"kind":"equals","value":"𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷"} | {"kind":"value","value":"𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷"} |
+| name.boundary-combining-20 | name.preserve-original | native-json | match | {"kind":"equals","value":"éééééééééééééééééééé"} | {"kind":"value","value":"éééééééééééééééééééé"} |
+| name.boundary-combining-20 | name.preserve-original | zod | match | {"kind":"equals","value":"éééééééééééééééééééé"} | {"kind":"value","value":"éééééééééééééééééééé"} |
+| name.boundary-combining-20 | name.preserve-original | valibot | match | {"kind":"equals","value":"éééééééééééééééééééé"} | {"kind":"value","value":"éééééééééééééééééééé"} |
+| name.boundary-space-only | name.nonempty-code-units | native-json | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| name.boundary-space-only | name.nonempty-code-units | zod | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| name.boundary-space-only | name.nonempty-code-units | valibot | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| name.boundary-empty-nonempty | name.nonempty-code-units | native-json | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| name.boundary-empty-nonempty | name.nonempty-code-units | zod | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| name.boundary-empty-nonempty | name.nonempty-code-units | valibot | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| name.boundary-nul-roundtrip | name.preserve-original | native-json | match | {"kind":"equals","value":"A\u0000B"} | {"kind":"value","value":"A\u0000B"} |
+| name.boundary-nul-roundtrip | name.preserve-original | zod | match | {"kind":"equals","value":"A\u0000B"} | {"kind":"value","value":"A\u0000B"} |
+| name.boundary-nul-roundtrip | name.preserve-original | valibot | match | {"kind":"equals","value":"A\u0000B"} | {"kind":"value","value":"A\u0000B"} |
+| name.boundary-line-break-roundtrip | name.preserve-original | native-json | match | {"kind":"equals","value":"A\nB"} | {"kind":"value","value":"A\nB"} |
+| name.boundary-line-break-roundtrip | name.preserve-original | zod | match | {"kind":"equals","value":"A\nB"} | {"kind":"value","value":"A\nB"} |
+| name.boundary-line-break-roundtrip | name.preserve-original | valibot | match | {"kind":"equals","value":"A\nB"} | {"kind":"value","value":"A\nB"} |
+| name.literal-null-title | name.preserve-original | native-json | match | {"kind":"equals","value":"Null"} | {"kind":"value","value":"Null"} |
+| name.literal-null-title | name.preserve-original | zod | match | {"kind":"equals","value":"Null"} | {"kind":"value","value":"Null"} |
+| name.literal-null-title | name.preserve-original | valibot | match | {"kind":"equals","value":"Null"} | {"kind":"value","value":"Null"} |
+| name.literal-null-upper | name.preserve-original | native-json | match | {"kind":"equals","value":"NULL"} | {"kind":"value","value":"NULL"} |
+| name.literal-null-upper | name.preserve-original | zod | match | {"kind":"equals","value":"NULL"} | {"kind":"value","value":"NULL"} |
+| name.literal-null-upper | name.preserve-original | valibot | match | {"kind":"equals","value":"NULL"} | {"kind":"value","value":"NULL"} |
+| name.literal-undefined | name.preserve-original | native-json | match | {"kind":"equals","value":"undefined"} | {"kind":"value","value":"undefined"} |
+| name.literal-undefined | name.preserve-original | zod | match | {"kind":"equals","value":"undefined"} | {"kind":"value","value":"undefined"} |
+| name.literal-undefined | name.preserve-original | valibot | match | {"kind":"equals","value":"undefined"} | {"kind":"value","value":"undefined"} |
+| name.empty-preserve | name.preserve-original | native-json | match | {"kind":"equals","value":""} | {"kind":"value","value":""} |
+| name.empty-preserve | name.preserve-original | zod | match | {"kind":"equals","value":""} | {"kind":"value","value":""} |
+| name.empty-preserve | name.preserve-original | valibot | match | {"kind":"equals","value":""} | {"kind":"value","value":""} |
+| name.mononym | name.preserve-original | native-json | match | {"kind":"equals","value":"Sora"} | {"kind":"value","value":"Sora"} |
+| name.mononym | name.preserve-original | zod | match | {"kind":"equals","value":"Sora"} | {"kind":"value","value":"Sora"} |
+| name.mononym | name.preserve-original | valibot | match | {"kind":"equals","value":"Sora"} | {"kind":"value","value":"Sora"} |
+| name.diacritic | name.preserve-original | native-json | match | {"kind":"equals","value":"Zoë Example"} | {"kind":"value","value":"Zoë Example"} |
+| name.diacritic | name.preserve-original | zod | match | {"kind":"equals","value":"Zoë Example"} | {"kind":"value","value":"Zoë Example"} |
+| name.diacritic | name.preserve-original | valibot | match | {"kind":"equals","value":"Zoë Example"} | {"kind":"value","value":"Zoë Example"} |
+| name.decomposed | name.preserve-original | native-json | match | {"kind":"equals","value":"Zoë Example"} | {"kind":"value","value":"Zoë Example"} |
+| name.decomposed | name.preserve-original | zod | match | {"kind":"equals","value":"Zoë Example"} | {"kind":"value","value":"Zoë Example"} |
+| name.decomposed | name.preserve-original | valibot | match | {"kind":"equals","value":"Zoë Example"} | {"kind":"value","value":"Zoë Example"} |
+| name.apostrophe | name.preserve-original | native-json | match | {"kind":"equals","value":"Ari O'Example"} | {"kind":"value","value":"Ari O'Example"} |
+| name.apostrophe | name.preserve-original | zod | match | {"kind":"equals","value":"Ari O'Example"} | {"kind":"value","value":"Ari O'Example"} |
+| name.apostrophe | name.preserve-original | valibot | match | {"kind":"equals","value":"Ari O'Example"} | {"kind":"value","value":"Ari O'Example"} |
+| name.hyphen | name.preserve-original | native-json | match | {"kind":"equals","value":"Ari-Lin Example"} | {"kind":"value","value":"Ari-Lin Example"} |
+| name.hyphen | name.preserve-original | zod | match | {"kind":"equals","value":"Ari-Lin Example"} | {"kind":"value","value":"Ari-Lin Example"} |
+| name.hyphen | name.preserve-original | valibot | match | {"kind":"equals","value":"Ari-Lin Example"} | {"kind":"value","value":"Ari-Lin Example"} |
+| name.arabic | name.preserve-original | native-json | match | {"kind":"equals","value":"نور مثال"} | {"kind":"value","value":"نور مثال"} |
+| name.arabic | name.preserve-original | zod | match | {"kind":"equals","value":"نور مثال"} | {"kind":"value","value":"نور مثال"} |
+| name.arabic | name.preserve-original | valibot | match | {"kind":"equals","value":"نور مثال"} | {"kind":"value","value":"نور مثال"} |
+| name.japanese | name.preserve-original | native-json | match | {"kind":"equals","value":"例示 太郎"} | {"kind":"value","value":"例示 太郎"} |
+| name.japanese | name.preserve-original | zod | match | {"kind":"equals","value":"例示 太郎"} | {"kind":"value","value":"例示 太郎"} |
+| name.japanese | name.preserve-original | valibot | match | {"kind":"equals","value":"例示 太郎"} | {"kind":"value","value":"例示 太郎"} |
+| name.multiple-parts | name.preserve-original | native-json | match | {"kind":"equals","value":"Ana Luz de Ejemplo"} | {"kind":"value","value":"Ana Luz de Ejemplo"} |
+| name.multiple-parts | name.preserve-original | zod | match | {"kind":"equals","value":"Ana Luz de Ejemplo"} | {"kind":"value","value":"Ana Luz de Ejemplo"} |
+| name.multiple-parts | name.preserve-original | valibot | match | {"kind":"equals","value":"Ana Luz de Ejemplo"} | {"kind":"value","value":"Ana Luz de Ejemplo"} |
+| name.long | name.preserve-original | native-json | match | {"kind":"equals","value":"ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"} | {"kind":"value","value":"ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"} |
+| name.long | name.preserve-original | zod | match | {"kind":"equals","value":"ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"} | {"kind":"value","value":"ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"} |
+| name.long | name.preserve-original | valibot | match | {"kind":"equals","value":"ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"} | {"kind":"value","value":"ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"} |
+| name.surrounding-space | name.preserve-original | native-json | match | {"kind":"equals","value":"  Sora Example  "} | {"kind":"value","value":"  Sora Example  "} |
+| name.surrounding-space | name.preserve-original | zod | match | {"kind":"equals","value":"  Sora Example  "} | {"kind":"value","value":"  Sora Example  "} |
+| name.surrounding-space | name.preserve-original | valibot | match | {"kind":"equals","value":"  Sora Example  "} | {"kind":"value","value":"  Sora Example  "} |
+| name.supplementary | name.preserve-original | native-json | match | {"kind":"equals","value":"𠮷野 例"} | {"kind":"value","value":"𠮷野 例"} |
+| name.supplementary | name.preserve-original | zod | match | {"kind":"equals","value":"𠮷野 例"} | {"kind":"value","value":"𠮷野 例"} |
+| name.supplementary | name.preserve-original | valibot | match | {"kind":"equals","value":"𠮷野 例"} | {"kind":"value","value":"𠮷野 例"} |
+| name.empty | name.nonempty-code-units | native-json | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| name.empty | name.nonempty-code-units | zod | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| name.empty | name.nonempty-code-units | valibot | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.ca-fiction-lower | phone.nanp-e164-representation | libphonenumber-js | match | {"kind":"equals","value":"+16135550100"} | {"kind":"value","value":"+16135550100"} |
+| phone.ca-fiction-lower | phone.nanp-e164-representation | awesome-phonenumber | match | {"kind":"equals","value":"+16135550100"} | {"kind":"value","value":"+16135550100"} |
+| phone.ca-fiction-upper | phone.nanp-e164-representation | libphonenumber-js | match | {"kind":"equals","value":"+16135550199"} | {"kind":"value","value":"+16135550199"} |
+| phone.ca-fiction-upper | phone.nanp-e164-representation | awesome-phonenumber | match | {"kind":"equals","value":"+16135550199"} | {"kind":"value","value":"+16135550199"} |
+| phone.ca-invalid-exchange | phone.nanp-structure | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.ca-invalid-exchange | phone.nanp-structure | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.us-invalid-area-leading-one | phone.nanp-structure | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.us-invalid-area-leading-one | phone.nanp-structure | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.us-invalid-exchange-leading-one | phone.nanp-structure | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.us-invalid-exchange-leading-one | phone.nanp-structure | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.us-national-one-short | phone.nanp-structure | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.us-national-one-short | phone.nanp-structure | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.cn-191-one-short | phone.cn-mobile-length | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.cn-191-one-short | phone.cn-mobile-length | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.cn-191-one-long | phone.cn-mobile-length | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.cn-191-one-long | phone.cn-mobile-length | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.cn-167-one-long | phone.cn-mobile-length | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.cn-167-one-long | phone.cn-mobile-length | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.hk-fixed-one-short | phone.hk-category-length | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.hk-fixed-one-short | phone.hk-category-length | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.hk-fixed-one-long | phone.hk-category-length | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.hk-fixed-one-long | phone.hk-category-length | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.hk-mass-calling-one-long | phone.hk-category-length | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.hk-mass-calling-one-long | phone.hk-category-length | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.tw-taipei-one-short | phone.tw-geographic-length | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.tw-taipei-one-short | phone.tw-geographic-length | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.tw-taipei-one-long | phone.tw-geographic-length | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.tw-taipei-one-long | phone.tw-geographic-length | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.tw-taoyuan-one-short | phone.tw-geographic-length | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.tw-taoyuan-one-short | phone.tw-geographic-length | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.de-drama-first | phone.eu-trunk-representation | libphonenumber-js | match | {"kind":"equals","value":"+493023125000"} | {"kind":"value","value":"+493023125000"} |
+| phone.de-drama-first | phone.eu-trunk-representation | awesome-phonenumber | match | {"kind":"equals","value":"+493023125000"} | {"kind":"value","value":"+493023125000"} |
+| phone.de-drama-last | phone.eu-trunk-representation | libphonenumber-js | match | {"kind":"equals","value":"+493023125999"} | {"kind":"value","value":"+493023125999"} |
+| phone.de-drama-last | phone.eu-trunk-representation | awesome-phonenumber | match | {"kind":"equals","value":"+493023125999"} | {"kind":"value","value":"+493023125999"} |
+| phone.de-area-only | phone.de-area-subscriber | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.de-area-only | phone.de-area-subscriber | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.fr-drama-first | phone.eu-trunk-representation | libphonenumber-js | match | {"kind":"equals","value":"+33199000000"} | {"kind":"value","value":"+33199000000"} |
+| phone.fr-drama-first | phone.eu-trunk-representation | awesome-phonenumber | match | {"kind":"equals","value":"+33199000000"} | {"kind":"value","value":"+33199000000"} |
+| phone.fr-drama-last | phone.eu-trunk-representation | libphonenumber-js | match | {"kind":"equals","value":"+33199009999"} | {"kind":"value","value":"+33199009999"} |
+| phone.fr-drama-last | phone.eu-trunk-representation | awesome-phonenumber | match | {"kind":"equals","value":"+33199009999"} | {"kind":"value","value":"+33199009999"} |
+| phone.fr-truncated | phone.fr-selected-length | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.fr-truncated | phone.fr-selected-length | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.ie-mobile-drama-first | phone.eu-trunk-representation | libphonenumber-js | match | {"kind":"equals","value":"+353890110000"} | {"kind":"value","value":"+353890110000"} |
+| phone.ie-mobile-drama-first | phone.eu-trunk-representation | awesome-phonenumber | match | {"kind":"equals","value":"+353890110000"} | {"kind":"value","value":"+353890110000"} |
+| phone.ie-mobile-drama-last | phone.eu-trunk-representation | libphonenumber-js | match | {"kind":"equals","value":"+353890110999"} | {"kind":"value","value":"+353890110999"} |
+| phone.ie-mobile-drama-last | phone.eu-trunk-representation | awesome-phonenumber | match | {"kind":"equals","value":"+353890110999"} | {"kind":"value","value":"+353890110999"} |
+| phone.ie-mobile-truncated | phone.ie-mobile-length | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.ie-mobile-truncated | phone.ie-mobile-length | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.it-leading-zero-representation | phone.it-significant-zero | libphonenumber-js | match | {"kind":"equals","value":"+3902000"} | {"kind":"value","value":"+3902000"} |
+| phone.it-leading-zero-representation | phone.it-significant-zero | awesome-phonenumber | match | {"kind":"equals","value":"+3902000"} | {"kind":"value","value":"+3902000"} |
+| phone.it-too-short | phone.it-geographic-length | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.it-too-short | phone.it-geographic-length | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.it-beyond-switchboard-limit | phone.it-geographic-length | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.it-beyond-switchboard-limit | phone.it-geographic-length | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.es-geographic-one-short | phone.es-geographic-length | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.es-geographic-one-short | phone.es-geographic-length | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.es-geographic-one-long | phone.es-geographic-length | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.es-geographic-one-long | phone.es-geographic-length | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.nl-geographic-one-short | phone.nl-geographic-length | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.nl-geographic-one-short | phone.nl-geographic-length | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.nl-geographic-one-long | phone.nl-geographic-length | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.nl-geographic-one-long | phone.nl-geographic-length | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.uk-international | phone.gb-e164-representation | libphonenumber-js | match | {"kind":"equals","value":"+442079460018"} | {"kind":"value","value":"+442079460018"} |
+| phone.uk-international | phone.gb-e164-representation | awesome-phonenumber | match | {"kind":"equals","value":"+442079460018"} | {"kind":"value","value":"+442079460018"} |
+| phone.uk-national | phone.gb-e164-representation | libphonenumber-js | match | {"kind":"equals","value":"+442079460018"} | {"kind":"value","value":"+442079460018"} |
+| phone.uk-national | phone.gb-e164-representation | awesome-phonenumber | match | {"kind":"equals","value":"+442079460018"} | {"kind":"value","value":"+442079460018"} |
+| phone.uk-hyphens | phone.gb-e164-representation | libphonenumber-js | match | {"kind":"equals","value":"+442079460018"} | {"kind":"value","value":"+442079460018"} |
+| phone.uk-hyphens | phone.gb-e164-representation | awesome-phonenumber | match | {"kind":"equals","value":"+442079460018"} | {"kind":"value","value":"+442079460018"} |
+| phone.uk-mobile | phone.gb-e164-representation | libphonenumber-js | match | {"kind":"equals","value":"+447700900123"} | {"kind":"value","value":"+447700900123"} |
+| phone.uk-mobile | phone.gb-e164-representation | awesome-phonenumber | match | {"kind":"equals","value":"+447700900123"} | {"kind":"value","value":"+447700900123"} |
+| phone.us-parentheses | phone.nanp-e164-representation | libphonenumber-js | match | {"kind":"equals","value":"+12025550100"} | {"kind":"value","value":"+12025550100"} |
+| phone.us-parentheses | phone.nanp-e164-representation | awesome-phonenumber | match | {"kind":"equals","value":"+12025550100"} | {"kind":"value","value":"+12025550100"} |
+| phone.uk-national-format | phone.national-display | libphonenumber-js | match | {"kind":"equals","value":"020 7946 0018"} | {"kind":"value","value":"020 7946 0018"} |
+| phone.uk-national-format | phone.national-display | awesome-phonenumber | match | {"kind":"equals","value":"020 7946 0018"} | {"kind":"value","value":"020 7946 0018"} |
+| phone.us-national-format | phone.national-display | libphonenumber-js | match | {"kind":"equals","value":"(202) 555-0100"} | {"kind":"value","value":"(202) 555-0100"} |
+| phone.us-national-format | phone.national-display | awesome-phonenumber | match | {"kind":"equals","value":"(202) 555-0100"} | {"kind":"value","value":"(202) 555-0100"} |
+| phone.uk-valid-pattern | phone.gb-numbering-shape | libphonenumber-js | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| phone.uk-valid-pattern | phone.gb-numbering-shape | awesome-phonenumber | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| phone.too-short | phone.gb-numbering-shape | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.too-short | phone.gb-numbering-shape | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.overlong-international | phone.e164-geographic-length | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.overlong-international | phone.e164-geographic-length | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.empty | phone.full-field-validation | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.empty | phone.full-field-validation | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.fullwidth | phone.fullwidth-digits | libphonenumber-js | match | {"kind":"equals","value":"+442079460018"} | {"kind":"value","value":"+442079460018"} |
+| phone.fullwidth | phone.fullwidth-digits | awesome-phonenumber | match | {"kind":"equals","value":"+442079460018"} | {"kind":"value","value":"+442079460018"} |
+| phone.prose-extraction | phone.full-field-validation | libphonenumber-js | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| phone.prose-extraction | phone.full-field-validation | awesome-phonenumber | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 
 ## Case evidence
+
+### date.boundary-day-zero
+
+Full-date boundary: day-zero
+
+Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6 — RFC 3339 sections 5.6-5.7 and Appendix C (accessed 2026-12-10): The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.
+
+### date.boundary-day-one
+
+Full-date boundary: day-one
+
+Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6 — RFC 3339 sections 5.6-5.7 and Appendix C (accessed 2026-12-10): The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.
+
+### date.boundary-day-31
+
+Full-date boundary: day-31
+
+Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6 — RFC 3339 sections 5.6-5.7 and Appendix C (accessed 2026-12-10): The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.
+
+### date.boundary-day-32
+
+Full-date boundary: day-32
+
+Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6 — RFC 3339 sections 5.6-5.7 and Appendix C (accessed 2026-12-10): The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.
+
+### date.boundary-month-zero
+
+Full-date boundary: month-zero
+
+Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6 — RFC 3339 sections 5.6-5.7 and Appendix C (accessed 2026-12-10): The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.
+
+### date.boundary-month-12
+
+Full-date boundary: month-12
+
+Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6 — RFC 3339 sections 5.6-5.7 and Appendix C (accessed 2026-12-10): The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.
+
+### date.boundary-feb-28
+
+Full-date boundary: feb-28
+
+Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6 — RFC 3339 sections 5.6-5.7 and Appendix C (accessed 2026-12-10): The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.
+
+### date.boundary-feb-30
+
+Full-date boundary: feb-30
+
+Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6 — RFC 3339 sections 5.6-5.7 and Appendix C (accessed 2026-12-10): The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.
+
+### date.boundary-year-0000
+
+Full-date boundary: year-0000
+
+Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6 — RFC 3339 sections 5.6-5.7 and Appendix C (accessed 2026-12-10): The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.
+
+### date.boundary-year-9999
+
+Full-date boundary: year-9999
+
+Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6 — RFC 3339 sections 5.6-5.7 and Appendix C (accessed 2026-12-10): The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.
+
+### date.boundary-year-five-digits
+
+Full-date boundary: year-five-digits
+
+Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6 — RFC 3339 sections 5.6-5.7 and Appendix C (accessed 2026-12-10): The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.
+
+### date.boundary-year-negative
+
+Full-date boundary: year-negative
+
+Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6 — RFC 3339 sections 5.6-5.7 and Appendix C (accessed 2026-12-10): The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.
+
+### date.boundary-missing-zero
+
+Full-date boundary: missing-zero
+
+Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6 — RFC 3339 sections 5.6-5.7 and Appendix C (accessed 2026-12-10): The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.
+
+### date.boundary-trailing-space
+
+Full-date boundary: trailing-space
+
+Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6 — RFC 3339 sections 5.6-5.7 and Appendix C (accessed 2026-12-10): The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.
+
+### date.boundary-timestamp-in-date
+
+Full-date boundary: timestamp-in-date
+
+Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6 — RFC 3339 sections 5.6-5.7 and Appendix C (accessed 2026-12-10): The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.
+
+### date.epoch-epoch-zero
+
+Epoch conversion boundary: epoch-zero
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
+
+### date.epoch-2038-before
+
+Epoch conversion boundary: 2038-before
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
+
+### date.epoch-2038-at
+
+Epoch conversion boundary: 2038-at
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
+
+### date.epoch-2038-after
+
+Epoch conversion boundary: 2038-after
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
+
+### date.epoch-1901-before
+
+Epoch conversion boundary: 1901-before
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
+
+### date.epoch-1901-at
+
+Epoch conversion boundary: 1901-at
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
+
+### date.epoch-1901-after
+
+Epoch conversion boundary: 1901-after
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
+
+### date.epoch-2106-before
+
+Epoch conversion boundary: 2106-before
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
+
+### date.epoch-2106-at
+
+Epoch conversion boundary: 2106-at
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
+
+### date.epoch-2106-after
+
+Epoch conversion boundary: 2106-after
+
+Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.
+
+- [standard] https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262 2024 section 21.4.1.1 Time Values and Time Range (accessed 2026-12-10): Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000.
+- [official] https://man7.org/linux/man-pages/man2/time.2.html — DESCRIPTION and ERRORS (EOVERFLOW) (accessed 2026-12-10): time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting.
+- [official] https://tc39.es/proposal-temporal/docs/instant.html — Constructor; epochMilliseconds property (accessed 2026-12-10): Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation.
+
+### date.de-spring
+
+Berlin spring calendar-day boundary
+
+2024-03-30T12:00:00+01:00 to 2024-03-31T12:00:00+02:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [standard] https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0084 — Directive 2000/84/EC, Articles 1-3 (accessed 2026-12-10): One-hour summer-time shifts use the last Sundays of March and October.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L568-L569 — tzdb 2024b, europe: Rule EU (accessed 2026-12-10): The 2024 transitions occur March 31 and October 27 at 01:00 UTC.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L1536-L1540 — tzdb 2024b, europe: Zone Europe/Berlin (accessed 2026-12-10): This zone uses the cited rule set during 2024.
+
+### date.de-autumn
+
+Berlin autumn calendar-day boundary
+
+2024-10-26T12:00:00+02:00 to 2024-10-27T12:00:00+01:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [standard] https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0084 — Directive 2000/84/EC, Articles 1-3 (accessed 2026-12-10): One-hour summer-time shifts use the last Sundays of March and October.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L568-L569 — tzdb 2024b, europe: Rule EU (accessed 2026-12-10): The 2024 transitions occur March 31 and October 27 at 01:00 UTC.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L1536-L1540 — tzdb 2024b, europe: Zone Europe/Berlin (accessed 2026-12-10): This zone uses the cited rule set during 2024.
+
+### date.de-spring-elapsed
+
+Berlin elapsed day crosses the spring transition
+
+2024-03-30T12:00:00+01:00 to 2024-03-31T13:00:00+02:00. The elapsed interval is 24 hours. Adding 24 elapsed hours does not preserve the local hour across this transition.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [standard] https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0084 — Directive 2000/84/EC, Articles 1-3 (accessed 2026-12-10): One-hour summer-time shifts use the last Sundays of March and October.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L568-L569 — tzdb 2024b, europe: Rule EU (accessed 2026-12-10): The 2024 transitions occur March 31 and October 27 at 01:00 UTC.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L1536-L1540 — tzdb 2024b, europe: Zone Europe/Berlin (accessed 2026-12-10): This zone uses the cited rule set during 2024.
+
+### date.fr-spring
+
+Paris spring calendar-day boundary
+
+2024-03-30T12:00:00+01:00 to 2024-03-31T12:00:00+02:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [standard] https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0084 — Directive 2000/84/EC, Articles 1-3 (accessed 2026-12-10): One-hour summer-time shifts use the last Sundays of March and October.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L568-L569 — tzdb 2024b, europe: Rule EU (accessed 2026-12-10): The 2024 transitions occur March 31 and October 27 at 01:00 UTC.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L1438-L1447 — tzdb 2024b, europe: Zone Europe/Paris (accessed 2026-12-10): This zone uses the cited rule set during 2024.
+
+### date.fr-autumn
+
+Paris autumn calendar-day boundary
+
+2024-10-26T12:00:00+02:00 to 2024-10-27T12:00:00+01:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [standard] https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0084 — Directive 2000/84/EC, Articles 1-3 (accessed 2026-12-10): One-hour summer-time shifts use the last Sundays of March and October.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L568-L569 — tzdb 2024b, europe: Rule EU (accessed 2026-12-10): The 2024 transitions occur March 31 and October 27 at 01:00 UTC.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L1438-L1447 — tzdb 2024b, europe: Zone Europe/Paris (accessed 2026-12-10): This zone uses the cited rule set during 2024.
+
+### date.it-spring
+
+Rome spring calendar-day boundary
+
+2024-03-30T12:00:00+01:00 to 2024-03-31T12:00:00+02:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [standard] https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0084 — Directive 2000/84/EC, Articles 1-3 (accessed 2026-12-10): One-hour summer-time shifts use the last Sundays of March and October.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L568-L569 — tzdb 2024b, europe: Rule EU (accessed 2026-12-10): The 2024 transitions occur March 31 and October 27 at 01:00 UTC.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L1774-L1779 — tzdb 2024b, europe: Zone Europe/Rome (accessed 2026-12-10): This zone uses the cited rule set during 2024.
+
+### date.it-autumn
+
+Rome autumn calendar-day boundary
+
+2024-10-26T12:00:00+02:00 to 2024-10-27T12:00:00+01:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [standard] https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0084 — Directive 2000/84/EC, Articles 1-3 (accessed 2026-12-10): One-hour summer-time shifts use the last Sundays of March and October.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L568-L569 — tzdb 2024b, europe: Rule EU (accessed 2026-12-10): The 2024 transitions occur March 31 and October 27 at 01:00 UTC.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L1774-L1779 — tzdb 2024b, europe: Zone Europe/Rome (accessed 2026-12-10): This zone uses the cited rule set during 2024.
+
+### date.es-spring
+
+Madrid spring calendar-day boundary
+
+2024-03-30T12:00:00+01:00 to 2024-03-31T12:00:00+02:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [standard] https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0084 — Directive 2000/84/EC, Articles 1-3 (accessed 2026-12-10): One-hour summer-time shifts use the last Sundays of March and October.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L568-L569 — tzdb 2024b, europe: Rule EU (accessed 2026-12-10): The 2024 transitions occur March 31 and October 27 at 01:00 UTC.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L3588-L3591 — tzdb 2024b, europe: Zone Europe/Madrid (accessed 2026-12-10): This zone uses the cited rule set during 2024.
+
+### date.es-autumn
+
+Madrid autumn calendar-day boundary
+
+2024-10-26T12:00:00+02:00 to 2024-10-27T12:00:00+01:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [standard] https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0084 — Directive 2000/84/EC, Articles 1-3 (accessed 2026-12-10): One-hour summer-time shifts use the last Sundays of March and October.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L568-L569 — tzdb 2024b, europe: Rule EU (accessed 2026-12-10): The 2024 transitions occur March 31 and October 27 at 01:00 UTC.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L3588-L3591 — tzdb 2024b, europe: Zone Europe/Madrid (accessed 2026-12-10): This zone uses the cited rule set during 2024.
+
+### date.nl-spring
+
+Amsterdam spring calendar-day boundary
+
+2024-03-30T12:00:00+01:00 to 2024-03-31T12:00:00+02:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [standard] https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0084 — Directive 2000/84/EC, Articles 1-3 (accessed 2026-12-10): One-hour summer-time shifts use the last Sundays of March and October.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L568-L569 — tzdb 2024b, europe: Rule EU (accessed 2026-12-10): The 2024 transitions occur March 31 and October 27 at 01:00 UTC.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L944-L952 — tzdb 2024b, europe: Zone Europe/Brussels (accessed 2026-12-10): This zone uses the cited rule set during 2024.
+- [official] https://github.com/eggert/tz/blob/2024b/backward#L228 — tzdb 2024b, backward: Link Europe/Brussels Europe/Amsterdam (accessed 2026-12-10): The distribution links Amsterdam to Brussels for post-1970 rules.
+
+### date.nl-autumn
+
+Amsterdam autumn calendar-day boundary
+
+2024-10-26T12:00:00+02:00 to 2024-10-27T12:00:00+01:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [standard] https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0084 — Directive 2000/84/EC, Articles 1-3 (accessed 2026-12-10): One-hour summer-time shifts use the last Sundays of March and October.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L568-L569 — tzdb 2024b, europe: Rule EU (accessed 2026-12-10): The 2024 transitions occur March 31 and October 27 at 01:00 UTC.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L944-L952 — tzdb 2024b, europe: Zone Europe/Brussels (accessed 2026-12-10): This zone uses the cited rule set during 2024.
+- [official] https://github.com/eggert/tz/blob/2024b/backward#L228 — tzdb 2024b, backward: Link Europe/Brussels Europe/Amsterdam (accessed 2026-12-10): The distribution links Amsterdam to Brussels for post-1970 rules.
+
+### date.ie-spring
+
+Dublin spring calendar-day boundary
+
+2024-03-30T12:00:00+00:00 to 2024-03-31T12:00:00+01:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [standard] https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0084 — Directive 2000/84/EC, Articles 1-3 (accessed 2026-12-10): One-hour summer-time shifts use the last Sundays of March and October.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L526-L547 — tzdb 2024b, europe: Rule Eire and Zone Europe/Dublin (accessed 2026-12-10): Winter uses a negative saving relative to the one-hour base offset; total offsets still change by one hour.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L526-L547 — tzdb 2024b, europe: Zone Europe/Dublin (accessed 2026-12-10): This zone uses the cited rule set during 2024.
+
+### date.ie-autumn
+
+Dublin autumn calendar-day boundary
+
+2024-10-26T12:00:00+01:00 to 2024-10-27T12:00:00+00:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [standard] https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0084 — Directive 2000/84/EC, Articles 1-3 (accessed 2026-12-10): One-hour summer-time shifts use the last Sundays of March and October.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L526-L547 — tzdb 2024b, europe: Rule Eire and Zone Europe/Dublin (accessed 2026-12-10): Winter uses a negative saving relative to the one-hour base offset; total offsets still change by one hour.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L526-L547 — tzdb 2024b, europe: Zone Europe/Dublin (accessed 2026-12-10): This zone uses the cited rule set during 2024.
+
+### date.es-canary-spring
+
+Canary Islands use a different zone from Madrid
+
+2024-03-30T12:00:00+00:00 to 2024-03-31T12:00:00+01:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [standard] https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0084 — Directive 2000/84/EC, Articles 1-3 (accessed 2026-12-10): One-hour summer-time shifts use the last Sundays of March and October.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L568-L569 — tzdb 2024b, europe: Rule EU (accessed 2026-12-10): The 2024 transitions occur March 31 and October 27 at 01:00 UTC.
+- [official] https://github.com/eggert/tz/blob/2024b/europe#L3601-L3605 — tzdb 2024b, europe: Zone Atlantic/Canary (accessed 2026-12-10): The Canary zone has base offset zero and follows EU saving rules in 2024.
+
+### date.ca-toronto-spring
+
+Toronto spring boundary
+
+2024-03-09T12:00:00-05:00 to 2024-03-10T12:00:00-04:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [official] https://github.com/eggert/tz/blob/2024b/northamerica#L1378-L1379 — tzdb 2024b, northamerica: Rule Canada, from 2007 (accessed 2026-12-10): For 2024, transition dates are March 10 and November 3 with one-hour changes.
+- [official] https://github.com/eggert/tz/blob/2024b/northamerica#L1712-L1717 — tzdb 2024b, northamerica: Zone America/Toronto (accessed 2026-12-10): The zone selects Canada rules for 2024; its standard offset is -05:00.
+
+### date.ca-toronto-autumn
+
+Toronto autumn boundary
+
+2024-11-02T12:00:00-04:00 to 2024-11-03T12:00:00-05:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [official] https://github.com/eggert/tz/blob/2024b/northamerica#L1378-L1379 — tzdb 2024b, northamerica: Rule Canada, from 2007 (accessed 2026-12-10): For 2024, transition dates are March 10 and November 3 with one-hour changes.
+- [official] https://github.com/eggert/tz/blob/2024b/northamerica#L1712-L1717 — tzdb 2024b, northamerica: Zone America/Toronto (accessed 2026-12-10): The zone selects Canada rules for 2024; its standard offset is -05:00.
+
+### date.ca-toronto-spring-elapsed
+
+Toronto elapsed day differs from a calendar day
+
+2024-03-09T12:00:00-05:00 to 2024-03-10T13:00:00-04:00. The elapsed interval is 24 hours. Adding 24 elapsed hours does not preserve the local hour across this transition.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [official] https://github.com/eggert/tz/blob/2024b/northamerica#L1378-L1379 — tzdb 2024b, northamerica: Rule Canada, from 2007 (accessed 2026-12-10): For 2024, transition dates are March 10 and November 3 with one-hour changes.
+- [official] https://github.com/eggert/tz/blob/2024b/northamerica#L1712-L1717 — tzdb 2024b, northamerica: Zone America/Toronto (accessed 2026-12-10): The zone selects Canada rules for 2024; its standard offset is -05:00.
+
+### date.ca-st-johns-spring
+
+St Johns spring boundary
+
+2024-03-09T12:00:00-03:30 to 2024-03-10T12:00:00-02:30. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [official] https://github.com/eggert/tz/blob/2024b/northamerica#L1378-L1379 — tzdb 2024b, northamerica: Rule Canada, from 2007 (accessed 2026-12-10): For 2024, transition dates are March 10 and November 3 with one-hour changes.
+- [official] https://github.com/eggert/tz/blob/2024b/northamerica#L1442-L1449 — tzdb 2024b, northamerica: Zone America/St_Johns (accessed 2026-12-10): The zone selects Canada rules for 2024; its standard offset is -03:30, not an integer number of hours.
+
+### date.ca-st-johns-autumn
+
+St Johns autumn boundary
+
+2024-11-02T12:00:00-02:30 to 2024-11-03T12:00:00-03:30. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [official] https://github.com/eggert/tz/blob/2024b/northamerica#L1378-L1379 — tzdb 2024b, northamerica: Rule Canada, from 2007 (accessed 2026-12-10): For 2024, transition dates are March 10 and November 3 with one-hour changes.
+- [official] https://github.com/eggert/tz/blob/2024b/northamerica#L1442-L1449 — tzdb 2024b, northamerica: Zone America/St_Johns (accessed 2026-12-10): The zone selects Canada rules for 2024; its standard offset is -03:30, not an integer number of hours.
+
+### date.ca-regina-no-dst
+
+Regina does not follow Toronto spring rules
+
+2024-03-09T12:00:00-06:00 to 2024-03-10T12:00:00-06:00. The elapsed interval is 24 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [official] https://github.com/eggert/tz/blob/2024b/northamerica#L1858-L1860 — tzdb 2024b, northamerica: Zone America/Regina (accessed 2026-12-10): Regina has fixed UTC-06:00 from 1960 in this pinned dataset.
+
+### date.us-phoenix-no-dst
+
+Phoenix does not follow New York spring rules
+
+2024-03-09T12:00:00-07:00 to 2024-03-10T12:00:00-07:00. The elapsed interval is 24 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [official] https://github.com/eggert/tz/blob/2024b/northamerica#L810-L816 — tzdb 2024b, northamerica: Zone America/Phoenix (accessed 2026-12-10): The final zone era uses fixed UTC-07:00 without saving rules.
+
+### date.cn-historical-spring
+
+Shanghai historical daylight-saving boundary
+
+1987-04-11T12:00:00+08:00 to 1987-04-12T12:00:00+09:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [official] https://github.com/eggert/tz/blob/2024b/asia#L448-L450 — tzdb 2024b, asia: historical saving rules for Asia/Shanghai (accessed 2026-12-10): The cited historical rules advance and reverse the offset by one hour.
+- [official] https://github.com/eggert/tz/blob/2024b/asia#L653-L655 — tzdb 2024b, asia: Zone Asia/Shanghai (accessed 2026-12-10): The zone selects the cited historical rule set with a base offset of UTC+08:00.
+- [official] https://www.beijing.gov.cn/zhengce/zfwj/zfwj/bgtwj/201905/t20190523_73193.html — 1987 notice number 36, first paragraph (accessed 2026-12-10): The historical notice specifies one-hour advances on April 12 and reversals on September 13, 1987; it is not current law.
+
+### date.cn-historical-autumn
+
+Shanghai historical daylight-saving boundary
+
+1987-09-12T12:00:00+09:00 to 1987-09-13T12:00:00+08:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [official] https://github.com/eggert/tz/blob/2024b/asia#L448-L450 — tzdb 2024b, asia: historical saving rules for Asia/Shanghai (accessed 2026-12-10): The cited historical rules advance and reverse the offset by one hour.
+- [official] https://github.com/eggert/tz/blob/2024b/asia#L653-L655 — tzdb 2024b, asia: Zone Asia/Shanghai (accessed 2026-12-10): The zone selects the cited historical rule set with a base offset of UTC+08:00.
+- [official] https://www.beijing.gov.cn/zhengce/zfwj/zfwj/bgtwj/201905/t20190523_73193.html — 1987 notice number 36, first paragraph (accessed 2026-12-10): The historical notice specifies one-hour advances on April 12 and reversals on September 13, 1987; it is not current law.
+
+### date.cn-year-boundary
+
+Shanghai 2024 year boundary without DST
+
+2024-12-31T12:00:00+08:00 to 2025-01-01T12:00:00+08:00. The elapsed interval is 24 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [official] https://github.com/eggert/tz/blob/2024b/asia#L448-L450 — tzdb 2024b, asia: historical saving rules for Asia/Shanghai (accessed 2026-12-10): The listed saving rules end before 2024.
+- [official] https://github.com/eggert/tz/blob/2024b/asia#L653-L655 — tzdb 2024b, asia: Zone Asia/Shanghai (accessed 2026-12-10): The final zone era has base offset UTC+08:00 and no active 2024 saving rule.
+
+### date.hk-historical-spring
+
+Hong Kong historical daylight-saving boundary
+
+1979-05-12T12:00:00+08:00 to 1979-05-13T12:00:00+09:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [official] https://github.com/eggert/tz/blob/2024b/asia#L844-L845 — tzdb 2024b, asia: historical saving rules for Asia/Hong_Kong (accessed 2026-12-10): The cited historical rules advance and reverse the offset by one hour.
+- [official] https://github.com/eggert/tz/blob/2024b/asia#L848-L853 — tzdb 2024b, asia: Zone Asia/Hong_Kong (accessed 2026-12-10): The zone selects the cited historical rule set with a base offset of UTC+08:00.
+- [official] https://www.hko.gov.hk/en/gts/time/Summertime.htm — Hong Kong Summer Time, 1979 and 1980-to-present rows (accessed 2026-12-10): The official table lists May 13 to October 21 for 1979 and no summer time from 1980; the shift is one hour.
+
+### date.hk-historical-autumn
+
+Hong Kong historical daylight-saving boundary
+
+1979-10-20T12:00:00+09:00 to 1979-10-21T12:00:00+08:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [official] https://github.com/eggert/tz/blob/2024b/asia#L844-L845 — tzdb 2024b, asia: historical saving rules for Asia/Hong_Kong (accessed 2026-12-10): The cited historical rules advance and reverse the offset by one hour.
+- [official] https://github.com/eggert/tz/blob/2024b/asia#L848-L853 — tzdb 2024b, asia: Zone Asia/Hong_Kong (accessed 2026-12-10): The zone selects the cited historical rule set with a base offset of UTC+08:00.
+- [official] https://www.hko.gov.hk/en/gts/time/Summertime.htm — Hong Kong Summer Time, 1979 and 1980-to-present rows (accessed 2026-12-10): The official table lists May 13 to October 21 for 1979 and no summer time from 1980; the shift is one hour.
+
+### date.hk-year-boundary
+
+Hong Kong 2024 year boundary without DST
+
+2024-12-31T12:00:00+08:00 to 2025-01-01T12:00:00+08:00. The elapsed interval is 24 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [official] https://github.com/eggert/tz/blob/2024b/asia#L844-L845 — tzdb 2024b, asia: historical saving rules for Asia/Hong_Kong (accessed 2026-12-10): The listed saving rules end before 2024.
+- [official] https://github.com/eggert/tz/blob/2024b/asia#L848-L853 — tzdb 2024b, asia: Zone Asia/Hong_Kong (accessed 2026-12-10): The final zone era has base offset UTC+08:00 and no active 2024 saving rule.
+
+### date.tw-historical-spring
+
+Taipei historical daylight-saving boundary
+
+1979-06-30T12:00:00+08:00 to 1979-07-01T12:00:00+09:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [official] https://github.com/eggert/tz/blob/2024b/asia#L973-L974 — tzdb 2024b, asia: historical saving rules for Asia/Taipei (accessed 2026-12-10): The cited historical rules advance and reverse the offset by one hour.
+- [official] https://github.com/eggert/tz/blob/2024b/asia#L978-L981 — tzdb 2024b, asia: Zone Asia/Taipei (accessed 2026-12-10): The zone selects the cited historical rule set with a base offset of UTC+08:00.
+- [official] https://www-ws.gov.taipei/Download.ashx?icon=..pdf&n=5aSP5Luk5pmC6ZaT77yI5pel5YWJ56%2BA57SE5pmC6ZaT77yJ5LiA6Ka96KGoLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDM5L3JlbGZpbGUvNDc1NTcvNzk3MDY5OS81ZWVmNjk5ZC0xYjFlLTQyYTYtODg3Yy1kZGJkZTEwM2NiMGIucGRm — Summer-time history table, printed page 168: 1979 row and explanatory note (accessed 2026-12-10): The 1979 interval is July 1 through September 30, with a one-hour advance and reversal after the interval.
+
+### date.tw-historical-autumn
+
+Taipei historical daylight-saving boundary
+
+1979-09-30T12:00:00+09:00 to 1979-10-01T12:00:00+08:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [official] https://github.com/eggert/tz/blob/2024b/asia#L973-L974 — tzdb 2024b, asia: historical saving rules for Asia/Taipei (accessed 2026-12-10): The cited historical rules advance and reverse the offset by one hour.
+- [official] https://github.com/eggert/tz/blob/2024b/asia#L978-L981 — tzdb 2024b, asia: Zone Asia/Taipei (accessed 2026-12-10): The zone selects the cited historical rule set with a base offset of UTC+08:00.
+- [official] https://www-ws.gov.taipei/Download.ashx?icon=..pdf&n=5aSP5Luk5pmC6ZaT77yI5pel5YWJ56%2BA57SE5pmC6ZaT77yJ5LiA6Ka96KGoLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDM5L3JlbGZpbGUvNDc1NTcvNzk3MDY5OS81ZWVmNjk5ZC0xYjFlLTQyYTYtODg3Yy1kZGJkZTEwM2NiMGIucGRm — Summer-time history table, printed page 168: 1979 row and explanatory note (accessed 2026-12-10): The 1979 interval is July 1 through September 30, with a one-hour advance and reversal after the interval.
+
+### date.tw-year-boundary
+
+Taipei 2024 year boundary without DST
+
+2024-12-31T12:00:00+08:00 to 2025-01-01T12:00:00+08:00. The elapsed interval is 24 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours.
+- [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add (accessed 2026-12-10): Date units preserve local calendar time; hour units advance elapsed time.
+- [official] https://github.com/eggert/tz/blob/2024b/asia#L973-L974 — tzdb 2024b, asia: historical saving rules for Asia/Taipei (accessed 2026-12-10): The listed saving rules end before 2024.
+- [official] https://github.com/eggert/tz/blob/2024b/asia#L978-L981 — tzdb 2024b, asia: Zone Asia/Taipei (accessed 2026-12-10): The final zone era has base offset UTC+08:00 and no active 2024 saving rule.
 
 ### date.leap-2024
 
@@ -256,6 +1134,305 @@ UTC noon December 31 to noon January 1 spans 24 hours on the ECMAScript timeline
 - [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add: calendar and time arithmetic (accessed 2026-12-10): Date duration components use calendar arithmetic; time components use elapsed time. Adding one day can differ from adding 24 hours.
 - [standard] https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262: Time Values and Time Range (accessed 2026-12-10): ECMAScript time models days with 86,400 seconds and omits leap seconds; UTC has no daylight-saving offset transition.
 
+### email.simple
+
+Email syntax: simple
+
+A conventional mailbox matches the selected syntax.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.plus-tag
+
+Email syntax: plus-tag
+
+Plus is allowed in an atom. Acceptance does not mean every provider treats it as an alias.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc5322.html#section-3.2.3 — RFC 5322 section 3.2.3 atext (accessed 2026-12-10): The atext production includes plus, caret and underscore, among other ASCII punctuation.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.special-atom
+
+Email syntax: special-atom
+
+Caret and underscore are atext characters, even when a practical form regex excludes them.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc5322.html#section-3.2.3 — RFC 5322 section 3.2.3 atext (accessed 2026-12-10): The atext production includes plus, caret and underscore, among other ASCII punctuation.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.quoted-space
+
+Email syntax: quoted-space
+
+A space is permitted inside the quoted local-part under this SMTP grammar.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.quoted-leading-dot
+
+Email syntax: quoted-leading-dot
+
+A leading dot inside a quoted local-part is not an empty atom in a dot-string.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.local-64
+
+Email syntax: local-64
+
+The ASCII local-part is exactly 64 octets.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.1 — RFC 5321 section 4.5.3.1.1 Local-part (accessed 2026-12-10): The SMTP local-part limit is 64 octets. These fixtures use ASCII, so octets equal character count.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.local-65
+
+Email syntax: local-65
+
+The ASCII local-part exceeds the 64-octet boundary by one.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.1 — RFC 5321 section 4.5.3.1.1 Local-part (accessed 2026-12-10): The SMTP local-part limit is 64 octets. These fixtures use ASCII, so octets equal character count.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.leading-dot
+
+Email syntax: leading-dot
+
+An unquoted dot-string cannot begin with an empty atom.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.trailing-dot
+
+Email syntax: trailing-dot
+
+An unquoted dot-string cannot end with an empty atom.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.consecutive-dots
+
+Email syntax: consecutive-dots
+
+Consecutive unquoted dots leave an empty atom.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.empty-local
+
+Email syntax: empty-local
+
+An absent local-part does not satisfy the Mailbox production.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.domain-label-63
+
+Email syntax: domain-label-63
+
+The first ASCII domain label is exactly 63 octets.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc1035.html#section-2.3.4 — RFC 1035 sections 2.3.4 and 3.1 DNS labels (accessed 2026-12-10): An individual DNS label has at most 63 octets. These fixtures use ASCII labels beneath the reserved example.com domain.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.domain-label-64
+
+Email syntax: domain-label-64
+
+The first ASCII domain label exceeds the 63-octet limit by one.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc1035.html#section-2.3.4 — RFC 1035 sections 2.3.4 and 3.1 DNS labels (accessed 2026-12-10): An individual DNS label has at most 63 octets. These fixtures use ASCII labels beneath the reserved example.com domain.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.mailbox-254
+
+Email syntax: mailbox-254
+
+The 254-octet mailbox plus two angle brackets fits the 256-octet non-source-routed path limit. Every label is within 63 octets.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.3 — RFC 5321 sections 4.1.2 Path and 4.5.3.1.3 Path limit (accessed 2026-12-10): A path is at most 256 octets including punctuation. The selected non-source-routed mailbox leaves 254 octets after its enclosing angle brackets.
+- [standard] https://www.rfc-editor.org/rfc/rfc1035.html#section-2.3.4 — RFC 1035 sections 2.3.4 and 3.1 DNS labels (accessed 2026-12-10): An individual DNS label has at most 63 octets. These fixtures use ASCII labels beneath the reserved example.com domain.
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.1 — RFC 5321 section 4.5.3.1.1 Local-part (accessed 2026-12-10): The SMTP local-part limit is 64 octets. These fixtures use ASCII, so octets equal character count.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.mailbox-255
+
+Email syntax: mailbox-255
+
+The 255-octet mailbox plus two angle brackets exceeds this SMTP path limit, although local-part and label lengths separately fit.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.3 — RFC 5321 sections 4.1.2 Path and 4.5.3.1.3 Path limit (accessed 2026-12-10): A path is at most 256 octets including punctuation. The selected non-source-routed mailbox leaves 254 octets after its enclosing angle brackets.
+- [standard] https://www.rfc-editor.org/rfc/rfc1035.html#section-2.3.4 — RFC 1035 sections 2.3.4 and 3.1 DNS labels (accessed 2026-12-10): An individual DNS label has at most 63 octets. These fixtures use ASCII labels beneath the reserved example.com domain.
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.1 — RFC 5321 section 4.5.3.1.1 Local-part (accessed 2026-12-10): The SMTP local-part limit is 64 octets. These fixtures use ASCII, so octets equal character count.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.non-ascii-local
+
+Email syntax: non-ascii-local
+
+The profile excludes SMTPUTF8. Rejection here does not mean an internationalized mailbox is universally invalid.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/email.md — ASCII SMTP mailbox profile (accessed 2026-12-10): This profile checks an ASCII mailbox with a DNS-name domain. It excludes display names, comments, address literals and SMTPUTF8 without asserting that other email profiles are invalid.
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.domain-leading-hyphen
+
+Email syntax: domain-leading-hyphen
+
+The first domain label starts with a hyphen rather than a letter or digit.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.domain-underscore
+
+Email syntax: domain-underscore
+
+The SMTP Domain production excludes underscore within hostname labels.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### name.boundary-ascii-19
+
+String boundary: ascii-19
+
+This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md — String preservation and nonempty boundary (accessed 2026-12-10): The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.
+- [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 section 6.1.4 The String Type (accessed 2026-12-10): JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.
+
+### name.boundary-ascii-20
+
+String boundary: ascii-20
+
+This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md — String preservation and nonempty boundary (accessed 2026-12-10): The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.
+- [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 section 6.1.4 The String Type (accessed 2026-12-10): JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.
+
+### name.boundary-ascii-21
+
+String boundary: ascii-21
+
+This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md — String preservation and nonempty boundary (accessed 2026-12-10): The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.
+- [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 section 6.1.4 The String Type (accessed 2026-12-10): JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.
+
+### name.boundary-multibyte-20
+
+String boundary: multibyte-20
+
+This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md — String preservation and nonempty boundary (accessed 2026-12-10): The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.
+- [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 section 6.1.4 The String Type (accessed 2026-12-10): JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.
+
+### name.boundary-supplementary-10
+
+String boundary: supplementary-10
+
+This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md — String preservation and nonempty boundary (accessed 2026-12-10): The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.
+- [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 section 6.1.4 The String Type (accessed 2026-12-10): JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.
+
+### name.boundary-combining-20
+
+String boundary: combining-20
+
+This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md — String preservation and nonempty boundary (accessed 2026-12-10): The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.
+- [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 section 6.1.4 The String Type (accessed 2026-12-10): JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.
+
+### name.boundary-space-only
+
+String boundary: space-only
+
+This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md — String preservation and nonempty boundary (accessed 2026-12-10): The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.
+- [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 section 6.1.4 The String Type (accessed 2026-12-10): JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.
+
+### name.boundary-empty-nonempty
+
+String boundary: empty-nonempty
+
+This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md — String preservation and nonempty boundary (accessed 2026-12-10): The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.
+- [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 section 6.1.4 The String Type (accessed 2026-12-10): JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.
+
+### name.boundary-nul-roundtrip
+
+String boundary: nul-roundtrip
+
+This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md — String preservation and nonempty boundary (accessed 2026-12-10): The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.
+- [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 section 6.1.4 The String Type (accessed 2026-12-10): JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.
+
+### name.boundary-line-break-roundtrip
+
+String boundary: line-break-roundtrip
+
+This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md — String preservation and nonempty boundary (accessed 2026-12-10): The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.
+- [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 section 6.1.4 The String Type (accessed 2026-12-10): JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.
+
+### name.literal-null-title
+
+Preserve the literal string 'Null'
+
+The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md — String preservation and nonempty boundary (accessed 2026-12-10): The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.
+- [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 section 6.1.4 The String Type (accessed 2026-12-10): JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-3 — RFC 8259 sections 3 and 7 (accessed 2026-12-10): JSON string values and the literal null are different value types; quoting changes the represented value.
+
+### name.literal-null-upper
+
+Preserve the literal string 'NULL'
+
+The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md — String preservation and nonempty boundary (accessed 2026-12-10): The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.
+- [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 section 6.1.4 The String Type (accessed 2026-12-10): JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-3 — RFC 8259 sections 3 and 7 (accessed 2026-12-10): JSON string values and the literal null are different value types; quoting changes the represented value.
+
+### name.literal-undefined
+
+Preserve the literal string 'undefined'
+
+The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md — String preservation and nonempty boundary (accessed 2026-12-10): The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.
+- [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 section 6.1.4 The String Type (accessed 2026-12-10): JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-3 — RFC 8259 sections 3 and 7 (accessed 2026-12-10): JSON string values and the literal null are different value types; quoting changes the represented value.
+
+### name.empty-preserve
+
+Preserve the literal string ''
+
+The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.
+
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md — String preservation and nonempty boundary (accessed 2026-12-10): The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.
+- [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 section 6.1.4 The String Type (accessed 2026-12-10): JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc8259.html#section-3 — RFC 8259 sections 3 and 7 (accessed 2026-12-10): JSON string values and the literal null are different value types; quoting changes the represented value.
+
 ### name.mononym
 
 A name need not have two parts
@@ -365,6 +1542,296 @@ The selected nonempty operation returns false for zero code units. Neither Unico
 
 - [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy — Project policy (accessed 2026-12-10): preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity.
 - [standard] https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type — ECMA-262 §6.1.4: The String Type (accessed 2026-12-10): Strings are sequences of UTF-16 code units; supplementary characters use surrogate pairs, and empty strings have zero length.
+
+### phone.ca-fiction-lower
+
+Canada shares +1 with other NANP regions
+
+Use CA context and the inclusive lower fiction-range endpoint. Remove display punctuation and add shared calling code 1.
+
+- [official] https://www.nanpa.com/about — About the North American Numbering Plan, final two paragraphs (accessed 2026-12-10): Shared +1; ten digits; NXX-NXX-XXXX with N=2-9 and X=0-9.
+- [official] https://www.cnac.ca/about/faq.htm — What are CO Codes? (accessed 2026-12-10): Defines NXX-NXX-XXXX and uses Canadian area code 613 in its example. N is 2-9; X is 0-9.
+- [official] https://www.cnac.ca/other_codes/555/555_line_numbers.htm — 555 Line Numbers Status (accessed 2026-12-10): 555-0100 through 555-0199 remain set aside for television and movie use in Canada.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope — Scope (accessed 2026-12-10): Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim.
+
+### phone.ca-fiction-upper
+
+The final Canadian fiction-range value stays representable
+
+The inclusive upper endpoint 555-0199 is reserved for fictional use. Preserve its canonical representation; this says nothing about dialability.
+
+- [official] https://www.nanpa.com/about — About the North American Numbering Plan, final two paragraphs (accessed 2026-12-10): Shared +1; ten digits; NXX-NXX-XXXX with N=2-9 and X=0-9.
+- [official] https://www.cnac.ca/about/faq.htm — What are CO Codes? (accessed 2026-12-10): Defines NXX-NXX-XXXX and uses Canadian area code 613 in its example. N is 2-9; X is 0-9.
+- [official] https://www.cnac.ca/other_codes/555/555_line_numbers.htm — 555 Line Numbers Status (accessed 2026-12-10): 555-0100 through 555-0199 remain set aside for television and movie use in Canada.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope — Scope (accessed 2026-12-10): Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim.
+
+### phone.ca-invalid-exchange
+
+Ten Canadian digits can still have an invalid exchange
+
+The central-office code 155 begins with 1, outside the N=2-9 rule.
+
+- [official] https://www.cnac.ca/about/faq.htm — What are CO Codes? (accessed 2026-12-10): Defines NXX-NXX-XXXX and uses Canadian area code 613 in its example. N is 2-9; X is 0-9.
+- [official] https://www.nanpa.com/about — About the North American Numbering Plan, final two paragraphs (accessed 2026-12-10): Shared +1; ten digits; NXX-NXX-XXXX with N=2-9 and X=0-9.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope — Scope (accessed 2026-12-10): Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim.
+
+### phone.us-invalid-area-leading-one
+
+An area code cannot begin with one
+
+The national area-code part 102 starts with 1, outside N=2-9.
+
+- [official] https://www.nanpa.com/about — About the North American Numbering Plan, final two paragraphs (accessed 2026-12-10): Shared +1; ten digits; NXX-NXX-XXXX with N=2-9 and X=0-9.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope — Scope (accessed 2026-12-10): Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim.
+
+### phone.us-invalid-exchange-leading-one
+
+A central-office code cannot begin with one
+
+Area code 202 does not rescue the central-office code 155, which violates N=2-9.
+
+- [official] https://www.nanpa.com/about — About the North American Numbering Plan, final two paragraphs (accessed 2026-12-10): Shared +1; ten digits; NXX-NXX-XXXX with N=2-9 and X=0-9.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope — Scope (accessed 2026-12-10): Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim.
+
+### phone.us-national-one-short
+
+Nine national digits are one short
+
+There are nine digits after country code 1 instead of the required ten.
+
+- [official] https://www.nanpa.com/about — About the North American Numbering Plan, final two paragraphs (accessed 2026-12-10): Shared +1; ten digits; NXX-NXX-XXXX with N=2-9 and X=0-9.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope — Scope (accessed 2026-12-10): Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim.
+
+### phone.cn-191-one-short
+
+The 191 mobile prefix needs eleven national digits
+
+The national significant portion has ten digits, one below the 11-digit 191 rule notified in 2018.
+
+- [official] https://www.ituob.org/issues/1157-en/ — Telephone Service: China +86, communication of 6.IX.2018; rows 191, 162 and 167 (accessed 2026-12-10): The 2018 notification specifies exactly eleven national digits for prefixes 191, 162, and 167.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope — Scope (accessed 2026-12-10): Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim.
+
+### phone.cn-191-one-long
+
+The 191 mobile length has an upper boundary
+
+The national significant portion has twelve digits, one above the notified 191 length.
+
+- [official] https://www.ituob.org/issues/1157-en/ — Telephone Service: China +86, communication of 6.IX.2018; rows 191, 162 and 167 (accessed 2026-12-10): The 2018 notification specifies exactly eleven national digits for prefixes 191, 162, and 167.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope — Scope (accessed 2026-12-10): Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim.
+
+### phone.cn-167-one-long
+
+Virtual-operator mobile prefixes also have a length rule
+
+The 167 virtual-operator prefix also requires eleven national significant digits in the cited notification; this fixture has twelve.
+
+- [official] https://www.ituob.org/issues/1157-en/ — Telephone Service: China +86, communication of 6.IX.2018; rows 191, 162 and 167 (accessed 2026-12-10): The 2018 notification specifies exactly eleven national digits for prefixes 191, 162, and 167.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope — Scope (accessed 2026-12-10): Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim.
+
+### phone.hk-fixed-one-short
+
+A Hong Kong fixed-line field cannot lose one digit
+
+The selected 210-leading fixed category requires eight digits. This deliberately has seven.
+
+- [official] https://www.ofca.gov.hk/filemanager/ofca/en/content_311/no_plan.pdf — Issue 1.12.2026, last update 30.11.2026; page 16, Allocation/Assignment table, row 2100-0000 to 2109-9999 (accessed 2026-12-10): The selected fixed-line category uses eight national digits. Other Hong Kong categories can have different lengths.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope — Scope (accessed 2026-12-10): Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim.
+
+### phone.hk-fixed-one-long
+
+A Hong Kong fixed-line field cannot gain one digit
+
+The selected 210-leading fixed category requires eight digits. This deliberately has nine.
+
+- [official] https://www.ofca.gov.hk/filemanager/ofca/en/content_311/no_plan.pdf — Issue 1.12.2026, last update 30.11.2026; page 16, Allocation/Assignment table, row 2100-0000 to 2109-9999 (accessed 2026-12-10): The selected fixed-line category uses eight national digits. Other Hong Kong categories can have different lengths.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope — Scope (accessed 2026-12-10): Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim.
+
+### phone.hk-mass-calling-one-long
+
+The 9003 category has its own maximum
+
+The nine-digit national portion exceeds the eight-digit maximum for S=3 mass-calling numbers, although other 900 service types can be longer.
+
+- [official] https://www.ofca.gov.hk/filemanager/ofca/en/content_311/no_plan.pdf — Issue 1.12.2026, FAQ (7), page 4: 900-prefixed Infoline rules, S=3 (accessed 2026-12-10): 9003 mass-calling numbers have at most eight digits; the broader 900 category is not uniformly eight digits.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope — Scope (accessed 2026-12-10): Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim.
+
+### phone.tw-taipei-one-short
+
+Taipei code 2 needs nine significant digits
+
+The Taipei national portion is eight digits, one below the nine-digit geographic rule in the 2023 table.
+
+- [official] https://www.ituob.org/issues/1261-en/ — Telephone Service: +886, communication of 10.I.2023; geographic rows 2 and 3 (accessed 2026-12-10): The 2023 table specifies nine significant digits for Taipei and eight for Taoyuan.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope — Scope (accessed 2026-12-10): Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim.
+
+### phone.tw-taipei-one-long
+
+Taipei code 2 has a nine-digit boundary
+
+The Taipei national portion has ten digits, one above its nine-digit rule.
+
+- [official] https://www.ituob.org/issues/1261-en/ — Telephone Service: +886, communication of 10.I.2023; geographic rows 2 and 3 (accessed 2026-12-10): The 2023 table specifies nine significant digits for Taipei and eight for Taoyuan.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope — Scope (accessed 2026-12-10): Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim.
+
+### phone.tw-taoyuan-one-short
+
+Taoyuan uses a different geographic length
+
+The Taoyuan national portion has seven digits, one below its eight-digit rule. The expected length differs from Taipei.
+
+- [official] https://www.ituob.org/issues/1261-en/ — Telephone Service: +886, communication of 10.I.2023; geographic rows 2 and 3 (accessed 2026-12-10): The 2023 table specifies nine significant digits for Taipei and eight for Taoyuan.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope — Scope (accessed 2026-12-10): Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim.
+
+### phone.de-drama-first
+
+Berlin fiction-range first endpoint normalizes without trunk zero
+
+The documented Berlin drama endpoint removes national prefix 0 and uses country code 49. Range membership is not subscriber assignment.
+
+- [official] https://bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/DramaNumbers/artikel.html — Ortsnetzrufnummern, Berlin row (accessed 2026-12-10): Berlin drama range: (0)30 23125 000 through 999; permanently not assigned to subscribers.
+- [official] https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.164C-2011-PDF-E.pdf — Dialling Procedures, Germany row; TSB note 3 (15 December 2011 edition) (accessed 2026-12-10): Historical reference for country code +49 and trunk conventions only; not used as a current allocation inventory.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract — Operation contract (accessed 2026-12-10): Normalization is representation, not validity or reachability; spaces are accepted by project field policy.
+
+### phone.de-drama-last
+
+Berlin fiction-range last endpoint normalizes without trunk zero
+
+The documented Berlin drama endpoint removes national prefix 0 and uses country code 49. Range membership is not subscriber assignment.
+
+- [official] https://bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/DramaNumbers/artikel.html — Ortsnetzrufnummern, Berlin row (accessed 2026-12-10): Berlin drama range: (0)30 23125 000 through 999; permanently not assigned to subscribers.
+- [official] https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.164C-2011-PDF-E.pdf — Dialling Procedures, Germany row; TSB note 3 (15 December 2011 edition) (accessed 2026-12-10): Historical reference for country code +49 and trunk conventions only; not used as a current allocation inventory.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract — Operation contract (accessed 2026-12-10): Normalization is representation, not validity or reachability; spaces are accepted by project field policy.
+
+### phone.de-area-only
+
+An area code alone is not a subscriber number
+
+030 supplies Berlin context but has no subscriber component. The published fiction examples illustrate the required distinction.
+
+- [official] https://bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/DramaNumbers/artikel.html — Ortsnetzrufnummern, Berlin row (accessed 2026-12-10): Berlin drama range: (0)30 23125 000 through 999; permanently not assigned to subscribers.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract — Operation contract (accessed 2026-12-10): Normalization is representation, not validity or reachability; spaces are accepted by project field policy.
+
+### phone.fr-drama-first
+
+French fiction-range first endpoint normalizes
+
+The 01 99 00 fiction root has a four-digit suffix. Preserve its endpoint digits and replace the national trunk prefix with +33.
+
+- [official] https://www.arcep.fr/uploads/tx_gsavis/25-2215.pdf — Annex 1, plan version 1 January 2026, Numéros pour œuvres audiovisuelles, printed pages 54-55/67; general number formats (accessed 2026-12-10): The 01 99 00 root is reserved for audiovisual fiction. Metropolitan international notation uses +33 without the national prefix 0.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract — Operation contract (accessed 2026-12-10): Normalization is representation, not validity or reachability; spaces are accepted by project field policy.
+
+### phone.fr-drama-last
+
+French fiction-range last endpoint normalizes
+
+The 01 99 00 fiction root has a four-digit suffix. Preserve its endpoint digits and replace the national trunk prefix with +33.
+
+- [official] https://www.arcep.fr/uploads/tx_gsavis/25-2215.pdf — Annex 1, plan version 1 January 2026, Numéros pour œuvres audiovisuelles, printed pages 54-55/67; general number formats (accessed 2026-12-10): The 01 99 00 root is reserved for audiovisual fiction. Metropolitan international notation uses +33 without the national prefix 0.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract — Operation contract (accessed 2026-12-10): Normalization is representation, not validity or reachability; spaces are accepted by project field policy.
+
+### phone.fr-truncated
+
+A truncated French geographic value fails validation
+
+This synthetic input has nine national digits instead of the ten-digit geographic representation; the 01 99 00 fiction root does not make a truncated suffix complete.
+
+- [official] https://www.arcep.fr/uploads/tx_gsavis/25-2215.pdf — Annex 1, plan version 1 January 2026, Numéros pour œuvres audiovisuelles, printed pages 54-55/67; general number formats (accessed 2026-12-10): The 01 99 00 root is reserved for audiovisual fiction. Metropolitan international notation uses +33 without the national prefix 0.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract — Operation contract (accessed 2026-12-10): Normalization is representation, not validity or reachability; spaces are accepted by project field policy.
+
+### phone.ie-mobile-drama-first
+
+Irish mobile fiction-range first endpoint normalizes
+
+The 089 011 fiction range is explicitly reserved. National prefix 0 is excluded when forming +353 followed by the national significant number.
+
+- [official] https://www.comreg.ie/media/2024/04/ComReg-15136R4.pdf — Appendix 10, Table 3, 089 row, page 65/91 (accessed 2026-12-10): 089 subscriber numbers have seven digits; 089 011 0000 through 089 011 0999 are reserved for drama. Eight-digit mailbox numbers are a separate category.
+- [official] https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.164C-2011-PDF-E.pdf — Dialling Procedures, Ireland row; TSB note 3 (15 December 2011 edition) (accessed 2026-12-10): Historical reference for country code +353 and trunk conventions only; not used as a current allocation inventory.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract — Operation contract (accessed 2026-12-10): Normalization is representation, not validity or reachability; spaces are accepted by project field policy.
+
+### phone.ie-mobile-drama-last
+
+Irish mobile fiction-range last endpoint normalizes
+
+The 089 011 fiction range is explicitly reserved. National prefix 0 is excluded when forming +353 followed by the national significant number.
+
+- [official] https://www.comreg.ie/media/2024/04/ComReg-15136R4.pdf — Appendix 10, Table 3, 089 row, page 65/91 (accessed 2026-12-10): 089 subscriber numbers have seven digits; 089 011 0000 through 089 011 0999 are reserved for drama. Eight-digit mailbox numbers are a separate category.
+- [official] https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.164C-2011-PDF-E.pdf — Dialling Procedures, Ireland row; TSB note 3 (15 December 2011 edition) (accessed 2026-12-10): Historical reference for country code +353 and trunk conventions only; not used as a current allocation inventory.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract — Operation contract (accessed 2026-12-10): Normalization is representation, not validity or reachability; spaces are accepted by project field policy.
+
+### phone.ie-mobile-truncated
+
+An Irish subscriber component cannot lose a digit
+
+The 089 input has six subscriber digits; Table 3 requires seven for subscriber numbers, with mailbox numbers treated separately.
+
+- [official] https://www.comreg.ie/media/2024/04/ComReg-15136R4.pdf — Appendix 10, Table 3, 089 row, page 65/91 (accessed 2026-12-10): 089 subscriber numbers have seven digits; 089 011 0000 through 089 011 0999 are reserved for drama. Eight-digit mailbox numbers are a separate category.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract — Operation contract (accessed 2026-12-10): Normalization is representation, not validity or reachability; spaces are accepted by project field policy.
+
+### phone.it-leading-zero-representation
+
+Italian geographic zero survives normalization
+
+The initial 0 identifies geographic numbering and is retained after +39. The short fixture is intentionally invalid; its paired validation case demonstrates that normalization does not establish validity.
+
+- [official] https://www.agcom.it/sites/default/files/migration/attachment/Allegato%2020-2-2015.pdf — Annex A to decision 8/15/CIR, Article 7(2)-(3) (accessed 2026-12-10): Geographic numbering includes its initial 0. The 11-digit maximum has a one-extra-digit private-switchboard exception, so the overlength fixture uses 13 national digits.
+- [official] https://www.itu.int/dms_pub/itu-t/oth/02/02/T020200006B0001PDFE.pdf — AGCOM communication 25 June 2012, numbering table, 02 Milano row, PDF page 3 (accessed 2026-12-10): The Milan geographic row lists a six-digit minimum. The short synthetic fixture has only five national digits; no subscriber is represented.
+- [official] https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.164C-2011-PDF-E.pdf — Dialling Procedures, Italy row; TSB note 3 (15 December 2011 edition) (accessed 2026-12-10): Historical reference for country code +39 and trunk conventions only; not used as a current allocation inventory.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract — Operation contract (accessed 2026-12-10): Normalization is representation, not validity or reachability; spaces are accepted by project field policy.
+
+### phone.it-too-short
+
+Normalization does not make the short Milan fixture valid
+
+The synthetic 02000 input has five national digits, below the six-digit Milan minimum in the cited AGCOM communication.
+
+- [official] https://www.itu.int/dms_pub/itu-t/oth/02/02/T020200006B0001PDFE.pdf — AGCOM communication 25 June 2012, numbering table, 02 Milano row, PDF page 3 (accessed 2026-12-10): The Milan geographic row lists a six-digit minimum. The short synthetic fixture has only five national digits; no subscriber is represented.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract — Operation contract (accessed 2026-12-10): Normalization is representation, not validity or reachability; spaces are accepted by project field policy.
+
+### phone.it-beyond-switchboard-limit
+
+Thirteen geographic national digits exceed the switchboard exception
+
+This 13-digit synthetic geographic input exceeds both the 11-digit ordinary maximum and the permitted one-extra-digit private-switchboard exception.
+
+- [official] https://www.agcom.it/sites/default/files/migration/attachment/Allegato%2020-2-2015.pdf — Annex A to decision 8/15/CIR, Article 7(2)-(3) (accessed 2026-12-10): Geographic numbering includes its initial 0. The 11-digit maximum has a one-extra-digit private-switchboard exception, so the overlength fixture uses 13 national digits.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract — Operation contract (accessed 2026-12-10): Normalization is representation, not validity or reachability; spaces are accepted by project field policy.
+
+### phone.es-geographic-one-short
+
+A ES geographic value one digit too short is rejected
+
+This synthetic geographic input has 8 national digits; the cited class requires 9. Other service classes are outside this assertion.
+
+- [official] https://www.boe.es/buscar/act.php?id=BOE-A-2004-21841 — Annex, Plan nacional de numeración telefónica, sections 4.1-4.2, 5.1 and 6.1 (accessed 2026-12-10): Ordinary geographic numbers use nine national digits. Short codes and separately designated services have exceptions; these fixtures use the geographic 91 prefix.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract — Operation contract (accessed 2026-12-10): Normalization is representation, not validity or reachability; spaces are accepted by project field policy.
+
+### phone.es-geographic-one-long
+
+A ES geographic value one digit too long is rejected
+
+This synthetic geographic input has 10 national digits; the cited class requires 9. Other service classes are outside this assertion.
+
+- [official] https://www.boe.es/buscar/act.php?id=BOE-A-2004-21841 — Annex, Plan nacional de numeración telefónica, sections 4.1-4.2, 5.1 and 6.1 (accessed 2026-12-10): Ordinary geographic numbers use nine national digits. Short codes and separately designated services have exceptions; these fixtures use the geographic 91 prefix.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract — Operation contract (accessed 2026-12-10): Normalization is representation, not validity or reachability; spaces are accepted by project field policy.
+
+### phone.nl-geographic-one-short
+
+A NL geographic value one digit too short is rejected
+
+This synthetic geographic input has 9 national digits; the cited class requires 10. Other service classes are outside this assertion.
+
+- [official] https://www.acm.nl/system/files/documents/monitor-nummeruitgifte-2024.pdf — Monitor Nummeruitgifte 2024, April 2025, section 4.1.1, printed page 8/19 (accessed 2026-12-10): Geographic numbers have ten digits in national form including their area prefix. This is not a length rule for every Dutch service.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract — Operation contract (accessed 2026-12-10): Normalization is representation, not validity or reachability; spaces are accepted by project field policy.
+
+### phone.nl-geographic-one-long
+
+A NL geographic value one digit too long is rejected
+
+This synthetic geographic input has 11 national digits; the cited class requires 10. Other service classes are outside this assertion.
+
+- [official] https://www.acm.nl/system/files/documents/monitor-nummeruitgifte-2024.pdf — Monitor Nummeruitgifte 2024, April 2025, section 4.1.1, printed page 8/19 (accessed 2026-12-10): Geographic numbers have ten digits in national form including their area prefix. This is not a length rule for every Dutch service.
+- [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract — Operation contract (accessed 2026-12-10): Normalization is representation, not validity or reachability; spaces are accepted by project field policy.
 
 ### phone.uk-international
 

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+    <meta name="description" content="{{ page.description | default: site.description | escape }}">
+    <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="{{ '/' | relative_url }}">bad-pattern-list</a>
+      <a href="https://github.com/gorira-tatsu/bad-pattern-list">GitHub repository</a>
+    </header>
+    <div class="shell">
+      <nav class="sidebar" aria-label="Documentation">
+        <p class="nav-label">Start</p>
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/index.html' %} aria-current="page"{% endif %}>Overview</a>
+        <a href="{{ '/getting-started.html' | relative_url }}"{% if page.url == '/getting-started.html' %} aria-current="page"{% endif %}>Getting started</a>
+        <p class="nav-label">Use the package</p>
+        <a href="{{ '/CLI.html' | relative_url }}"{% if page.url == '/CLI.html' %} aria-current="page"{% endif %}>CLI reference</a>
+        <a href="{{ '/LINT.html' | relative_url }}"{% if page.url == '/LINT.html' %} aria-current="page"{% endif %}>Lint the collection</a>
+        <a href="{{ '/API.html' | relative_url }}"{% if page.url == '/API.html' %} aria-current="page"{% endif %}>TypeScript API</a>
+        <a href="{{ '/ADAPTERS.html' | relative_url }}"{% if page.url == '/ADAPTERS.html' %} aria-current="page"{% endif %}>Library adapters</a>
+        <a href="{{ '/INTEGRATIONS.html' | relative_url }}">Integration recipes</a>
+        <a href="{{ '/PERFORMANCE.html' | relative_url }}">Execution performance</a>
+        <p class="nav-label">Inspect the evidence</p>
+        <a href="{{ '/rules/index.html' | relative_url }}"{% if page.url contains '/rules/' %} aria-current="page"{% endif %}>Rule reference</a>
+        <a href="{{ '/TESTS.html' | relative_url }}"{% if page.url == '/TESTS.html' %} aria-current="page"{% endif %}>Tests and countries</a>
+        <a href="{{ '/comparisons/latest.html' | relative_url }}"{% if page.url == '/comparisons/latest.html' %} aria-current="page"{% endif %}>Measured results</a>
+        <a href="{{ '/comparisons/provenance.html' | relative_url }}">Versions and SHA-256</a>
+        <a href="{{ '/comparisons/version-matrix.html' | relative_url }}">Compare library versions</a>
+        <a href="{{ '/METHODOLOGY.html' | relative_url }}"{% if page.url == '/METHODOLOGY.html' %} aria-current="page"{% endif %}>Methodology</a>
+        <a href="{{ '/evidence/geography.html' | relative_url }}"{% if page.url == '/evidence/geography.html' %} aria-current="page"{% endif %}>Geographic scope</a>
+        <p class="nav-label">Contribute</p>
+        <a href="https://github.com/gorira-tatsu/bad-pattern-list/blob/main/CONTRIBUTING.md">Contribution guide</a>
+        <a href="{{ '/RELEASING.html' | relative_url }}"{% if page.url == '/RELEASING.html' %} aria-current="page"{% endif %}>Release preparation</a>
+        <a href="{{ '/CATALOG.html' | relative_url }}"{% if page.url == '/CATALOG.html' %} aria-current="page"{% endif %}>Coverage backlog</a>
+      </nav>
+      <main id="content" tabindex="-1">
+        <article>{{ content }}</article>
+        <footer>
+          <p>Expectations need evidence. A passing case is not a universal accuracy score.</p>
+          <a href="https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/{{ page.path }}">View this page on GitHub</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

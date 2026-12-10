@@ -16,6 +16,8 @@ npm run build
 node scripts/update-results.mjs
 ```
 
+The result updater also refreshes exact npm artifact provenance when the input report changes. It uses registry and Git requests to verify hashes and tags.
+
 This updates the README table and `docs/comparisons/latest.json` and `latest.md`. The report records the tested revision, working-tree state, library versions, build, dataset, and lock hashes. A committed snapshot describes that recorded run; it does not claim to track future library releases automatically.
 
 To format a previously captured CLI report, pass its path:

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T20:41:59.857Z",
+  "report": {
+    "inputFile": "report.json",
+    "generatedAt": "2026-12-10T20:41:59.750Z",
+    "revision": "unavailable",
+    "sha256": "ef1cafdf5bf8fc393026826de1fa97be65140388c3eba555dce757b1d09747e2",
+    "datasetHash": "a3487613207683c1de7edcafb2926adb187233ff877890b11ab27510929dd41b",
+    "rulesHash": "871a7b71a2dc3e8ca93f7b3e43cbdd2d4965a0f283391ee55eb2b3377444d662",
+    "buildHash": "b0dae4548f92c2db6b123de35503c7451cf772932fe11d82949f76619350f7da"
+  },
+  "referenceLock": {
+    "sha256": "690e8c032242e8ba4afa89f98cd1a384be7bde60bbd090a71ac013e939402bf4",
+    "matchesReportLockHash": true
+  },
+  "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
+  "packages": [
+    {
+      "name": "@js-temporal/polyfill",
+      "version": "0.4.4",
+      "packageURL": "https://www.npmjs.com/package/@js-temporal/polyfill/v/0.4.4",
+      "homepage": "https://github.com/js-temporal/temporal-polyfill#readme",
+      "repository": "https://github.com/js-temporal/temporal-polyfill",
+      "sourceCommit": "73ed89bdd9ecbc553972f030df3a1114d898c18a",
+      "sourceCommitURL": "https://github.com/js-temporal/temporal-polyfill/commit/73ed89bdd9ecbc553972f030df3a1114d898c18a",
+      "tag": {
+        "name": "v0.4.4",
+        "ref": "refs/tags/v0.4.4",
+        "commit": "73ed89bdd9ecbc553972f030df3a1114d898c18a",
+        "url": "https://github.com/js-temporal/temporal-polyfill/tree/v0.4.4",
+        "matchesGitHead": true
+      },
+      "reason": null,
+      "publishedAt": "2023-05-17T16:05:14.328Z",
+      "deprecated": null,
+      "engines": {
+        "node": ">=12"
+      },
+      "distTags": {
+        "latest": "0.5.1"
+      },
+      "latestVersion": "0.5.1",
+      "latestPublishedAt": "2025-03-31T20:37:25.458Z",
+      "latestIsTestedVersion": false,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/@js-temporal/polyfill/-/polyfill-0.4.4.tgz",
+        "bytes": 770520,
+        "sha256": "e75c1190b070f8ac9e5f7b7c57fa3bbf109a7dbce469634d708dee0b864c1607",
+        "npmIntegrity": "sha512-2X6bvghJ/JAoZO52lbgyAPFj8uCflhTo2g7nkFzEQdXd/D8rEeD4HtmTEpmtGCva260fcd66YNXBOYdnmHqSOg==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "0.5.1",
+        "referenceLockVersionMatches": false,
+        "referenceLockIntegrityVerified": null
+      }
+    }
+  ],
+  "natives": []
+}

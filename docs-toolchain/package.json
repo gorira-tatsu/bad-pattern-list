@@ -1,0 +1,13 @@
+{
+  "name": "bad-pattern-list-docs-toolchain",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Isolated API documentation tooling; not shipped with the CLI.",
+  "scripts": {
+    "build": "typedoc --options typedoc.json"
+  },
+  "devDependencies": {
+    "typedoc": "0.28.20",
+    "typescript": "6.0.3"
+  }
+}

@@ -9,3 +9,8 @@ updates:
     directory: /
     schedule:
       interval: monthly
+  - package-ecosystem: npm
+    directory: /docs-toolchain
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2

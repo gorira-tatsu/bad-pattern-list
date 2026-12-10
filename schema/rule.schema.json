@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gorira-tatsu.github.io/bad-pattern-list/schema/rule.schema.json",
+  "title": "Rule catalog",
+  "type": "array",
+  "minItems": 0,
+  "maxItems": 1000,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "title",
+      "kind",
+      "assertion",
+      "scope",
+      "exceptions",
+      "sources"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]{0,99}$"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      },
+      "kind": {
+        "enum": [
+          "standard",
+          "official",
+          "guidance",
+          "policy"
+        ]
+      },
+      "assertion": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "scope": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "countries",
+          "operations",
+          "period"
+        ],
+        "properties": {
+          "countries": {
+            "type": "array",
+            "maxItems": 250,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            }
+          },
+          "operations": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "validate",
+                "e164",
+                "national",
+                "validate-date",
+                "calendar-day-hours",
+                "elapsed-day-hours",
+                "preserve",
+                "nonempty",
+                "validate-email",
+                "epoch-milliseconds"
+              ]
+            }
+          },
+          "period": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        }
+      },
+      "exceptions": {
+        "type": "array",
+        "maxItems": 50,
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "sources": {
+        "maxItems": 100,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "accessed": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "standard",
+                "official",
+                "guidance",
+                "policy"
+              ]
+            },
+            "section": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            }
+          },
+          "required": [
+            "url",
+            "accessed",
+            "note",
+            "kind",
+            "section"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      }
+    }
+  }
+}

@@ -9,13 +9,22 @@
     "bpl": "node dist/cli.js",
     "compare": "node dist/cli.js run --format markdown",
     "prepack": "npm run build",
-    "format:check": "prettier --check src test"
+    "format:check": "prettier --check src test",
+    "lint:cases": "npm run build && node dist/cli.js lint --strict",
+    "prepublishOnly": "npm test && npm run format:check && node dist/cli.js lint --strict && node scripts/package-smoke.mjs"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/gorira-tatsu/bad-pattern-list.git"
   },
-  "keywords": [],
+  "keywords": [
+    "falsehoods",
+    "validation",
+    "edge-cases",
+    "typescript",
+    "test-data",
+    "rules"
+  ],
   "author": "",
   "license": "MIT",
   "type": "module",
@@ -24,15 +33,17 @@
   },
   "homepage": "https://github.com/gorira-tatsu/bad-pattern-list#readme",
   "devDependencies": {
+    "@js-temporal/polyfill": "0.5.1",
     "@types/luxon": "3.7.6",
     "@types/node": "26.6.12",
-    "prettier": "3.10.2",
-    "typescript": "7.0.2",
-    "@js-temporal/polyfill": "0.5.1",
+    "@types/validator": "13.15.11",
     "awesome-phonenumber": "7.8.0",
     "libphonenumber-js": "1.13.18",
     "luxon": "3.7.2",
+    "prettier": "3.10.2",
+    "typescript": "7.0.2",
     "valibot": "1.6.0",
+    "validator": "13.15.35",
     "zod": "4.6.7"
   },
   "bin": {
@@ -45,6 +56,7 @@
   "files": [
     "dist",
     "cases",
+    "rules",
     "schema",
     "docs",
     "README.md",
@@ -55,5 +67,25 @@
     "CODE_OF_CONDUCT.md",
     "SECURITY.md",
     "CHANGELOG.md"
-  ]
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./data": {
+      "types": "./dist/data.d.ts",
+      "import": "./dist/data.js"
+    },
+    "./validation": {
+      "types": "./dist/validation.d.ts",
+      "import": "./dist/validation.js"
+    },
+    "./cases/*": "./cases/*",
+    "./rules/*": "./rules/*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

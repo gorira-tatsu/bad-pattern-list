@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T20:42:01.338Z",
+  "report": {
+    "inputFile": "report.json",
+    "generatedAt": "2026-12-10T20:42:01.224Z",
+    "revision": "unavailable",
+    "sha256": "f78b335e90976f2217b02bdc895b6cf885972f704ca8f8044b7f104d43afd94c",
+    "datasetHash": "a3487613207683c1de7edcafb2926adb187233ff877890b11ab27510929dd41b",
+    "rulesHash": "871a7b71a2dc3e8ca93f7b3e43cbdd2d4965a0f283391ee55eb2b3377444d662",
+    "buildHash": "b0dae4548f92c2db6b123de35503c7451cf772932fe11d82949f76619350f7da"
+  },
+  "referenceLock": {
+    "sha256": "690e8c032242e8ba4afa89f98cd1a384be7bde60bbd090a71ac013e939402bf4",
+    "matchesReportLockHash": true
+  },
+  "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
+  "packages": [
+    {
+      "name": "luxon",
+      "version": "3.7.2",
+      "packageURL": "https://www.npmjs.com/package/luxon/v/3.7.2",
+      "homepage": "https://github.com/moment/luxon#readme",
+      "repository": "https://github.com/moment/luxon",
+      "sourceCommit": "4262a38ded7762e22608a9feb9f117b40d338ced",
+      "sourceCommitURL": "https://github.com/moment/luxon/commit/4262a38ded7762e22608a9feb9f117b40d338ced",
+      "tag": {
+        "name": "3.7.2",
+        "ref": "refs/tags/3.7.2",
+        "commit": "4262a38ded7762e22608a9feb9f117b40d338ced",
+        "url": "https://github.com/moment/luxon/tree/3.7.2",
+        "matchesGitHead": true
+      },
+      "reason": null,
+      "publishedAt": "2025-09-05T10:14:55.814Z",
+      "deprecated": null,
+      "engines": {
+        "node": ">=12"
+      },
+      "distTags": {
+        "latest": "3.7.2",
+        "next": "3.8.0-alpha.1"
+      },
+      "latestVersion": "3.7.2",
+      "latestPublishedAt": "2025-09-05T10:14:55.814Z",
+      "latestIsTestedVersion": true,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/luxon/-/luxon-3.7.2.tgz",
+        "bytes": 1009319,
+        "sha256": "498078da47254917ea264631160880fec8936994de3e6271e9c75c542bd35832",
+        "npmIntegrity": "sha512-vtEhXh/gNjI9Yg1u4jX/0YVPMvxzHuGgCm6tC5kZyb08yjGWGnqAjGJvcXbqQR2P3MyMEFnRbpcdFS6PBcLqew==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "3.7.2",
+        "referenceLockVersionMatches": true,
+        "referenceLockIntegrityVerified": true
+      }
+    }
+  ],
+  "natives": []
+}

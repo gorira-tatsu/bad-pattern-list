@@ -1,0 +1,1737 @@
+[
+  {
+    "id": "name.preserve-original",
+    "title": "Preserve the original string",
+    "kind": "policy",
+    "assertion": "Return the identical UTF-16 code-unit sequence without trimming, splitting, truncation, or normalization.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "preserve"
+      ],
+      "period": "Version 1 project contract, adopted 2026-12-10."
+    },
+    "exceptions": [
+      "This is string preservation, not a legal-name or identity validator.",
+      "Control characters and repeated letters in stress fixtures are not claimed to be valid personal names."
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+        "kind": "policy",
+        "section": "String preservation and nonempty boundary",
+        "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "kind": "standard",
+        "section": "ECMA-262 section 6.1.4 The String Type",
+        "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+      },
+      {
+        "url": "https://www.w3.org/International/questions/qa-personal-names",
+        "accessed": "2026-12-10",
+        "kind": "guidance",
+        "section": "To split or not to split?; Strategies for splitting up names",
+        "note": "Name structures vary; requiring a family name or inferring components from word order excludes some users."
+      },
+      {
+        "url": "https://www.w3.org/International/questions/qa-personal-names",
+        "accessed": "2026-12-10",
+        "kind": "guidance",
+        "section": "Implications for character support",
+        "note": "Name collection can require non-Latin scripts and accented characters; Unicode supports these repertoires."
+      },
+      {
+        "url": "https://www.unicode.org/reports/tr15/tr15-58.html#Norm_Forms",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "UAX #15 revision 58: §1.1 Canonical and Compatibility Equivalence; §1.2 Normalization Forms",
+        "note": "Canonically equivalent text can have different code-point sequences; normalization transforms representations, so exact preservation must not normalize."
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ECMA-262 §6.1.4: The String Type",
+        "note": "Strings are sequences of UTF-16 code units; supplementary characters use surrogate pairs, and empty strings have zero length."
+      },
+      {
+        "url": "https://www.w3.org/International/questions/qa-personal-names",
+        "accessed": "2026-12-10",
+        "kind": "guidance",
+        "section": "Other things",
+        "note": "Personal-name fields should allow punctuation such as apostrophes and hyphens."
+      },
+      {
+        "url": "https://www.w3.org/International/questions/qa-personal-names",
+        "accessed": "2026-12-10",
+        "kind": "guidance",
+        "section": "To split or not to split?",
+        "note": "Allow enough space for longer names; character count and storage byte count are different limits."
+      }
+    ]
+  },
+  {
+    "id": "name.nonempty-code-units",
+    "title": "Measure nonempty without trimming",
+    "kind": "policy",
+    "assertion": "Return true exactly when the input has at least one UTF-16 code unit.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "nonempty"
+      ],
+      "period": "Version 1 project contract, adopted 2026-12-10."
+    },
+    "exceptions": [
+      "A whitespace-only string is nonempty under this contract.",
+      "A registration form may choose a different policy; this rule does not establish name validity."
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+        "kind": "policy",
+        "section": "String preservation and nonempty boundary",
+        "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "kind": "standard",
+        "section": "ECMA-262 section 6.1.4 The String Type",
+        "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ECMA-262 §6.1.4: The String Type",
+        "note": "Strings are sequences of UTF-16 code units; supplementary characters use surrogate pairs, and empty strings have zero length."
+      }
+    ]
+  },
+  {
+    "id": "date.full-date-gregorian",
+    "title": "Validate a strict Gregorian full-date",
+    "kind": "policy",
+    "assertion": "Accept exactly the four-digit year, two-digit month, and two-digit day full-date grammar with valid proleptic Gregorian calendar fields.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "validate-date"
+      ],
+      "period": "RFC 3339 (July 2002), sections 5.6-5.7 and Appendix C; version 1 project format selection."
+    },
+    "exceptions": [
+      "A bare date is not a complete RFC 3339 timestamp.",
+      "Rejecting expanded years, timestamps, slash notation, or surrounding spaces is this operation contract, not a judgment about every ISO 8601 format.",
+      "Year zero uses the proleptic Gregorian convention."
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+        "kind": "standard",
+        "section": "RFC 3339 sections 5.6-5.7 and Appendix C",
+        "note": "The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-2",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Section 2: Gregorian calendar; Appendix C: leap years",
+        "note": "A Gregorian leap year is divisible by four, except centuries must also be divisible by 400."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.7",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Section 5.7: Restrictions",
+        "note": "The month table limits April to 30 days and February to 28 or 29 according to leap-year status."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Section 5.6: full-date, date-month, date-mday",
+        "note": "full-date uses four-digit year, hyphen, two-digit month, hyphen, two-digit day; month range is 01 through 12."
+      }
+    ]
+  },
+  {
+    "id": "date.elapsed-day-duration",
+    "title": "Add 24 elapsed hours",
+    "kind": "official",
+    "assertion": "Add 24 elapsed hours and report the elapsed duration as 24 hours, even when the local clock crosses a timezone transition.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "elapsed-day-hours"
+      ],
+      "period": "Selected historical 2024 fixtures; Temporal add semantics as accessed 2026-12-10."
+    },
+    "exceptions": [
+      "This does not promise the same local hour on the next calendar date.",
+      "The fixtures do not exercise leap-second time scales."
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Temporal.ZonedDateTime.add",
+        "note": "Date units preserve local calendar time; hour units advance elapsed time."
+      },
+      {
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0084",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Directive 2000/84/EC, Articles 1-3",
+        "note": "One-hour summer-time shifts use the last Sundays of March and October."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/europe#L568-L569",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, europe: Rule EU",
+        "note": "The 2024 transitions occur March 31 and October 27 at 01:00 UTC."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/europe#L1536-L1540",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, europe: Zone Europe/Berlin",
+        "note": "This zone uses the cited rule set during 2024."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/northamerica#L1378-L1379",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, northamerica: Rule Canada, from 2007",
+        "note": "For 2024, transition dates are March 10 and November 3 with one-hour changes."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/northamerica#L1712-L1717",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, northamerica: Zone America/Toronto",
+        "note": "The zone selects Canada rules for 2024; its standard offset is -05:00."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Temporal.ZonedDateTime.add: calendar and time arithmetic",
+        "note": "Date duration components use calendar arithmetic; time components use elapsed time. Adding one day can differ from adding 24 hours."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/northamerica#L185-L186",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b: US rules (lines 185–186); America/New_York (lines 338–343)",
+        "note": "New York uses base UTC−05:00 and US rules: advance one hour on March 10, 2024; restore standard time on November 3, 2024."
+      }
+    ]
+  },
+  {
+    "id": "date.eu-calendar-day",
+    "title": "Measure European local calendar days",
+    "kind": "official",
+    "assertion": "Advance to the same local time on the next calendar date in the selected European zone, then measure elapsed hours using the cited offsets.",
+    "scope": {
+      "countries": [
+        "DE",
+        "FR",
+        "IT",
+        "ES",
+        "NL",
+        "IE"
+      ],
+      "operations": [
+        "calendar-day-hours"
+      ],
+      "period": "Selected 2024 dates; tzdb 2024b and Directive 2000/84/EC Articles 1-3."
+    },
+    "exceptions": [
+      "The directive establishes seasonal timing, not each zone base offset.",
+      "Only the listed zones and dates are covered; a country may contain multiple zones.",
+      "Noon endpoints avoid ambiguity; parser disambiguation is outside these cases."
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Temporal.ZonedDateTime.add",
+        "note": "Date units preserve local calendar time; hour units advance elapsed time."
+      },
+      {
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0084",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Directive 2000/84/EC, Articles 1-3",
+        "note": "One-hour summer-time shifts use the last Sundays of March and October."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/europe#L568-L569",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, europe: Rule EU",
+        "note": "The 2024 transitions occur March 31 and October 27 at 01:00 UTC."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/europe#L1536-L1540",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, europe: Zone Europe/Berlin",
+        "note": "This zone uses the cited rule set during 2024."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/europe#L1438-L1447",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, europe: Zone Europe/Paris",
+        "note": "This zone uses the cited rule set during 2024."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/europe#L1774-L1779",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, europe: Zone Europe/Rome",
+        "note": "This zone uses the cited rule set during 2024."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/europe#L3588-L3591",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, europe: Zone Europe/Madrid",
+        "note": "This zone uses the cited rule set during 2024."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/europe#L944-L952",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, europe: Zone Europe/Brussels",
+        "note": "This zone uses the cited rule set during 2024."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/backward#L228",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, backward: Link Europe/Brussels Europe/Amsterdam",
+        "note": "The distribution links Amsterdam to Brussels for post-1970 rules."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/europe#L526-L547",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, europe: Rule Eire and Zone Europe/Dublin",
+        "note": "Winter uses a negative saving relative to the one-hour base offset; total offsets still change by one hour."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/europe#L526-L547",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, europe: Zone Europe/Dublin",
+        "note": "This zone uses the cited rule set during 2024."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/europe#L3601-L3605",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, europe: Zone Atlantic/Canary",
+        "note": "The Canary zone has base offset zero and follows EU saving rules in 2024."
+      }
+    ]
+  },
+  {
+    "id": "date.north-america-calendar-day",
+    "title": "Measure North American local calendar days",
+    "kind": "official",
+    "assertion": "Advance one local calendar day in the selected US or Canadian zone and measure elapsed hours from its cited offsets.",
+    "scope": {
+      "countries": [
+        "US",
+        "CA"
+      ],
+      "operations": [
+        "calendar-day-hours"
+      ],
+      "period": "Selected 2024 dates from tzdb 2024b."
+    },
+    "exceptions": [
+      "Timezone reference data is not legislation or a current-law inventory.",
+      "Regina and Phoenix examples do not imply that all Canadian or Arizona locations follow the same rule.",
+      "Noon endpoints do not test ambiguous or nonexistent local-time parsing."
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Temporal.ZonedDateTime.add",
+        "note": "Date units preserve local calendar time; hour units advance elapsed time."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/northamerica#L1378-L1379",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, northamerica: Rule Canada, from 2007",
+        "note": "For 2024, transition dates are March 10 and November 3 with one-hour changes."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/northamerica#L1712-L1717",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, northamerica: Zone America/Toronto",
+        "note": "The zone selects Canada rules for 2024; its standard offset is -05:00."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/northamerica#L1442-L1449",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, northamerica: Zone America/St_Johns",
+        "note": "The zone selects Canada rules for 2024; its standard offset is -03:30, not an integer number of hours."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/northamerica#L1858-L1860",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, northamerica: Zone America/Regina",
+        "note": "Regina has fixed UTC-06:00 from 1960 in this pinned dataset."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/northamerica#L810-L816",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, northamerica: Zone America/Phoenix",
+        "note": "The final zone era uses fixed UTC-07:00 without saving rules."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Temporal.ZonedDateTime.add: calendar and time arithmetic",
+        "note": "Date duration components use calendar arithmetic; time components use elapsed time. Adding one day can differ from adding 24 hours."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/northamerica#L185-L186",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b: US rules (lines 185–186); America/New_York (lines 338–343)",
+        "note": "New York uses base UTC−05:00 and US rules: advance one hour on March 10, 2024; restore standard time on November 3, 2024."
+      }
+    ]
+  },
+  {
+    "id": "date.east-asia-calendar-day",
+    "title": "Measure historical and modern East Asian calendar days",
+    "kind": "official",
+    "assertion": "Advance one local calendar day in the specified East Asian zone and measure elapsed hours using the fixture-specific historical or modern offset rules.",
+    "scope": {
+      "countries": [
+        "CN",
+        "HK",
+        "TW",
+        "JP"
+      ],
+      "operations": [
+        "calendar-day-hours"
+      ],
+      "period": "Shanghai: selected 1987 and 2024 dates; Hong Kong and Taipei: selected 1979 and 2024 dates; Tokyo: selected 2024 date. All use tzdb 2024b."
+    },
+    "exceptions": [
+      "Historical daylight-saving notices do not establish current law.",
+      "The region label is not a substitute for the exact timezone and date.",
+      "Noon endpoints avoid ambiguity; evidence does not cover every historical interval."
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "Advance one local calendar day or exactly 24 elapsed hours; measure elapsed hours."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Temporal.ZonedDateTime.add",
+        "note": "Date units preserve local calendar time; hour units advance elapsed time."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/asia#L448-L450",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, asia: historical saving rules for Asia/Shanghai",
+        "note": "The cited historical rules advance and reverse the offset by one hour."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/asia#L653-L655",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, asia: Zone Asia/Shanghai",
+        "note": "The zone selects the cited historical rule set with a base offset of UTC+08:00."
+      },
+      {
+        "url": "https://www.beijing.gov.cn/zhengce/zfwj/zfwj/bgtwj/201905/t20190523_73193.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "1987 notice number 36, first paragraph",
+        "note": "The historical notice specifies one-hour advances on April 12 and reversals on September 13, 1987; it is not current law."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/asia#L448-L450",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, asia: historical saving rules for Asia/Shanghai",
+        "note": "The listed saving rules end before 2024."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/asia#L653-L655",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, asia: Zone Asia/Shanghai",
+        "note": "The final zone era has base offset UTC+08:00 and no active 2024 saving rule."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/asia#L844-L845",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, asia: historical saving rules for Asia/Hong_Kong",
+        "note": "The cited historical rules advance and reverse the offset by one hour."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/asia#L848-L853",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, asia: Zone Asia/Hong_Kong",
+        "note": "The zone selects the cited historical rule set with a base offset of UTC+08:00."
+      },
+      {
+        "url": "https://www.hko.gov.hk/en/gts/time/Summertime.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Hong Kong Summer Time, 1979 and 1980-to-present rows",
+        "note": "The official table lists May 13 to October 21 for 1979 and no summer time from 1980; the shift is one hour."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/asia#L844-L845",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, asia: historical saving rules for Asia/Hong_Kong",
+        "note": "The listed saving rules end before 2024."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/asia#L848-L853",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, asia: Zone Asia/Hong_Kong",
+        "note": "The final zone era has base offset UTC+08:00 and no active 2024 saving rule."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/asia#L973-L974",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, asia: historical saving rules for Asia/Taipei",
+        "note": "The cited historical rules advance and reverse the offset by one hour."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/asia#L978-L981",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, asia: Zone Asia/Taipei",
+        "note": "The zone selects the cited historical rule set with a base offset of UTC+08:00."
+      },
+      {
+        "url": "https://www-ws.gov.taipei/Download.ashx?icon=..pdf&n=5aSP5Luk5pmC6ZaT77yI5pel5YWJ56%2BA57SE5pmC6ZaT77yJ5LiA6Ka96KGoLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDM5L3JlbGZpbGUvNDc1NTcvNzk3MDY5OS81ZWVmNjk5ZC0xYjFlLTQyYTYtODg3Yy1kZGJkZTEwM2NiMGIucGRm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Summer-time history table, printed page 168: 1979 row and explanatory note",
+        "note": "The 1979 interval is July 1 through September 30, with a one-hour advance and reversal after the interval."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/asia#L973-L974",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, asia: historical saving rules for Asia/Taipei",
+        "note": "The listed saving rules end before 2024."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/asia#L978-L981",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b, asia: Zone Asia/Taipei",
+        "note": "The final zone era has base offset UTC+08:00 and no active 2024 saving rule."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Temporal.ZonedDateTime.add: calendar and time arithmetic",
+        "note": "Date duration components use calendar arithmetic; time components use elapsed time. Adding one day can differ from adding 24 hours."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/asia#L2141-L2148",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b: Japan rules and Asia/Tokyo",
+        "note": "Tokyo has base UTC+09:00; the listed Japan daylight-saving rules end in 1951, so the 2024 fixture has no offset change."
+      }
+    ]
+  },
+  {
+    "id": "date.lord-howe-calendar-day",
+    "title": "Account for Lord Howe half-hour transitions",
+    "kind": "official",
+    "assertion": "Advance one local calendar day in Australia/Lord_Howe and account for the selected 30-minute offset increase when measuring elapsed hours.",
+    "scope": {
+      "countries": [
+        "AU"
+      ],
+      "operations": [
+        "calendar-day-hours"
+      ],
+      "period": "October 5-6, 2024, using tzdb 2024b LH rules."
+    },
+    "exceptions": [
+      "The half-hour transition is specific to the cited zone and interval, not every Australian zone.",
+      "The selected noon endpoints do not exercise disambiguation."
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Temporal.ZonedDateTime.add: calendar and time arithmetic",
+        "note": "Date duration components use calendar arithmetic; time components use elapsed time. Adding one day can differ from adding 24 hours."
+      },
+      {
+        "url": "https://github.com/eggert/tz/blob/2024b/australasia#L208-L213",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "tzdb 2024b: LH rules and Australia/Lord_Howe",
+        "note": "Lord Howe uses UTC+10:30 plus 30 minutes of daylight saving from the first Sunday in October: October 6 in 2024."
+      }
+    ]
+  },
+  {
+    "id": "date.utc-calendar-day",
+    "title": "Measure a UTC calendar day",
+    "kind": "standard",
+    "assertion": "Advance one calendar date at the same UTC time and measure 24 elapsed hours in the ECMAScript time model.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "calendar-day-hours"
+      ],
+      "period": "ECMA-262 time model as accessed 2026-12-10; selected December 31, 2024 interval."
+    },
+    "exceptions": [
+      "ECMAScript omits leap seconds.",
+      "This rule is for UTC and must not be generalized to every local timezone."
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Temporal.ZonedDateTime.add: calendar and time arithmetic",
+        "note": "Date duration components use calendar arithmetic; time components use elapsed time. Adding one day can differ from adding 24 hours."
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-time-values-and-time-range",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ECMA-262: Time Values and Time Range",
+        "note": "ECMAScript time models days with 86,400 seconds and omits leap seconds; UTC has no daylight-saving offset transition."
+      }
+    ]
+  },
+  {
+    "id": "phone.gb-e164-representation",
+    "title": "Normalize UK phone representations",
+    "kind": "policy",
+    "assertion": "Accept the declared field separators and produce +44 followed by national significant digits, excluding the national trunk prefix 0.",
+    "scope": {
+      "countries": [
+        "GB"
+      ],
+      "operations": [
+        "e164"
+      ],
+      "period": "Selected UK fixtures; E.164 February 2026 and cited Ofcom plan/drama ranges; 2017 notification is structural background."
+    },
+    "exceptions": [
+      "Exact field acceptance is a project policy, not tel URI grammar.",
+      "Formatting does not establish subscriber assignment, ownership, or reachability."
+    ],
+    "sources": [
+      {
+        "url": "https://www.ituob.org/issues/1117-en/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Telephone Service: United Kingdom +44, Communication of 10.I.2017",
+        "note": "Ofcom identifies UK country code 44 and ten-digit mobile national significant numbers."
+      },
+      {
+        "url": "https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Geographic area: London; Notes",
+        "note": "020 7946 0000-0999 is a reserved drama range."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone.md#application-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Application policy",
+        "note": "Whole-field input, allowed formatting, and exact output are project choices."
+      },
+      {
+        "url": "https://www.ofcom.org.uk/siteassets/resources/documents/phones-telecoms-and-internet/information-for-industry/numbering/other/national-numbering-plan.pdf?v=401943#page=17",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "B2.1-B2.2; Appendix A, London",
+        "note": "UK numbers normally have ten digits excluding national prefix 0; 020 identifies London."
+      },
+      {
+        "url": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-E.164-202602-I!!PDF-E&lang=e&type=items",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ITU-T E.164 (02/2026), 7.3.2",
+        "note": "The national trunk prefix is excluded from the international number."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3966.html#section-5.1.1",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "5.1.1 Separators; 3 Syntax",
+        "note": "In tel URIs, hyphens and parentheses are visual separators; spaces are forbidden."
+      },
+      {
+        "url": "https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Other telephone numbers: Mobile; Notes",
+        "note": "07700 900000-900999 is a reserved drama range."
+      }
+    ]
+  },
+  {
+    "id": "phone.nanp-e164-representation",
+    "title": "Normalize US and Canadian phone representations",
+    "kind": "policy",
+    "assertion": "Produce +1 followed by ten national significant digits for the selected US and Canadian reserved-fiction examples.",
+    "scope": {
+      "countries": [
+        "US",
+        "CA"
+      ],
+      "operations": [
+        "e164"
+      ],
+      "period": "NANPA and CNA references accessed 2026-12-10."
+    },
+    "exceptions": [
+      "Calling code 1 is shared and does not uniquely identify the United States.",
+      "The fixtures use documented reserved fiction numbers; acceptance does not establish reachability.",
+      "Field punctuation acceptance is project policy."
+    ],
+    "sources": [
+      {
+        "url": "https://www.nanpa.com/about",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "About the North American Numbering Plan, final two paragraphs",
+        "note": "Shared +1; ten digits; NXX-NXX-XXXX with N=2-9 and X=0-9."
+      },
+      {
+        "url": "https://www.cnac.ca/about/faq.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "What are CO Codes?",
+        "note": "Defines NXX-NXX-XXXX and uses Canadian area code 613 in its example. N is 2-9; X is 0-9."
+      },
+      {
+        "url": "https://www.cnac.ca/other_codes/555/555_line_numbers.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "555 Line Numbers Status",
+        "note": "555-0100 through 555-0199 remain set aside for television and movie use in Canada."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      },
+      {
+        "url": "https://nanpa.com/about",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "About the North American Numbering Plan",
+        "note": "Country code 1 precedes ten-digit NANP numbers."
+      },
+      {
+        "url": "https://www.nanpa.com/numbering/555-line-numbers",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "555 Line Numbers: fictitious non-working numbers",
+        "note": "555-0100 through 555-0199 are reserved fictional numbers."
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3966.html#section-5.1.1",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "5.1.1 Separators; 3 Syntax",
+        "note": "In tel URIs, hyphens and parentheses are visual separators; spaces are forbidden."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone.md#application-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Application policy",
+        "note": "Whole-field input, allowed formatting, and exact output are project choices."
+      }
+    ]
+  },
+  {
+    "id": "phone.eu-trunk-representation",
+    "title": "Normalize selected European trunk prefixes",
+    "kind": "policy",
+    "assertion": "For the selected German, French, and Irish fixtures, remove national trunk 0 and emit the cited country code with national significant digits.",
+    "scope": {
+      "countries": [
+        "DE",
+        "FR",
+        "IE"
+      ],
+      "operations": [
+        "e164"
+      ],
+      "period": "DE drama reference accessed 2026-12-10; FR plan version January 1, 2026; IE ComReg 2024 R4; ITU 2011 used for structural dialing conventions only."
+    },
+    "exceptions": [
+      "This is not a rule that every European initial zero must be removed.",
+      "The selected endpoints are reserved fiction ranges; a different allocation needs its own evidence.",
+      "Normalization alone does not establish validity or reachability."
+    ],
+    "sources": [
+      {
+        "url": "https://bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/DramaNumbers/artikel.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Ortsnetzrufnummern, Berlin row",
+        "note": "Berlin drama range: (0)30 23125 000 through 999; permanently not assigned to subscribers."
+      },
+      {
+        "url": "https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.164C-2011-PDF-E.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Dialling Procedures, Germany row; TSB note 3 (15 December 2011 edition)",
+        "note": "Historical reference for country code +49 and trunk conventions only; not used as a current allocation inventory."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      },
+      {
+        "url": "https://www.arcep.fr/uploads/tx_gsavis/25-2215.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Annex 1, plan version 1 January 2026, Numéros pour œuvres audiovisuelles, printed pages 54-55/67; general number formats",
+        "note": "The 01 99 00 root is reserved for audiovisual fiction. Metropolitan international notation uses +33 without the national prefix 0."
+      },
+      {
+        "url": "https://www.comreg.ie/media/2024/04/ComReg-15136R4.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Appendix 10, Table 3, 089 row, page 65/91",
+        "note": "089 subscriber numbers have seven digits; 089 011 0000 through 089 011 0999 are reserved for drama. Eight-digit mailbox numbers are a separate category."
+      },
+      {
+        "url": "https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.164C-2011-PDF-E.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Dialling Procedures, Ireland row; TSB note 3 (15 December 2011 edition)",
+        "note": "Historical reference for country code +353 and trunk conventions only; not used as a current allocation inventory."
+      }
+    ]
+  },
+  {
+    "id": "phone.it-significant-zero",
+    "title": "Preserve Italy's significant geographic zero",
+    "kind": "policy",
+    "assertion": "When representing the selected Italian geographic input internationally, retain its initial national significant zero after +39.",
+    "scope": {
+      "countries": [
+        "IT"
+      ],
+      "operations": [
+        "e164"
+      ],
+      "period": "AGCOM 8/15/CIR Article 7 and dated ITU structural references in the case."
+    },
+    "exceptions": [
+      "The deliberately short synthetic input is invalid as a subscriber number despite being representable.",
+      "Successful normalization is not validation, assignment, or reachability."
+    ],
+    "sources": [
+      {
+        "url": "https://www.agcom.it/sites/default/files/migration/attachment/Allegato%2020-2-2015.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Annex A to decision 8/15/CIR, Article 7(2)-(3)",
+        "note": "Geographic numbering includes its initial 0. The 11-digit maximum has a one-extra-digit private-switchboard exception, so the overlength fixture uses 13 national digits."
+      },
+      {
+        "url": "https://www.itu.int/dms_pub/itu-t/oth/02/02/T020200006B0001PDFE.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "AGCOM communication 25 June 2012, numbering table, 02 Milano row, PDF page 3",
+        "note": "The Milan geographic row lists a six-digit minimum. The short synthetic fixture has only five national digits; no subscriber is represented."
+      },
+      {
+        "url": "https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.164C-2011-PDF-E.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Dialling Procedures, Italy row; TSB note 3 (15 December 2011 edition)",
+        "note": "Historical reference for country code +39 and trunk conventions only; not used as a current allocation inventory."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ]
+  },
+  {
+    "id": "phone.national-display",
+    "title": "Apply an explicit national display policy",
+    "kind": "policy",
+    "assertion": "Return the exact national display punctuation declared by the selected UK or US fixture.",
+    "scope": {
+      "countries": [
+        "GB",
+        "US"
+      ],
+      "operations": [
+        "national"
+      ],
+      "period": "Version 1 project display contract, adopted 2026-12-10."
+    },
+    "exceptions": [
+      "Exact spaces, parentheses, and hyphens are display choices rather than universal validity rules.",
+      "No ownership or delivery check is performed."
+    ],
+    "sources": [
+      {
+        "url": "https://www.ofcom.org.uk/siteassets/resources/documents/phones-telecoms-and-internet/information-for-industry/numbering/other/national-numbering-plan.pdf?v=401943#page=17",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "B2.1-B2.2; Appendix A, London",
+        "note": "UK numbers normally have ten digits excluding national prefix 0; 020 identifies London."
+      },
+      {
+        "url": "https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Geographic area: London; Notes",
+        "note": "020 7946 0000-0999 is a reserved drama range."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone.md#application-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Application policy",
+        "note": "Whole-field input, allowed formatting, and exact output are project choices."
+      },
+      {
+        "url": "https://nanpa.com/about",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "About the North American Numbering Plan",
+        "note": "Country code 1 precedes ten-digit NANP numbers."
+      },
+      {
+        "url": "https://www.nanpa.com/numbering/555-line-numbers",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "555 Line Numbers: fictitious non-working numbers",
+        "note": "555-0100 through 555-0199 are reserved fictional numbers."
+      }
+    ]
+  },
+  {
+    "id": "phone.fullwidth-digits",
+    "title": "Accept fullwidth digits by explicit policy",
+    "kind": "policy",
+    "assertion": "Map the selected fullwidth decimal digits to ASCII and normalize the UK fixture according to its stated country context.",
+    "scope": {
+      "countries": [
+        "GB"
+      ],
+      "operations": [
+        "e164"
+      ],
+      "period": "Unicode 18.0 compatibility mappings and version 1 project input policy."
+    },
+    "exceptions": [
+      "Unicode compatibility mappings do not require every phone parser to accept fullwidth input.",
+      "The rule does not authorize general compatibility normalization of names or other identifiers."
+    ],
+    "sources": [
+      {
+        "url": "https://www.unicode.org/Public/18.0.0/charts/PDF/UFF00.pdf",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "Halfwidth and Fullwidth Forms: U+FF10-U+FF19",
+        "note": "Fullwidth decimal digits have compatibility mappings to ASCII digits."
+      },
+      {
+        "url": "https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Geographic area: London; Notes",
+        "note": "020 7946 0000-0999 is a reserved drama range."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone.md#application-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Application policy",
+        "note": "Whole-field input, allowed formatting, and exact output are project choices."
+      }
+    ]
+  },
+  {
+    "id": "phone.full-field-validation",
+    "title": "Validate a whole nonempty phone field",
+    "kind": "policy",
+    "assertion": "Reject an empty value and prose surrounding a recognizable phone number under the complete-field validation contract.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "validate"
+      ],
+      "period": "Version 1 project field policy, adopted 2026-12-10."
+    },
+    "exceptions": [
+      "An extraction API may correctly return a number from prose under a different contract.",
+      "Optional form fields are outside this operation."
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone.md#application-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Application policy",
+        "note": "Whole-field input, allowed formatting, and exact output are project choices."
+      },
+      {
+        "url": "https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Geographic area: London; Notes",
+        "note": "020 7946 0000-0999 is a reserved drama range."
+      }
+    ]
+  },
+  {
+    "id": "phone.e164-geographic-length",
+    "title": "Limit an E.164 geographic number to 15 digits",
+    "kind": "standard",
+    "assertion": "Reject the selected geographic international number when its country code and national significant number exceed the E.164 15-digit maximum.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "validate"
+      ],
+      "period": "ITU-T E.164 February 2026, Annex A section A.3.1.1."
+    },
+    "exceptions": [
+      "This case concerns the cited geographic E.164 category.",
+      "A length within the maximum does not establish a valid national number."
+    ],
+    "sources": [
+      {
+        "url": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-E.164-202602-I!!PDF-E&lang=e&type=items",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ITU-T E.164 (02/2026), A.3.1.1",
+        "note": "Geographic-area international numbers have at most 15 digits."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone.md#application-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Application policy",
+        "note": "Whole-field input, allowed formatting, and exact output are project choices."
+      }
+    ]
+  },
+  {
+    "id": "phone.gb-numbering-shape",
+    "title": "Check the selected UK numbering shape",
+    "kind": "official",
+    "assertion": "Accept the reserved London example's numbering shape and reject an input containing only the country and area codes.",
+    "scope": {
+      "countries": [
+        "GB"
+      ],
+      "operations": [
+        "validate"
+      ],
+      "period": "Ofcom plan with cited April 2025 changes and drama-number guidance accessed 2026-12-10."
+    },
+    "exceptions": [
+      "Reserved fiction numbers can satisfy the shape without being assigned subscribers.",
+      "No universal minimum length is inferred for all countries or UK service categories."
+    ],
+    "sources": [
+      {
+        "url": "https://www.ofcom.org.uk/siteassets/resources/documents/phones-telecoms-and-internet/information-for-industry/numbering/other/national-numbering-plan.pdf?v=401943#page=17",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "B2.1-B2.2; Appendix A, London",
+        "note": "UK numbers normally have ten digits excluding national prefix 0; 020 identifies London."
+      },
+      {
+        "url": "https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Geographic area: London; Notes",
+        "note": "020 7946 0000-0999 is a reserved drama range."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone.md#application-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Application policy",
+        "note": "Whole-field input, allowed formatting, and exact output are project choices."
+      }
+    ]
+  },
+  {
+    "id": "phone.nanp-structure",
+    "title": "Apply NANP length and NXX constraints",
+    "kind": "official",
+    "assertion": "For conventional US or Canadian numbers, require ten national digits and an initial digit 2-9 in both the area and exchange codes.",
+    "scope": {
+      "countries": [
+        "US",
+        "CA"
+      ],
+      "operations": [
+        "validate"
+      ],
+      "period": "NANPA/CNA structural references accessed 2026-12-10."
+    },
+    "exceptions": [
+      "Correct length and NXX form are necessary but not sufficient for assignment or reachability.",
+      "Short codes and special dialing services are outside these fixtures."
+    ],
+    "sources": [
+      {
+        "url": "https://www.cnac.ca/about/faq.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "What are CO Codes?",
+        "note": "Defines NXX-NXX-XXXX and uses Canadian area code 613 in its example. N is 2-9; X is 0-9."
+      },
+      {
+        "url": "https://www.nanpa.com/about",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "About the North American Numbering Plan, final two paragraphs",
+        "note": "Shared +1; ten digits; NXX-NXX-XXXX with N=2-9 and X=0-9."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      }
+    ]
+  },
+  {
+    "id": "phone.cn-mobile-length",
+    "title": "Apply the cited Chinese mobile-category lengths",
+    "kind": "official",
+    "assertion": "Reject the selected 191 or 167 mobile-prefix input when its national significant number does not contain eleven digits.",
+    "scope": {
+      "countries": [
+        "CN"
+      ],
+      "operations": [
+        "validate"
+      ],
+      "period": "MIIT communication September 6, 2018, published in ITU bulletin 1157."
+    },
+    "exceptions": [
+      "This dated notification is not a current allocation inventory for every Chinese prefix.",
+      "The fixtures are invalid boundaries; no positive subscriber acceptance is established."
+    ],
+    "sources": [
+      {
+        "url": "https://www.ituob.org/issues/1157-en/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Telephone Service: China +86, communication of 6.IX.2018; rows 191, 162 and 167",
+        "note": "The 2018 notification specifies exactly eleven national digits for prefixes 191, 162, and 167."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      }
+    ]
+  },
+  {
+    "id": "phone.hk-category-length",
+    "title": "Apply category-specific Hong Kong lengths",
+    "kind": "official",
+    "assertion": "Reject the selected 210 fixed-category input outside eight digits, and the selected 9003 mass-calling input above eight digits.",
+    "scope": {
+      "countries": [
+        "HK"
+      ],
+      "operations": [
+        "validate"
+      ],
+      "period": "OFCA numbering plan issue December 1, 2026, page 16 and FAQ (7)."
+    },
+    "exceptions": [
+      "Hong Kong numbers are not universally eight digits across every service category.",
+      "The mutable source URL must be checked for edition changes.",
+      "Invalid boundary fixtures do not establish positive subscriber coverage."
+    ],
+    "sources": [
+      {
+        "url": "https://www.ofca.gov.hk/filemanager/ofca/en/content_311/no_plan.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Issue 1.12.2026, last update 30.11.2026; page 16, Allocation/Assignment table, row 2100-0000 to 2109-9999",
+        "note": "The selected fixed-line category uses eight national digits. Other Hong Kong categories can have different lengths."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      },
+      {
+        "url": "https://www.ofca.gov.hk/filemanager/ofca/en/content_311/no_plan.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Issue 1.12.2026, FAQ (7), page 4: 900-prefixed Infoline rules, S=3",
+        "note": "9003 mass-calling numbers have at most eight digits; the broader 900 category is not uniformly eight digits."
+      }
+    ]
+  },
+  {
+    "id": "phone.tw-geographic-length",
+    "title": "Apply the cited Taiwanese geographic lengths",
+    "kind": "official",
+    "assertion": "Reject the selected Taipei area-2 input outside nine national significant digits and the selected Taoyuan area-3 input below eight digits.",
+    "scope": {
+      "countries": [
+        "TW"
+      ],
+      "operations": [
+        "validate"
+      ],
+      "period": "Communication January 10, 2023, ITU bulletin 1261 geographic rows 2 and 3."
+    },
+    "exceptions": [
+      "The dated category table is not a current inventory of every Taiwanese number.",
+      "Only the selected invalid boundaries are tested."
+    ],
+    "sources": [
+      {
+        "url": "https://www.ituob.org/issues/1261-en/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Telephone Service: +886, communication of 10.I.2023; geographic rows 2 and 3",
+        "note": "The 2023 table specifies nine significant digits for Taipei and eight for Taoyuan."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-asia-na.md#scope",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Scope",
+        "note": "Validate the complete conventional subscriber-number field. Normalization produces +country-code and national significant digits; no ownership or reachability claim."
+      }
+    ]
+  },
+  {
+    "id": "phone.de-area-subscriber",
+    "title": "Require subscriber digits after a German area code",
+    "kind": "official",
+    "assertion": "Reject the selected Berlin input containing only its national prefix and area code.",
+    "scope": {
+      "countries": [
+        "DE"
+      ],
+      "operations": [
+        "validate"
+      ],
+      "period": "Bundesnetzagentur numbering references accessed 2026-12-10, as identified in the fixture."
+    },
+    "exceptions": [
+      "This does not impose one fixed length on all German geographic numbers.",
+      "The case does not test every German service category."
+    ],
+    "sources": [
+      {
+        "url": "https://bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/DramaNumbers/artikel.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Ortsnetzrufnummern, Berlin row",
+        "note": "Berlin drama range: (0)30 23125 000 through 999; permanently not assigned to subscribers."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ]
+  },
+  {
+    "id": "phone.fr-selected-length",
+    "title": "Apply the selected French geographic length",
+    "kind": "official",
+    "assertion": "Reject the selected metropolitan 01 99 00 fixture when the national-format input is one digit short of ten digits.",
+    "scope": {
+      "countries": [
+        "FR"
+      ],
+      "operations": [
+        "validate"
+      ],
+      "period": "ARCEP adopted plan version January 1, 2026."
+    },
+    "exceptions": [
+      "This is not a rule for every French overseas or special-service number.",
+      "Reserved audiovisual roots are not proof of subscriber assignment."
+    ],
+    "sources": [
+      {
+        "url": "https://www.arcep.fr/uploads/tx_gsavis/25-2215.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Annex 1, plan version 1 January 2026, Numéros pour œuvres audiovisuelles, printed pages 54-55/67; general number formats",
+        "note": "The 01 99 00 root is reserved for audiovisual fiction. Metropolitan international notation uses +33 without the national prefix 0."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ]
+  },
+  {
+    "id": "phone.ie-mobile-length",
+    "title": "Apply the selected Irish mobile length",
+    "kind": "official",
+    "assertion": "Reject the selected 089 subscriber input when it lacks one of the seven subscriber digits following the national mobile prefix.",
+    "scope": {
+      "countries": [
+        "IE"
+      ],
+      "operations": [
+        "validate"
+      ],
+      "period": "ComReg 15136R4, April 2024, Appendix 10 Table 3."
+    },
+    "exceptions": [
+      "Eight-digit mailbox numbers are a separate category.",
+      "The rule does not describe every Irish service prefix."
+    ],
+    "sources": [
+      {
+        "url": "https://www.comreg.ie/media/2024/04/ComReg-15136R4.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Appendix 10, Table 3, 089 row, page 65/91",
+        "note": "089 subscriber numbers have seven digits; 089 011 0000 through 089 011 0999 are reserved for drama. Eight-digit mailbox numbers are a separate category."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ]
+  },
+  {
+    "id": "phone.it-geographic-length",
+    "title": "Apply Italian geographic length bounds with the switchboard exception",
+    "kind": "official",
+    "assertion": "Reject the five-digit Milan synthetic input and the thirteen-digit geographic input that exceeds even the cited private-switchboard exception.",
+    "scope": {
+      "countries": [
+        "IT"
+      ],
+      "operations": [
+        "validate"
+      ],
+      "period": "Milan minimum from AGCOM June 25, 2012 notification; maximum and exception from AGCOM 8/15/CIR Article 7."
+    },
+    "exceptions": [
+      "The ordinary eleven-digit maximum has a one-extra-digit private-switchboard exception.",
+      "The dated minimum table is not a current allocation inventory."
+    ],
+    "sources": [
+      {
+        "url": "https://www.itu.int/dms_pub/itu-t/oth/02/02/T020200006B0001PDFE.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "AGCOM communication 25 June 2012, numbering table, 02 Milano row, PDF page 3",
+        "note": "The Milan geographic row lists a six-digit minimum. The short synthetic fixture has only five national digits; no subscriber is represented."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      },
+      {
+        "url": "https://www.agcom.it/sites/default/files/migration/attachment/Allegato%2020-2-2015.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Annex A to decision 8/15/CIR, Article 7(2)-(3)",
+        "note": "Geographic numbering includes its initial 0. The 11-digit maximum has a one-extra-digit private-switchboard exception, so the overlength fixture uses 13 national digits."
+      }
+    ]
+  },
+  {
+    "id": "phone.es-geographic-length",
+    "title": "Apply Spain's geographic number length",
+    "kind": "official",
+    "assertion": "Reject the selected geographic national number when it contains eight or ten digits instead of nine.",
+    "scope": {
+      "countries": [
+        "ES"
+      ],
+      "operations": [
+        "validate"
+      ],
+      "period": "BOE national numbering-plan annex cited in the fixtures, accessed 2026-12-10."
+    },
+    "exceptions": [
+      "The rule is not a universal length constraint for short codes or every service category.",
+      "Only invalid boundaries are tested."
+    ],
+    "sources": [
+      {
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-21841",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Annex, Plan nacional de numeración telefónica, sections 4.1-4.2, 5.1 and 6.1",
+        "note": "Ordinary geographic numbers use nine national digits. Short codes and separately designated services have exceptions; these fixtures use the geographic 91 prefix."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ]
+  },
+  {
+    "id": "phone.nl-geographic-length",
+    "title": "Apply the Netherlands geographic number length",
+    "kind": "official",
+    "assertion": "Reject the selected Amsterdam national-format input when it has nine or eleven digits instead of ten including national prefix 0.",
+    "scope": {
+      "countries": [
+        "NL"
+      ],
+      "operations": [
+        "validate"
+      ],
+      "period": "ACM numbering report 2025, as cited in the fixtures."
+    },
+    "exceptions": [
+      "This does not establish a universal Dutch service-number length.",
+      "Only the selected geographic invalid boundaries are tested."
+    ],
+    "sources": [
+      {
+        "url": "https://www.acm.nl/system/files/documents/monitor-nummeruitgifte-2024.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Monitor Nummeruitgifte 2024, April 2025, section 4.1.1, printed page 8/19",
+        "note": "Geographic numbers have ten digits in national form including their area prefix. This is not a length rule for every Dutch service."
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/phone-eu.md#operation-contract",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Operation contract",
+        "note": "Normalization is representation, not validity or reachability; spaces are accepted by project field policy."
+      }
+    ]
+  },
+  {
+    "id": "email.ascii-mailbox-syntax",
+    "title": "ASCII SMTP mailbox profile",
+    "kind": "policy",
+    "assertion": "Validate an ASCII mailbox with a DNS-name domain under the selected SMTP grammar. Accept permitted atom punctuation and quoted local-parts; reject empty dot atoms and invalid hostname edges.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "validate-email"
+      ],
+      "period": "RFC 5321 (October 2008), RFC 5322 (October 2008), with this explicitly constrained application profile."
+    },
+    "exceptions": [
+      "SMTPUTF8, address literals, comments and display-name header syntax are outside this profile, not universally invalid.",
+      "No DNS, delivery or provider alias equivalence is tested.",
+      "Practical form validators may deliberately implement a narrower grammar."
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions",
+        "note": "SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5322.html#section-3.2.3",
+        "kind": "standard",
+        "section": "RFC 5322 section 3.2.3 atext",
+        "note": "The atext production includes plus, caret and underscore, among other ASCII punctuation.",
+        "accessed": "2026-12-10"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/email.md",
+        "kind": "policy",
+        "section": "ASCII SMTP mailbox profile",
+        "note": "This profile checks an ASCII mailbox with a DNS-name domain. It excludes display names, comments, address literals and SMTPUTF8 without asserting that other email profiles are invalid.",
+        "accessed": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "email.smtp-local-length",
+    "title": "SMTP local-part octet boundary",
+    "kind": "standard",
+    "assertion": "The selected unextended SMTP local-part must fit within 64 octets; ASCII fixtures test the exact limit and one octet above it.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "validate-email"
+      ],
+      "period": "RFC 5321 section 4.5.3.1.1, October 2008."
+    },
+    "exceptions": [
+      "Octets are not JavaScript UTF-16 code units.",
+      "These cases do not exercise SMTPUTF8 extensions."
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.1",
+        "kind": "standard",
+        "section": "RFC 5321 section 4.5.3.1.1 Local-part",
+        "note": "The SMTP local-part limit is 64 octets. These fixtures use ASCII, so octets equal character count.",
+        "accessed": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "email.smtp-path-length",
+    "title": "SMTP path octet boundary",
+    "kind": "standard",
+    "assertion": "A non-source-routed mailbox inside angle brackets must fit the 256-octet SMTP path limit, leaving at most 254 octets for the mailbox text.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "validate-email"
+      ],
+      "period": "RFC 5321 sections 4.1.2 and 4.5.3.1.3, October 2008."
+    },
+    "exceptions": [
+      "The derivation applies to this path representation; source routes consume additional space.",
+      "Delivery remains untested."
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.3",
+        "kind": "standard",
+        "section": "RFC 5321 sections 4.1.2 Path and 4.5.3.1.3 Path limit",
+        "note": "A path is at most 256 octets including punctuation. The selected non-source-routed mailbox leaves 254 octets after its enclosing angle brackets.",
+        "accessed": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "email.dns-label-length",
+    "title": "DNS label octet boundary in a mailbox domain",
+    "kind": "standard",
+    "assertion": "Each DNS label in the selected mailbox domain is limited to 63 octets. Test 63 and 64 ASCII octets without querying DNS.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "validate-email"
+      ],
+      "period": "RFC 1035 sections 2.3.4 and 3.1, November 1987."
+    },
+    "exceptions": [
+      "This is the per-label bound, not the full DNS wire-name length.",
+      "Hostname syntax is a separate constraint; internationalized labels are outside this batch."
+    ],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc1035.html#section-2.3.4",
+        "kind": "standard",
+        "section": "RFC 1035 sections 2.3.4 and 3.1 DNS labels",
+        "note": "An individual DNS label has at most 63 octets. These fixtures use ASCII labels beneath the reserved example.com domain.",
+        "accessed": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "date.epoch-milliseconds",
+    "title": "Preserve epoch milliseconds across 32-bit second boundaries",
+    "kind": "standard",
+    "assertion": "Convert an explicit-offset ISO instant to its exact finite Unix-epoch millisecond count without signed or unsigned 32-bit wrapping.",
+    "scope": {
+      "countries": [],
+      "operations": [
+        "epoch-milliseconds"
+      ],
+      "period": "ECMA-262 2024 time-value contract; synthetic boundary instants in 1901, 1970, 2038 and 2106."
+    },
+    "exceptions": [
+      "This operation requires an explicit offset; the date context timeZone does not override the instant.",
+      "The fixtures use whole seconds and do not test leap seconds, submillisecond precision or the maximum ECMAScript time range.",
+      "JavaScript conversion tests do not test a native time_t ABI, OS clock, database column, serialization format or external service."
+    ],
+    "sources": [
+      {
+        "url": "https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ECMA-262 2024 section 21.4.1.1 Time Values and Time Range",
+        "note": "Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000."
+      },
+      {
+        "url": "https://man7.org/linux/man-pages/man2/time.2.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "DESCRIPTION and ERRORS (EOVERFLOW)",
+        "note": "time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/instant.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Constructor; epochMilliseconds property",
+        "note": "Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation."
+      }
+    ]
+  }
+]

@@ -2,6 +2,31 @@
 
 Requires Node.js 22 or 24. Run `npm ci && npm run build` from a clone. Examples use `node dist/cli.js`; `npm link` optionally installs the local `bpl` and `bad-pattern-list` commands. There is no published npm release yet.
 
+## Check your setup
+
+```sh
+node dist/cli.js doctor
+node dist/cli.js doctor --adapter native-json,zod --strict
+node dist/cli.js doctor --format markdown
+node dist/cli.js run --domain name --adapter native-json
+```
+
+`doctor` inspects the runtime and installed package versions without running comparisons or installing anything. Missing optional packages include an exact `npm install --save-dev --save-exact` command based on the reference shrinkwrap. Only install the packages you intend to compare. Availability does not prove compatible behavior; use `run` afterward. `--strict` exits 1 when a selected adapter is missing. Native adapters need no extra package.
+
+## Agent-friendly diagnostics
+
+Add `--error-format json` to any command for diagnostic codes, messages, and suggested next steps on stderr. stdout still contains only the requested result. Without this option, usage errors retain the legacy `{ "error": "message" }` shape.
+
+```sh
+node dist/cli.js run --adapter zdo --error-format json
+# stderr: {"code":"BPL_UNKNOWN_ADAPTER","message":"Unknown adapter: zdo","suggestions":[...]}
+node dist/cli.js run --adapter zod --case name.mononym --error-format json
+```
+
+Codes currently include `BPL_UNKNOWN_COMMAND`, `BPL_UNKNOWN_ADAPTER`, `BPL_INVALID_OPTION`, `BPL_FILE_NOT_FOUND`, `BPL_INVALID_JSON`, and `BPL_INVALID_INPUT`. A missing optional package emits `BPL_MISSING_PACKAGE` with install commands while preserving the report's `unsupported` result and existing exit policy. Suggestions are text for the caller to review, never commands executed automatically.
+
+For automation, use JSON output, check the process exit code, and inspect each result state. A successfully completed observation can still contain mismatches, unsupported operations, or unresolved expectations; use `--strict` when those should fail your pipeline.
+
 ## Run the collection
 
 ```sh
@@ -142,7 +167,9 @@ stdout contains only the requested result. Diagnostics are JSON on stderr. Use `
 
 ## Execution limits
 
-Each case/adapter pair runs in a fresh worker, sequentially, with a default 3-second timeout, a 128 MiB old-generation heap limit, a 32 MiB young-generation heap limit, and 64 KiB captured stdout/stderr limit. Override time with `--timeout-ms` (1–60,000).
+Each case/adapter pair runs in a fresh worker. The default concurrency is the smaller of 4 and Node's available parallelism. Use `--jobs 1` for sequential execution or `--jobs N` (1–16) to set a limit. Result order stays the same regardless of completion order.
+
+Each dispatched worker has a default 3-second timeout, a 128 MiB old-generation heap limit, a 32 MiB young-generation heap limit, and a 64 KiB captured stdout/stderr limit. Queue time is not charged to the timeout. Override time with `--timeout-ms` (1–60,000). More jobs require more memory; lower `--jobs` on constrained hosts. See the [performance method and measurements](PERFORMANCE.md).
 
 Worker heap limits do not bound every native allocation. Workers are not an operating-system security sandbox. Only bundled, trusted adapters run; no user-supplied JavaScript is evaluated. Use a container or other OS isolation for untrusted code. The current adapters make no network requests.
 
@@ -161,3 +188,25 @@ npx --no-install bpl probe - --domain name --adapter native-json
 The last command reads a JSON string from stdin. Add a comparison library beside the installed package when needed, for example `npm install libphonenumber-js@1.13.18`. Re-run the CLI to detect it. Reports record the resolved version and whether it matches the reference shrinkwrap. A deliberately different version is allowed and is labeled.
 
 No phone-number parser is reimplemented in the core. `native-date` performs arithmetic only for `UTC` and `Etc/UTC`; select Temporal or Luxon for other timezones. A missing dependency or unsupported operation never counts as a match.
+
+## Rules and dataset lint
+
+```sh
+node dist/cli.js rules
+node dist/cli.js lint --strict
+node dist/cli.js lint local-cases --rules local-rules.json --format markdown
+node dist/cli.js run local-cases --rules local-rules.json
+```
+
+See [the lint reference](LINT.md) for findings and exit codes. Linked rules are included in reports with a catalog hash, and report diffs flag changed rules. The catalog does not execute arbitrary expressions. Existing unlinked inputs can still run, while strict lint requires reviewed rule links.
+
+## Country-only rules and lint
+
+```sh
+node dist/cli.js run --region CA
+node dist/cli.js rules --region CA
+node dist/cli.js lint --region CA --strict
+node dist/cli.js rules --region CA --include-global
+```
+
+Without `--include-global`, a country filter selects only explicitly tagged examples or rules whose scope names that country. It does not infer unlisted national rules. `--include-global` adds general entries, including general email and string contracts. Comma-separated codes use OR; other case filters intersect the selection. Region labels are not proof of full national coverage or legal applicability.

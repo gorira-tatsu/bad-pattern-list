@@ -1,6 +1,6 @@
 # Add an adapter
 
-The CLI ships two Node.js reference adapters and six optional library adapters in one package. Production dependencies are empty. The development comparison graph is pinned by `npm-shrinkwrap.json`.
+The CLI ships two Node.js reference adapters and eight optional library adapters in one package. Production dependencies are empty. The development comparison graph is pinned by `npm-shrinkwrap.json`.
 
 | ID | Package | Comparison contract |
 | --- | --- | --- |
@@ -12,6 +12,8 @@ The CLI ships two Node.js reference adapters and six optional library adapters i
 | luxon | luxon | ISO dates and timezone-aware day arithmetic |
 | zod | zod | Preserve strings or apply an explicit nonempty policy |
 | valibot | valibot | Preserve strings or apply an explicit nonempty policy |
+| validator-email | validator | ASCII SMTP mailbox profile, explicit isEmail options |
+| zod-email | zod | Unchanged practical email regex compared against the declared SMTP profile |
 
 Phone adapters share Google numbering data/lineage; they are not independent sources of truth. Temporal and Luxon use host timezone data. Names are deliberately tested as string-preservation policies: neither schema library claims to determine whether a person's name is authentic.
 
@@ -41,3 +43,9 @@ Generate a report, inspect every difference and source, and only then edit the b
 ## Package provenance
 
 The report uses the installed package version, not merely the version listed in the reference lockfile. `lockVersion` and `lockMatches` show whether the tested version matches that reference. Built-ins use the Node.js version. Missing packages are marked unavailable. The report also records the compiled-code hash so a modified working tree is distinguishable from its last Git commit.
+
+[Exact tested versions, package links, observed tags, and SHA-256](comparisons/provenance.md) identify the measured distribution artifacts. See [email evidence](evidence/email.md) for observed contract differences.
+
+## Epoch conversion
+
+The date adapters also implement `epoch-milliseconds`: native `Date.parse`, `Temporal.Instant.from(...).epochMilliseconds`, and Luxon `DateTime.fromISO(..., { setZone: true }).toMillis()`. Inputs require an explicit offset; invalid/nonfinite results are execution errors. The [epoch evidence](evidence/epoch.md) explains the 1901, 2038 and 2106 boundaries and why these library tests do not establish OS or database compatibility.

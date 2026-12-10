@@ -1,0 +1,557 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "date.boundary-day-zero",
+    "title": "Full-date boundary: day-zero",
+    "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
+    "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
+    "tags": [
+      "boundary",
+      "full-date"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+        "kind": "standard",
+        "section": "RFC 3339 sections 5.6-5.7 and Appendix C",
+        "note": "The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic calendar boundary"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "2024-01-00",
+    "domain": "date",
+    "operation": "validate-date",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "ruleId": "date.full-date-gregorian"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.boundary-day-one",
+    "title": "Full-date boundary: day-one",
+    "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
+    "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
+    "tags": [
+      "boundary",
+      "full-date"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+        "kind": "standard",
+        "section": "RFC 3339 sections 5.6-5.7 and Appendix C",
+        "note": "The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic calendar boundary"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "2024-01-01",
+    "domain": "date",
+    "operation": "validate-date",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "ruleId": "date.full-date-gregorian"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.boundary-day-31",
+    "title": "Full-date boundary: day-31",
+    "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
+    "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
+    "tags": [
+      "boundary",
+      "full-date"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+        "kind": "standard",
+        "section": "RFC 3339 sections 5.6-5.7 and Appendix C",
+        "note": "The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic calendar boundary"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "2024-01-31",
+    "domain": "date",
+    "operation": "validate-date",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "ruleId": "date.full-date-gregorian"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.boundary-day-32",
+    "title": "Full-date boundary: day-32",
+    "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
+    "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
+    "tags": [
+      "boundary",
+      "full-date"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+        "kind": "standard",
+        "section": "RFC 3339 sections 5.6-5.7 and Appendix C",
+        "note": "The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic calendar boundary"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "2024-01-32",
+    "domain": "date",
+    "operation": "validate-date",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "ruleId": "date.full-date-gregorian"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.boundary-month-zero",
+    "title": "Full-date boundary: month-zero",
+    "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
+    "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
+    "tags": [
+      "boundary",
+      "full-date"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+        "kind": "standard",
+        "section": "RFC 3339 sections 5.6-5.7 and Appendix C",
+        "note": "The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic calendar boundary"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "2024-00-01",
+    "domain": "date",
+    "operation": "validate-date",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "ruleId": "date.full-date-gregorian"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.boundary-month-12",
+    "title": "Full-date boundary: month-12",
+    "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
+    "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
+    "tags": [
+      "boundary",
+      "full-date"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+        "kind": "standard",
+        "section": "RFC 3339 sections 5.6-5.7 and Appendix C",
+        "note": "The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic calendar boundary"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "2024-12-01",
+    "domain": "date",
+    "operation": "validate-date",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "ruleId": "date.full-date-gregorian"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.boundary-feb-28",
+    "title": "Full-date boundary: feb-28",
+    "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
+    "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
+    "tags": [
+      "boundary",
+      "full-date"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+        "kind": "standard",
+        "section": "RFC 3339 sections 5.6-5.7 and Appendix C",
+        "note": "The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic calendar boundary"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "2023-02-28",
+    "domain": "date",
+    "operation": "validate-date",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "ruleId": "date.full-date-gregorian"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.boundary-feb-30",
+    "title": "Full-date boundary: feb-30",
+    "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
+    "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
+    "tags": [
+      "boundary",
+      "full-date"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+        "kind": "standard",
+        "section": "RFC 3339 sections 5.6-5.7 and Appendix C",
+        "note": "The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic calendar boundary"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "2024-02-30",
+    "domain": "date",
+    "operation": "validate-date",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "ruleId": "date.full-date-gregorian"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.boundary-year-0000",
+    "title": "Full-date boundary: year-0000",
+    "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
+    "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
+    "tags": [
+      "boundary",
+      "full-date"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+        "kind": "standard",
+        "section": "RFC 3339 sections 5.6-5.7 and Appendix C",
+        "note": "The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic calendar boundary"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "0000-02-29",
+    "domain": "date",
+    "operation": "validate-date",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "ruleId": "date.full-date-gregorian"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.boundary-year-9999",
+    "title": "Full-date boundary: year-9999",
+    "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
+    "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
+    "tags": [
+      "boundary",
+      "full-date"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+        "kind": "standard",
+        "section": "RFC 3339 sections 5.6-5.7 and Appendix C",
+        "note": "The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic calendar boundary"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "9999-12-31",
+    "domain": "date",
+    "operation": "validate-date",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "ruleId": "date.full-date-gregorian"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.boundary-year-five-digits",
+    "title": "Full-date boundary: year-five-digits",
+    "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
+    "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
+    "tags": [
+      "boundary",
+      "full-date"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+        "kind": "standard",
+        "section": "RFC 3339 sections 5.6-5.7 and Appendix C",
+        "note": "The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic calendar boundary"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "10000-01-01",
+    "domain": "date",
+    "operation": "validate-date",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "ruleId": "date.full-date-gregorian"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.boundary-year-negative",
+    "title": "Full-date boundary: year-negative",
+    "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
+    "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
+    "tags": [
+      "boundary",
+      "full-date"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+        "kind": "standard",
+        "section": "RFC 3339 sections 5.6-5.7 and Appendix C",
+        "note": "The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic calendar boundary"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "-0001-01-01",
+    "domain": "date",
+    "operation": "validate-date",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "ruleId": "date.full-date-gregorian"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.boundary-missing-zero",
+    "title": "Full-date boundary: missing-zero",
+    "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
+    "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
+    "tags": [
+      "boundary",
+      "full-date"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+        "kind": "standard",
+        "section": "RFC 3339 sections 5.6-5.7 and Appendix C",
+        "note": "The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic calendar boundary"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "2024-1-01",
+    "domain": "date",
+    "operation": "validate-date",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "ruleId": "date.full-date-gregorian"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.boundary-trailing-space",
+    "title": "Full-date boundary: trailing-space",
+    "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
+    "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
+    "tags": [
+      "boundary",
+      "full-date"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+        "kind": "standard",
+        "section": "RFC 3339 sections 5.6-5.7 and Appendix C",
+        "note": "The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic calendar boundary"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "2024-01-01 ",
+    "domain": "date",
+    "operation": "validate-date",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "ruleId": "date.full-date-gregorian"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.boundary-timestamp-in-date",
+    "title": "Full-date boundary: timestamp-in-date",
+    "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
+    "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
+    "tags": [
+      "boundary",
+      "full-date"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6",
+        "kind": "standard",
+        "section": "RFC 3339 sections 5.6-5.7 and Appendix C",
+        "note": "The selected full-date production uses four year digits and bounded month/day fields. Calendar validity also depends on the month and Gregorian leap-year rule.",
+        "accessed": "2026-12-10"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored synthetic calendar boundary"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "2024-01-01T00:00:00Z",
+    "domain": "date",
+    "operation": "validate-date",
+    "context": {
+      "timeZone": "UTC"
+    },
+    "ruleId": "date.full-date-gregorian"
+  }
+]
