@@ -400,7 +400,8 @@
           "enum": [
             "validate-date",
             "calendar-day-hours",
-            "elapsed-day-hours"
+            "elapsed-day-hours",
+            "epoch-milliseconds"
           ]
         },
         "input": {
@@ -646,6 +647,216 @@
           "required": [
             "policy"
           ],
+          "additionalProperties": false
+        },
+        "countries": {
+          "type": "array",
+          "default": [],
+          "maxItems": 250,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "description": "Countries or territories associated with this example. Empty means geographically general. These labels are not nationality or universal validity rules."
+        },
+        "ruleId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,99}$",
+          "description": "Optional reference to a rule in the selected catalog."
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "title",
+        "assumption",
+        "rationale",
+        "tags",
+        "sources",
+        "provenance",
+        "expected",
+        "domain",
+        "operation",
+        "input",
+        "context"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,99}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "assumption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "tags": {
+          "default": [],
+          "maxItems": 30,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "sources": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https?://"
+              },
+              "accessed": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "standard",
+                  "official",
+                  "guidance",
+                  "policy"
+                ]
+              },
+              "section": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "url",
+              "accessed",
+              "note",
+              "kind",
+              "section"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "synthetic",
+                "reserved",
+                "imported"
+              ]
+            },
+            "license": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "attribution": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            }
+          },
+          "required": [
+            "kind",
+            "license",
+            "attribution"
+          ],
+          "additionalProperties": false
+        },
+        "expected": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "equals"
+                },
+                "value": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "kind",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "unresolved"
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                }
+              },
+              "required": [
+                "kind",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "domain": {
+          "type": "string",
+          "const": "email"
+        },
+        "operation": {
+          "type": "string",
+          "const": "validate-email"
+        },
+        "input": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "context": {
+          "type": "object",
+          "required": [
+            "policy"
+          ],
+          "properties": {
+            "policy": {
+              "type": "string",
+              "const": "ascii-smtp-mailbox"
+            }
+          },
           "additionalProperties": false
         },
         "countries": {

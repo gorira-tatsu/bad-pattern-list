@@ -25,7 +25,9 @@ npm run build
 node dist/cli.js run --format markdown
 ```
 
-The collection currently runs phone, date/timezone, and name cases. The [CLI guide](docs/CLI.md) covers files, stdin, imports, filters, and result comparisons. There is no npm registry release yet.
+[Documentation](docs/index.md) · [Rule reference](docs/rules/index.md) · [Version comparisons](docs/comparisons/version-matrix.md)
+
+The collection currently runs phone, date/timezone, name, and email cases. The [CLI guide](docs/CLI.md) covers files, stdin, imports, filters, and result comparisons. There is no npm registry release yet.
 
 ## Import in TypeScript
 
@@ -76,18 +78,18 @@ Name comparisons test a declared string-preservation policy. They do not claim t
 <!-- comparison:start -->
 ## Measured library results
 
-Snapshot: 2026-12-10. 38 curated cases, 101 comparisons. Node.js v24.22.1.
+Snapshot: 2026-12-10. 124 curated cases, 328 comparisons. Node.js v24.22.1.
 
 | Package / reference | Version | Domain | Match / checks | Mismatch | Unsupported |
 | --- | --- | --- | ---: | ---: | ---: |
-| native-json | v24.22.1 | name | 12/12 | 0 | 0 |
-| native-date | v24.22.1 | date | 8/13 | 0 | 5 |
-| libphonenumber-js | 1.13.18 | phone | 13/13 | 0 | 0 |
-| awesome-phonenumber | 7.8.0 | phone | 13/13 | 0 | 0 |
-| @js-temporal/polyfill | 0.5.1 | date | 13/13 | 0 | 0 |
-| luxon | 3.7.2 | date | 13/13 | 0 | 0 |
-| zod | 4.6.7 | name | 12/12 | 0 | 0 |
-| valibot | 1.6.0 | name | 12/12 | 0 | 0 |
+| native-json | v24.22.1 | name | 22/22 | 0 | 0 |
+| native-date | v24.22.1 | date | 23/58 | 0 | 35 |
+| libphonenumber-js | 1.13.18 | phone | 44/44 | 0 | 0 |
+| awesome-phonenumber | 7.8.0 | phone | 44/44 | 0 | 0 |
+| @js-temporal/polyfill | 0.5.1 | date | 58/58 | 0 | 0 |
+| luxon | 3.7.2 | date | 58/58 | 0 | 0 |
+| zod | 4.6.7 | name | 22/22 | 0 | 0 |
+| valibot | 1.6.0 | name | 22/22 | 0 | 0 |
 
 Execution errors: 0. Unresolved expectations: 0.
 
@@ -105,6 +107,7 @@ Every asserted case links to a specific source section and explains how it suppo
 - [Phone rules and policies](docs/evidence/phone.md)
 - [Date and timezone rules](docs/evidence/date.md)
 - [Name preservation and Unicode](docs/evidence/name.md)
+- [Email syntax and octet limits](docs/evidence/email.md)
 
 Sources distinguish standards, official data, guidance, and project policy. A display convention is not presented as a universal standard.
 

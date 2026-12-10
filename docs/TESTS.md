@@ -1,26 +1,26 @@
 # Test inventory
 
-124 executable cases across 14 country/territory labels, plus geographically general cases. This is coverage of the listed operations and examples, not complete validation of any country.
+156 executable cases across 14 country/territory labels, plus geographically general cases. This is coverage of the listed operations and examples, not complete validation of any country.
 
 Every asserted case carries source URLs, specific sections, access dates, and an explanation. Source completeness here means evidence for that case, not evidence for every local rule. A shared numbering system or time zone does not establish independent implementation evidence.
 
-| Country / territory | Code | Phone | Date | Name |
-| --- | --- | ---: | ---: | ---: |
-| Australia | AU | 0 | 1 | 0 |
-| Canada | CA | 3 | 6 | 0 |
-| China | CN | 3 | 3 | 0 |
-| Germany | DE | 3 | 3 | 0 |
-| Spain | ES | 2 | 3 | 0 |
-| France | FR | 3 | 2 | 0 |
-| United Kingdom | GB | 11 | 0 | 0 |
-| Hong Kong | HK | 3 | 3 | 0 |
-| Ireland | IE | 3 | 2 | 0 |
-| Italy | IT | 3 | 2 | 0 |
-| Japan | JP | 0 | 1 | 0 |
-| Netherlands | NL | 2 | 2 | 0 |
-| Taiwan | TW | 3 | 3 | 0 |
-| United States | US | 5 | 4 | 0 |
-| Geographically general | none | 0 | 23 | 22 |
+| Country / territory | Code | Phone | Date | Name | Email |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Australia | AU | 0 | 1 | 0 | 0 |
+| Canada | CA | 3 | 6 | 0 | 0 |
+| China | CN | 3 | 3 | 0 | 0 |
+| Germany | DE | 3 | 3 | 0 | 0 |
+| Spain | ES | 2 | 3 | 0 | 0 |
+| France | FR | 3 | 2 | 0 | 0 |
+| United Kingdom | GB | 11 | 0 | 0 | 0 |
+| Hong Kong | HK | 3 | 3 | 0 | 0 |
+| Ireland | IE | 3 | 2 | 0 | 0 |
+| Italy | IT | 3 | 2 | 0 | 0 |
+| Japan | JP | 0 | 1 | 0 | 0 |
+| Netherlands | NL | 2 | 2 | 0 | 0 |
+| Taiwan | TW | 3 | 3 | 0 | 0 |
+| United States | US | 5 | 4 | 0 | 0 |
+| Geographically general | none | 0 | 33 | 26 | 18 |
 
 Names remain general unless their policy is explicitly country-specific. A script never determines nationality. Negative phone length cases do not establish valid-range coverage. Date tests identify particular zones and dates, not all zones in the country.
 
@@ -28,6 +28,7 @@ Names remain general unless their policy is explicitly country-specific. A scrip
 
 - Phone: full-field pattern validation, E.164 normalization, and declared national display. No ownership, deliverability, or live subscriber check.
 - Date: strict full-date parsing and calendar-day versus elapsed-hour arithmetic. Historical timezone data is cited explicitly.
+- Email: selected ASCII SMTP mailbox syntax and octet limits. No DNS, delivery, or identity proof.
 - Name: exact string preservation and a declared nonempty policy. No universal name-validity claim.
 
 [Regional phone evidence: EU](evidence/phone-eu.md) · [North America and East Asia](evidence/phone-asia-na.md) · [Regional dates](evidence/date-regions.md) · [Boundary contracts](evidence/boundaries.md)
@@ -53,6 +54,16 @@ Previews below may be shortened. Open the case file for exact inputs, expectatio
 | [date.boundary-missing-zero](../cases/date-boundaries.json) | [date.full-date-gregorian](rules/date.full-date-gregorian.md) | general | validate-date | "2024-1-01" | false | [standard](https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6) |
 | [date.boundary-trailing-space](../cases/date-boundaries.json) | [date.full-date-gregorian](rules/date.full-date-gregorian.md) | general | validate-date | "2024-01-01 " | false | [standard](https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6) |
 | [date.boundary-timestamp-in-date](../cases/date-boundaries.json) | [date.full-date-gregorian](rules/date.full-date-gregorian.md) | general | validate-date | "2024-01-01T00:00:00Z" | false | [standard](https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6) |
+| [date.epoch-epoch-zero](../cases/date-epoch.json) | [date.epoch-milliseconds](rules/date.epoch-milliseconds.md) | general | epoch-milliseconds | "1970-01-01T00:00:00Z" | 0 | [standard](https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range) |
+| [date.epoch-2038-before](../cases/date-epoch.json) | [date.epoch-milliseconds](rules/date.epoch-milliseconds.md) | general | epoch-milliseconds | "2038-01-19T03:14:06Z" | 2147483646000 | [standard](https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range) |
+| [date.epoch-2038-at](../cases/date-epoch.json) | [date.epoch-milliseconds](rules/date.epoch-milliseconds.md) | general | epoch-milliseconds | "2038-01-19T03:14:07Z" | 2147483647000 | [standard](https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range) |
+| [date.epoch-2038-after](../cases/date-epoch.json) | [date.epoch-milliseconds](rules/date.epoch-milliseconds.md) | general | epoch-milliseconds | "2038-01-19T03:14:08Z" | 2147483648000 | [standard](https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range) |
+| [date.epoch-1901-before](../cases/date-epoch.json) | [date.epoch-milliseconds](rules/date.epoch-milliseconds.md) | general | epoch-milliseconds | "1901-12-13T20:45:51Z" | -2147483649000 | [standard](https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range) |
+| [date.epoch-1901-at](../cases/date-epoch.json) | [date.epoch-milliseconds](rules/date.epoch-milliseconds.md) | general | epoch-milliseconds | "1901-12-13T20:45:52Z" | -2147483648000 | [standard](https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range) |
+| [date.epoch-1901-after](../cases/date-epoch.json) | [date.epoch-milliseconds](rules/date.epoch-milliseconds.md) | general | epoch-milliseconds | "1901-12-13T20:45:53Z" | -2147483647000 | [standard](https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range) |
+| [date.epoch-2106-before](../cases/date-epoch.json) | [date.epoch-milliseconds](rules/date.epoch-milliseconds.md) | general | epoch-milliseconds | "2106-02-07T06:28:14Z" | 4294967294000 | [standard](https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range) |
+| [date.epoch-2106-at](../cases/date-epoch.json) | [date.epoch-milliseconds](rules/date.epoch-milliseconds.md) | general | epoch-milliseconds | "2106-02-07T06:28:15Z" | 4294967295000 | [standard](https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range) |
+| [date.epoch-2106-after](../cases/date-epoch.json) | [date.epoch-milliseconds](rules/date.epoch-milliseconds.md) | general | epoch-milliseconds | "2106-02-07T06:28:16Z" | 4294967296000 | [standard](https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range) |
 | [date.de-spring](../cases/date-regions.json) | [date.eu-calendar-day](rules/date.eu-calendar-day.md) | DE | calendar-day-hours | "2024-03-30T12:00:00" | 23 | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy) |
 | [date.de-autumn](../cases/date-regions.json) | [date.eu-calendar-day](rules/date.eu-calendar-day.md) | DE | calendar-day-hours | "2024-10-26T12:00:00" | 25 | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy) |
 | [date.de-spring-elapsed](../cases/date-regions.json) | [date.elapsed-day-duration](rules/date.elapsed-day-duration.md) | DE | elapsed-day-hours | "2024-03-30T12:00:00" | 24 | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy) |
@@ -96,6 +107,24 @@ Previews below may be shortened. Open the case file for exact inputs, expectatio
 | [date.tokyo-day](../cases/date.json) | [date.east-asia-calendar-day](rules/date.east-asia-calendar-day.md) | JP | calendar-day-hours | "2024-03-09T12:00:00" | 24 | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy) |
 | [date.half-hour-dst](../cases/date.json) | [date.lord-howe-calendar-day](rules/date.lord-howe-calendar-day.md) | AU | calendar-day-hours | "2024-10-05T12:00:00" | 23.5 | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy) |
 | [date.utc-day](../cases/date.json) | [date.utc-calendar-day](rules/date.utc-calendar-day.md) | general | calendar-day-hours | "2024-12-31T12:00:00" | 24 | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy) |
+| [email.simple](../cases/email.json) | [email.ascii-mailbox-syntax](rules/email.ascii-mailbox-syntax.md) | general | validate-email | "user@example.com" | true | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.plus-tag](../cases/email.json) | [email.ascii-mailbox-syntax](rules/email.ascii-mailbox-syntax.md) | general | validate-email | "user+tag@example.com" | true | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.special-atom](../cases/email.json) | [email.ascii-mailbox-syntax](rules/email.ascii-mailbox-syntax.md) | general | validate-email | "^_^@example.com" | true | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.quoted-space](../cases/email.json) | [email.ascii-mailbox-syntax](rules/email.ascii-mailbox-syntax.md) | general | validate-email | "\"a b\"@example.com" | true | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.quoted-leading-dot](../cases/email.json) | [email.ascii-mailbox-syntax](rules/email.ascii-mailbox-syntax.md) | general | validate-email | "\".user\"@example.com" | true | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.local-64](../cases/email.json) | [email.smtp-local-length](rules/email.smtp-local-length.md) | general | validate-email | "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa... | true | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.1) |
+| [email.local-65](../cases/email.json) | [email.smtp-local-length](rules/email.smtp-local-length.md) | general | validate-email | "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa... | false | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.1) |
+| [email.leading-dot](../cases/email.json) | [email.ascii-mailbox-syntax](rules/email.ascii-mailbox-syntax.md) | general | validate-email | ".user@example.com" | false | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.trailing-dot](../cases/email.json) | [email.ascii-mailbox-syntax](rules/email.ascii-mailbox-syntax.md) | general | validate-email | "user.@example.com" | false | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.consecutive-dots](../cases/email.json) | [email.ascii-mailbox-syntax](rules/email.ascii-mailbox-syntax.md) | general | validate-email | "a..b@example.com" | false | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.empty-local](../cases/email.json) | [email.ascii-mailbox-syntax](rules/email.ascii-mailbox-syntax.md) | general | validate-email | "@example.com" | false | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.domain-label-63](../cases/email.json) | [email.dns-label-length](rules/email.dns-label-length.md) | general | validate-email | "user@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa... | true | [standard](https://www.rfc-editor.org/rfc/rfc1035.html#section-2.3.4) |
+| [email.domain-label-64](../cases/email.json) | [email.dns-label-length](rules/email.dns-label-length.md) | general | validate-email | "user@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa... | false | [standard](https://www.rfc-editor.org/rfc/rfc1035.html#section-2.3.4) |
+| [email.mailbox-254](../cases/email.json) | [email.smtp-path-length](rules/email.smtp-path-length.md) | general | validate-email | "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa... | true | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.3) |
+| [email.mailbox-255](../cases/email.json) | [email.smtp-path-length](rules/email.smtp-path-length.md) | general | validate-email | "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa... | false | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.3.1.3) |
+| [email.non-ascii-local](../cases/email.json) | [email.ascii-mailbox-syntax](rules/email.ascii-mailbox-syntax.md) | general | validate-email | "é@example.com" | false | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/email.md) |
+| [email.domain-leading-hyphen](../cases/email.json) | [email.ascii-mailbox-syntax](rules/email.ascii-mailbox-syntax.md) | general | validate-email | "user@-a.example.com" | false | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
+| [email.domain-underscore](../cases/email.json) | [email.ascii-mailbox-syntax](rules/email.ascii-mailbox-syntax.md) | general | validate-email | "user@a_b.example.com" | false | [standard](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2) |
 | [name.boundary-ascii-19](../cases/name-boundaries.json) | [name.preserve-original](rules/name.preserve-original.md) | general | preserve | "xxxxxxxxxxxxxxxxxxx" | "xxxxxxxxxxxxxxxxxxx" | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md) |
 | [name.boundary-ascii-20](../cases/name-boundaries.json) | [name.preserve-original](rules/name.preserve-original.md) | general | preserve | "xxxxxxxxxxxxxxxxxxxx" | "xxxxxxxxxxxxxxxxxxxx" | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md) |
 | [name.boundary-ascii-21](../cases/name-boundaries.json) | [name.preserve-original](rules/name.preserve-original.md) | general | preserve | "xxxxxxxxxxxxxxxxxxxxx" | "xxxxxxxxxxxxxxxxxxxxx" | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md) |
@@ -106,6 +135,10 @@ Previews below may be shortened. Open the case file for exact inputs, expectatio
 | [name.boundary-empty-nonempty](../cases/name-boundaries.json) | [name.nonempty-code-units](rules/name.nonempty-code-units.md) | general | nonempty | "" | false | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md) |
 | [name.boundary-nul-roundtrip](../cases/name-boundaries.json) | [name.preserve-original](rules/name.preserve-original.md) | general | preserve | "A\u0000B" | "A\u0000B" | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md) |
 | [name.boundary-line-break-roundtrip](../cases/name-boundaries.json) | [name.preserve-original](rules/name.preserve-original.md) | general | preserve | "A\nB" | "A\nB" | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md) |
+| [name.literal-null-title](../cases/name-boundaries.json) | [name.preserve-original](rules/name.preserve-original.md) | general | preserve | "Null" | "Null" | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md) |
+| [name.literal-null-upper](../cases/name-boundaries.json) | [name.preserve-original](rules/name.preserve-original.md) | general | preserve | "NULL" | "NULL" | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md) |
+| [name.literal-undefined](../cases/name-boundaries.json) | [name.preserve-original](rules/name.preserve-original.md) | general | preserve | "undefined" | "undefined" | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md) |
+| [name.empty-preserve](../cases/name-boundaries.json) | [name.preserve-original](rules/name.preserve-original.md) | general | preserve | "" | "" | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md) |
 | [name.mononym](../cases/name.json) | [name.preserve-original](rules/name.preserve-original.md) | general | preserve | "Sora" | "Sora" | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy) |
 | [name.diacritic](../cases/name.json) | [name.preserve-original](rules/name.preserve-original.md) | general | preserve | "Zoë Example" | "Zoë Example" | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy) |
 | [name.decomposed](../cases/name.json) | [name.preserve-original](rules/name.preserve-original.md) | general | preserve | "Zoë Example" | "Zoë Example" | [policy](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy) |
@@ -169,6 +202,9 @@ Previews below may be shortened. Open the case file for exact inputs, expectatio
 - [public execution validates input, adapter IDs, and worker timeout](../test/api.test.mjs)
 - [case input length boundary counts UTF-16 code units](../test/api.test.mjs)
 - [public API workers run when imported from module eval and stdin](../test/api.test.mjs)
+- [literal Null strings remain distinct from null, missing input, and empty strings](../test/api.test.mjs)
+- [lightweight subpaths load data and validate without the execution API](../test/api.test.mjs)
+- [validation has no transitive Node or external runtime imports](../test/api.test.mjs)
 - [the source-backed collection reproduces the reviewed adapter baseline](../test/cli.test.mjs)
 - [JSON and NDJSON stdin preserve Unicode inputs](../test/cli.test.mjs)
 - [probe accepts raw lines without inventing an expected result](../test/cli.test.mjs)
@@ -190,6 +226,16 @@ Previews below may be shortened. Open the case file for exact inputs, expectatio
 - [raw lines preserve whitespace-only values and NDJSON diagnostics keep original line numbers](../test/cli.test.mjs)
 - [region filters select metadata across domains and optionally include general cases](../test/cli.test.mjs)
 - [country labels survive import and export and reject malformed or duplicate values](../test/cli.test.mjs)
+- [bounded concurrency preserves case/adapter order and results](../test/concurrency.test.mjs)
+- [concurrency rejects unbounded or non-integer limits](../test/concurrency.test.mjs)
+- [parallel timeouts produce a result for each selected case](../test/concurrency.test.mjs)
+- [doctor reports actual selected adapters without running cases](../test/diagnostics.test.mjs)
+- [structured usage errors preserve stdout and offer available alternatives](../test/diagnostics.test.mjs)
+- [missing optional packages have exact install remedies and remain unsupported](../test/diagnostics.test.mjs)
+- [email cannot attach a phone validation rule with the same truth-value shape](../test/email.test.mjs)
+- [country-only rule selection excludes general rules unless requested](../test/email.test.mjs)
+- [epoch conversion preserves exact values across signed and unsigned 32-bit second boundaries](../test/epoch.test.mjs)
+- [epoch conversion uses the explicit offset and rejects ambiguous local input](../test/epoch.test.mjs)
 - [rule lint checks references, operation and all country labels](../test/rules.test.mjs)
 - [rule parser rejects duplicate IDs, malformed metadata and unsupported scopes](../test/rules.test.mjs)
 - [lint CLI distinguishes errors, warnings, strict mode, and malformed input](../test/rules.test.mjs)

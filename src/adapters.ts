@@ -14,9 +14,25 @@ function unsupported(): Outcome {
     reason: "This adapter does not implement this domain",
   };
 }
+function instantInput(input: string): string {
+  if (!/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(input))
+    throw new Error(
+      "Epoch conversion requires an ISO datetime with an explicit offset",
+    );
+  return input;
+}
+function epochValue(value: number): Outcome {
+  if (!Number.isFinite(value))
+    throw new Error("Invalid instant for epoch conversion");
+  return { kind: "value", value };
+}
 async function temporal(test: Case): Promise<Outcome> {
   const { Temporal } = await import("@js-temporal/polyfill");
   if (test.domain !== "date") return unsupported();
+  if (test.operation === "epoch-milliseconds")
+    return epochValue(
+      Temporal.Instant.from(instantInput(test.input)).epochMilliseconds,
+    );
   if (test.operation === "validate-date") {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(test.input))
       return { kind: "value", value: false };
@@ -45,6 +61,10 @@ async function temporal(test: Case): Promise<Outcome> {
 async function luxon(test: Case): Promise<Outcome> {
   const { DateTime } = await import("luxon");
   if (test.domain !== "date") return unsupported();
+  if (test.operation === "epoch-milliseconds")
+    return epochValue(
+      DateTime.fromISO(instantInput(test.input), { setZone: true }).toMillis(),
+    );
   if (test.operation === "validate-date") {
     const dt = DateTime.fromISO(test.input, { zone: "UTC" });
     return {
@@ -86,10 +106,13 @@ export const adapters: Adapter[] = [
     id: "native-date",
     domain: "date",
     package: null,
-    settings: "Strict ISO YYYY-MM-DD validity; arithmetic only in UTC/Etc/UTC",
+    settings:
+      "Strict ISO YYYY-MM-DD validity; arithmetic only in UTC/Etc/UTC; explicit-offset instant to epoch milliseconds",
     lineage: "Node.js Date; no timezone engine",
     async execute(test) {
       if (test.domain !== "date") return unsupported();
+      if (test.operation === "epoch-milliseconds")
+        return epochValue(Date.parse(instantInput(test.input)));
       if (test.operation === "validate-date") {
         const value = Date.parse(test.input + "T00:00:00Z");
         return {
@@ -186,7 +209,7 @@ export const adapters: Adapter[] = [
     domain: "date",
     package: "@js-temporal/polyfill",
     settings:
-      "ISO calendar; compatible DST disambiguation; strict YYYY-MM-DD validation",
+      "ISO calendar; compatible DST disambiguation; strict YYYY-MM-DD validation; explicit-offset instant to epoch milliseconds",
     lineage: "Temporal polyfill; host Intl timezone data",
     execute: temporal,
   },
@@ -195,9 +218,49 @@ export const adapters: Adapter[] = [
     domain: "date",
     package: "luxon",
     settings:
-      "explicit timezone; strict YYYY-MM-DD validation; default DST handling",
+      "explicit timezone; strict YYYY-MM-DD validation; default DST handling; explicit-offset instant to epoch milliseconds",
     lineage: "Luxon; host Intl timezone data",
     execute: luxon,
+  },
+  {
+    id: "validator-email",
+    domain: "email",
+    package: "validator",
+    settings:
+      "isEmail: allow_display_name:false, allow_utf8_local_part:false, require_tld:false, allow_ip_domain:false, ignore_max_length:false; no DNS",
+    lineage:
+      "validator.js email validator; application options recorded explicitly",
+    async execute(test) {
+      if (test.domain !== "email") return unsupported();
+      const { default: validator } = await import("validator");
+      return {
+        kind: "value",
+        value: validator.isEmail(test.input, {
+          allow_display_name: false,
+          allow_utf8_local_part: false,
+          require_tld: false,
+          allow_ip_domain: false,
+          ignore_max_length: false,
+        }),
+      };
+    },
+  },
+  {
+    id: "zod-email",
+    domain: "email",
+    package: "zod",
+    settings:
+      "z.string().email() default practical email pattern; no custom regex, length gate, or DNS",
+    lineage:
+      "Zod practical email syntax policy, not a complete SMTP mailbox grammar",
+    async execute(test) {
+      if (test.domain !== "email") return unsupported();
+      const { z } = await import("zod");
+      return {
+        kind: "value",
+        value: z.string().email().safeParse(test.input).success,
+      };
+    },
   },
   {
     id: "zod",

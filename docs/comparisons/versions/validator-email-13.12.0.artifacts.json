@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T20:42:05.441Z",
+  "report": {
+    "inputFile": "report.json",
+    "generatedAt": "2026-12-10T20:42:05.331Z",
+    "revision": "unavailable",
+    "sha256": "2271fed674a24334d935e84d6d7293bae8cf9118310d404d4d96a61afc2cf3c0",
+    "datasetHash": "702db3413f787d5e273331e466f1fc20f9108144631d54572727bd5380edaa06",
+    "rulesHash": "fd19717f2dfcb5bd537bc7fef53555ec25f30367cbe036e0870cdedbc3be35ad",
+    "buildHash": "b0dae4548f92c2db6b123de35503c7451cf772932fe11d82949f76619350f7da"
+  },
+  "referenceLock": {
+    "sha256": "690e8c032242e8ba4afa89f98cd1a384be7bde60bbd090a71ac013e939402bf4",
+    "matchesReportLockHash": true
+  },
+  "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
+  "packages": [
+    {
+      "name": "validator",
+      "version": "13.12.0",
+      "packageURL": "https://www.npmjs.com/package/validator/v/13.12.0",
+      "homepage": "https://github.com/validatorjs/validator.js",
+      "repository": "https://github.com/validatorjs/validator.js",
+      "sourceCommit": "cd4e7bf983e2c378de25424fb711e5c2d8d9066d",
+      "sourceCommitURL": "https://github.com/validatorjs/validator.js/commit/cd4e7bf983e2c378de25424fb711e5c2d8d9066d",
+      "tag": {
+        "name": "13.12.0",
+        "ref": "refs/tags/13.12.0",
+        "commit": "cd4e7bf983e2c378de25424fb711e5c2d8d9066d",
+        "url": "https://github.com/validatorjs/validator.js/tree/13.12.0",
+        "matchesGitHead": true
+      },
+      "reason": null,
+      "publishedAt": "2024-05-09T05:15:53.058Z",
+      "deprecated": null,
+      "engines": {
+        "node": ">= 0.10"
+      },
+      "distTags": {
+        "latest": "13.15.35"
+      },
+      "latestVersion": "13.15.35",
+      "latestPublishedAt": "2026-04-02T19:45:30.677Z",
+      "latestIsTestedVersion": false,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/validator/-/validator-13.12.0.tgz",
+        "bytes": 186213,
+        "sha256": "9189b3c1d90b55e4822c4106504b16ce77a431267d17abb9527e4f1b1400ae13",
+        "npmIntegrity": "sha512-c1Q0mCiPlgdTVVVIJIrBuxNicYE+t/7oKeI9MWLj3fh/uq2Pxh/3eeWbVZ4OcGW1TUf53At0njHw5SMdA3tmMg==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "13.15.35",
+        "referenceLockVersionMatches": false,
+        "referenceLockIntegrityVerified": null
+      }
+    }
+  ],
+  "natives": []
+}

@@ -47,3 +47,57 @@ if (report.results[0].state !== 'match') throw new Error(JSON.stringify(report.r
   ])
     execFileSync(process.execPath, args, { input: code, encoding: "utf8" });
 });
+
+test("literal Null strings remain distinct from null, missing input, and empty strings", async () => {
+  const base = (await getCases()).find((c) => c.id === "name.mononym");
+  for (const input of ["Null", "NULL", "undefined", ""]) {
+    const c = parseCases([
+      { ...base, input, expected: { kind: "equals", value: input } },
+    ])[0];
+    const r = await runCases([c], { adapters: ["native-json"] });
+    assert.equal(r.results[0].outcome.value, input);
+  }
+  assert.throws(() => parseCases([{ ...base, input: null }]), /invalid string/);
+  const { input, ...missing } = base;
+  assert.throws(() => parseCases([missing]), /invalid string/);
+});
+
+test("lightweight subpaths load data and validate without the execution API", async () => {
+  const data = await import("bad-pattern-list/data");
+  const validation = await import("bad-pattern-list/validation");
+  assert.deepEqual(Object.keys(data).sort(), ["getCases", "getRules"]);
+  assert.deepEqual(Object.keys(validation).sort(), [
+    "caseSchema",
+    "lintCases",
+    "parseCases",
+    "parseRules",
+  ]);
+  const cases = await data.getCases();
+  const rules = await data.getRules();
+  assert.deepEqual(validation.parseCases(cases), cases);
+  assert.deepEqual(validation.parseRules(rules), rules);
+  assert.deepEqual(validation.lintCases(cases, rules), []);
+  assert.equal(validation.caseSchema.safeParse(cases[0]).success, true);
+});
+
+test("validation has no transitive Node or external runtime imports", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const visited = new Set();
+  async function inspect(url) {
+    if (visited.has(url.href)) return;
+    visited.add(url.href);
+    const source = await readFile(url, "utf8");
+    for (const match of source.matchAll(
+      /(?:from\s*|import\s*\(\s*|import\s*)["']([^"']+)["']/g,
+    )) {
+      const specifier = match[1];
+      assert.ok(
+        specifier.startsWith("./") || specifier.startsWith("../"),
+        `${url.pathname} imports ${specifier}`,
+      );
+      await inspect(new URL(specifier, url));
+    }
+  }
+  await inspect(new URL(import.meta.resolve("bad-pattern-list/validation")));
+  assert.ok(visited.size > 1);
+});

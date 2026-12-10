@@ -1,4 +1,6 @@
 import { Worker } from "node:worker_threads";
+import { availableParallelism } from "node:os";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import {
   execFileSync,
@@ -88,7 +90,7 @@ export function parseReport(value: unknown) {
     results: array(v.results, "results", 10000).map(parseRow),
   };
 }
-async function installedPackage(name: string) {
+export async function installedPackage(name: string) {
   let entry: string;
   try {
     entry = createRequire(import.meta.url).resolve(name);
@@ -205,7 +207,10 @@ export async function run(
   ids: string[],
   timeoutMs: number,
   registry?: Rule[],
+  concurrency = Math.min(4, availableParallelism()),
 ) {
+  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 16)
+    throw new Error("Concurrency must be an integer between 1 and 16");
   const rules =
     registry === undefined ? await getRules() : parseRules(registry);
   const errors = lintCases(cases, rules).filter(
@@ -294,41 +299,57 @@ export async function run(
         0;
     }
   } catch {}
-  const rows: Row[] = [];
-  for (const test of cases)
-    for (const adapter of selected) {
-      if (!ids.length && adapter.domain !== test.domain) continue;
-      const started = performance.now();
-      const outcome =
-        adapter.domain === test.domain
-          ? adapter.availability === "missing"
-            ? ({
+  const tasks = cases.flatMap((test) =>
+    selected
+      .filter((adapter) => ids.length || adapter.domain === test.domain)
+      .map((adapter) => ({ test, adapter })),
+  );
+  const rows: Row[] = new Array(tasks.length);
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(concurrency, tasks.length) }, async () => {
+      while (next < tasks.length) {
+        const index = next++;
+        const task = tasks[index];
+        if (!task) break;
+        const { test, adapter } = task;
+        const started = performance.now();
+        const outcome =
+          adapter.domain === test.domain
+            ? adapter.availability === "missing"
+              ? ({
+                  kind: "unsupported",
+                  reason:
+                    "Optional comparison package is not installed: " +
+                    adapter.package,
+                } satisfies Outcome)
+              : await execute(test, adapter.id, timeoutMs)
+            : ({
                 kind: "unsupported",
-                reason:
-                  "Optional comparison package is not installed: " +
-                  adapter.package,
-              } satisfies Outcome)
-            : await execute(test, adapter.id, timeoutMs)
-          : ({
-              kind: "unsupported",
-              reason: "Adapter domain differs from case domain",
-            } satisfies Outcome);
-      rows.push({
-        caseId: test.id,
-        ruleId: test.ruleId ?? null,
-        caseHash: hash(test),
-        adapter: adapter.id,
-        state: classify(test.expected, outcome),
-        expected: test.expected,
-        outcome,
-        durationMs: Math.round(performance.now() - started),
-      });
-    }
+                reason: "Adapter domain differs from case domain",
+              } satisfies Outcome);
+        rows[index] = {
+          caseId: test.id,
+          ruleId: test.ruleId ?? null,
+          caseHash: hash(test),
+          adapter: adapter.id,
+          state: classify(test.expected, outcome),
+          expected: test.expected,
+          outcome,
+          durationMs: Math.round(performance.now() - started),
+        };
+      }
+    }),
+  );
   return {
     schemaVersion: 1,
+    concurrency,
     generatedAt: new Date().toISOString(),
     environment: {
       node: process.version,
+      executableSha256: createHash("sha256")
+        .update(await readFile(process.execPath))
+        .digest("hex"),
       platform: String(process.platform),
       arch: String(process.arch),
       icu: process.versions.icu,
@@ -349,6 +370,10 @@ export async function run(
           "io",
           "index",
           "rules",
+          "data",
+          "validation",
+          "rule-validation",
+          "diagnostics",
         ].map((file) =>
           readFile(new URL("./" + file + ".js", import.meta.url), "utf8"),
         ),

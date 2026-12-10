@@ -12,7 +12,7 @@ export type Source = {
   section: string;
   note: string;
 };
-type Common = {
+export type Common = {
   schemaVersion: 1;
   id: string;
   ruleId?: string;
@@ -39,8 +39,17 @@ export type Case = Common &
       }
     | {
         domain: "date";
-        operation: "validate-date" | "calendar-day-hours" | "elapsed-day-hours";
+        operation:
+          | "validate-date"
+          | "calendar-day-hours"
+          | "elapsed-day-hours"
+          | "epoch-milliseconds";
         context: { timeZone: string };
+      }
+    | {
+        domain: "email";
+        operation: "validate-email";
+        context: { policy: "ascii-smtp-mailbox" };
       }
     | {
         domain: "name";
@@ -233,12 +242,17 @@ export const caseSchema = schema<Case>((value) => {
     if (!common.sources.length)
       throw new Error("Reviewed expectations require at least one source");
     const actual = common.expected.value;
-    const boolean = ["validate", "validate-date", "nonempty"].includes(
-      String(v.operation),
-    );
-    const number = ["calendar-day-hours", "elapsed-day-hours"].includes(
-      String(v.operation),
-    );
+    const boolean = [
+      "validate",
+      "validate-email",
+      "validate-date",
+      "nonempty",
+    ].includes(String(v.operation));
+    const number = [
+      "calendar-day-hours",
+      "elapsed-day-hours",
+      "epoch-milliseconds",
+    ].includes(String(v.operation));
     if (
       boolean
         ? typeof actual !== "boolean"
@@ -248,7 +262,7 @@ export const caseSchema = schema<Case>((value) => {
     )
       throw new Error("Expected value has the wrong type for this operation");
   }
-  const domain = choice(v.domain, ["phone", "date", "name"], "domain");
+  const domain = choice(v.domain, ["phone", "date", "name", "email"], "domain");
   if (domain === "phone") {
     const context = object(v.context, ["country"]);
     let country: string | undefined;
@@ -275,10 +289,26 @@ export const caseSchema = schema<Case>((value) => {
       domain,
       operation: choice(
         v.operation,
-        ["validate-date", "calendar-day-hours", "elapsed-day-hours"],
+        [
+          "validate-date",
+          "calendar-day-hours",
+          "elapsed-day-hours",
+          "epoch-milliseconds",
+        ],
         "operation",
       ),
       context: { timeZone: string(context.timeZone, "timeZone", 1, 100) },
+    };
+  }
+  if (domain === "email") {
+    const context = object(v.context, ["policy"]);
+    return {
+      ...common,
+      domain,
+      operation: choice(v.operation, ["validate-email"], "operation"),
+      context: {
+        policy: choice(context.policy, ["ascii-smtp-mailbox"], "policy"),
+      },
     };
   }
   const context = object(v.context, ["policy"]);

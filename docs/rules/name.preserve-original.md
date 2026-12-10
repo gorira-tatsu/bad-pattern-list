@@ -50,6 +50,10 @@ The linter checks country and operation compatibility. The period is descriptive
 | [name.boundary-combining-20](../../cases/name-boundaries.json) | general | preserve |
 | [name.boundary-nul-roundtrip](../../cases/name-boundaries.json) | general | preserve |
 | [name.boundary-line-break-roundtrip](../../cases/name-boundaries.json) | general | preserve |
+| [name.literal-null-title](../../cases/name-boundaries.json) | general | preserve |
+| [name.literal-null-upper](../../cases/name-boundaries.json) | general | preserve |
+| [name.literal-undefined](../../cases/name-boundaries.json) | general | preserve |
+| [name.empty-preserve](../../cases/name-boundaries.json) | general | preserve |
 | [name.mononym](../../cases/name.json) | general | preserve |
 | [name.diacritic](../../cases/name.json) | general | preserve |
 | [name.decomposed](../../cases/name.json) | general | preserve |

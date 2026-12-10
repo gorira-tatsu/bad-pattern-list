@@ -3,6 +3,13 @@ import { parseArgs } from "node:util";
 import { readFile } from "node:fs/promises";
 import { adapters } from "./adapters.js";
 import {
+  diagnostic,
+  doctor,
+  doctorMarkdown,
+  unknownAdapter,
+  UsageError,
+} from "./diagnostics.js";
+import {
   caseSchema,
   parseCases,
   type Case,
@@ -14,15 +21,16 @@ import { getRules, lintCases } from "./rules.js";
 
 const help = `bad-pattern-list (bpl)
 Usage:
-  bpl run [file|directory|-] [--domain phone|date|name] [--adapter ID,...]
-  bpl probe [file|-] --domain phone|date|name [--operation OP]
+  bpl run [file|directory|-] [--domain phone|date|name|email] [--adapter ID,...]
+  bpl probe [file|-] --domain phone|date|name|email [--operation OP]
   bpl validate [file|directory|-]
   bpl lint [file|directory|-] [--rules PATH] [--strict]
-  bpl rules [--rules PATH]
+  bpl rules [--rules PATH] [--region CODE,...]
   bpl import <file|-> --into directory
-  bpl template --domain phone|date|name
-  bpl cases [--domain phone|date|name] [--format json|ndjson]
+  bpl template --domain phone|date|name|email
+  bpl cases [--domain phone|date|name|email] [--format json|ndjson]
   bpl list
+  bpl doctor [--adapter ID,...] [--format json|markdown] [--strict]
   bpl schema
   bpl diff <before.json> <after.json>
 
@@ -31,12 +39,14 @@ Options:
   --format json|markdown|ndjson      Default json; run/probe output
   --output PATH                     Write atomically; stdout by default
   --case ID                         Select a single case (run/cases)
-  --region CODE,...                 Select countries metadata (run/cases)
+  --region CODE,...                 Select country metadata (run/cases/lint/rules)
   --include-global                  Also select general cases; requires --region
   --country CODE                    Probe phone context (e.g. GB)
   --time-zone ID                    Probe date context (default UTC)
   --operation OP                    Probe operation (see docs/CLI.md)
   --rules PATH                      Custom JSON rule registry (run/probe/lint/rules)
+  --jobs N                          Concurrent isolated cases (1–16)
+  --error-format json               Stable diagnostic codes and suggestions on stderr
   --timeout-ms N                    Per-case worker limit (default 3000)
   --strict                          Exit 1 for mismatch, unresolved, unsupported
   --help                            Show help
@@ -91,7 +101,15 @@ function template(domain: string): Case {
       input: "Example",
       context: { policy: "preserve-original" },
     });
-  throw new Error("Domain must be phone, date, or name");
+  if (domain === "email")
+    return caseSchema.parse({
+      ...common,
+      domain,
+      operation: "validate-email",
+      input: "user@example.com",
+      context: { policy: "ascii-smtp-mailbox" },
+    });
+  throw new Error("Domain must be phone, date, name, or email");
 }
 async function main() {
   const { values, positionals } = parseArgs({
@@ -104,6 +122,8 @@ async function main() {
       case: { type: "string" },
       adapter: { type: "string" },
       format: { type: "string" },
+      jobs: { type: "string" },
+      "error-format": { type: "string" },
       "input-format": { type: "string" },
       output: { type: "string" },
       into: { type: "string" },
@@ -135,6 +155,7 @@ async function main() {
       "input-format",
       "output",
       "timeout-ms",
+      "jobs",
       "strict",
     ],
     probe: [
@@ -145,6 +166,7 @@ async function main() {
       "input-format",
       "output",
       "timeout-ms",
+      "jobs",
       "strict",
       "country",
       "time-zone",
@@ -163,19 +185,30 @@ async function main() {
       "region",
       "include-global",
     ],
-    rules: ["rules", "output"],
+    rules: ["rules", "output", "region", "include-global"],
     import: ["input-format", "into", "output"],
     template: ["domain", "output"],
     schema: ["output"],
     list: ["output"],
+    doctor: ["adapter", "format", "output", "strict"],
     diff: ["output", "strict"],
   };
-  if (!(command in allowed)) throw new Error("Unknown command: " + command);
+  if (values["error-format"] && values["error-format"] !== "json")
+    throw new UsageError("BPL_INVALID_OPTION", "--error-format must be json", [
+      "Use --error-format json, or omit the option for the legacy error object.",
+    ]);
+  if (!Object.hasOwn(allowed, command))
+    throw new UsageError("BPL_UNKNOWN_COMMAND", "Unknown command: " + command, [
+      "Choose a command: " + Object.keys(allowed).join(", "),
+      "Run bpl --help for examples and options.",
+    ]);
   for (const key of Object.keys(values))
-    if (!allowed[command]?.includes(key))
+    if (key !== "error-format" && !allowed[command]?.includes(key))
       throw new Error("Option --" + key + " is not supported by " + command);
   if (
-    ["template", "schema", "list", "cases", "rules"].includes(command) &&
+    ["template", "schema", "list", "cases", "rules", "doctor"].includes(
+      command,
+    ) &&
     path
   )
     throw new Error("This command does not take a path");
@@ -189,8 +222,27 @@ async function main() {
   if (values.rules === "-")
     throw new Error("--rules requires a JSON file path, not stdin");
   const json = (value: unknown) => JSON.stringify(value, null, 2) + "\n";
+  if (command === "doctor") {
+    if (values.format && !["json", "markdown"].includes(values.format))
+      throw new Error("doctor format must be json or markdown");
+    const report = await doctor(values.adapter?.split(","));
+    await emit(
+      values.format === "markdown" ? doctorMarkdown(report) : json(report),
+      values.output,
+    );
+    if (values.strict && !report.ready) process.exitCode = 1;
+    return;
+  }
   if (command === "rules") {
-    await emit(json(await getRules(values.rules)), values.output);
+    let rules = await getRules(values.rules);
+    if (regions)
+      rules = rules.filter(
+        (rule) =>
+          rule.scope.countries.some((code) => regions.includes(code)) ||
+          (values["include-global"] && rule.scope.countries.length === 0),
+      );
+    if (!rules.length) throw new Error("No rules selected");
+    await emit(json(rules), values.output);
     return;
   }
   if (command === "schema") {
@@ -342,7 +394,7 @@ async function main() {
     return;
   }
   if (values.domain) {
-    if (!["phone", "date", "name"].includes(values.domain))
+    if (!["phone", "date", "name", "email"].includes(values.domain))
       throw new Error("Unknown domain: " + values.domain);
     cases = cases.filter((c) => c.domain === values.domain);
   }
@@ -407,11 +459,24 @@ async function main() {
   if (!Number.isInteger(timeout) || timeout < 1 || timeout > 60000)
     throw new Error("Timeout must be an integer between 1 and 60000 ms");
   const ids = values.adapter ? [...new Set(values.adapter.split(","))] : [];
+  for (const id of ids)
+    if (!adapters.some((adapter) => adapter.id === id))
+      throw unknownAdapter(id);
+  const jobs = values.jobs === undefined ? undefined : Number(values.jobs);
+  if (jobs !== undefined && (!Number.isInteger(jobs) || jobs < 1 || jobs > 16))
+    throw new UsageError(
+      "BPL_INVALID_OPTION",
+      "--jobs must be an integer between 1 and 16",
+      [
+        "Use --jobs 1 for sequential execution, or omit --jobs for the default.",
+      ],
+    );
   const report = await run(
     cases,
     ids,
     timeout,
     values.rules === undefined ? undefined : await getRules(values.rules),
+    jobs,
   );
   const { results, ...metadata } = report;
   const output =
@@ -424,6 +489,28 @@ async function main() {
           ].join("\n") + "\n"
         : json(report);
   await emit(output, values.output);
+  if (values["error-format"] === "json") {
+    const missing = report.adapters.filter(
+      (adapter) => adapter.availability === "missing",
+    );
+    if (missing.length) {
+      const availability = await doctor(missing.map((adapter) => adapter.id));
+      process.stderr.write(
+        JSON.stringify({
+          code: "BPL_MISSING_PACKAGE",
+          message:
+            "Optional comparison packages are missing; affected results are unsupported.",
+          suggestions: [
+            ...new Set(
+              availability.adapters.flatMap((adapter) =>
+                adapter.installCommand ? [adapter.installCommand] : [],
+              ),
+            ),
+          ],
+        }) + "\n",
+      );
+    }
+  }
   if (report.results.some((r) => r.state === "execution-error"))
     process.exitCode = 2;
   else if (values.strict && report.results.some((r) => r.state !== "match"))
@@ -434,10 +521,20 @@ process.stdout.on("error", (error) => {
   throw error;
 });
 main().catch((error) => {
+  const args = process.argv.slice(2);
+  const structured =
+    args.includes("--error-format=json") ||
+    args.some(
+      (arg, index) => arg === "--error-format" && args[index + 1] === "json",
+    );
   process.stderr.write(
-    JSON.stringify({
-      error: error instanceof Error ? error.message : String(error),
-    }) + "\n",
+    JSON.stringify(
+      structured
+        ? diagnostic(error)
+        : {
+            error: error instanceof Error ? error.message : String(error),
+          },
+    ) + "\n",
   );
   process.exitCode = 2;
 });

@@ -1,4 +1,3 @@
-import { loadCases } from "./io.js";
 import { run } from "./runner.js";
 import { parseCases } from "./schema.js";
 import { parseRules, type Rule } from "./rules.js";
@@ -7,15 +6,26 @@ export { getRules, lintCases, parseRules } from "./rules.js";
 export type { Rule, LintFinding } from "./rules.js";
 
 export { caseSchema, parseCases } from "./schema.js";
-export type { Case, Domain, Expectation, Outcome, Source } from "./schema.js";
+export type {
+  Case,
+  Domain,
+  Expectation,
+  Outcome,
+  Source,
+  Value,
+  Common,
+} from "./schema.js";
 
-export async function getCases() {
-  return loadCases(undefined, "json");
-}
+export { getCases } from "./data.js";
 
 export async function runCases(
   input: unknown[],
-  options: { adapters?: string[]; timeoutMs?: number; rules?: Rule[] } = {},
+  options: {
+    adapters?: string[];
+    timeoutMs?: number;
+    rules?: Rule[];
+    concurrency?: number;
+  } = {},
 ) {
   const cases = parseCases(input);
   const timeout = options.timeoutMs ?? 3000;
@@ -29,5 +39,10 @@ export async function runCases(
     [...new Set(ids)],
     timeout,
     options.rules === undefined ? undefined : parseRules(options.rules),
+    options.concurrency,
   );
 }
+
+export type { Row } from "./runner.js";
+
+export { states } from "./runner.js";

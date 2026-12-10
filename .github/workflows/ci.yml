@@ -20,7 +20,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run check
+      - run: npm run format:check
       - run: node dist/cli.js lint --strict
       - run: node scripts/update-rules.mjs && node scripts/update-coverage.mjs
       - run: git diff --exit-code -- docs/rules docs/TESTS.md
@@ -28,7 +28,14 @@ jobs:
       - if: ${{ !cancelled() }}
         run: node dist/cli.js run --output results/comparison.json
       - if: ${{ !cancelled() }}
-        run: node dist/cli.js run --format markdown --output results/comparison.md
+        run: |
+          node --input-type=module <<'JS'
+          import { readFile, writeFile } from 'node:fs/promises';
+          import { markdown, parseReport } from './dist/runner.js';
+          const report = JSON.parse(await readFile('results/comparison.json', 'utf8'));
+          parseReport(report);
+          await writeFile('results/comparison.md', markdown(report));
+          JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:

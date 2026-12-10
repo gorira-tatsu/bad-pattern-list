@@ -4,6 +4,10 @@ Notable changes will be recorded here. No release has been published.
 
 ## Unreleased
 
+- Add email syntax boundaries, literal `Null` preservation, and lightweight data/validation imports.
+- Compare exact old and current library versions in isolated installs, with tarball SHA-256 and registry integrity records.
+- Generate the API reference with an isolated TypeDoc toolchain.
+
 - Expand selected regional and boundary cases with source-backed expectations.
 - Add a rule catalog, dataset lint, rule-aware reports, and generated rule documentation.
 - Expose public ESM and TypeScript APIs and add npm release checks.

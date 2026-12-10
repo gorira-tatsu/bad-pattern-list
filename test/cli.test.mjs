@@ -47,7 +47,7 @@ test("the source-backed collection reproduces the reviewed adapter baseline", as
       0,
     ),
   );
-  assert.equal(report.adapters.length, 8);
+  assert.equal(report.adapters.length, 10);
   assert.equal(report.summary["execution-error"], 0);
   const baseline = JSON.parse(
     await readFile(new URL("./baseline.json", import.meta.url)),
@@ -57,7 +57,7 @@ test("the source-backed collection reproduces the reviewed adapter baseline", as
     baseline,
   );
   assert.ok(report.lockHash && report.environment.icu);
-  for (const domain of ["phone", "date", "name"])
+  for (const domain of ["phone", "date", "name", "email"])
     assert.ok(report.cases.filter((c) => c.domain === domain).length >= 10);
 });
 test("JSON and NDJSON stdin preserve Unicode inputs", () => {

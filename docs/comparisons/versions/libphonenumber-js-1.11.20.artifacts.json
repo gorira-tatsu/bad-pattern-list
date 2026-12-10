@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T20:41:56.192Z",
+  "report": {
+    "inputFile": "report.json",
+    "generatedAt": "2026-12-10T20:41:56.045Z",
+    "revision": "unavailable",
+    "sha256": "e1705f2b33c8ac321bc4b82008e75c1007fde7652bc1e942c10feddd815841aa",
+    "datasetHash": "bd5a0d36adbb73e79b106ea949b0c5ef0b849ab26535768069231e203143afb3",
+    "rulesHash": "560807e0d023a3e77a065a23211568c2c0734b1ddb23da94d49224e46cfe4e99",
+    "buildHash": "b0dae4548f92c2db6b123de35503c7451cf772932fe11d82949f76619350f7da"
+  },
+  "referenceLock": {
+    "sha256": "690e8c032242e8ba4afa89f98cd1a384be7bde60bbd090a71ac013e939402bf4",
+    "matchesReportLockHash": true
+  },
+  "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
+  "packages": [
+    {
+      "name": "libphonenumber-js",
+      "version": "1.11.20",
+      "packageURL": "https://www.npmjs.com/package/libphonenumber-js/v/1.11.20",
+      "homepage": "https://gitlab.com/catamphetamine/libphonenumber-js#readme",
+      "repository": "https://gitlab.com/catamphetamine/libphonenumber-js",
+      "sourceCommit": "dfe9ab16b162148d0704e67937813a7f3863abb8",
+      "sourceCommitURL": "https://gitlab.com/catamphetamine/libphonenumber-js/-/commit/dfe9ab16b162148d0704e67937813a7f3863abb8",
+      "tag": null,
+      "reason": "No exact version-shaped tag found in the actual remote tag inventory.",
+      "publishedAt": "2025-02-16T11:06:49.832Z",
+      "deprecated": null,
+      "engines": null,
+      "distTags": {
+        "latest": "1.13.18"
+      },
+      "latestVersion": "1.13.18",
+      "latestPublishedAt": "2026-12-03T09:11:18.946Z",
+      "latestIsTestedVersion": false,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/libphonenumber-js/-/libphonenumber-js-1.11.20.tgz",
+        "bytes": 1645078,
+        "sha256": "3934ae425239bd3c1128642cf07d6b393b2ba2e872faf07a38fb5e57370463f4",
+        "npmIntegrity": "sha512-/ipwAMvtSZRdiQBHqW1qxqeYiBMzncOQLVA+62MWYr7N4m7Q2jqpJ0WgT7zlOEOpyLRSqrMXidbJpC0J77AaKA==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "1.13.18",
+        "referenceLockVersionMatches": false,
+        "referenceLockIntegrityVerified": null
+      }
+    }
+  ],
+  "natives": []
+}

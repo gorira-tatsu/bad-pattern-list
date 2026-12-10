@@ -15,6 +15,12 @@ The development install includes the comparison libraries. Production-only packa
 
 ## 2. Check the collection
 
+Check which optional packages are available. This command never installs them:
+
+```sh
+node dist/cli.js doctor --format markdown
+```
+
 ```sh
 node dist/cli.js lint --strict
 ```

@@ -7,8 +7,8 @@ The package is prepared for local installation. It is not published to the npm r
 1. Confirm the package name and version in `package.json`. Keep the repository name unless a rename is deliberately chosen.
 2. Run `npm ci`.
 3. Run `npm run prepublishOnly`. This checks types, formatting, integration tests, strict case lint, and an isolated tarball installation with ESM and TypeScript imports.
-4. Run `npm pack --dry-run` and inspect the file list. The public package includes compiled code, declarations, cases, rules, schemas and documentation. Reports and local working files are excluded.
-5. Regenerate the rule documentation and test inventory. Capture a reviewed comparison report from the intended source revision and document changed outcomes.
+4. Run `npm pack --dry-run` and inspect the file list. The public package includes compiled code, declarations, cases, rules, schemas and documentation. Published comparison snapshots are included; local `report/`, `results/`, documentation build tools, and working files are excluded.
+5. Regenerate the rule documentation and test inventory. Capture a reviewed comparison report from the intended source revision and document changed outcomes. Refresh exact package links, tags, and SHA-256 with the provenance updater.
 6. Review the changelog and source/provenance fields. Keep generated performance or correctness claims tied to the actual recorded run.
 
 `prepublishOnly` is a local guard, not a publishing workflow. Publishing is a separate maintainer action after the final name, version and npm account are chosen. Follow the current [npm publish documentation](https://docs.npmjs.com/cli/v11/commands/npm-publish/) for authentication and registry behavior. No publish token is stored in this repository, and merging a pull request does not publish a package.

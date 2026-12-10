@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "description": "Pinned current reference versions and selected older releases. This is an explicit compatibility sample, not an exhaustive support range or a floating latest-version policy.",
+  "runs": [
+    { "adapter": "libphonenumber-js", "versions": ["1.13.18", "1.11.20"] },
+    { "adapter": "awesome-phonenumber", "versions": ["7.8.0", "6.12.0"] },
+    { "adapter": "temporal", "versions": ["0.5.1", "0.4.4"] },
+    { "adapter": "luxon", "versions": ["3.7.2", "2.5.2"] },
+    { "adapter": "zod", "versions": ["4.6.7", "3.25.76"] },
+    { "adapter": "valibot", "versions": ["1.6.0", "0.42.1"] },
+    { "adapter": "validator-email", "versions": ["13.15.35", "13.12.0"] },
+    { "adapter": "zod-email", "versions": ["4.6.7", "3.25.76"] }
+  ]
+}

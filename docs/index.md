@@ -1,6 +1,6 @@
 # Evidence-backed rule testing
 
-bad-pattern-list connects a rule to its source, its test cases, and observed library behavior. Use it to challenge assumptions about phone numbers, dates, time zones, and personal-name strings.
+bad-pattern-list connects a rule to its source, its test cases, and observed library behavior. Use it to challenge assumptions about phone numbers, dates, time zones, personal-name strings, and email syntax.
 
 [Get started](getting-started.md) · [Explore the rules](rules/index.md) · [See measured results](comparisons/latest.md)
 
@@ -14,12 +14,14 @@ The animation replays actual CLI results with illustrative timing. A [static tra
 | --- | --- |
 | Run a comparison or pipe in data | [Getting started](getting-started.md), then [CLI guide](CLI.md) |
 | Check rule links and missing evidence | [Lint guide](LINT.md) |
-| Import cases into a TypeScript project | [API reference](API.md) |
+| Import cases into a TypeScript project | [API reference](API.md) and [integration recipes](INTEGRATIONS.md) |
 | Check a rule's conditions, exceptions, and sources | [Rule reference](rules/index.md) |
 | See exactly which countries and boundaries are tested | [Test inventory](TESTS.md) |
-| Compare library versions and outputs | [Measured results](comparisons/latest.md) and [adapter settings](ADAPTERS.md) |
+| Compare library versions and outputs | [Measured results](comparisons/latest.md), [multiple versions](comparisons/version-matrix.md), [versions and SHA-256](comparisons/provenance.md), and [adapter settings](ADAPTERS.md) |
 | Understand what a match proves | [Methodology](METHODOLOGY.md) |
 | Add a case or suggest another domain | [Contribution guide](https://github.com/gorira-tatsu/bad-pattern-list/blob/main/CONTRIBUTING.md) and [coverage backlog](CATALOG.md) |
+
+AI agents can start with the [machine-readable documentation index](llms.txt) and use `doctor` plus `--error-format json`.
 
 See [release preparation](RELEASING.md) for the npm packaging checks and publication status.
 

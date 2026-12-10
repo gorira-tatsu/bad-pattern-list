@@ -1,0 +1,1851 @@
+{
+  "schemaVersion": 1,
+  "concurrency": 4,
+  "generatedAt": "2026-12-10T20:42:04.039Z",
+  "environment": {
+    "node": "v24.22.1",
+    "executableSha256": "0443f59be2459c191da8719eae15b66e904c2bc8588a1cf7b267a01227021af6",
+    "platform": "darwin",
+    "arch": "arm64",
+    "icu": "78.3",
+    "tz": "2026a",
+    "locale": "en-US",
+    "timeZone": "America/New_York"
+  },
+  "revision": "unavailable",
+  "dirty": false,
+  "buildHash": "b0dae4548f92c2db6b123de35503c7451cf772932fe11d82949f76619350f7da",
+  "lockHash": "388b0b67c9e584a9ebc85c9e33fa1c113ba0ab9ff160207cfff2ab7fdd1eeccc",
+  "datasetHash": "5d01059852e249ebec4f9f588cf4ed146e77c9eeb493a5b73d546b47df12c844",
+  "rulesHash": "5ccaf56106617a27c612f3619009bae5a94a277f76ad8baed0f14b0de2f9e9ca",
+  "rules": [
+    {
+      "id": "name.preserve-original",
+      "title": "Preserve the original string",
+      "kind": "policy",
+      "assertion": "Return the identical UTF-16 code-unit sequence without trimming, splitting, truncation, or normalization.",
+      "scope": {
+        "countries": [],
+        "operations": [
+          "preserve"
+        ],
+        "period": "Version 1 project contract, adopted 2026-12-10."
+      },
+      "exceptions": [
+        "This is string preservation, not a legal-name or identity validator.",
+        "Control characters and repeated letters in stress fixtures are not claimed to be valid personal names."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String preservation and nonempty boundary",
+          "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 section 6.1.4 The String Type",
+          "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters."
+        },
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Project policy",
+          "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+        },
+        {
+          "url": "https://www.w3.org/International/questions/qa-personal-names",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "To split or not to split?; Strategies for splitting up names",
+          "note": "Name structures vary; requiring a family name or inferring components from word order excludes some users."
+        },
+        {
+          "url": "https://www.w3.org/International/questions/qa-personal-names",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "Implications for character support",
+          "note": "Name collection can require non-Latin scripts and accented characters; Unicode supports these repertoires."
+        },
+        {
+          "url": "https://www.unicode.org/reports/tr15/tr15-58.html#Norm_Forms",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "UAX #15 revision 58: §1.1 Canonical and Compatibility Equivalence; §1.2 Normalization Forms",
+          "note": "Canonically equivalent text can have different code-point sequences; normalization transforms representations, so exact preservation must not normalize."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 §6.1.4: The String Type",
+          "note": "Strings are sequences of UTF-16 code units; supplementary characters use surrogate pairs, and empty strings have zero length."
+        },
+        {
+          "url": "https://www.w3.org/International/questions/qa-personal-names",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "Other things",
+          "note": "Personal-name fields should allow punctuation such as apostrophes and hyphens."
+        },
+        {
+          "url": "https://www.w3.org/International/questions/qa-personal-names",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "To split or not to split?",
+          "note": "Allow enough space for longer names; character count and storage byte count are different limits."
+        }
+      ]
+    },
+    {
+      "id": "name.nonempty-code-units",
+      "title": "Measure nonempty without trimming",
+      "kind": "policy",
+      "assertion": "Return true exactly when the input has at least one UTF-16 code unit.",
+      "scope": {
+        "countries": [],
+        "operations": [
+          "nonempty"
+        ],
+        "period": "Version 1 project contract, adopted 2026-12-10."
+      },
+      "exceptions": [
+        "A whitespace-only string is nonempty under this contract.",
+        "A registration form may choose a different policy; this rule does not establish name validity."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String preservation and nonempty boundary",
+          "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 section 6.1.4 The String Type",
+          "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters."
+        },
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Project policy",
+          "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 §6.1.4: The String Type",
+          "note": "Strings are sequences of UTF-16 code units; supplementary characters use surrogate pairs, and empty strings have zero length."
+        }
+      ]
+    }
+  ],
+  "timeoutMs": 3000,
+  "adapters": [
+    {
+      "id": "valibot",
+      "domain": "name",
+      "package": "valibot",
+      "version": "1.6.0",
+      "license": "MIT",
+      "settings": "string() for preserve; pipe(string(),minLength(1)) for nonempty; no trimming",
+      "lineage": "Generic string schema; NOT a name validator",
+      "availability": "installed",
+      "lockVersion": "1.6.0",
+      "lockMatches": true
+    }
+  ],
+  "summary": {
+    "match": 26,
+    "mismatch": 0,
+    "unsupported": 0,
+    "execution-error": 0,
+    "unresolved": 0
+  },
+  "cases": [
+    {
+      "schemaVersion": 1,
+      "id": "name.boundary-ascii-19",
+      "ruleId": "name.preserve-original",
+      "title": "String boundary: ascii-19",
+      "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+      "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+      "countries": [],
+      "tags": [
+        "boundary",
+        "string-contract"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String preservation and nonempty boundary",
+          "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 section 6.1.4 The String Type",
+          "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "xxxxxxxxxxxxxxxxxxx"
+      },
+      "input": "xxxxxxxxxxxxxxxxxxx",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.boundary-ascii-20",
+      "ruleId": "name.preserve-original",
+      "title": "String boundary: ascii-20",
+      "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+      "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+      "countries": [],
+      "tags": [
+        "boundary",
+        "string-contract"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String preservation and nonempty boundary",
+          "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 section 6.1.4 The String Type",
+          "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "xxxxxxxxxxxxxxxxxxxx"
+      },
+      "input": "xxxxxxxxxxxxxxxxxxxx",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.boundary-ascii-21",
+      "ruleId": "name.preserve-original",
+      "title": "String boundary: ascii-21",
+      "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+      "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+      "countries": [],
+      "tags": [
+        "boundary",
+        "string-contract"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String preservation and nonempty boundary",
+          "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 section 6.1.4 The String Type",
+          "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "xxxxxxxxxxxxxxxxxxxxx"
+      },
+      "input": "xxxxxxxxxxxxxxxxxxxxx",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.boundary-multibyte-20",
+      "ruleId": "name.preserve-original",
+      "title": "String boundary: multibyte-20",
+      "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+      "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+      "countries": [],
+      "tags": [
+        "boundary",
+        "string-contract"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String preservation and nonempty boundary",
+          "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 section 6.1.4 The String Type",
+          "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "名名名名名名名名名名名名名名名名名名名名"
+      },
+      "input": "名名名名名名名名名名名名名名名名名名名名",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.boundary-supplementary-10",
+      "ruleId": "name.preserve-original",
+      "title": "String boundary: supplementary-10",
+      "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+      "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+      "countries": [],
+      "tags": [
+        "boundary",
+        "string-contract"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String preservation and nonempty boundary",
+          "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 section 6.1.4 The String Type",
+          "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷"
+      },
+      "input": "𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.boundary-combining-20",
+      "ruleId": "name.preserve-original",
+      "title": "String boundary: combining-20",
+      "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+      "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+      "countries": [],
+      "tags": [
+        "boundary",
+        "string-contract"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String preservation and nonempty boundary",
+          "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 section 6.1.4 The String Type",
+          "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "éééééééééééééééééééé"
+      },
+      "input": "éééééééééééééééééééé",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.boundary-space-only",
+      "ruleId": "name.nonempty-code-units",
+      "title": "String boundary: space-only",
+      "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+      "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+      "countries": [],
+      "tags": [
+        "boundary",
+        "string-contract"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String preservation and nonempty boundary",
+          "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 section 6.1.4 The String Type",
+          "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": true
+      },
+      "input": " ",
+      "domain": "name",
+      "operation": "nonempty",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.boundary-empty-nonempty",
+      "ruleId": "name.nonempty-code-units",
+      "title": "String boundary: empty-nonempty",
+      "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+      "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+      "countries": [],
+      "tags": [
+        "boundary",
+        "string-contract"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String preservation and nonempty boundary",
+          "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 section 6.1.4 The String Type",
+          "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": false
+      },
+      "input": "",
+      "domain": "name",
+      "operation": "nonempty",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.boundary-nul-roundtrip",
+      "ruleId": "name.preserve-original",
+      "title": "String boundary: nul-roundtrip",
+      "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+      "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+      "countries": [],
+      "tags": [
+        "boundary",
+        "string-contract"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String preservation and nonempty boundary",
+          "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 section 6.1.4 The String Type",
+          "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "A\u0000B"
+      },
+      "input": "A\u0000B",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.boundary-line-break-roundtrip",
+      "ruleId": "name.preserve-original",
+      "title": "String boundary: line-break-roundtrip",
+      "assumption": "A 20-character limit or a truthy string is a universal name rule.",
+      "rationale": "This synthetic stress input checks the declared string contract only. It is not a claim that control characters or repeated letters form a valid personal name. No trimming, truncation, or normalization is requested.",
+      "countries": [],
+      "tags": [
+        "boundary",
+        "string-contract"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String preservation and nonempty boundary",
+          "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 section 6.1.4 The String Type",
+          "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "A\nB"
+      },
+      "input": "A\nB",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.literal-null-title",
+      "ruleId": "name.preserve-original",
+      "title": "Preserve the literal string 'Null'",
+      "assumption": "A string that resembles a missing-value marker means the value is absent.",
+      "rationale": "The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.",
+      "countries": [],
+      "tags": [
+        "boundary",
+        "string-contract"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String preservation and nonempty boundary",
+          "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 section 6.1.4 The String Type",
+          "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters."
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-3",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "RFC 8259 sections 3 and 7",
+          "note": "JSON string values and the literal null are different value types; quoting changes the represented value."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "Null"
+      },
+      "input": "Null",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.literal-null-upper",
+      "ruleId": "name.preserve-original",
+      "title": "Preserve the literal string 'NULL'",
+      "assumption": "A string that resembles a missing-value marker means the value is absent.",
+      "rationale": "The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.",
+      "countries": [],
+      "tags": [
+        "boundary",
+        "string-contract"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String preservation and nonempty boundary",
+          "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 section 6.1.4 The String Type",
+          "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters."
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-3",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "RFC 8259 sections 3 and 7",
+          "note": "JSON string values and the literal null are different value types; quoting changes the represented value."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "NULL"
+      },
+      "input": "NULL",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.literal-undefined",
+      "ruleId": "name.preserve-original",
+      "title": "Preserve the literal string 'undefined'",
+      "assumption": "A string that resembles a missing-value marker means the value is absent.",
+      "rationale": "The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.",
+      "countries": [],
+      "tags": [
+        "boundary",
+        "string-contract"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String preservation and nonempty boundary",
+          "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 section 6.1.4 The String Type",
+          "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters."
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-3",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "RFC 8259 sections 3 and 7",
+          "note": "JSON string values and the literal null are different value types; quoting changes the represented value."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "undefined"
+      },
+      "input": "undefined",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.empty-preserve",
+      "ruleId": "name.preserve-original",
+      "title": "Preserve the literal string ''",
+      "assumption": "A string that resembles a missing-value marker means the value is absent.",
+      "rationale": "The input is a string under the preserve-original policy. Keep it distinct from JSON null, an omitted field, and other strings. This synthetic case does not identify a real person.",
+      "countries": [],
+      "tags": [
+        "boundary",
+        "string-contract"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/boundaries.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String preservation and nonempty boundary",
+          "note": "The selected contract preserves every input code unit. Nonempty means UTF-16 length greater than zero, without trimming."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 section 6.1.4 The String Type",
+          "note": "JavaScript strings consist of UTF-16 code units; code-unit counts need not equal code points or displayed characters."
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-3",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "RFC 8259 sections 3 and 7",
+          "note": "JSON string values and the literal null are different value types; quoting changes the represented value."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic boundary fixture; not a claim about a real person"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": ""
+      },
+      "input": "",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.mononym",
+      "ruleId": "name.preserve-original",
+      "title": "A name need not have two parts",
+      "assumption": "Names fit a fixed ASCII first/last-name shape",
+      "rationale": "Keep the single supplied component; requiring a second component would violate preservation.",
+      "countries": [],
+      "tags": [
+        "product-policy",
+        "string-preservation"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Project policy",
+          "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+        },
+        {
+          "url": "https://www.w3.org/International/questions/qa-personal-names",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "To split or not to split?; Strategies for splitting up names",
+          "note": "Name structures vary; requiring a family name or inferring components from word order excludes some users."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Original project-authored fixture; no real person's record"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "Sora"
+      },
+      "input": "Sora",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.diacritic",
+      "ruleId": "name.preserve-original",
+      "title": "ASCII-only validation rejects diacritics",
+      "assumption": "Names fit a fixed ASCII first/last-name shape",
+      "rationale": "Keep the supplied U+00EB character rather than rejecting or replacing it with ASCII.",
+      "countries": [],
+      "tags": [
+        "product-policy",
+        "string-preservation"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Project policy",
+          "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+        },
+        {
+          "url": "https://www.w3.org/International/questions/qa-personal-names",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "Implications for character support",
+          "note": "Name collection can require non-Latin scripts and accented characters; Unicode supports these repertoires."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Original project-authored fixture; no real person's record"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "Zoë Example"
+      },
+      "input": "Zoë Example",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.decomposed",
+      "ruleId": "name.preserve-original",
+      "title": "Preservation must not silently normalize combining marks",
+      "assumption": "Names fit a fixed ASCII first/last-name shape",
+      "rationale": "Keep U+0065 U+0308 as supplied; canonical equivalence to U+00EB does not make the strings identical.",
+      "countries": [],
+      "tags": [
+        "product-policy",
+        "string-preservation"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Project policy",
+          "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+        },
+        {
+          "url": "https://www.unicode.org/reports/tr15/tr15-58.html#Norm_Forms",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "UAX #15 revision 58: §1.1 Canonical and Compatibility Equivalence; §1.2 Normalization Forms",
+          "note": "Canonically equivalent text can have different code-point sequences; normalization transforms representations, so exact preservation must not normalize."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 §6.1.4: The String Type",
+          "note": "Strings are sequences of UTF-16 code units; supplementary characters use surrogate pairs, and empty strings have zero length."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Original project-authored fixture; no real person's record"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "Zoë Example"
+      },
+      "input": "Zoë Example",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.apostrophe",
+      "ruleId": "name.preserve-original",
+      "title": "Punctuation is not automatically invalid",
+      "assumption": "Names fit a fixed ASCII first/last-name shape",
+      "rationale": "Keep the supplied apostrophe and every other code unit; punctuation is not a reason to rewrite this string.",
+      "countries": [],
+      "tags": [
+        "product-policy",
+        "string-preservation"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Project policy",
+          "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+        },
+        {
+          "url": "https://www.w3.org/International/questions/qa-personal-names",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "Other things",
+          "note": "Personal-name fields should allow punctuation such as apostrophes and hyphens."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Original project-authored fixture; no real person's record"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "Ari O'Example"
+      },
+      "input": "Ari O'Example",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.hyphen",
+      "ruleId": "name.preserve-original",
+      "title": "A hyphen need not separate different people",
+      "assumption": "Names fit a fixed ASCII first/last-name shape",
+      "rationale": "Keep the supplied hyphen; the operation does not split the string into people or name components.",
+      "countries": [],
+      "tags": [
+        "product-policy",
+        "string-preservation"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Project policy",
+          "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+        },
+        {
+          "url": "https://www.w3.org/International/questions/qa-personal-names",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "Other things",
+          "note": "Personal-name fields should allow punctuation such as apostrophes and hyphens."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Original project-authored fixture; no real person's record"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "Ari-Lin Example"
+      },
+      "input": "Ari-Lin Example",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.arabic",
+      "ruleId": "name.preserve-original",
+      "title": "Non-Latin scripts must be preserved",
+      "assumption": "Names fit a fixed ASCII first/last-name shape",
+      "rationale": "Keep the supplied Arabic characters and their logical order, without transliteration.",
+      "countries": [],
+      "tags": [
+        "product-policy",
+        "string-preservation"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Project policy",
+          "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+        },
+        {
+          "url": "https://www.w3.org/International/questions/qa-personal-names",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "Implications for character support",
+          "note": "Name collection can require non-Latin scripts and accented characters; Unicode supports these repertoires."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Original project-authored fixture; no real person's record"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "نور مثال"
+      },
+      "input": "نور مثال",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.japanese",
+      "ruleId": "name.preserve-original",
+      "title": "The script does not determine a first/last split",
+      "assumption": "Names fit a fixed ASCII first/last-name shape",
+      "rationale": "Keep the supplied Japanese characters and space, without inferring or rearranging name components.",
+      "countries": [],
+      "tags": [
+        "product-policy",
+        "string-preservation"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Project policy",
+          "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+        },
+        {
+          "url": "https://www.w3.org/International/questions/qa-personal-names",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "Implications for character support",
+          "note": "Name collection can require non-Latin scripts and accented characters; Unicode supports these repertoires."
+        },
+        {
+          "url": "https://www.w3.org/International/questions/qa-personal-names",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "To split or not to split?; Strategies for splitting up names",
+          "note": "Name structures vary; requiring a family name or inferring components from word order excludes some users."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Original project-authored fixture; no real person's record"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "例示 太郎"
+      },
+      "input": "例示 太郎",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.multiple-parts",
+      "ruleId": "name.preserve-original",
+      "title": "Spaces do not determine component boundaries",
+      "assumption": "Names fit a fixed ASCII first/last-name shape",
+      "rationale": "Keep all supplied components and spaces; a two-token reconstruction would lose information.",
+      "countries": [],
+      "tags": [
+        "product-policy",
+        "string-preservation"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Project policy",
+          "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+        },
+        {
+          "url": "https://www.w3.org/International/questions/qa-personal-names",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "To split or not to split?; Strategies for splitting up names",
+          "note": "Name structures vary; requiring a family name or inferring components from word order excludes some users."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Original project-authored fixture; no real person's record"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "Ana Luz de Ejemplo"
+      },
+      "input": "Ana Luz de Ejemplo",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.long",
+      "ruleId": "name.preserve-original",
+      "title": "A small arbitrary length limit can reject names",
+      "assumption": "Names fit a fixed ASCII first/last-name shape",
+      "rationale": "Keep all 84 ASCII characters. This artificial stress string tests truncation, not whether it is a real or legally accepted name.",
+      "countries": [],
+      "tags": [
+        "product-policy",
+        "string-preservation"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Project policy",
+          "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+        },
+        {
+          "url": "https://www.w3.org/International/questions/qa-personal-names",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "To split or not to split?",
+          "note": "Allow enough space for longer names; character count and storage byte count are different limits."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Original project-authored fixture; no real person's record"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"
+      },
+      "input": "ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.surrounding-space",
+      "ruleId": "name.preserve-original",
+      "title": "Preserve-original explicitly avoids trimming",
+      "assumption": "Names fit a fixed ASCII first/last-name shape",
+      "rationale": "Keep both leading and trailing spaces because preserve-original forbids trimming. This is project policy, not a W3C requirement.",
+      "countries": [],
+      "tags": [
+        "product-policy",
+        "string-preservation"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Project policy",
+          "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 §6.1.4: The String Type",
+          "note": "Strings are sequences of UTF-16 code units; supplementary characters use surrogate pairs, and empty strings have zero length."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Original project-authored fixture; no real person's record"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "  Sora Example  "
+      },
+      "input": "  Sora Example  ",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.supplementary",
+      "ruleId": "name.preserve-original",
+      "title": "Supplementary code points must survive",
+      "assumption": "Names fit a fixed ASCII first/last-name shape",
+      "rationale": "Keep U+20BB7 and its UTF-16 surrogate pair intact; splitting or discarding one code unit would corrupt the string.",
+      "countries": [],
+      "tags": [
+        "product-policy",
+        "string-preservation"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Project policy",
+          "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 §6.1.4: The String Type",
+          "note": "Strings are sequences of UTF-16 code units; supplementary characters use surrogate pairs, and empty strings have zero length."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Original project-authored fixture; no real person's record"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "𠮷野 例"
+      },
+      "input": "𠮷野 例",
+      "domain": "name",
+      "operation": "preserve",
+      "context": {
+        "policy": "preserve-original"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "name.empty",
+      "ruleId": "name.nonempty-code-units",
+      "title": "An explicit nonempty policy rejects an empty string",
+      "assumption": "Names fit a fixed ASCII first/last-name shape",
+      "rationale": "The selected nonempty operation returns false for zero code units. Neither Unicode nor W3C establishes this application requirement.",
+      "countries": [],
+      "tags": [
+        "product-policy",
+        "nonempty"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Project policy",
+          "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+        },
+        {
+          "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "ECMA-262 §6.1.4: The String Type",
+          "note": "Strings are sequences of UTF-16 code units; supplementary characters use surrogate pairs, and empty strings have zero length."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Original project-authored fixture; no real person's record"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": false
+      },
+      "input": "",
+      "domain": "name",
+      "operation": "nonempty",
+      "context": {
+        "policy": "preserve-original"
+      }
+    }
+  ],
+  "results": [
+    {
+      "caseId": "name.boundary-ascii-19",
+      "ruleId": "name.preserve-original",
+      "caseHash": "f18a6d4048f05fef1c8b93487733ea18228dc27c3533a0f7ad7ffa0919616e90",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "xxxxxxxxxxxxxxxxxxx"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "xxxxxxxxxxxxxxxxxxx"
+      },
+      "durationMs": 16
+    },
+    {
+      "caseId": "name.boundary-ascii-20",
+      "ruleId": "name.preserve-original",
+      "caseHash": "280a2308fe303f248833617419bedabf1300d5ebf2bf98a20a2742c2a1ceaa47",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "xxxxxxxxxxxxxxxxxxxx"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "xxxxxxxxxxxxxxxxxxxx"
+      },
+      "durationMs": 15
+    },
+    {
+      "caseId": "name.boundary-ascii-21",
+      "ruleId": "name.preserve-original",
+      "caseHash": "242d2454e451d94d5627d2a71ecea3a012dfecb5599d4e24c3ed2a880e074a3b",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "xxxxxxxxxxxxxxxxxxxxx"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "xxxxxxxxxxxxxxxxxxxxx"
+      },
+      "durationMs": 18
+    },
+    {
+      "caseId": "name.boundary-multibyte-20",
+      "ruleId": "name.preserve-original",
+      "caseHash": "37ec2350d3d684123363f90cb17ee6b0f23673951a4982788473930c2b133871",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "名名名名名名名名名名名名名名名名名名名名"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "名名名名名名名名名名名名名名名名名名名名"
+      },
+      "durationMs": 17
+    },
+    {
+      "caseId": "name.boundary-supplementary-10",
+      "ruleId": "name.preserve-original",
+      "caseHash": "27c0fbda047d33666a37f7a2cede1131092b1d68d105da9bc213cbe6ee8096e9",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷"
+      },
+      "durationMs": 14
+    },
+    {
+      "caseId": "name.boundary-combining-20",
+      "ruleId": "name.preserve-original",
+      "caseHash": "e9ca821b309e8c695c2bd1baf94f397565a3982a0d054e7f1956387cbd289fa1",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "éééééééééééééééééééé"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "éééééééééééééééééééé"
+      },
+      "durationMs": 14
+    },
+    {
+      "caseId": "name.boundary-space-only",
+      "ruleId": "name.nonempty-code-units",
+      "caseHash": "61edb280113e8682039489679b13ee4a6d638b0c63440f6966b81c8519507000",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": true
+      },
+      "outcome": {
+        "kind": "value",
+        "value": true
+      },
+      "durationMs": 15
+    },
+    {
+      "caseId": "name.boundary-empty-nonempty",
+      "ruleId": "name.nonempty-code-units",
+      "caseHash": "df8175f8ee5b63a9d7d960bc17ed15697f685735c7feb94bbd62aabf54952916",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": false
+      },
+      "outcome": {
+        "kind": "value",
+        "value": false
+      },
+      "durationMs": 19
+    },
+    {
+      "caseId": "name.boundary-nul-roundtrip",
+      "ruleId": "name.preserve-original",
+      "caseHash": "61d2956d6617526eb2ee49d5aaf3502324faa2b9519f741caf766a67ac2bd286",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "A\u0000B"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "A\u0000B"
+      },
+      "durationMs": 16
+    },
+    {
+      "caseId": "name.boundary-line-break-roundtrip",
+      "ruleId": "name.preserve-original",
+      "caseHash": "858a4d82dba5e145c8acb36f8f50e1931f029b803c2844a46c90cd08a1fc2d83",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "A\nB"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "A\nB"
+      },
+      "durationMs": 14
+    },
+    {
+      "caseId": "name.literal-null-title",
+      "ruleId": "name.preserve-original",
+      "caseHash": "5b1748c9a772a4f06a52fe95c5ed45966b76c0c4e6c89a0dea61ddbd8063dd2b",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "Null"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "Null"
+      },
+      "durationMs": 14
+    },
+    {
+      "caseId": "name.literal-null-upper",
+      "ruleId": "name.preserve-original",
+      "caseHash": "22890ee22cfd81e3ffd85f6e63e356f5f507b94a994e1a864c99f8131e98ac76",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "NULL"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "NULL"
+      },
+      "durationMs": 15
+    },
+    {
+      "caseId": "name.literal-undefined",
+      "ruleId": "name.preserve-original",
+      "caseHash": "c491675746de0d4fa68f6297c5d3064dc3235da46423c5d42d9c9c0dfadc8f51",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "undefined"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "undefined"
+      },
+      "durationMs": 14
+    },
+    {
+      "caseId": "name.empty-preserve",
+      "ruleId": "name.preserve-original",
+      "caseHash": "4721903bc8657ac53544232f820c17fd2140f030032b40d11b0b5357037b60eb",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": ""
+      },
+      "outcome": {
+        "kind": "value",
+        "value": ""
+      },
+      "durationMs": 14
+    },
+    {
+      "caseId": "name.mononym",
+      "ruleId": "name.preserve-original",
+      "caseHash": "70c0a145597a70612840970be2e26977e8b75bc8ad84ee06a4741185488565ab",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "Sora"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "Sora"
+      },
+      "durationMs": 14
+    },
+    {
+      "caseId": "name.diacritic",
+      "ruleId": "name.preserve-original",
+      "caseHash": "f0268db6a72ec4ed1d6974971c8342c298f67a563667ae3a021544ea92c746e5",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "Zoë Example"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "Zoë Example"
+      },
+      "durationMs": 21
+    },
+    {
+      "caseId": "name.decomposed",
+      "ruleId": "name.preserve-original",
+      "caseHash": "1df1e0e3773f6bee6dd0fb65a42d908f60de99084295b591ac1805bb6e5f854a",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "Zoë Example"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "Zoë Example"
+      },
+      "durationMs": 21
+    },
+    {
+      "caseId": "name.apostrophe",
+      "ruleId": "name.preserve-original",
+      "caseHash": "e1a50c78ea0d504dd38df4b0f303ae340b0125eda4ea2e21aa55ad555c7206ca",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "Ari O'Example"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "Ari O'Example"
+      },
+      "durationMs": 16
+    },
+    {
+      "caseId": "name.hyphen",
+      "ruleId": "name.preserve-original",
+      "caseHash": "731626bc86f2d5afe36c0cbf85ffb5c5eeea6a8e52d67d99f831c6bef6804b84",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "Ari-Lin Example"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "Ari-Lin Example"
+      },
+      "durationMs": 15
+    },
+    {
+      "caseId": "name.arabic",
+      "ruleId": "name.preserve-original",
+      "caseHash": "a214106f561429b454fa45105f766fce91d3282bcf857512bd8f9bf03e2a5d4e",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "نور مثال"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "نور مثال"
+      },
+      "durationMs": 17
+    },
+    {
+      "caseId": "name.japanese",
+      "ruleId": "name.preserve-original",
+      "caseHash": "f2aba8b374e0e49e455af5d3069bd3a6ac28c60fa75700f409876c177d1d7a23",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "例示 太郎"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "例示 太郎"
+      },
+      "durationMs": 18
+    },
+    {
+      "caseId": "name.multiple-parts",
+      "ruleId": "name.preserve-original",
+      "caseHash": "84770abd4f60e4934a99d7e5853b783d521699bacc19f4fda02d703a08ed7cfe",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "Ana Luz de Ejemplo"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "Ana Luz de Ejemplo"
+      },
+      "durationMs": 27
+    },
+    {
+      "caseId": "name.long",
+      "ruleId": "name.preserve-original",
+      "caseHash": "59faba567cbc2a63e6a4ba4ae46c2790046a98aa26e6ea05152e7fb5f24d7970",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"
+      },
+      "durationMs": 19
+    },
+    {
+      "caseId": "name.surrounding-space",
+      "ruleId": "name.preserve-original",
+      "caseHash": "63603265c3c1922326454620d1510bfbdfba7433b2550e8675b1cdf687ba2052",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "  Sora Example  "
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "  Sora Example  "
+      },
+      "durationMs": 18
+    },
+    {
+      "caseId": "name.supplementary",
+      "ruleId": "name.preserve-original",
+      "caseHash": "698a7723c5ebafb54e6e03a4a14ef8229917ba33f6b8f2828c2327d9a2889998",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "𠮷野 例"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "𠮷野 例"
+      },
+      "durationMs": 17
+    },
+    {
+      "caseId": "name.empty",
+      "ruleId": "name.nonempty-code-units",
+      "caseHash": "2c85a9c31d927284046c45353a90385156922c3f4385dd0c1029378f558fb205",
+      "adapter": "valibot",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": false
+      },
+      "outcome": {
+        "kind": "value",
+        "value": false
+      },
+      "durationMs": 20
+    }
+  ],
+  "commandExitCode": 0,
+  "installationLock": {
+    "name": "bpl-version-check",
+    "version": "0.0.0",
+    "lockfileVersion": 3,
+    "requires": true,
+    "packages": {
+      "": {
+        "name": "bpl-version-check",
+        "version": "0.0.0",
+        "dependencies": {
+          "bad-pattern-list": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HXH9m4/bad-pattern-list-0.1.0.tgz",
+          "valibot": "1.6.0"
+        }
+      },
+      "node_modules/bad-pattern-list": {
+        "version": "0.1.0",
+        "resolved": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HXH9m4/bad-pattern-list-0.1.0.tgz",
+        "integrity": "sha512-JzqQB7ZboEOsc45CDZb/ooWbWvbXY5/fb09MgqDyPzXfiUTRKv13/UgzzwQl28nGXXPz0ZhEhhvPf31PmUn03A==",
+        "license": "MIT",
+        "bin": {
+          "bad-pattern-list": "dist/cli.js",
+          "bpl": "dist/cli.js"
+        },
+        "engines": {
+          "node": ">=22"
+        }
+      },
+      "node_modules/valibot": {
+        "version": "1.6.0",
+        "resolved": "https://registry.npmjs.org/valibot/-/valibot-1.6.0.tgz",
+        "integrity": "sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==",
+        "license": "MIT",
+        "peerDependencies": {
+          "typescript": ">=5"
+        },
+        "peerDependenciesMeta": {
+          "typescript": {
+            "optional": true
+          }
+        }
+      }
+    }
+  },
+  "dependencyTree": {
+    "version": "0.0.0",
+    "name": "bpl-version-check",
+    "dependencies": {
+      "bad-pattern-list": {
+        "version": "0.1.0",
+        "resolved": "file:/var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HXH9m4/bad-pattern-list-0.1.0.tgz",
+        "overridden": false
+      },
+      "valibot": {
+        "version": "1.6.0",
+        "resolved": "https://registry.npmjs.org/valibot/-/valibot-1.6.0.tgz",
+        "overridden": false,
+        "dependencies": {
+          "typescript": {}
+        }
+      }
+    }
+  },
+  "versionExperiment": {
+    "referenceRevision": "9ceb86f36c574faf236e04df067bfd0686b0f233",
+    "packedProjectSha256": "8877a8cf576c2ca278015d69a73433ab9501280e0d32a371d646775c89968a24",
+    "package": "valibot",
+    "version": "1.6.0",
+    "adapter": "valibot",
+    "policy": "Isolated install; dependency lifecycle scripts disabled; reference baseline unchanged."
+  }
+}

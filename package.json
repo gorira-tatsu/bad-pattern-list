@@ -11,7 +11,7 @@
     "prepack": "npm run build",
     "format:check": "prettier --check src test",
     "lint:cases": "npm run build && node dist/cli.js lint --strict",
-    "prepublishOnly": "npm run check && npm test && node dist/cli.js lint --strict && node scripts/package-smoke.mjs"
+    "prepublishOnly": "npm test && npm run format:check && node dist/cli.js lint --strict && node scripts/package-smoke.mjs"
   },
   "repository": {
     "type": "git",
@@ -33,15 +33,17 @@
   },
   "homepage": "https://github.com/gorira-tatsu/bad-pattern-list#readme",
   "devDependencies": {
+    "@js-temporal/polyfill": "0.5.1",
     "@types/luxon": "3.7.6",
     "@types/node": "26.6.12",
-    "prettier": "3.10.2",
-    "typescript": "7.0.2",
-    "@js-temporal/polyfill": "0.5.1",
+    "@types/validator": "13.15.11",
     "awesome-phonenumber": "7.8.0",
     "libphonenumber-js": "1.13.18",
     "luxon": "3.7.2",
+    "prettier": "3.10.2",
+    "typescript": "7.0.2",
     "valibot": "1.6.0",
+    "validator": "13.15.35",
     "zod": "4.6.7"
   },
   "bin": {
@@ -71,6 +73,14 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./data": {
+      "types": "./dist/data.d.ts",
+      "import": "./dist/data.js"
+    },
+    "./validation": {
+      "types": "./dist/validation.d.ts",
+      "import": "./dist/validation.js"
     },
     "./cases/*": "./cases/*",
     "./rules/*": "./rules/*"

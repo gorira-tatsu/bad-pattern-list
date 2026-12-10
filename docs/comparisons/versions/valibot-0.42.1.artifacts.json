@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T20:42:04.191Z",
+  "report": {
+    "inputFile": "report.json",
+    "generatedAt": "2026-12-10T20:42:04.092Z",
+    "revision": "unavailable",
+    "sha256": "0b8969c7e9bc40982415fbd54dae892368e721ab5d787c5f8d67cf4414e6a938",
+    "datasetHash": "5d01059852e249ebec4f9f588cf4ed146e77c9eeb493a5b73d546b47df12c844",
+    "rulesHash": "5ccaf56106617a27c612f3619009bae5a94a277f76ad8baed0f14b0de2f9e9ca",
+    "buildHash": "b0dae4548f92c2db6b123de35503c7451cf772932fe11d82949f76619350f7da"
+  },
+  "referenceLock": {
+    "sha256": "690e8c032242e8ba4afa89f98cd1a384be7bde60bbd090a71ac013e939402bf4",
+    "matchesReportLockHash": true
+  },
+  "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
+  "packages": [
+    {
+      "name": "valibot",
+      "version": "0.42.1",
+      "packageURL": "https://www.npmjs.com/package/valibot/v/0.42.1",
+      "homepage": "https://valibot.dev",
+      "repository": "https://github.com/fabian-hiller/valibot",
+      "sourceCommit": null,
+      "sourceCommitURL": null,
+      "tag": {
+        "name": "v0.42.1",
+        "ref": "refs/tags/v0.42.1",
+        "commit": "96be15f3ea04e6aa3abfd11a69b62c2f782ee665",
+        "url": "https://github.com/fabian-hiller/valibot/tree/v0.42.1",
+        "matchesGitHead": null
+      },
+      "reason": null,
+      "publishedAt": "2024-09-20T16:03:32.342Z",
+      "deprecated": null,
+      "engines": null,
+      "distTags": {
+        "beta": "1.0.0-beta.14",
+        "latest": "1.6.0"
+      },
+      "latestVersion": "1.6.0",
+      "latestPublishedAt": "2026-12-04T07:05:35.370Z",
+      "latestIsTestedVersion": false,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/valibot/-/valibot-0.42.1.tgz",
+        "bytes": 133455,
+        "sha256": "30b3e25eeb20f6a329d9b32d8f4c691c1e810d8d867be2ec9c938c4994629223",
+        "npmIntegrity": "sha512-3keXV29Ar5b//Hqi4MbSdV7lfVp6zuYLZuA9V1PvQUsXqogr+u5lvLPLk3A4f74VUXDnf/JfWMN6sB+koJ/FFw==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "1.6.0",
+        "referenceLockVersionMatches": false,
+        "referenceLockIntegrityVerified": null
+      }
+    }
+  ],
+  "natives": []
+}

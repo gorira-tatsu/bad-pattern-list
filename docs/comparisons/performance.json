@@ -1,0 +1,296 @@
+{
+  "generatedAt": "2026-12-10T20:38:51.829Z",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cores": 10,
+    "cpu": "Apple M5",
+    "loadAverage": [
+      15.197265625,
+      11.09375,
+      7.05126953125
+    ]
+  },
+  "method": "Five alternating 1/2/4 runs in fresh Node processes. Entire process, bundled-case loading, worker execution, report construction and JSON output are timed. Every non-timing result must equal the reviewed baseline.",
+  "samples": [
+    {
+      "iteration": 1,
+      "concurrency": 1,
+      "elapsedMs": 6610.232916999999,
+      "cpuMs": 8082.269,
+      "comparisons": 376,
+      "summary": {
+        "match": 335,
+        "mismatch": 6,
+        "unsupported": 35,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "buildHash": "58584ee4e0ae32bf32b0017f480e03347d31fdd4b26e9218d77ed3474da02596",
+      "datasetHash": "436255855ca01281299903169ac665fc80ebf238d1cab0a9bf16a8f78fa27c4e",
+      "rulesHash": "0db9e9e5cc6dd010445b8fd9b5e8ae12b45ef973bac0578221b5375e387a3fbb"
+    },
+    {
+      "iteration": 1,
+      "concurrency": 2,
+      "elapsedMs": 3490.3963750000003,
+      "cpuMs": 8416.459,
+      "comparisons": 376,
+      "summary": {
+        "match": 335,
+        "mismatch": 6,
+        "unsupported": 35,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "buildHash": "58584ee4e0ae32bf32b0017f480e03347d31fdd4b26e9218d77ed3474da02596",
+      "datasetHash": "436255855ca01281299903169ac665fc80ebf238d1cab0a9bf16a8f78fa27c4e",
+      "rulesHash": "0db9e9e5cc6dd010445b8fd9b5e8ae12b45ef973bac0578221b5375e387a3fbb"
+    },
+    {
+      "iteration": 1,
+      "concurrency": 4,
+      "elapsedMs": 1915.8935419999998,
+      "cpuMs": 9478.329,
+      "comparisons": 376,
+      "summary": {
+        "match": 335,
+        "mismatch": 6,
+        "unsupported": 35,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "buildHash": "58584ee4e0ae32bf32b0017f480e03347d31fdd4b26e9218d77ed3474da02596",
+      "datasetHash": "436255855ca01281299903169ac665fc80ebf238d1cab0a9bf16a8f78fa27c4e",
+      "rulesHash": "0db9e9e5cc6dd010445b8fd9b5e8ae12b45ef973bac0578221b5375e387a3fbb"
+    },
+    {
+      "iteration": 2,
+      "concurrency": 1,
+      "elapsedMs": 6992.161542,
+      "cpuMs": 8461.623,
+      "comparisons": 376,
+      "summary": {
+        "match": 335,
+        "mismatch": 6,
+        "unsupported": 35,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "buildHash": "58584ee4e0ae32bf32b0017f480e03347d31fdd4b26e9218d77ed3474da02596",
+      "datasetHash": "436255855ca01281299903169ac665fc80ebf238d1cab0a9bf16a8f78fa27c4e",
+      "rulesHash": "0db9e9e5cc6dd010445b8fd9b5e8ae12b45ef973bac0578221b5375e387a3fbb"
+    },
+    {
+      "iteration": 2,
+      "concurrency": 2,
+      "elapsedMs": 3556.4715419999993,
+      "cpuMs": 8528.373,
+      "comparisons": 376,
+      "summary": {
+        "match": 335,
+        "mismatch": 6,
+        "unsupported": 35,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "buildHash": "58584ee4e0ae32bf32b0017f480e03347d31fdd4b26e9218d77ed3474da02596",
+      "datasetHash": "436255855ca01281299903169ac665fc80ebf238d1cab0a9bf16a8f78fa27c4e",
+      "rulesHash": "0db9e9e5cc6dd010445b8fd9b5e8ae12b45ef973bac0578221b5375e387a3fbb"
+    },
+    {
+      "iteration": 2,
+      "concurrency": 4,
+      "elapsedMs": 2044.3371249999982,
+      "cpuMs": 9943.199,
+      "comparisons": 376,
+      "summary": {
+        "match": 335,
+        "mismatch": 6,
+        "unsupported": 35,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "buildHash": "58584ee4e0ae32bf32b0017f480e03347d31fdd4b26e9218d77ed3474da02596",
+      "datasetHash": "436255855ca01281299903169ac665fc80ebf238d1cab0a9bf16a8f78fa27c4e",
+      "rulesHash": "0db9e9e5cc6dd010445b8fd9b5e8ae12b45ef973bac0578221b5375e387a3fbb"
+    },
+    {
+      "iteration": 3,
+      "concurrency": 1,
+      "elapsedMs": 6686.053333,
+      "cpuMs": 8177.249,
+      "comparisons": 376,
+      "summary": {
+        "match": 335,
+        "mismatch": 6,
+        "unsupported": 35,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "buildHash": "58584ee4e0ae32bf32b0017f480e03347d31fdd4b26e9218d77ed3474da02596",
+      "datasetHash": "436255855ca01281299903169ac665fc80ebf238d1cab0a9bf16a8f78fa27c4e",
+      "rulesHash": "0db9e9e5cc6dd010445b8fd9b5e8ae12b45ef973bac0578221b5375e387a3fbb"
+    },
+    {
+      "iteration": 3,
+      "concurrency": 2,
+      "elapsedMs": 3487.6538330000003,
+      "cpuMs": 8381.751,
+      "comparisons": 376,
+      "summary": {
+        "match": 335,
+        "mismatch": 6,
+        "unsupported": 35,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "buildHash": "58584ee4e0ae32bf32b0017f480e03347d31fdd4b26e9218d77ed3474da02596",
+      "datasetHash": "436255855ca01281299903169ac665fc80ebf238d1cab0a9bf16a8f78fa27c4e",
+      "rulesHash": "0db9e9e5cc6dd010445b8fd9b5e8ae12b45ef973bac0578221b5375e387a3fbb"
+    },
+    {
+      "iteration": 3,
+      "concurrency": 4,
+      "elapsedMs": 2048.4949169999963,
+      "cpuMs": 9925.972,
+      "comparisons": 376,
+      "summary": {
+        "match": 335,
+        "mismatch": 6,
+        "unsupported": 35,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "buildHash": "58584ee4e0ae32bf32b0017f480e03347d31fdd4b26e9218d77ed3474da02596",
+      "datasetHash": "436255855ca01281299903169ac665fc80ebf238d1cab0a9bf16a8f78fa27c4e",
+      "rulesHash": "0db9e9e5cc6dd010445b8fd9b5e8ae12b45ef973bac0578221b5375e387a3fbb"
+    },
+    {
+      "iteration": 4,
+      "concurrency": 1,
+      "elapsedMs": 6619.372457999998,
+      "cpuMs": 8098.577,
+      "comparisons": 376,
+      "summary": {
+        "match": 335,
+        "mismatch": 6,
+        "unsupported": 35,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "buildHash": "58584ee4e0ae32bf32b0017f480e03347d31fdd4b26e9218d77ed3474da02596",
+      "datasetHash": "436255855ca01281299903169ac665fc80ebf238d1cab0a9bf16a8f78fa27c4e",
+      "rulesHash": "0db9e9e5cc6dd010445b8fd9b5e8ae12b45ef973bac0578221b5375e387a3fbb"
+    },
+    {
+      "iteration": 4,
+      "concurrency": 2,
+      "elapsedMs": 3455.5969579999946,
+      "cpuMs": 8301.715,
+      "comparisons": 376,
+      "summary": {
+        "match": 335,
+        "mismatch": 6,
+        "unsupported": 35,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "buildHash": "58584ee4e0ae32bf32b0017f480e03347d31fdd4b26e9218d77ed3474da02596",
+      "datasetHash": "436255855ca01281299903169ac665fc80ebf238d1cab0a9bf16a8f78fa27c4e",
+      "rulesHash": "0db9e9e5cc6dd010445b8fd9b5e8ae12b45ef973bac0578221b5375e387a3fbb"
+    },
+    {
+      "iteration": 4,
+      "concurrency": 4,
+      "elapsedMs": 2024.070458999995,
+      "cpuMs": 9882.393,
+      "comparisons": 376,
+      "summary": {
+        "match": 335,
+        "mismatch": 6,
+        "unsupported": 35,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "buildHash": "58584ee4e0ae32bf32b0017f480e03347d31fdd4b26e9218d77ed3474da02596",
+      "datasetHash": "436255855ca01281299903169ac665fc80ebf238d1cab0a9bf16a8f78fa27c4e",
+      "rulesHash": "0db9e9e5cc6dd010445b8fd9b5e8ae12b45ef973bac0578221b5375e387a3fbb"
+    },
+    {
+      "iteration": 5,
+      "concurrency": 1,
+      "elapsedMs": 6592.026334000002,
+      "cpuMs": 8041.132,
+      "comparisons": 376,
+      "summary": {
+        "match": 335,
+        "mismatch": 6,
+        "unsupported": 35,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "buildHash": "58584ee4e0ae32bf32b0017f480e03347d31fdd4b26e9218d77ed3474da02596",
+      "datasetHash": "436255855ca01281299903169ac665fc80ebf238d1cab0a9bf16a8f78fa27c4e",
+      "rulesHash": "0db9e9e5cc6dd010445b8fd9b5e8ae12b45ef973bac0578221b5375e387a3fbb"
+    },
+    {
+      "iteration": 5,
+      "concurrency": 2,
+      "elapsedMs": 3464.824499999995,
+      "cpuMs": 8351.542,
+      "comparisons": 376,
+      "summary": {
+        "match": 335,
+        "mismatch": 6,
+        "unsupported": 35,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "buildHash": "58584ee4e0ae32bf32b0017f480e03347d31fdd4b26e9218d77ed3474da02596",
+      "datasetHash": "436255855ca01281299903169ac665fc80ebf238d1cab0a9bf16a8f78fa27c4e",
+      "rulesHash": "0db9e9e5cc6dd010445b8fd9b5e8ae12b45ef973bac0578221b5375e387a3fbb"
+    },
+    {
+      "iteration": 5,
+      "concurrency": 4,
+      "elapsedMs": 2370.226708000002,
+      "cpuMs": 10661.361,
+      "comparisons": 376,
+      "summary": {
+        "match": 335,
+        "mismatch": 6,
+        "unsupported": 35,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "buildHash": "58584ee4e0ae32bf32b0017f480e03347d31fdd4b26e9218d77ed3474da02596",
+      "datasetHash": "436255855ca01281299903169ac665fc80ebf238d1cab0a9bf16a8f78fa27c4e",
+      "rulesHash": "0db9e9e5cc6dd010445b8fd9b5e8ae12b45ef973bac0578221b5375e387a3fbb"
+    }
+  ],
+  "summary": [
+    {
+      "concurrency": 1,
+      "runs": 5,
+      "medianMs": 6619.372457999998,
+      "minMs": 6592.026334000002,
+      "maxMs": 6992.161542
+    },
+    {
+      "concurrency": 2,
+      "runs": 5,
+      "medianMs": 3487.6538330000003,
+      "minMs": 3455.5969579999946,
+      "maxMs": 3556.4715419999993
+    },
+    {
+      "concurrency": 4,
+      "runs": 5,
+      "medianMs": 2044.3371249999982,
+      "minMs": 1915.8935419999998,
+      "maxMs": 2370.226708000002
+    }
+  ]
+}

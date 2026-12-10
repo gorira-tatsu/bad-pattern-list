@@ -1,0 +1,977 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T20:42:07.205Z",
+  "config": "config/version-matrix.json",
+  "execution": {
+    "concurrency": 2,
+    "packCount": 1,
+    "packedProjectSha256": "8877a8cf576c2ca278015d69a73433ab9501280e0d32a371d646775c89968a24",
+    "elapsedSeconds": 12.799
+  },
+  "policy": "Explicit pinned version sample. Mismatches are observed contract differences; execution/install/integrity failures fail the matrix. Old package versions and historical rule periods are separate dimensions.",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "runs": [
+    {
+      "key": "libphonenumber-js-1.13.18",
+      "adapter": "libphonenumber-js",
+      "package": "libphonenumber-js",
+      "domain": "phone",
+      "version": "1.13.18",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/libphonenumber-js-1.13.18.json",
+      "artifact": {
+        "name": "libphonenumber-js",
+        "version": "1.13.18",
+        "packageURL": "https://www.npmjs.com/package/libphonenumber-js/v/1.13.18",
+        "homepage": "https://gitlab.com/catamphetamine/libphonenumber-js#readme",
+        "repository": "https://gitlab.com/catamphetamine/libphonenumber-js",
+        "sourceCommit": "f3c424f0186b8f2b2f4252d9b106bc5aadd70a18",
+        "sourceCommitURL": "https://gitlab.com/catamphetamine/libphonenumber-js/-/commit/f3c424f0186b8f2b2f4252d9b106bc5aadd70a18",
+        "tag": {
+          "name": "v1.13.18",
+          "ref": "refs/tags/v1.13.18",
+          "commit": "f3c424f0186b8f2b2f4252d9b106bc5aadd70a18",
+          "url": "https://gitlab.com/catamphetamine/libphonenumber-js/-/tags/v1.13.18",
+          "matchesGitHead": true
+        },
+        "reason": null,
+        "publishedAt": "2026-12-03T09:11:18.946Z",
+        "deprecated": null,
+        "engines": null,
+        "distTags": {
+          "latest": "1.13.18"
+        },
+        "latestVersion": "1.13.18",
+        "latestPublishedAt": "2026-12-03T09:11:18.946Z",
+        "latestIsTestedVersion": true,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/libphonenumber-js/-/libphonenumber-js-1.13.18.tgz",
+          "bytes": 1908678,
+          "sha256": "858914165156c1ecaa95b405cec2c012227dc228ff904ee9cca8630366ade0d6",
+          "npmIntegrity": "sha512-2Llz3WJHYERXg0S23G9oSK2FX2eVDwjJlNiCaujI7CPedP44tFfChBv6f63hzuHQJnkIXoMOxQZ0M+XmEKjc3Q==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "1.13.18",
+          "referenceLockVersionMatches": true,
+          "referenceLockIntegrityVerified": true
+        }
+      },
+      "summary": {
+        "match": 44,
+        "mismatch": 0,
+        "unsupported": 0,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "bd5a0d36adbb73e79b106ea949b0c5ef0b849ab26535768069231e203143afb3",
+      "rulesHash": "560807e0d023a3e77a065a23211568c2c0734b1ddb23da94d49224e46cfe4e99",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/libphonenumber-js-1.13.18.artifacts.json"
+    },
+    {
+      "key": "libphonenumber-js-1.11.20",
+      "adapter": "libphonenumber-js",
+      "package": "libphonenumber-js",
+      "domain": "phone",
+      "version": "1.11.20",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/libphonenumber-js-1.11.20.json",
+      "artifact": {
+        "name": "libphonenumber-js",
+        "version": "1.11.20",
+        "packageURL": "https://www.npmjs.com/package/libphonenumber-js/v/1.11.20",
+        "homepage": "https://gitlab.com/catamphetamine/libphonenumber-js#readme",
+        "repository": "https://gitlab.com/catamphetamine/libphonenumber-js",
+        "sourceCommit": "dfe9ab16b162148d0704e67937813a7f3863abb8",
+        "sourceCommitURL": "https://gitlab.com/catamphetamine/libphonenumber-js/-/commit/dfe9ab16b162148d0704e67937813a7f3863abb8",
+        "tag": null,
+        "reason": "No exact version-shaped tag found in the actual remote tag inventory.",
+        "publishedAt": "2025-02-16T11:06:49.832Z",
+        "deprecated": null,
+        "engines": null,
+        "distTags": {
+          "latest": "1.13.18"
+        },
+        "latestVersion": "1.13.18",
+        "latestPublishedAt": "2026-12-03T09:11:18.946Z",
+        "latestIsTestedVersion": false,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/libphonenumber-js/-/libphonenumber-js-1.11.20.tgz",
+          "bytes": 1645078,
+          "sha256": "3934ae425239bd3c1128642cf07d6b393b2ba2e872faf07a38fb5e57370463f4",
+          "npmIntegrity": "sha512-/ipwAMvtSZRdiQBHqW1qxqeYiBMzncOQLVA+62MWYr7N4m7Q2jqpJ0WgT7zlOEOpyLRSqrMXidbJpC0J77AaKA==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "1.13.18",
+          "referenceLockVersionMatches": false,
+          "referenceLockIntegrityVerified": null
+        }
+      },
+      "summary": {
+        "match": 44,
+        "mismatch": 0,
+        "unsupported": 0,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "bd5a0d36adbb73e79b106ea949b0c5ef0b849ab26535768069231e203143afb3",
+      "rulesHash": "560807e0d023a3e77a065a23211568c2c0734b1ddb23da94d49224e46cfe4e99",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/libphonenumber-js-1.11.20.artifacts.json"
+    },
+    {
+      "key": "awesome-phonenumber-7.8.0",
+      "adapter": "awesome-phonenumber",
+      "package": "awesome-phonenumber",
+      "domain": "phone",
+      "version": "7.8.0",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/awesome-phonenumber-7.8.0.json",
+      "artifact": {
+        "name": "awesome-phonenumber",
+        "version": "7.8.0",
+        "packageURL": "https://www.npmjs.com/package/awesome-phonenumber/v/7.8.0",
+        "homepage": "https://github.com/grantila/awesome-phonenumber#readme",
+        "repository": "https://github.com/grantila/awesome-phonenumber",
+        "sourceCommit": "e4dc990c92e0c79b064ce932217e3749b1391f5a",
+        "sourceCommitURL": "https://github.com/grantila/awesome-phonenumber/commit/e4dc990c92e0c79b064ce932217e3749b1391f5a",
+        "tag": {
+          "name": "v7.8.0",
+          "ref": "refs/tags/v7.8.0",
+          "commit": "e4dc990c92e0c79b064ce932217e3749b1391f5a",
+          "url": "https://github.com/grantila/awesome-phonenumber/tree/v7.8.0",
+          "matchesGitHead": true
+        },
+        "reason": null,
+        "publishedAt": "2026-02-18T13:40:51.704Z",
+        "deprecated": null,
+        "engines": {
+          "node": ">=18"
+        },
+        "distTags": {
+          "latest": "7.8.0"
+        },
+        "latestVersion": "7.8.0",
+        "latestPublishedAt": "2026-02-18T13:40:51.704Z",
+        "latestIsTestedVersion": true,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/awesome-phonenumber/-/awesome-phonenumber-7.8.0.tgz",
+          "bytes": 166715,
+          "sha256": "44df1dfda4b133b13cb87735c991de4dc6a29121305245f8a556062d64e7d238",
+          "npmIntegrity": "sha512-zw23nvKt6gLGgCrKZ5Z7ZK0lm3k39/uZTw+cWp5tpiXVfEFSt9AEVFDzSycws76G64xOMrIVp2upYvJxwRgzvw==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "7.8.0",
+          "referenceLockVersionMatches": true,
+          "referenceLockIntegrityVerified": true
+        }
+      },
+      "summary": {
+        "match": 44,
+        "mismatch": 0,
+        "unsupported": 0,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "bd5a0d36adbb73e79b106ea949b0c5ef0b849ab26535768069231e203143afb3",
+      "rulesHash": "560807e0d023a3e77a065a23211568c2c0734b1ddb23da94d49224e46cfe4e99",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/awesome-phonenumber-7.8.0.artifacts.json"
+    },
+    {
+      "key": "awesome-phonenumber-6.12.0",
+      "adapter": "awesome-phonenumber",
+      "package": "awesome-phonenumber",
+      "domain": "phone",
+      "version": "6.12.0",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/awesome-phonenumber-6.12.0.json",
+      "artifact": {
+        "name": "awesome-phonenumber",
+        "version": "6.12.0",
+        "packageURL": "https://www.npmjs.com/package/awesome-phonenumber/v/6.12.0",
+        "homepage": "https://github.com/grantila/awesome-phonenumber#readme",
+        "repository": "https://github.com/grantila/awesome-phonenumber",
+        "sourceCommit": "df36157e5d86e6c42baf329c204e3f0157dc0d52",
+        "sourceCommitURL": "https://github.com/grantila/awesome-phonenumber/commit/df36157e5d86e6c42baf329c204e3f0157dc0d52",
+        "tag": {
+          "name": "v6.12.0",
+          "ref": "refs/tags/v6.12.0",
+          "commit": "df36157e5d86e6c42baf329c204e3f0157dc0d52",
+          "url": "https://github.com/grantila/awesome-phonenumber/tree/v6.12.0",
+          "matchesGitHead": true
+        },
+        "reason": null,
+        "publishedAt": "2024-08-25T10:29:47.452Z",
+        "deprecated": null,
+        "engines": {
+          "node": ">=18"
+        },
+        "distTags": {
+          "latest": "7.8.0"
+        },
+        "latestVersion": "7.8.0",
+        "latestPublishedAt": "2026-02-18T13:40:51.704Z",
+        "latestIsTestedVersion": false,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/awesome-phonenumber/-/awesome-phonenumber-6.12.0.tgz",
+          "bytes": 163459,
+          "sha256": "16fa58aad251a71ec0ac26c5b68d7d80a0318c12cbd8f6b24c9733b0ea9314e4",
+          "npmIntegrity": "sha512-17Ts/ceWeWXzWZqTIRKA48y3+OyxYsAXYzuxYCn4n0+By+W0dcHk3fHszW6lLxAlCZt3VmVKY6n9AxOCU84qNw==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "7.8.0",
+          "referenceLockVersionMatches": false,
+          "referenceLockIntegrityVerified": null
+        }
+      },
+      "summary": {
+        "match": 44,
+        "mismatch": 0,
+        "unsupported": 0,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "bd5a0d36adbb73e79b106ea949b0c5ef0b849ab26535768069231e203143afb3",
+      "rulesHash": "560807e0d023a3e77a065a23211568c2c0734b1ddb23da94d49224e46cfe4e99",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/awesome-phonenumber-6.12.0.artifacts.json"
+    },
+    {
+      "key": "temporal-0.5.1",
+      "adapter": "temporal",
+      "package": "@js-temporal/polyfill",
+      "domain": "date",
+      "version": "0.5.1",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/temporal-0.5.1.json",
+      "artifact": {
+        "name": "@js-temporal/polyfill",
+        "version": "0.5.1",
+        "packageURL": "https://www.npmjs.com/package/@js-temporal/polyfill/v/0.5.1",
+        "homepage": "https://github.com/js-temporal/temporal-polyfill#readme",
+        "repository": "https://github.com/js-temporal/temporal-polyfill",
+        "sourceCommit": "f3c07e503632ddf7ff918066f2eb30a9dcfa06ff",
+        "sourceCommitURL": "https://github.com/js-temporal/temporal-polyfill/commit/f3c07e503632ddf7ff918066f2eb30a9dcfa06ff",
+        "tag": {
+          "name": "v0.5.1",
+          "ref": "refs/tags/v0.5.1",
+          "commit": "f3c07e503632ddf7ff918066f2eb30a9dcfa06ff",
+          "url": "https://github.com/js-temporal/temporal-polyfill/tree/v0.5.1",
+          "matchesGitHead": true
+        },
+        "reason": null,
+        "publishedAt": "2025-03-31T20:37:25.458Z",
+        "deprecated": null,
+        "engines": {
+          "node": ">=12"
+        },
+        "distTags": {
+          "latest": "0.5.1"
+        },
+        "latestVersion": "0.5.1",
+        "latestPublishedAt": "2025-03-31T20:37:25.458Z",
+        "latestIsTestedVersion": true,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/@js-temporal/polyfill/-/polyfill-0.5.1.tgz",
+          "bytes": 723054,
+          "sha256": "c99a4da5678a55a33dfd30c977852dfac9bbe7b8bac73999f1858c167be6b3e3",
+          "npmIntegrity": "sha512-hloP58zRVCRSpgDxmqCWJNlizAlUgJFqG2ypq79DCvyv9tHjRYMDOcPFjzfl/A1/YxDvRCZz8wvZvmapQnKwFQ==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "0.5.1",
+          "referenceLockVersionMatches": true,
+          "referenceLockIntegrityVerified": true
+        }
+      },
+      "summary": {
+        "match": 68,
+        "mismatch": 0,
+        "unsupported": 0,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "a3487613207683c1de7edcafb2926adb187233ff877890b11ab27510929dd41b",
+      "rulesHash": "871a7b71a2dc3e8ca93f7b3e43cbdd2d4965a0f283391ee55eb2b3377444d662",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/temporal-0.5.1.artifacts.json"
+    },
+    {
+      "key": "temporal-0.4.4",
+      "adapter": "temporal",
+      "package": "@js-temporal/polyfill",
+      "domain": "date",
+      "version": "0.4.4",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/temporal-0.4.4.json",
+      "artifact": {
+        "name": "@js-temporal/polyfill",
+        "version": "0.4.4",
+        "packageURL": "https://www.npmjs.com/package/@js-temporal/polyfill/v/0.4.4",
+        "homepage": "https://github.com/js-temporal/temporal-polyfill#readme",
+        "repository": "https://github.com/js-temporal/temporal-polyfill",
+        "sourceCommit": "73ed89bdd9ecbc553972f030df3a1114d898c18a",
+        "sourceCommitURL": "https://github.com/js-temporal/temporal-polyfill/commit/73ed89bdd9ecbc553972f030df3a1114d898c18a",
+        "tag": {
+          "name": "v0.4.4",
+          "ref": "refs/tags/v0.4.4",
+          "commit": "73ed89bdd9ecbc553972f030df3a1114d898c18a",
+          "url": "https://github.com/js-temporal/temporal-polyfill/tree/v0.4.4",
+          "matchesGitHead": true
+        },
+        "reason": null,
+        "publishedAt": "2023-05-17T16:05:14.328Z",
+        "deprecated": null,
+        "engines": {
+          "node": ">=12"
+        },
+        "distTags": {
+          "latest": "0.5.1"
+        },
+        "latestVersion": "0.5.1",
+        "latestPublishedAt": "2025-03-31T20:37:25.458Z",
+        "latestIsTestedVersion": false,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/@js-temporal/polyfill/-/polyfill-0.4.4.tgz",
+          "bytes": 770520,
+          "sha256": "e75c1190b070f8ac9e5f7b7c57fa3bbf109a7dbce469634d708dee0b864c1607",
+          "npmIntegrity": "sha512-2X6bvghJ/JAoZO52lbgyAPFj8uCflhTo2g7nkFzEQdXd/D8rEeD4HtmTEpmtGCva260fcd66YNXBOYdnmHqSOg==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "0.5.1",
+          "referenceLockVersionMatches": false,
+          "referenceLockIntegrityVerified": null
+        }
+      },
+      "summary": {
+        "match": 68,
+        "mismatch": 0,
+        "unsupported": 0,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "a3487613207683c1de7edcafb2926adb187233ff877890b11ab27510929dd41b",
+      "rulesHash": "871a7b71a2dc3e8ca93f7b3e43cbdd2d4965a0f283391ee55eb2b3377444d662",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/temporal-0.4.4.artifacts.json"
+    },
+    {
+      "key": "luxon-3.7.2",
+      "adapter": "luxon",
+      "package": "luxon",
+      "domain": "date",
+      "version": "3.7.2",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/luxon-3.7.2.json",
+      "artifact": {
+        "name": "luxon",
+        "version": "3.7.2",
+        "packageURL": "https://www.npmjs.com/package/luxon/v/3.7.2",
+        "homepage": "https://github.com/moment/luxon#readme",
+        "repository": "https://github.com/moment/luxon",
+        "sourceCommit": "4262a38ded7762e22608a9feb9f117b40d338ced",
+        "sourceCommitURL": "https://github.com/moment/luxon/commit/4262a38ded7762e22608a9feb9f117b40d338ced",
+        "tag": {
+          "name": "3.7.2",
+          "ref": "refs/tags/3.7.2",
+          "commit": "4262a38ded7762e22608a9feb9f117b40d338ced",
+          "url": "https://github.com/moment/luxon/tree/3.7.2",
+          "matchesGitHead": true
+        },
+        "reason": null,
+        "publishedAt": "2025-09-05T10:14:55.814Z",
+        "deprecated": null,
+        "engines": {
+          "node": ">=12"
+        },
+        "distTags": {
+          "latest": "3.7.2",
+          "next": "3.8.0-alpha.1"
+        },
+        "latestVersion": "3.7.2",
+        "latestPublishedAt": "2025-09-05T10:14:55.814Z",
+        "latestIsTestedVersion": true,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/luxon/-/luxon-3.7.2.tgz",
+          "bytes": 1009319,
+          "sha256": "498078da47254917ea264631160880fec8936994de3e6271e9c75c542bd35832",
+          "npmIntegrity": "sha512-vtEhXh/gNjI9Yg1u4jX/0YVPMvxzHuGgCm6tC5kZyb08yjGWGnqAjGJvcXbqQR2P3MyMEFnRbpcdFS6PBcLqew==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "3.7.2",
+          "referenceLockVersionMatches": true,
+          "referenceLockIntegrityVerified": true
+        }
+      },
+      "summary": {
+        "match": 68,
+        "mismatch": 0,
+        "unsupported": 0,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "a3487613207683c1de7edcafb2926adb187233ff877890b11ab27510929dd41b",
+      "rulesHash": "871a7b71a2dc3e8ca93f7b3e43cbdd2d4965a0f283391ee55eb2b3377444d662",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/luxon-3.7.2.artifacts.json"
+    },
+    {
+      "key": "luxon-2.5.2",
+      "adapter": "luxon",
+      "package": "luxon",
+      "domain": "date",
+      "version": "2.5.2",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/luxon-2.5.2.json",
+      "artifact": {
+        "name": "luxon",
+        "version": "2.5.2",
+        "packageURL": "https://www.npmjs.com/package/luxon/v/2.5.2",
+        "homepage": "https://github.com/moment/luxon#readme",
+        "repository": "https://github.com/moment/luxon",
+        "sourceCommit": "204cdfe65e4a3f0e3a9d0d7489278152d2c51234",
+        "sourceCommitURL": "https://github.com/moment/luxon/commit/204cdfe65e4a3f0e3a9d0d7489278152d2c51234",
+        "tag": {
+          "name": "2.5.2",
+          "ref": "refs/tags/2.5.2",
+          "commit": "204cdfe65e4a3f0e3a9d0d7489278152d2c51234",
+          "url": "https://github.com/moment/luxon/tree/2.5.2",
+          "matchesGitHead": true
+        },
+        "reason": null,
+        "publishedAt": "2023-01-04T20:40:12.355Z",
+        "deprecated": null,
+        "engines": {
+          "node": ">=12"
+        },
+        "distTags": {
+          "latest": "3.7.2",
+          "next": "3.8.0-alpha.1"
+        },
+        "latestVersion": "3.7.2",
+        "latestPublishedAt": "2025-09-05T10:14:55.814Z",
+        "latestIsTestedVersion": false,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/luxon/-/luxon-2.5.2.tgz",
+          "bytes": 877276,
+          "sha256": "dc61277b7ee4a02bfc418a8badcbe34aabb4e5e9a84f2b6c8cb3e407daec6b70",
+          "npmIntegrity": "sha512-Yg7/RDp4nedqmLgyH0LwgGRvMEKVzKbUdkBYyCosbHgJ+kaOUx0qzSiSatVc3DFygnirTPYnMM2P5dg2uH1WvA==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "3.7.2",
+          "referenceLockVersionMatches": false,
+          "referenceLockIntegrityVerified": null
+        }
+      },
+      "summary": {
+        "match": 67,
+        "mismatch": 1,
+        "unsupported": 0,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "a3487613207683c1de7edcafb2926adb187233ff877890b11ab27510929dd41b",
+      "rulesHash": "871a7b71a2dc3e8ca93f7b3e43cbdd2d4965a0f283391ee55eb2b3377444d662",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/luxon-2.5.2.artifacts.json"
+    },
+    {
+      "key": "zod-4.6.7",
+      "adapter": "zod",
+      "package": "zod",
+      "domain": "name",
+      "version": "4.6.7",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/zod-4.6.7.json",
+      "artifact": {
+        "name": "zod",
+        "version": "4.6.7",
+        "packageURL": "https://www.npmjs.com/package/zod/v/4.6.7",
+        "homepage": "https://zod.dev",
+        "repository": "https://github.com/colinhacks/zod",
+        "sourceCommit": "b500a2ee95134f81d74da7911d7378dd2853d042",
+        "sourceCommitURL": "https://github.com/colinhacks/zod/commit/b500a2ee95134f81d74da7911d7378dd2853d042",
+        "tag": {
+          "name": "v4.6.7",
+          "ref": "refs/tags/v4.6.7",
+          "commit": "b500a2ee95134f81d74da7911d7378dd2853d042",
+          "url": "https://github.com/colinhacks/zod/tree/v4.6.7",
+          "matchesGitHead": true
+        },
+        "reason": null,
+        "publishedAt": "2026-10-12T16:29:37.778Z",
+        "deprecated": null,
+        "engines": null,
+        "distTags": {
+          "next": "3.25.0-beta.20250519T094321",
+          "alpha": "3.25.68-alpha.11",
+          "beta": "4.1.13-beta.0",
+          "canary": "4.5.0-canary.20260828T171753",
+          "latest": "4.6.7"
+        },
+        "latestVersion": "4.6.7",
+        "latestPublishedAt": "2026-10-12T16:29:37.778Z",
+        "latestIsTestedVersion": true,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/zod/-/zod-4.6.7.tgz",
+          "bytes": 1141941,
+          "sha256": "84efd155bed93270286e793fc951be270b536cbd5b0eeb111f0fa3967201d698",
+          "npmIntegrity": "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "4.6.7",
+          "referenceLockVersionMatches": true,
+          "referenceLockIntegrityVerified": true
+        }
+      },
+      "summary": {
+        "match": 26,
+        "mismatch": 0,
+        "unsupported": 0,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "5d01059852e249ebec4f9f588cf4ed146e77c9eeb493a5b73d546b47df12c844",
+      "rulesHash": "5ccaf56106617a27c612f3619009bae5a94a277f76ad8baed0f14b0de2f9e9ca",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/zod-4.6.7.artifacts.json"
+    },
+    {
+      "key": "zod-3.25.76",
+      "adapter": "zod",
+      "package": "zod",
+      "domain": "name",
+      "version": "3.25.76",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/zod-3.25.76.json",
+      "artifact": {
+        "name": "zod",
+        "version": "3.25.76",
+        "packageURL": "https://www.npmjs.com/package/zod/v/3.25.76",
+        "homepage": "https://zod.dev",
+        "repository": "https://github.com/colinhacks/zod",
+        "sourceCommit": "50606616c0d291caf3210a7521da51271b918333",
+        "sourceCommitURL": "https://github.com/colinhacks/zod/commit/50606616c0d291caf3210a7521da51271b918333",
+        "tag": {
+          "name": "v3.25.76",
+          "ref": "refs/tags/v3.25.76",
+          "commit": "7baee4e17f86f4017e09e12b0acdee36a5b1c087",
+          "url": "https://github.com/colinhacks/zod/tree/v3.25.76",
+          "matchesGitHead": false
+        },
+        "reason": "Tag exists but does not match npm gitHead; do not treat it as the package source commit.",
+        "publishedAt": "2025-07-08T09:10:18.684Z",
+        "deprecated": null,
+        "engines": null,
+        "distTags": {
+          "next": "3.25.0-beta.20250519T094321",
+          "alpha": "3.25.68-alpha.11",
+          "beta": "4.1.13-beta.0",
+          "canary": "4.5.0-canary.20260828T171753",
+          "latest": "4.6.7"
+        },
+        "latestVersion": "4.6.7",
+        "latestPublishedAt": "2026-10-12T16:29:37.778Z",
+        "latestIsTestedVersion": false,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
+          "bytes": 583600,
+          "sha256": "9e1f1a05f0dd0c1dab64ee91ceb9bf55cd44d35368c70edda80a2fdc70a88377",
+          "npmIntegrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "4.6.7",
+          "referenceLockVersionMatches": false,
+          "referenceLockIntegrityVerified": null
+        }
+      },
+      "summary": {
+        "match": 26,
+        "mismatch": 0,
+        "unsupported": 0,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "5d01059852e249ebec4f9f588cf4ed146e77c9eeb493a5b73d546b47df12c844",
+      "rulesHash": "5ccaf56106617a27c612f3619009bae5a94a277f76ad8baed0f14b0de2f9e9ca",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/zod-3.25.76.artifacts.json"
+    },
+    {
+      "key": "valibot-1.6.0",
+      "adapter": "valibot",
+      "package": "valibot",
+      "domain": "name",
+      "version": "1.6.0",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/valibot-1.6.0.json",
+      "artifact": {
+        "name": "valibot",
+        "version": "1.6.0",
+        "packageURL": "https://www.npmjs.com/package/valibot/v/1.6.0",
+        "homepage": "https://valibot.dev",
+        "repository": "https://github.com/open-circle/valibot",
+        "sourceCommit": "8bf78616c34fb9d2fa15eae497f4877f1af8335b",
+        "sourceCommitURL": "https://github.com/open-circle/valibot/commit/8bf78616c34fb9d2fa15eae497f4877f1af8335b",
+        "tag": {
+          "name": "v1.6.0",
+          "ref": "refs/tags/v1.6.0",
+          "commit": "8bf78616c34fb9d2fa15eae497f4877f1af8335b",
+          "url": "https://github.com/open-circle/valibot/tree/v1.6.0",
+          "matchesGitHead": true
+        },
+        "reason": null,
+        "publishedAt": "2026-12-04T07:05:35.370Z",
+        "deprecated": null,
+        "engines": null,
+        "distTags": {
+          "beta": "1.0.0-beta.14",
+          "latest": "1.6.0"
+        },
+        "latestVersion": "1.6.0",
+        "latestPublishedAt": "2026-12-04T07:05:35.370Z",
+        "latestIsTestedVersion": true,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/valibot/-/valibot-1.6.0.tgz",
+          "bytes": 193008,
+          "sha256": "711b096a8b1bdb28cdde10a40e3121b8ceb1bbd5193c483810806ae7c888a89c",
+          "npmIntegrity": "sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "1.6.0",
+          "referenceLockVersionMatches": true,
+          "referenceLockIntegrityVerified": true
+        }
+      },
+      "summary": {
+        "match": 26,
+        "mismatch": 0,
+        "unsupported": 0,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "5d01059852e249ebec4f9f588cf4ed146e77c9eeb493a5b73d546b47df12c844",
+      "rulesHash": "5ccaf56106617a27c612f3619009bae5a94a277f76ad8baed0f14b0de2f9e9ca",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/valibot-1.6.0.artifacts.json"
+    },
+    {
+      "key": "valibot-0.42.1",
+      "adapter": "valibot",
+      "package": "valibot",
+      "domain": "name",
+      "version": "0.42.1",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/valibot-0.42.1.json",
+      "artifact": {
+        "name": "valibot",
+        "version": "0.42.1",
+        "packageURL": "https://www.npmjs.com/package/valibot/v/0.42.1",
+        "homepage": "https://valibot.dev",
+        "repository": "https://github.com/fabian-hiller/valibot",
+        "sourceCommit": null,
+        "sourceCommitURL": null,
+        "tag": {
+          "name": "v0.42.1",
+          "ref": "refs/tags/v0.42.1",
+          "commit": "96be15f3ea04e6aa3abfd11a69b62c2f782ee665",
+          "url": "https://github.com/fabian-hiller/valibot/tree/v0.42.1",
+          "matchesGitHead": null
+        },
+        "reason": null,
+        "publishedAt": "2024-09-20T16:03:32.342Z",
+        "deprecated": null,
+        "engines": null,
+        "distTags": {
+          "beta": "1.0.0-beta.14",
+          "latest": "1.6.0"
+        },
+        "latestVersion": "1.6.0",
+        "latestPublishedAt": "2026-12-04T07:05:35.370Z",
+        "latestIsTestedVersion": false,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/valibot/-/valibot-0.42.1.tgz",
+          "bytes": 133455,
+          "sha256": "30b3e25eeb20f6a329d9b32d8f4c691c1e810d8d867be2ec9c938c4994629223",
+          "npmIntegrity": "sha512-3keXV29Ar5b//Hqi4MbSdV7lfVp6zuYLZuA9V1PvQUsXqogr+u5lvLPLk3A4f74VUXDnf/JfWMN6sB+koJ/FFw==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "1.6.0",
+          "referenceLockVersionMatches": false,
+          "referenceLockIntegrityVerified": null
+        }
+      },
+      "summary": {
+        "match": 26,
+        "mismatch": 0,
+        "unsupported": 0,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "5d01059852e249ebec4f9f588cf4ed146e77c9eeb493a5b73d546b47df12c844",
+      "rulesHash": "5ccaf56106617a27c612f3619009bae5a94a277f76ad8baed0f14b0de2f9e9ca",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/valibot-0.42.1.artifacts.json"
+    },
+    {
+      "key": "validator-email-13.15.35",
+      "adapter": "validator-email",
+      "package": "validator",
+      "domain": "email",
+      "version": "13.15.35",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/validator-email-13.15.35.json",
+      "artifact": {
+        "name": "validator",
+        "version": "13.15.35",
+        "packageURL": "https://www.npmjs.com/package/validator/v/13.15.35",
+        "homepage": "https://github.com/validatorjs/validator.js",
+        "repository": "https://github.com/validatorjs/validator.js",
+        "sourceCommit": "7a8079709cd4cb27b2a1846e6f6508d68c9d928f",
+        "sourceCommitURL": "https://github.com/validatorjs/validator.js/commit/7a8079709cd4cb27b2a1846e6f6508d68c9d928f",
+        "tag": {
+          "name": "13.15.35",
+          "ref": "refs/tags/13.15.35",
+          "commit": "7a8079709cd4cb27b2a1846e6f6508d68c9d928f",
+          "url": "https://github.com/validatorjs/validator.js/tree/13.15.35",
+          "matchesGitHead": true
+        },
+        "reason": null,
+        "publishedAt": "2026-04-02T19:45:30.677Z",
+        "deprecated": null,
+        "engines": {
+          "node": ">= 0.10"
+        },
+        "distTags": {
+          "latest": "13.15.35"
+        },
+        "latestVersion": "13.15.35",
+        "latestPublishedAt": "2026-04-02T19:45:30.677Z",
+        "latestIsTestedVersion": true,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/validator/-/validator-13.15.35.tgz",
+          "bytes": 200992,
+          "sha256": "f9a6b506bd9eda8df9d2a4120613426948d9f66cde1b6d5fad3406758d2f81f4",
+          "npmIntegrity": "sha512-TQ5pAGhd5whStmqWvYF4OjQROlmv9SMFVt37qoCBdqRffuuklWYQlCNnEs2ZaIBD1kZRNnikiZOS1eqgkar0iw==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "13.15.35",
+          "referenceLockVersionMatches": true,
+          "referenceLockIntegrityVerified": true
+        }
+      },
+      "summary": {
+        "match": 18,
+        "mismatch": 0,
+        "unsupported": 0,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "702db3413f787d5e273331e466f1fc20f9108144631d54572727bd5380edaa06",
+      "rulesHash": "fd19717f2dfcb5bd537bc7fef53555ec25f30367cbe036e0870cdedbc3be35ad",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/validator-email-13.15.35.artifacts.json"
+    },
+    {
+      "key": "validator-email-13.12.0",
+      "adapter": "validator-email",
+      "package": "validator",
+      "domain": "email",
+      "version": "13.12.0",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/validator-email-13.12.0.json",
+      "artifact": {
+        "name": "validator",
+        "version": "13.12.0",
+        "packageURL": "https://www.npmjs.com/package/validator/v/13.12.0",
+        "homepage": "https://github.com/validatorjs/validator.js",
+        "repository": "https://github.com/validatorjs/validator.js",
+        "sourceCommit": "cd4e7bf983e2c378de25424fb711e5c2d8d9066d",
+        "sourceCommitURL": "https://github.com/validatorjs/validator.js/commit/cd4e7bf983e2c378de25424fb711e5c2d8d9066d",
+        "tag": {
+          "name": "13.12.0",
+          "ref": "refs/tags/13.12.0",
+          "commit": "cd4e7bf983e2c378de25424fb711e5c2d8d9066d",
+          "url": "https://github.com/validatorjs/validator.js/tree/13.12.0",
+          "matchesGitHead": true
+        },
+        "reason": null,
+        "publishedAt": "2024-05-09T05:15:53.058Z",
+        "deprecated": null,
+        "engines": {
+          "node": ">= 0.10"
+        },
+        "distTags": {
+          "latest": "13.15.35"
+        },
+        "latestVersion": "13.15.35",
+        "latestPublishedAt": "2026-04-02T19:45:30.677Z",
+        "latestIsTestedVersion": false,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/validator/-/validator-13.12.0.tgz",
+          "bytes": 186213,
+          "sha256": "9189b3c1d90b55e4822c4106504b16ce77a431267d17abb9527e4f1b1400ae13",
+          "npmIntegrity": "sha512-c1Q0mCiPlgdTVVVIJIrBuxNicYE+t/7oKeI9MWLj3fh/uq2Pxh/3eeWbVZ4OcGW1TUf53At0njHw5SMdA3tmMg==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "13.15.35",
+          "referenceLockVersionMatches": false,
+          "referenceLockIntegrityVerified": null
+        }
+      },
+      "summary": {
+        "match": 18,
+        "mismatch": 0,
+        "unsupported": 0,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "702db3413f787d5e273331e466f1fc20f9108144631d54572727bd5380edaa06",
+      "rulesHash": "fd19717f2dfcb5bd537bc7fef53555ec25f30367cbe036e0870cdedbc3be35ad",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/validator-email-13.12.0.artifacts.json"
+    },
+    {
+      "key": "zod-email-4.6.7",
+      "adapter": "zod-email",
+      "package": "zod",
+      "domain": "email",
+      "version": "4.6.7",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/zod-email-4.6.7.json",
+      "artifact": {
+        "name": "zod",
+        "version": "4.6.7",
+        "packageURL": "https://www.npmjs.com/package/zod/v/4.6.7",
+        "homepage": "https://zod.dev",
+        "repository": "https://github.com/colinhacks/zod",
+        "sourceCommit": "b500a2ee95134f81d74da7911d7378dd2853d042",
+        "sourceCommitURL": "https://github.com/colinhacks/zod/commit/b500a2ee95134f81d74da7911d7378dd2853d042",
+        "tag": {
+          "name": "v4.6.7",
+          "ref": "refs/tags/v4.6.7",
+          "commit": "b500a2ee95134f81d74da7911d7378dd2853d042",
+          "url": "https://github.com/colinhacks/zod/tree/v4.6.7",
+          "matchesGitHead": true
+        },
+        "reason": null,
+        "publishedAt": "2026-10-12T16:29:37.778Z",
+        "deprecated": null,
+        "engines": null,
+        "distTags": {
+          "next": "3.25.0-beta.20250519T094321",
+          "alpha": "3.25.68-alpha.11",
+          "beta": "4.1.13-beta.0",
+          "canary": "4.5.0-canary.20260828T171753",
+          "latest": "4.6.7"
+        },
+        "latestVersion": "4.6.7",
+        "latestPublishedAt": "2026-10-12T16:29:37.778Z",
+        "latestIsTestedVersion": true,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/zod/-/zod-4.6.7.tgz",
+          "bytes": 1141941,
+          "sha256": "84efd155bed93270286e793fc951be270b536cbd5b0eeb111f0fa3967201d698",
+          "npmIntegrity": "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "4.6.7",
+          "referenceLockVersionMatches": true,
+          "referenceLockIntegrityVerified": true
+        }
+      },
+      "summary": {
+        "match": 12,
+        "mismatch": 6,
+        "unsupported": 0,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "702db3413f787d5e273331e466f1fc20f9108144631d54572727bd5380edaa06",
+      "rulesHash": "fd19717f2dfcb5bd537bc7fef53555ec25f30367cbe036e0870cdedbc3be35ad",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/zod-email-4.6.7.artifacts.json"
+    },
+    {
+      "key": "zod-email-3.25.76",
+      "adapter": "zod-email",
+      "package": "zod",
+      "domain": "email",
+      "version": "3.25.76",
+      "status": "completed",
+      "exitCode": 0,
+      "report": "versions/zod-email-3.25.76.json",
+      "artifact": {
+        "name": "zod",
+        "version": "3.25.76",
+        "packageURL": "https://www.npmjs.com/package/zod/v/3.25.76",
+        "homepage": "https://zod.dev",
+        "repository": "https://github.com/colinhacks/zod",
+        "sourceCommit": "50606616c0d291caf3210a7521da51271b918333",
+        "sourceCommitURL": "https://github.com/colinhacks/zod/commit/50606616c0d291caf3210a7521da51271b918333",
+        "tag": {
+          "name": "v3.25.76",
+          "ref": "refs/tags/v3.25.76",
+          "commit": "7baee4e17f86f4017e09e12b0acdee36a5b1c087",
+          "url": "https://github.com/colinhacks/zod/tree/v3.25.76",
+          "matchesGitHead": false
+        },
+        "reason": "Tag exists but does not match npm gitHead; do not treat it as the package source commit.",
+        "publishedAt": "2025-07-08T09:10:18.684Z",
+        "deprecated": null,
+        "engines": null,
+        "distTags": {
+          "next": "3.25.0-beta.20250519T094321",
+          "alpha": "3.25.68-alpha.11",
+          "beta": "4.1.13-beta.0",
+          "canary": "4.5.0-canary.20260828T171753",
+          "latest": "4.6.7"
+        },
+        "latestVersion": "4.6.7",
+        "latestPublishedAt": "2026-10-12T16:29:37.778Z",
+        "latestIsTestedVersion": false,
+        "artifact": {
+          "kind": "npm-tarball",
+          "url": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
+          "bytes": 583600,
+          "sha256": "9e1f1a05f0dd0c1dab64ee91ceb9bf55cd44d35368c70edda80a2fdc70a88377",
+          "npmIntegrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
+          "registryIntegrityVerified": true,
+          "referenceLockVersion": "4.6.7",
+          "referenceLockVersionMatches": false,
+          "referenceLockIntegrityVerified": null
+        }
+      },
+      "summary": {
+        "match": 12,
+        "mismatch": 6,
+        "unsupported": 0,
+        "execution-error": 0,
+        "unresolved": 0
+      },
+      "datasetHash": "702db3413f787d5e273331e466f1fc20f9108144631d54572727bd5380edaa06",
+      "rulesHash": "fd19717f2dfcb5bd537bc7fef53555ec25f30367cbe036e0870cdedbc3be35ad",
+      "installationIntegrityVerified": true,
+      "artifactRecord": "versions/zod-email-3.25.76.artifacts.json"
+    }
+  ]
+}

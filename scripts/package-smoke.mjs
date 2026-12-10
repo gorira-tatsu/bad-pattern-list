@@ -47,10 +47,14 @@ try {
     consumer,
     `
 import assert from 'node:assert/strict';
-import { getCases, runCases } from 'bad-pattern-list';
+import { runCases } from 'bad-pattern-list';
+import { getCases, getRules } from 'bad-pattern-list/data';
+import { parseCases, lintCases } from 'bad-pattern-list/validation';
 import names from 'bad-pattern-list/cases/name.json' with { type: 'json' };
 const cases = (await getCases()).filter(c => c.id === 'name.mononym');
 assert.ok(names.some(c => c.id === 'name.mononym'));
+assert.equal(parseCases(cases).length, 1);
+assert.equal(lintCases(cases, await getRules()).length, 0);
 const report = await runCases(cases, { adapters: ['native-json'] });
 assert.equal(report.results[0].state, 'match');
 `,

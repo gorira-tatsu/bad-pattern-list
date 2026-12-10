@@ -18,7 +18,8 @@ Evaluate candidate libraries against current APIs, licenses, and maintenance bef
 
 ## Milestone 2: expand coverage
 
-- [ ] Add addresses, email, money, Unicode, large numbers, JSON, CSV, and URLs.
+- [x] Add selected source-backed email syntax and length comparisons.
+- [ ] Add addresses, money, Unicode operations, large numbers, JSON, CSV, and URLs.
 - [ ] Add holidays, recurrence, units, identifiers, and localization.
 - [ ] Add source-versioned Japanese holiday exceptions, era boundaries, and invoice-level tax rounding cases.
 - [x] Select cases by documented country/territory, separately from parser context.

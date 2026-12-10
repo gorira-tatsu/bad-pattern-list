@@ -1,6 +1,6 @@
 # Rule catalog
 
-28 reusable rules link 124 executable cases to explicit contracts, scope, evidence, and exceptions.
+33 reusable rules link 156 executable cases to explicit contracts, scope, evidence, and exceptions.
 
 A rule states what to check. A case gives concrete input and an expected result. A report records what each implementation returned. These are separate records; updating observed results must not silently change expectations.
 
@@ -10,7 +10,7 @@ Run `node dist/cli.js lint --strict` to check bundled references and metadata. T
 
 | Rule | Kind | Countries/territories | Operations | Cases |
 | --- | --- | --- | --- | ---: |
-| [Preserve the original string](name.preserve-original.md) | policy | general | preserve | 19 |
+| [Preserve the original string](name.preserve-original.md) | policy | general | preserve | 23 |
 | [Measure nonempty without trimming](name.nonempty-code-units.md) | policy | general | nonempty | 3 |
 | [Validate a strict Gregorian full-date](date.full-date-gregorian.md) | policy | general | validate-date | 22 |
 | [Add 24 elapsed hours](date.elapsed-day-duration.md) | official | general | elapsed-day-hours | 3 |
@@ -38,6 +38,11 @@ Run `node dist/cli.js lint --strict` to check bundled references and metadata. T
 | [Apply Italian geographic length bounds with the switchboard exception](phone.it-geographic-length.md) | official | IT | validate | 2 |
 | [Apply Spain's geographic number length](phone.es-geographic-length.md) | official | ES | validate | 2 |
 | [Apply the Netherlands geographic number length](phone.nl-geographic-length.md) | official | NL | validate | 2 |
+| [ASCII SMTP mailbox profile](email.ascii-mailbox-syntax.md) | policy | general | validate-email | 12 |
+| [SMTP local-part octet boundary](email.smtp-local-length.md) | standard | general | validate-email | 2 |
+| [SMTP path octet boundary](email.smtp-path-length.md) | standard | general | validate-email | 2 |
+| [DNS label octet boundary in a mailbox domain](email.dns-label-length.md) | standard | general | validate-email | 2 |
+| [Preserve epoch milliseconds across 32-bit second boundaries](date.epoch-milliseconds.md) | standard | general | epoch-milliseconds | 10 |
 
 ## Maintain a rule
 

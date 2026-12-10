@@ -10,7 +10,7 @@ for (const file of files)
     JSON.parse(await readFile("cases/" + file, "utf8")),
   ))
     entries.push({ file, test });
-const domains = ["phone", "date", "name"];
+const domains = ["phone", "date", "name", "email"];
 const codes = [
   ...new Set(entries.flatMap(({ test }) => test.countries)),
 ].sort();
@@ -55,8 +55,8 @@ const lines = [
   "",
   "Every asserted case carries source URLs, specific sections, access dates, and an explanation. Source completeness here means evidence for that case, not evidence for every local rule. A shared numbering system or time zone does not establish independent implementation evidence.",
   "",
-  "| Country / territory | Code | Phone | Date | Name |",
-  "| --- | --- | ---: | ---: | ---: |",
+  "| Country / territory | Code | Phone | Date | Name | Email |",
+  "| --- | --- | ---: | ---: | ---: | ---: |",
   ...codes.map(
     (code) =>
       `| ${countryNames[code] ?? code} | ${code} | ${domains.map((domain) => count(code, domain)).join(" | ")} |`,
@@ -69,6 +69,7 @@ const lines = [
   "",
   "- Phone: full-field pattern validation, E.164 normalization, and declared national display. No ownership, deliverability, or live subscriber check.",
   "- Date: strict full-date parsing and calendar-day versus elapsed-hour arithmetic. Historical timezone data is cited explicitly.",
+  "- Email: selected ASCII SMTP mailbox syntax and octet limits. No DNS, delivery, or identity proof.",
   "- Name: exact string preservation and a declared nonempty policy. No universal name-validity claim.",
   "",
   "[Regional phone evidence: EU](evidence/phone-eu.md) · [North America and East Asia](evidence/phone-asia-na.md) · [Regional dates](evidence/date-regions.md) · [Boundary contracts](evidence/boundaries.md)",

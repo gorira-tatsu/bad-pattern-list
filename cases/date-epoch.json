@@ -1,0 +1,522 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "date.epoch-epoch-zero",
+    "ruleId": "date.epoch-milliseconds",
+    "title": "Epoch conversion boundary: epoch-zero",
+    "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
+    "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
+    "tags": [
+      "boundary",
+      "epoch",
+      "integer-width"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ECMA-262 2024 section 21.4.1.1 Time Values and Time Range",
+        "note": "Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000."
+      },
+      {
+        "url": "https://man7.org/linux/man-pages/man2/time.2.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "DESCRIPTION and ERRORS (EOVERFLOW)",
+        "note": "time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/instant.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Constructor; epochMilliseconds property",
+        "note": "Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer-width boundaries; expected milliseconds are fixed integer seconds multiplied by 1000."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": 0
+    },
+    "input": "1970-01-01T00:00:00Z",
+    "domain": "date",
+    "operation": "epoch-milliseconds",
+    "context": {
+      "timeZone": "UTC"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.epoch-2038-before",
+    "ruleId": "date.epoch-milliseconds",
+    "title": "Epoch conversion boundary: 2038-before",
+    "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
+    "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
+    "tags": [
+      "boundary",
+      "epoch",
+      "year-2038"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ECMA-262 2024 section 21.4.1.1 Time Values and Time Range",
+        "note": "Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000."
+      },
+      {
+        "url": "https://man7.org/linux/man-pages/man2/time.2.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "DESCRIPTION and ERRORS (EOVERFLOW)",
+        "note": "time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/instant.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Constructor; epochMilliseconds property",
+        "note": "Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer-width boundaries; expected milliseconds are fixed integer seconds multiplied by 1000."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": 2147483646000
+    },
+    "input": "2038-01-19T03:14:06Z",
+    "domain": "date",
+    "operation": "epoch-milliseconds",
+    "context": {
+      "timeZone": "UTC"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.epoch-2038-at",
+    "ruleId": "date.epoch-milliseconds",
+    "title": "Epoch conversion boundary: 2038-at",
+    "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
+    "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
+    "tags": [
+      "boundary",
+      "epoch",
+      "year-2038"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ECMA-262 2024 section 21.4.1.1 Time Values and Time Range",
+        "note": "Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000."
+      },
+      {
+        "url": "https://man7.org/linux/man-pages/man2/time.2.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "DESCRIPTION and ERRORS (EOVERFLOW)",
+        "note": "time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/instant.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Constructor; epochMilliseconds property",
+        "note": "Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer-width boundaries; expected milliseconds are fixed integer seconds multiplied by 1000."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": 2147483647000
+    },
+    "input": "2038-01-19T03:14:07Z",
+    "domain": "date",
+    "operation": "epoch-milliseconds",
+    "context": {
+      "timeZone": "UTC"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.epoch-2038-after",
+    "ruleId": "date.epoch-milliseconds",
+    "title": "Epoch conversion boundary: 2038-after",
+    "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
+    "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
+    "tags": [
+      "boundary",
+      "epoch",
+      "year-2038"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ECMA-262 2024 section 21.4.1.1 Time Values and Time Range",
+        "note": "Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000."
+      },
+      {
+        "url": "https://man7.org/linux/man-pages/man2/time.2.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "DESCRIPTION and ERRORS (EOVERFLOW)",
+        "note": "time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/instant.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Constructor; epochMilliseconds property",
+        "note": "Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer-width boundaries; expected milliseconds are fixed integer seconds multiplied by 1000."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": 2147483648000
+    },
+    "input": "2038-01-19T03:14:08Z",
+    "domain": "date",
+    "operation": "epoch-milliseconds",
+    "context": {
+      "timeZone": "UTC"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.epoch-1901-before",
+    "ruleId": "date.epoch-milliseconds",
+    "title": "Epoch conversion boundary: 1901-before",
+    "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
+    "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
+    "tags": [
+      "boundary",
+      "epoch",
+      "integer-width"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ECMA-262 2024 section 21.4.1.1 Time Values and Time Range",
+        "note": "Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000."
+      },
+      {
+        "url": "https://man7.org/linux/man-pages/man2/time.2.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "DESCRIPTION and ERRORS (EOVERFLOW)",
+        "note": "time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/instant.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Constructor; epochMilliseconds property",
+        "note": "Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer-width boundaries; expected milliseconds are fixed integer seconds multiplied by 1000."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": -2147483649000
+    },
+    "input": "1901-12-13T20:45:51Z",
+    "domain": "date",
+    "operation": "epoch-milliseconds",
+    "context": {
+      "timeZone": "UTC"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.epoch-1901-at",
+    "ruleId": "date.epoch-milliseconds",
+    "title": "Epoch conversion boundary: 1901-at",
+    "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
+    "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
+    "tags": [
+      "boundary",
+      "epoch",
+      "integer-width"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ECMA-262 2024 section 21.4.1.1 Time Values and Time Range",
+        "note": "Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000."
+      },
+      {
+        "url": "https://man7.org/linux/man-pages/man2/time.2.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "DESCRIPTION and ERRORS (EOVERFLOW)",
+        "note": "time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/instant.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Constructor; epochMilliseconds property",
+        "note": "Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer-width boundaries; expected milliseconds are fixed integer seconds multiplied by 1000."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": -2147483648000
+    },
+    "input": "1901-12-13T20:45:52Z",
+    "domain": "date",
+    "operation": "epoch-milliseconds",
+    "context": {
+      "timeZone": "UTC"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.epoch-1901-after",
+    "ruleId": "date.epoch-milliseconds",
+    "title": "Epoch conversion boundary: 1901-after",
+    "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
+    "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
+    "tags": [
+      "boundary",
+      "epoch",
+      "integer-width"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ECMA-262 2024 section 21.4.1.1 Time Values and Time Range",
+        "note": "Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000."
+      },
+      {
+        "url": "https://man7.org/linux/man-pages/man2/time.2.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "DESCRIPTION and ERRORS (EOVERFLOW)",
+        "note": "time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/instant.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Constructor; epochMilliseconds property",
+        "note": "Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer-width boundaries; expected milliseconds are fixed integer seconds multiplied by 1000."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": -2147483647000
+    },
+    "input": "1901-12-13T20:45:53Z",
+    "domain": "date",
+    "operation": "epoch-milliseconds",
+    "context": {
+      "timeZone": "UTC"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.epoch-2106-before",
+    "ruleId": "date.epoch-milliseconds",
+    "title": "Epoch conversion boundary: 2106-before",
+    "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
+    "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
+    "tags": [
+      "boundary",
+      "epoch",
+      "integer-width"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ECMA-262 2024 section 21.4.1.1 Time Values and Time Range",
+        "note": "Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000."
+      },
+      {
+        "url": "https://man7.org/linux/man-pages/man2/time.2.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "DESCRIPTION and ERRORS (EOVERFLOW)",
+        "note": "time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/instant.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Constructor; epochMilliseconds property",
+        "note": "Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer-width boundaries; expected milliseconds are fixed integer seconds multiplied by 1000."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": 4294967294000
+    },
+    "input": "2106-02-07T06:28:14Z",
+    "domain": "date",
+    "operation": "epoch-milliseconds",
+    "context": {
+      "timeZone": "UTC"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.epoch-2106-at",
+    "ruleId": "date.epoch-milliseconds",
+    "title": "Epoch conversion boundary: 2106-at",
+    "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
+    "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
+    "tags": [
+      "boundary",
+      "epoch",
+      "integer-width"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ECMA-262 2024 section 21.4.1.1 Time Values and Time Range",
+        "note": "Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000."
+      },
+      {
+        "url": "https://man7.org/linux/man-pages/man2/time.2.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "DESCRIPTION and ERRORS (EOVERFLOW)",
+        "note": "time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/instant.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Constructor; epochMilliseconds property",
+        "note": "Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer-width boundaries; expected milliseconds are fixed integer seconds multiplied by 1000."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": 4294967295000
+    },
+    "input": "2106-02-07T06:28:15Z",
+    "domain": "date",
+    "operation": "epoch-milliseconds",
+    "context": {
+      "timeZone": "UTC"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "date.epoch-2106-after",
+    "ruleId": "date.epoch-milliseconds",
+    "title": "Epoch conversion boundary: 2106-after",
+    "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
+    "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
+    "tags": [
+      "boundary",
+      "epoch",
+      "integer-width"
+    ],
+    "countries": [],
+    "sources": [
+      {
+        "url": "https://tc39.es/ecma262/2024/multipage/numbers-and-dates.html#sec-time-values-and-time-range",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ECMA-262 2024 section 21.4.1.1 Time Values and Time Range",
+        "note": "Time values count integer milliseconds from 1970-01-01T00:00:00Z, ignore leap seconds, and range from -8640000000000000 to 8640000000000000."
+      },
+      {
+        "url": "https://man7.org/linux/man-pages/man2/time.2.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "DESCRIPTION and ERRORS (EOVERFLOW)",
+        "note": "time() counts epoch seconds. A 32-bit time_t ABI overflows at 2038-01-19 03:14:08 UTC even when running on a 64-bit kernel; this is an ABI boundary, not an inherent limit of epoch counting."
+      },
+      {
+        "url": "https://tc39.es/proposal-temporal/docs/instant.html",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Constructor; epochMilliseconds property",
+        "note": "Temporal.Instant supports 100 million days on either side of the epoch and exposes integer epoch milliseconds. These fixtures use exact whole seconds, avoiding submillisecond truncation."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored integer-width boundaries; expected milliseconds are fixed integer seconds multiplied by 1000."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": 4294967296000
+    },
+    "input": "2106-02-07T06:28:16Z",
+    "domain": "date",
+    "operation": "epoch-milliseconds",
+    "context": {
+      "timeZone": "UTC"
+    }
+  }
+]
