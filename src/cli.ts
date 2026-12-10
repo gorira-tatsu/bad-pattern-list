@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import { parseArgs } from "node:util";
 import { readFile } from "node:fs/promises";
 import { adapters } from "./adapters.js";
 import {
@@ -9,218 +8,20 @@ import {
   unknownAdapter,
   UsageError,
 } from "./diagnostics.js";
-import {
-  caseSchema,
-  parseCases,
-  type Case,
-  expectationSchema,
-} from "./schema.js";
-import { decode, emit, hash, importCases, loadCases, readInput } from "./io.js";
-import { markdown, parseReport, type Row, run } from "./runner.js";
+import { emit, importCases } from "./io.js";
+import { markdown, run } from "./runner.js";
 import { getRules, lintCases } from "./rules.js";
+import { help, parseCommand } from "./cli-options.js";
+import { loadCommandCases, selectCases, template } from "./cli-cases.js";
+import { compareReports, hasReportChanges } from "./cli-diff.js";
 
-const help = `bad-pattern-list (bpl)
-Usage:
-  bpl run [file|directory|-] [--domain phone|date|name|email] [--adapter ID,...]
-  bpl probe [file|-] --domain phone|date|name|email [--operation OP]
-  bpl validate [file|directory|-]
-  bpl lint [file|directory|-] [--rules PATH] [--strict]
-  bpl rules [--rules PATH] [--region CODE,...]
-  bpl import <file|-> --into directory
-  bpl template --domain phone|date|name|email
-  bpl cases [--domain phone|date|name|email] [--format json|ndjson]
-  bpl list
-  bpl doctor [--adapter ID,...] [--format json|markdown] [--strict]
-  bpl schema
-  bpl diff <before.json> <after.json>
-
-Options:
-  --input-format json|ndjson|lines   Default json; lines is for probe only
-  --format json|markdown|ndjson      Default json; run/probe output
-  --output PATH                     Write atomically; stdout by default
-  --case ID                         Select a single case (run/cases)
-  --region CODE,...                 Select country metadata (run/cases/lint/rules)
-  --include-global                  Also select general cases; requires --region
-  --country CODE                    Probe phone context (e.g. GB)
-  --time-zone ID                    Probe date context (default UTC)
-  --operation OP                    Probe operation (see docs/CLI.md)
-  --rules PATH                      Custom JSON rule registry (run/probe/lint/rules)
-  --jobs N                          Concurrent isolated cases (1–16)
-  --error-format json               Stable diagnostic codes and suggestions on stderr
-  --timeout-ms N                    Per-case worker limit (default 3000)
-  --strict                          Exit 1 for mismatch, unresolved, unsupported
-  --help                            Show help
-
-No input for run/validate means bundled cases. Use '-' explicitly for stdin.
-probe accepts a JSON string/array, NDJSON strings, or literal lines.
-Diagnostics go to stderr. Exit 2: invalid input or execution failure.
-No network requests are made. Fetch data with curl -fsSL and use pipefail.
-`;
-function template(domain: string): Case {
-  const common = {
-    schemaVersion: 1,
-    id: domain + ".new-case",
-    title: "Describe the edge case",
-    assumption: "Describe the mistaken assumption",
-    rationale: "Explain the expected behavior with evidence",
-    tags: [],
-    countries: [],
-    sources: [],
-    provenance: {
-      kind: "synthetic",
-      license: "MIT",
-      attribution: "Project-authored synthetic example",
-    },
-    expected: {
-      kind: "unresolved",
-      reason:
-        "Add reviewed evidence and an expectation before asserting correctness",
-    },
-  };
-  if (domain === "phone")
-    return caseSchema.parse({
-      ...common,
-      domain,
-      operation: "e164",
-      input: "+442079460018",
-      context: { country: "GB" },
-    });
-  if (domain === "date")
-    return caseSchema.parse({
-      ...common,
-      domain,
-      operation: "validate-date",
-      input: "2024-02-29",
-      context: { timeZone: "UTC" },
-    });
-  if (domain === "name")
-    return caseSchema.parse({
-      ...common,
-      domain,
-      operation: "preserve",
-      input: "Example",
-      context: { policy: "preserve-original" },
-    });
-  if (domain === "email")
-    return caseSchema.parse({
-      ...common,
-      domain,
-      operation: "validate-email",
-      input: "user@example.com",
-      context: { policy: "ascii-smtp-mailbox" },
-    });
-  throw new Error("Domain must be phone, date, name, or email");
-}
 async function main() {
-  const { values, positionals } = parseArgs({
-    allowPositionals: true,
-    strict: true,
-    options: {
-      help: { type: "boolean" },
-      strict: { type: "boolean" },
-      domain: { type: "string" },
-      case: { type: "string" },
-      adapter: { type: "string" },
-      format: { type: "string" },
-      jobs: { type: "string" },
-      "error-format": { type: "string" },
-      "input-format": { type: "string" },
-      output: { type: "string" },
-      into: { type: "string" },
-      rules: { type: "string" },
-      country: { type: "string" },
-      region: { type: "string" },
-      "include-global": { type: "boolean" },
-      "time-zone": { type: "string" },
-      operation: { type: "string" },
-      "timeout-ms": { type: "string" },
-    },
-  });
-  const [command, path, after, ...extra] = positionals;
-  if (values.help || !command) {
+  const options = parseCommand(process.argv.slice(2));
+  if (options.help) {
     process.stdout.write(help);
     return;
   }
-  if (extra.length || (after && command !== "diff"))
-    throw new Error("Unexpected positional argument");
-  const allowed: Record<string, string[]> = {
-    run: [
-      "rules",
-      "region",
-      "include-global",
-      "case",
-      "domain",
-      "adapter",
-      "format",
-      "input-format",
-      "output",
-      "timeout-ms",
-      "jobs",
-      "strict",
-    ],
-    probe: [
-      "rules",
-      "domain",
-      "adapter",
-      "format",
-      "input-format",
-      "output",
-      "timeout-ms",
-      "jobs",
-      "strict",
-      "country",
-      "time-zone",
-      "operation",
-    ],
-    cases: ["domain", "case", "format", "output", "region", "include-global"],
-    validate: ["input-format", "output"],
-    lint: [
-      "rules",
-      "input-format",
-      "output",
-      "format",
-      "strict",
-      "domain",
-      "case",
-      "region",
-      "include-global",
-    ],
-    rules: ["rules", "output", "region", "include-global"],
-    import: ["input-format", "into", "output"],
-    template: ["domain", "output"],
-    schema: ["output"],
-    list: ["output"],
-    doctor: ["adapter", "format", "output", "strict"],
-    diff: ["output", "strict"],
-  };
-  if (values["error-format"] && values["error-format"] !== "json")
-    throw new UsageError("BPL_INVALID_OPTION", "--error-format must be json", [
-      "Use --error-format json, or omit the option for the legacy error object.",
-    ]);
-  if (!Object.hasOwn(allowed, command))
-    throw new UsageError("BPL_UNKNOWN_COMMAND", "Unknown command: " + command, [
-      "Choose a command: " + Object.keys(allowed).join(", "),
-      "Run bpl --help for examples and options.",
-    ]);
-  for (const key of Object.keys(values))
-    if (key !== "error-format" && !allowed[command]?.includes(key))
-      throw new Error("Option --" + key + " is not supported by " + command);
-  if (
-    ["template", "schema", "list", "cases", "rules", "doctor"].includes(
-      command,
-    ) &&
-    path
-  )
-    throw new Error("This command does not take a path");
-  if (values["include-global"] && values.region === undefined)
-    throw new Error("--include-global requires --region");
-  const regions = values.region?.split(",");
-  if (regions?.some((code) => !/^[A-Z]{2}$/.test(code)))
-    throw new Error(
-      "--region requires comma-separated two-letter uppercase codes",
-    );
-  if (values.rules === "-")
-    throw new Error("--rules requires a JSON file path, not stdin");
+  const { command, path, after, values, regions } = options;
   const json = (value: unknown) => JSON.stringify(value, null, 2) + "\n";
   if (command === "doctor") {
     if (values.format && !["json", "markdown"].includes(values.format))
@@ -268,112 +69,12 @@ async function main() {
   }
   if (command === "diff") {
     if (!path || !after) throw new Error("diff requires two JSON reports");
-    const beforeReport = parseReport(JSON.parse(await readInput(path)));
-    const afterReport = parseReport(JSON.parse(await readInput(after)));
-    const key = (row: Row) => row.caseId + "/" + row.adapter;
-    const rows = (report: typeof beforeReport) => {
-      const map = new Map<string, Row>();
-      for (const row of report.results) {
-        if (map.has(key(row))) throw new Error("Duplicate result: " + key(row));
-        map.set(key(row), row);
-      }
-      return map;
-    };
-    const before = rows(beforeReport),
-      next = rows(afterReport);
-    const changes = [];
-    for (const id of new Set([...before.keys(), ...next.keys()])) {
-      const a = before.get(id),
-        b = next.get(id);
-      if (!a || !b)
-        changes.push({
-          id,
-          kind: a ? "removed" : "added",
-          before: a ?? null,
-          after: b ?? null,
-        });
-      else if (a.caseHash !== b.caseHash || a.ruleId !== b.ruleId)
-        changes.push({ id, kind: "case-changed", before: a, after: b });
-      else if (
-        hash([a.state, a.expected, a.outcome]) !==
-        hash([b.state, b.expected, b.outcome])
-      )
-        changes.push({ id, kind: "behavior-changed", before: a, after: b });
-    }
-    const configurationChanged =
-      hash(beforeReport.adapters) !== hash(afterReport.adapters);
-    const environmentChanged =
-      hash(beforeReport.environment) !== hash(afterReport.environment);
-    const lockChanged = beforeReport.lockHash !== afterReport.lockHash;
-    const buildChanged = beforeReport.buildHash !== afterReport.buildHash;
-    const rulesChanged =
-      beforeReport.rulesHash !== afterReport.rulesHash ||
-      hash(beforeReport.rules) !== hash(afterReport.rules);
-    await emit(
-      json({
-        configurationChanged,
-        environmentChanged,
-        lockChanged,
-        buildChanged,
-        rulesChanged,
-        changes,
-      }),
-      values.output,
-    );
-    if (
-      values.strict &&
-      (changes.length ||
-        configurationChanged ||
-        environmentChanged ||
-        lockChanged ||
-        buildChanged ||
-        rulesChanged)
-    )
-      process.exitCode = 1;
+    const result = await compareReports(path, after);
+    await emit(json(result), values.output);
+    if (values.strict && hasReportChanges(result)) process.exitCode = 1;
     return;
   }
-  const inputFormat = values["input-format"] ?? "json";
-  if (!["json", "ndjson", "lines"].includes(inputFormat))
-    throw new Error("Unknown input format: " + inputFormat);
-  let cases: Case[];
-  if (command === "probe") {
-    if (!values.domain) throw new Error("probe requires --domain");
-    if (values.country && values.domain !== "phone")
-      throw new Error("--country is only for phones");
-    if (values["time-zone"] && values.domain !== "date")
-      throw new Error("--time-zone is only for dates");
-    const base = template(values.domain);
-    const inputs = decode(await readInput(path ?? "-"), inputFormat);
-    cases = parseCases(
-      inputs.map((input, index) => ({
-        ...base,
-        id: base.domain + ".probe-" + (index + 1),
-        title: "Unreviewed input " + (index + 1),
-        operation: values.operation ?? base.operation,
-        input,
-        provenance: {
-          kind: "imported",
-          license: "UNREVIEWED",
-          attribution:
-            "User-supplied probe input; do not redistribute without review",
-        },
-        context:
-          base.domain === "phone"
-            ? { country: values.country }
-            : base.domain === "date"
-              ? { timeZone: values["time-zone"] ?? "UTC" }
-              : base.context,
-        expected: expectationSchema.parse({
-          kind: "unresolved",
-          reason: "Observation only; no expected result supplied",
-        }),
-      })),
-    );
-  } else {
-    if (inputFormat === "lines")
-      throw new Error("Raw lines are supported only by probe");
-    cases = await loadCases(path, inputFormat);
-  }
+  let cases = await loadCommandCases(options);
   if (command === "validate") {
     await emit(
       json({ valid: true, count: cases.length, ids: cases.map((c) => c.id) }),
@@ -393,19 +94,7 @@ async function main() {
     );
     return;
   }
-  if (values.domain) {
-    if (!["phone", "date", "name", "email"].includes(values.domain))
-      throw new Error("Unknown domain: " + values.domain);
-    cases = cases.filter((c) => c.domain === values.domain);
-  }
-  if (regions)
-    cases = cases.filter(
-      (c) =>
-        c.countries.some((code) => regions.includes(code)) ||
-        (values["include-global"] && c.countries.length === 0),
-    );
-  if (values.case) cases = cases.filter((c) => c.id === values.case);
-  if (!cases.length) throw new Error("No cases selected");
+  cases = selectCases(cases, options);
   if (command === "lint") {
     if (values.format && !["json", "markdown"].includes(values.format))
       throw new Error("lint format must be json or markdown");
