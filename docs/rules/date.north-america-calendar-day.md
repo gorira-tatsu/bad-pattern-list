@@ -22,6 +22,7 @@ Advance one local calendar day in the selected US or Canadian zone and measure e
 
 - Countries/territories: US, CA.
 - Operations: `calendar-day-hours`.
+- Rule revision: 1
 - Period or edition: Selected 2024 dates from tzdb 2024b.
 
 - Timezone reference data is not legislation or a current-law inventory.

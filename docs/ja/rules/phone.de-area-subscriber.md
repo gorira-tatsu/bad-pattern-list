@@ -24,6 +24,7 @@ Reject the selected Berlin input containing only its national prefix and area co
 
 - 国・地域: DE.
 - 操作: `validate`.
+- ルール改訂: 1
 - 期間・版（原文）: Bundesnetzagentur numbering references accessed 2026-12-10, as identified in the fixture.
 
 - This does not impose one fixed length on all German geographic numbers.

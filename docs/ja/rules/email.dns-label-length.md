@@ -24,6 +24,7 @@ Each DNS label in the selected mailbox domain is limited to 63 octets. Test 63 a
 
 - 国・地域: 地域共通.
 - 操作: `validate-email`.
+- ルール改訂: 1
 - 期間・版（原文）: RFC 1035 sections 2.3.4 and 3.1, November 1987.
 
 - This is the per-label bound, not the full DNS wire-name length.

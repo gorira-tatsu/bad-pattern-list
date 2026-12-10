@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T21:49:14.074Z",
+  "report": {
+    "inputFile": "report.json",
+    "generatedAt": "2026-12-10T21:49:13.954Z",
+    "revision": "unavailable",
+    "sha256": "deb44661ad88c1a7d991c5e1b58728ea043b6f2b7a8760f9be7c4faf7c5141da",
+    "datasetHash": "03d022f9e46ccb260d9e0b1b75a13be4604c96f10a8a6941136ce69640af9912",
+    "rulesHash": "506bce99bd21dc611f475b64311e882a54f64a98d34e0b487d18e17a0d6ba258",
+    "buildHash": "d33208ee5b96b39e68db7b0d640fdee75305c1bfc797ec7257f196075b0df505"
+  },
+  "referenceLock": {
+    "sha256": "4111cb2ad9b65edee24bca1f6c8191ec322c9f6f08b8b8a2bd5fba38ca58f8cc",
+    "matchesReportLockHash": true
+  },
+  "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
+  "packages": [
+    {
+      "name": "lossless-json",
+      "version": "3.0.2",
+      "packageURL": "https://www.npmjs.com/package/lossless-json/v/3.0.2",
+      "homepage": "https://github.com/josdejong/lossless-json#readme",
+      "repository": "https://github.com/josdejong/lossless-json",
+      "sourceCommit": "fe80d677f232ccefce7be2cfd91eacc36abe56f2",
+      "sourceCommitURL": "https://github.com/josdejong/lossless-json/commit/fe80d677f232ccefce7be2cfd91eacc36abe56f2",
+      "tag": {
+        "name": "v3.0.2",
+        "ref": "refs/tags/v3.0.2",
+        "commit": "fe80d677f232ccefce7be2cfd91eacc36abe56f2",
+        "url": "https://github.com/josdejong/lossless-json/tree/v3.0.2",
+        "matchesGitHead": true
+      },
+      "reason": null,
+      "publishedAt": "2023-11-13T16:50:56.435Z",
+      "deprecated": null,
+      "engines": null,
+      "distTags": {
+        "latest": "4.3.4"
+      },
+      "latestVersion": "4.3.4",
+      "latestPublishedAt": "2026-11-18T16:05:10.094Z",
+      "latestIsTestedVersion": false,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/lossless-json/-/lossless-json-3.0.2.tgz",
+        "bytes": 65377,
+        "sha256": "7048ce7da0f125adf09491f32513abdb56eef3e1e703ddebdf37d4720edc5063",
+        "npmIntegrity": "sha512-IbNz6s05hNuQjIC3DL15ahu3S5V7AQAjMnjNGfucqW+r17XQN6CwmAwU2LU2KAJkfaVu/4A7gmlCMrq/ch4wug==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "4.3.4",
+        "referenceLockVersionMatches": false,
+        "referenceLockIntegrityVerified": null
+      }
+    }
+  ],
+  "natives": []
+}

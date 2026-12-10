@@ -48,7 +48,8 @@
       "value": true
     },
     "countries": [],
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -99,7 +100,8 @@
       "value": false
     },
     "countries": [],
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -150,7 +152,8 @@
       "value": false
     },
     "countries": [],
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -201,7 +204,8 @@
       "value": true
     },
     "countries": [],
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -245,7 +249,8 @@
       "value": false
     },
     "countries": [],
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -289,7 +294,8 @@
       "value": false
     },
     "countries": [],
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -333,7 +339,8 @@
       "value": false
     },
     "countries": [],
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -386,7 +393,8 @@
     "countries": [
       "US"
     ],
-    "ruleId": "date.north-america-calendar-day"
+    "ruleId": "date.north-america-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -439,7 +447,8 @@
     "countries": [
       "US"
     ],
-    "ruleId": "date.north-america-calendar-day"
+    "ruleId": "date.north-america-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -492,7 +501,8 @@
     "countries": [
       "US"
     ],
-    "ruleId": "date.elapsed-day-duration"
+    "ruleId": "date.elapsed-day-duration",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -545,7 +555,8 @@
     "countries": [
       "JP"
     ],
-    "ruleId": "date.east-asia-calendar-day"
+    "ruleId": "date.east-asia-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -598,7 +609,8 @@
     "countries": [
       "AU"
     ],
-    "ruleId": "date.lord-howe-calendar-day"
+    "ruleId": "date.lord-howe-calendar-day",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -649,6 +661,7 @@
       "value": 24
     },
     "countries": [],
-    "ruleId": "date.utc-calendar-day"
+    "ruleId": "date.utc-calendar-day",
+    "ruleRevision": "1"
   }
 ]

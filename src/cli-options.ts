@@ -3,14 +3,14 @@ import { UsageError } from "./diagnostics.js";
 
 export const help = `bad-pattern-list (bpl)
 Usage:
-  bpl run [file|directory|-] [--domain phone|date|name|email] [--adapter ID,...]
-  bpl probe [file|-] --domain phone|date|name|email [--operation OP]
+  bpl run [file|directory|-] [--domain phone|date|name|email|json|decimal|identifier|csv] [--adapter ID,...]
+  bpl probe [file|-] --domain phone|date|name|email|json|decimal|identifier|csv [--operation OP]
   bpl validate [file|directory|-]
   bpl lint [file|directory|-] [--rules PATH] [--strict]
   bpl rules [--rules PATH] [--region CODE,...]
   bpl import <file|-> --into directory
-  bpl template --domain phone|date|name|email
-  bpl cases [--domain phone|date|name|email] [--format json|ndjson]
+  bpl template --domain phone|date|name|email|json|decimal|identifier|csv
+  bpl cases [--domain phone|date|name|email|json|decimal|identifier|csv] [--format json|ndjson]
   bpl list
   bpl doctor [--adapter ID,...] [--format json|markdown] [--strict]
   bpl schema

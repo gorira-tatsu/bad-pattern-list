@@ -24,6 +24,7 @@ For conventional US or Canadian numbers, require ten national digits and an init
 
 - 国・地域: US, CA.
 - 操作: `validate`.
+- ルール改訂: 1
 - 期間・版（原文）: NANPA/CNA structural references accessed 2026-12-10.
 
 - Correct length and NXX form are necessary but not sufficient for assignment or reachability.

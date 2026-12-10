@@ -24,6 +24,7 @@ Advance one local calendar day in the selected US or Canadian zone and measure e
 
 - 国・地域: US, CA.
 - 操作: `calendar-day-hours`.
+- ルール改訂: 1
 - 期間・版（原文）: Selected 2024 dates from tzdb 2024b.
 
 - Timezone reference data is not legislation or a current-law inventory.

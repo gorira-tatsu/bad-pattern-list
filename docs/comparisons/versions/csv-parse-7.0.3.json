@@ -1,0 +1,988 @@
+{
+  "schemaVersion": 1,
+  "concurrency": 4,
+  "generatedAt": "2026-12-10T21:49:16.329Z",
+  "environment": {
+    "node": "v24.22.1",
+    "executableSha256": "0443f59be2459c191da8719eae15b66e904c2bc8588a1cf7b267a01227021af6",
+    "platform": "darwin",
+    "arch": "arm64",
+    "icu": "78.3",
+    "tz": "2026a",
+    "locale": "en-US",
+    "timeZone": "America/New_York"
+  },
+  "revision": "unavailable",
+  "dirty": false,
+  "buildHash": "d33208ee5b96b39e68db7b0d640fdee75305c1bfc797ec7257f196075b0df505",
+  "lockHash": "06963b4f832991f3603992886078d90b523567b673d13ac98b71b243d4383f4b",
+  "datasetHash": "3e48ba9ef0889f0a4101eccef40df57e852a72dfd0caf69fcde1228af1c1b78a",
+  "rulesHash": "8a2b7d2a2ee98926771b997c1d367b0b9477b1ccc5f77531cf9e248c828d9b71",
+  "rules": [
+    {
+      "id": "csv.quoted-fields",
+      "revision": "1",
+      "title": "Parse quoted CSV fields without splitting their contents",
+      "kind": "policy",
+      "assertion": "Preserve commas and CRLF inside quoted fields and decode doubled quotes as one literal quote.",
+      "scope": {
+        "countries": [],
+        "operations": [
+          "parse-csv"
+        ],
+        "period": "Project rfc4180-table contract revision 1 adopted 2026-12-10; RFC 4180 October 2005 format reference."
+      },
+      "exceptions": [
+        "RFC 4180 is Informational and does not define every CSV dialect.",
+        "This profile fixes comma delimiters, CRLF record separators, no header, and string values.",
+        "No malformed CSV, streaming, character-set decoding, or spreadsheet-export security guarantee is tested."
+      ],
+      "sources": [
+        {
+          "edition": "RFC 4180, October 2005 (Informational)",
+          "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "RFC 4180 section 2, points 5-7 and escaped production",
+          "note": "Double quotes enclose fields containing commas or CRLF. A literal quote inside a quoted field is doubled."
+        },
+        {
+          "edition": "Project rfc4180-table contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String-table contract, revision 1",
+          "note": "Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record."
+        }
+      ]
+    },
+    {
+      "id": "csv.preserve-field-text",
+      "revision": "1",
+      "title": "Preserve CSV field values as strings",
+      "kind": "policy",
+      "assertion": "Return field strings without trimming, numeric or null conversion, or expression evaluation.",
+      "scope": {
+        "countries": [],
+        "operations": [
+          "parse-csv"
+        ],
+        "period": "Project rfc4180-table contract revision 1 adopted 2026-12-10; RFC 4180 October 2005 format reference."
+      },
+      "exceptions": [
+        "RFC 4180 is Informational and does not define every CSV dialect.",
+        "This profile fixes comma delimiters, CRLF record separators, no header, and string values.",
+        "No malformed CSV, streaming, character-set decoding, or spreadsheet-export security guarantee is tested."
+      ],
+      "sources": [
+        {
+          "edition": "RFC 4180, October 2005 (Informational)",
+          "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "RFC 4180 section 2, point 4 and field production",
+          "note": "Spaces belong to field content. The documented field grammar does not assign numbers, null values, or executable expressions."
+        },
+        {
+          "edition": "Project rfc4180-table contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String-table contract, revision 1",
+          "note": "Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record."
+        }
+      ]
+    },
+    {
+      "id": "csv.record-terminator",
+      "revision": "1",
+      "title": "Treat a final CSV line break as a record terminator",
+      "kind": "policy",
+      "assertion": "Parse all records as data with no header. A single optional final CRLF terminates the last record without adding an empty record.",
+      "scope": {
+        "countries": [],
+        "operations": [
+          "parse-csv"
+        ],
+        "period": "Project rfc4180-table contract revision 1 adopted 2026-12-10; RFC 4180 October 2005 format reference."
+      },
+      "exceptions": [
+        "RFC 4180 is Informational and does not define every CSV dialect.",
+        "This profile fixes comma delimiters, CRLF record separators, no header, and string values.",
+        "No malformed CSV, streaming, character-set decoding, or spreadsheet-export security guarantee is tested."
+      ],
+      "sources": [
+        {
+          "edition": "RFC 4180, October 2005 (Informational)",
+          "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "RFC 4180 section 2, points 1-3 and file production",
+          "note": "Records use CRLF. The last record can have an ending line break. A header is optional, and the project profile declares that no header is present."
+        },
+        {
+          "edition": "Project rfc4180-table contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String-table contract, revision 1",
+          "note": "Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record."
+        }
+      ]
+    }
+  ],
+  "timeoutMs": 3000,
+  "adapters": [
+    {
+      "id": "csv-parse",
+      "domain": "csv",
+      "package": "csv-parse",
+      "version": "7.0.3",
+      "license": "MIT",
+      "settings": "sync parse; delimiter comma; record_delimiter CRLF; columns:false; cast:false; trim:false; skip_empty_lines:false; return JSON-encoded string rows",
+      "lineage": "Adaltas csv-parse; RFC 4180-style string-table comparison",
+      "availability": "installed",
+      "lockVersion": "7.0.3",
+      "lockMatches": true
+    }
+  ],
+  "summary": {
+    "match": 12,
+    "mismatch": 0,
+    "unsupported": 0,
+    "execution-error": 0,
+    "unresolved": 0
+  },
+  "cases": [
+    {
+      "schemaVersion": 1,
+      "id": "csv.two-records",
+      "ruleId": "csv.record-terminator",
+      "ruleRevision": "1",
+      "title": "CSV field parsing: two-records",
+      "assumption": "CSV is comma splitting and numeric-looking or null-looking text can be converted automatically.",
+      "rationale": "The first record is data because the profile declares no header.",
+      "countries": [],
+      "tags": [
+        "csv",
+        "strings",
+        "boundary"
+      ],
+      "sources": [
+        {
+          "edition": "RFC 4180, October 2005 (Informational)",
+          "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "RFC 4180 section 2, points 1-3 and file production",
+          "note": "Records use CRLF. The last record can have an ending line break. A header is optional, and the project profile declares that no header is present."
+        },
+        {
+          "edition": "Project rfc4180-table contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String-table contract, revision 1",
+          "note": "Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic CSV text; no personal data or real identifiers."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"a\",\"b\"],[\"c\",\"d\"]]"
+      },
+      "input": "a,b\r\nc,d",
+      "domain": "csv",
+      "operation": "parse-csv",
+      "context": {
+        "policy": "rfc4180-table"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "csv.quoted-comma",
+      "ruleId": "csv.quoted-fields",
+      "ruleRevision": "1",
+      "title": "CSV field parsing: quoted-comma",
+      "assumption": "CSV is comma splitting and numeric-looking or null-looking text can be converted automatically.",
+      "rationale": "A comma inside quotes is field text, not a separator.",
+      "countries": [],
+      "tags": [
+        "csv",
+        "strings",
+        "boundary"
+      ],
+      "sources": [
+        {
+          "edition": "RFC 4180, October 2005 (Informational)",
+          "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "RFC 4180 section 2, points 5-7 and escaped production",
+          "note": "Double quotes enclose fields containing commas or CRLF. A literal quote inside a quoted field is doubled."
+        },
+        {
+          "edition": "Project rfc4180-table contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String-table contract, revision 1",
+          "note": "Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic CSV text; no personal data or real identifiers."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"a,b\",\"c\"]]"
+      },
+      "input": "\"a,b\",c",
+      "domain": "csv",
+      "operation": "parse-csv",
+      "context": {
+        "policy": "rfc4180-table"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "csv.escaped-quote",
+      "ruleId": "csv.quoted-fields",
+      "ruleRevision": "1",
+      "title": "CSV field parsing: escaped-quote",
+      "assumption": "CSV is comma splitting and numeric-looking or null-looking text can be converted automatically.",
+      "rationale": "Two quotes inside a quoted field represent one literal quote.",
+      "countries": [],
+      "tags": [
+        "csv",
+        "strings",
+        "boundary"
+      ],
+      "sources": [
+        {
+          "edition": "RFC 4180, October 2005 (Informational)",
+          "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "RFC 4180 section 2, points 5-7 and escaped production",
+          "note": "Double quotes enclose fields containing commas or CRLF. A literal quote inside a quoted field is doubled."
+        },
+        {
+          "edition": "Project rfc4180-table contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String-table contract, revision 1",
+          "note": "Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic CSV text; no personal data or real identifiers."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"a\\\"b\",\"c\"]]"
+      },
+      "input": "\"a\"\"b\",c",
+      "domain": "csv",
+      "operation": "parse-csv",
+      "context": {
+        "policy": "rfc4180-table"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "csv.embedded-crlf",
+      "ruleId": "csv.quoted-fields",
+      "ruleRevision": "1",
+      "title": "CSV field parsing: embedded-crlf",
+      "assumption": "CSV is comma splitting and numeric-looking or null-looking text can be converted automatically.",
+      "rationale": "CRLF inside a quoted field remains within that field.",
+      "countries": [],
+      "tags": [
+        "csv",
+        "strings",
+        "boundary"
+      ],
+      "sources": [
+        {
+          "edition": "RFC 4180, October 2005 (Informational)",
+          "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "RFC 4180 section 2, points 5-7 and escaped production",
+          "note": "Double quotes enclose fields containing commas or CRLF. A literal quote inside a quoted field is doubled."
+        },
+        {
+          "edition": "Project rfc4180-table contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String-table contract, revision 1",
+          "note": "Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic CSV text; no personal data or real identifiers."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"a\\r\\nb\",\"c\"]]"
+      },
+      "input": "\"a\r\nb\",c",
+      "domain": "csv",
+      "operation": "parse-csv",
+      "context": {
+        "policy": "rfc4180-table"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "csv.leading-zeroes",
+      "ruleId": "csv.preserve-field-text",
+      "ruleRevision": "1",
+      "title": "CSV field parsing: leading-zeroes",
+      "assumption": "CSV is comma splitting and numeric-looking or null-looking text can be converted automatically.",
+      "rationale": "String parsing must not turn zero-prefixed fields into numbers.",
+      "countries": [],
+      "tags": [
+        "csv",
+        "strings",
+        "boundary"
+      ],
+      "sources": [
+        {
+          "edition": "RFC 4180, October 2005 (Informational)",
+          "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "RFC 4180 section 2, point 4 and field production",
+          "note": "Spaces belong to field content. The documented field grammar does not assign numbers, null values, or executable expressions."
+        },
+        {
+          "edition": "Project rfc4180-table contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String-table contract, revision 1",
+          "note": "Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic CSV text; no personal data or real identifiers."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"007\",\"00012\"]]"
+      },
+      "input": "007,00012",
+      "domain": "csv",
+      "operation": "parse-csv",
+      "context": {
+        "policy": "rfc4180-table"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "csv.large-integer-text",
+      "ruleId": "csv.preserve-field-text",
+      "ruleRevision": "1",
+      "title": "CSV field parsing: large-integer-text",
+      "assumption": "CSV is comma splitting and numeric-looking or null-looking text can be converted automatically.",
+      "rationale": "Numeric-looking text must not pass through binary64 conversion.",
+      "countries": [],
+      "tags": [
+        "csv",
+        "strings",
+        "boundary"
+      ],
+      "sources": [
+        {
+          "edition": "RFC 4180, October 2005 (Informational)",
+          "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "RFC 4180 section 2, point 4 and field production",
+          "note": "Spaces belong to field content. The documented field grammar does not assign numbers, null values, or executable expressions."
+        },
+        {
+          "edition": "Project rfc4180-table contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String-table contract, revision 1",
+          "note": "Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic CSV text; no personal data or real identifiers."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"9007199254740993\",\"18446744073709551615\"]]"
+      },
+      "input": "9007199254740993,18446744073709551615",
+      "domain": "csv",
+      "operation": "parse-csv",
+      "context": {
+        "policy": "rfc4180-table"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "csv.null-and-empty",
+      "ruleId": "csv.preserve-field-text",
+      "ruleRevision": "1",
+      "title": "CSV field parsing: null-and-empty",
+      "assumption": "CSV is comma splitting and numeric-looking or null-looking text can be converted automatically.",
+      "rationale": "Literal NULL, empty text, and mixed-case Null remain distinct string values.",
+      "countries": [],
+      "tags": [
+        "csv",
+        "strings",
+        "boundary"
+      ],
+      "sources": [
+        {
+          "edition": "RFC 4180, October 2005 (Informational)",
+          "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "RFC 4180 section 2, point 4 and field production",
+          "note": "Spaces belong to field content. The documented field grammar does not assign numbers, null values, or executable expressions."
+        },
+        {
+          "edition": "Project rfc4180-table contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String-table contract, revision 1",
+          "note": "Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic CSV text; no personal data or real identifiers."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"NULL\",\"\",\"Null\"]]"
+      },
+      "input": "NULL,,Null",
+      "domain": "csv",
+      "operation": "parse-csv",
+      "context": {
+        "policy": "rfc4180-table"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "csv.spaces",
+      "ruleId": "csv.preserve-field-text",
+      "ruleRevision": "1",
+      "title": "CSV field parsing: spaces",
+      "assumption": "CSV is comma splitting and numeric-looking or null-looking text can be converted automatically.",
+      "rationale": "Unquoted leading and trailing spaces are field content.",
+      "countries": [],
+      "tags": [
+        "csv",
+        "strings",
+        "boundary"
+      ],
+      "sources": [
+        {
+          "edition": "RFC 4180, October 2005 (Informational)",
+          "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "RFC 4180 section 2, point 4 and field production",
+          "note": "Spaces belong to field content. The documented field grammar does not assign numbers, null values, or executable expressions."
+        },
+        {
+          "edition": "Project rfc4180-table contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String-table contract, revision 1",
+          "note": "Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic CSV text; no personal data or real identifiers."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "[[\" a \",\" b \"]]"
+      },
+      "input": " a , b ",
+      "domain": "csv",
+      "operation": "parse-csv",
+      "context": {
+        "policy": "rfc4180-table"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "csv.empty-quoted",
+      "ruleId": "csv.preserve-field-text",
+      "ruleRevision": "1",
+      "title": "CSV field parsing: empty-quoted",
+      "assumption": "CSV is comma splitting and numeric-looking or null-looking text can be converted automatically.",
+      "rationale": "A quoted empty field becomes an empty string, not null.",
+      "countries": [],
+      "tags": [
+        "csv",
+        "strings",
+        "boundary"
+      ],
+      "sources": [
+        {
+          "edition": "RFC 4180, October 2005 (Informational)",
+          "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "RFC 4180 section 2, point 4 and field production",
+          "note": "Spaces belong to field content. The documented field grammar does not assign numbers, null values, or executable expressions."
+        },
+        {
+          "edition": "Project rfc4180-table contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String-table contract, revision 1",
+          "note": "Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic CSV text; no personal data or real identifiers."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"\",\"x\"]]"
+      },
+      "input": "\"\",x",
+      "domain": "csv",
+      "operation": "parse-csv",
+      "context": {
+        "policy": "rfc4180-table"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "csv.final-crlf",
+      "ruleId": "csv.record-terminator",
+      "ruleRevision": "1",
+      "title": "CSV field parsing: final-crlf",
+      "assumption": "CSV is comma splitting and numeric-looking or null-looking text can be converted automatically.",
+      "rationale": "One final CRLF terminates the existing record without adding a record.",
+      "countries": [],
+      "tags": [
+        "csv",
+        "strings",
+        "boundary"
+      ],
+      "sources": [
+        {
+          "edition": "RFC 4180, October 2005 (Informational)",
+          "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "RFC 4180 section 2, points 1-3 and file production",
+          "note": "Records use CRLF. The last record can have an ending line break. A header is optional, and the project profile declares that no header is present."
+        },
+        {
+          "edition": "Project rfc4180-table contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String-table contract, revision 1",
+          "note": "Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic CSV text; no personal data or real identifiers."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"a\",\"b\"]]"
+      },
+      "input": "a,b\r\n",
+      "domain": "csv",
+      "operation": "parse-csv",
+      "context": {
+        "policy": "rfc4180-table"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "csv.two-records-final-crlf",
+      "ruleId": "csv.record-terminator",
+      "ruleRevision": "1",
+      "title": "CSV field parsing: two-records-final-crlf",
+      "assumption": "CSV is comma splitting and numeric-looking or null-looking text can be converted automatically.",
+      "rationale": "An optional final terminator does not change the number of records.",
+      "countries": [],
+      "tags": [
+        "csv",
+        "strings",
+        "boundary"
+      ],
+      "sources": [
+        {
+          "edition": "RFC 4180, October 2005 (Informational)",
+          "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "RFC 4180 section 2, points 1-3 and file production",
+          "note": "Records use CRLF. The last record can have an ending line break. A header is optional, and the project profile declares that no header is present."
+        },
+        {
+          "edition": "Project rfc4180-table contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String-table contract, revision 1",
+          "note": "Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic CSV text; no personal data or real identifiers."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"a\",\"b\"],[\"c\",\"d\"]]"
+      },
+      "input": "a,b\r\nc,d\r\n",
+      "domain": "csv",
+      "operation": "parse-csv",
+      "context": {
+        "policy": "rfc4180-table"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "csv.formula-text",
+      "ruleId": "csv.preserve-field-text",
+      "ruleRevision": "1",
+      "title": "CSV field parsing: formula-text",
+      "assumption": "CSV is comma splitting and numeric-looking or null-looking text can be converted automatically.",
+      "rationale": "The parser returns text without evaluation. This does not establish safety when opening exported data in a spreadsheet.",
+      "countries": [],
+      "tags": [
+        "csv",
+        "strings",
+        "boundary"
+      ],
+      "sources": [
+        {
+          "edition": "RFC 4180, October 2005 (Informational)",
+          "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2",
+          "accessed": "2026-12-10",
+          "kind": "guidance",
+          "section": "RFC 4180 section 2, point 4 and field production",
+          "note": "Spaces belong to field content. The documented field grammar does not assign numbers, null values, or executable expressions."
+        },
+        {
+          "edition": "Project rfc4180-table contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/csv.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "String-table contract, revision 1",
+          "note": "Parse comma-delimited CRLF CSV without a header or type conversion. Keep each field as a string. Treat one final CRLF as a terminator, not an extra blank record."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored synthetic CSV text; no personal data or real identifiers."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"=1+1\",\"safe\"]]"
+      },
+      "input": "\"=1+1\",safe",
+      "domain": "csv",
+      "operation": "parse-csv",
+      "context": {
+        "policy": "rfc4180-table"
+      }
+    }
+  ],
+  "results": [
+    {
+      "caseId": "csv.two-records",
+      "ruleId": "csv.record-terminator",
+      "caseHash": "6f2703c4ce20f8b7e915bf05507dbcaefc57ca79c3e761e011bed46d86fa77c6",
+      "adapter": "csv-parse",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"a\",\"b\"],[\"c\",\"d\"]]"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "[[\"a\",\"b\"],[\"c\",\"d\"]]"
+      },
+      "durationMs": 20
+    },
+    {
+      "caseId": "csv.quoted-comma",
+      "ruleId": "csv.quoted-fields",
+      "caseHash": "2c85c63bc51c0dec6fb80207c997fed96a834229bef577cad7b5f601dd01571e",
+      "adapter": "csv-parse",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"a,b\",\"c\"]]"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "[[\"a,b\",\"c\"]]"
+      },
+      "durationMs": 19
+    },
+    {
+      "caseId": "csv.escaped-quote",
+      "ruleId": "csv.quoted-fields",
+      "caseHash": "2eeb182aa429daa235693cb7309af57d8d7a2101c34864634908366374d52e95",
+      "adapter": "csv-parse",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"a\\\"b\",\"c\"]]"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "[[\"a\\\"b\",\"c\"]]"
+      },
+      "durationMs": 19
+    },
+    {
+      "caseId": "csv.embedded-crlf",
+      "ruleId": "csv.quoted-fields",
+      "caseHash": "3821644cb1afa0b847f70c82160dfecdf0ba32f1ca88272aa2a8009abc8d13d3",
+      "adapter": "csv-parse",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"a\\r\\nb\",\"c\"]]"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "[[\"a\\r\\nb\",\"c\"]]"
+      },
+      "durationMs": 19
+    },
+    {
+      "caseId": "csv.leading-zeroes",
+      "ruleId": "csv.preserve-field-text",
+      "caseHash": "23311805ab9414e9570bc0bf36c6a22e5bc59a1ae98710bb11cd9bc72b050f48",
+      "adapter": "csv-parse",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"007\",\"00012\"]]"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "[[\"007\",\"00012\"]]"
+      },
+      "durationMs": 23
+    },
+    {
+      "caseId": "csv.large-integer-text",
+      "ruleId": "csv.preserve-field-text",
+      "caseHash": "7a62757b2fdc3befb25354c1cdfecb0a3faefdcc1ffff5340ef68d4c7430cb80",
+      "adapter": "csv-parse",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"9007199254740993\",\"18446744073709551615\"]]"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "[[\"9007199254740993\",\"18446744073709551615\"]]"
+      },
+      "durationMs": 23
+    },
+    {
+      "caseId": "csv.null-and-empty",
+      "ruleId": "csv.preserve-field-text",
+      "caseHash": "54f94f687a0887b88a27858ef1d005479ba7edc55d36914c8f74b509a4bbce35",
+      "adapter": "csv-parse",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"NULL\",\"\",\"Null\"]]"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "[[\"NULL\",\"\",\"Null\"]]"
+      },
+      "durationMs": 23
+    },
+    {
+      "caseId": "csv.spaces",
+      "ruleId": "csv.preserve-field-text",
+      "caseHash": "ce388fbccd5e7fc73b8a1ec70a7907c6b354d065a4ce7991bb4c6c0f15192194",
+      "adapter": "csv-parse",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "[[\" a \",\" b \"]]"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "[[\" a \",\" b \"]]"
+      },
+      "durationMs": 22
+    },
+    {
+      "caseId": "csv.empty-quoted",
+      "ruleId": "csv.preserve-field-text",
+      "caseHash": "62daa383a83965318cdd848b7e6ad0b6a627a3323f836faceabce38716b19a09",
+      "adapter": "csv-parse",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"\",\"x\"]]"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "[[\"\",\"x\"]]"
+      },
+      "durationMs": 16
+    },
+    {
+      "caseId": "csv.final-crlf",
+      "ruleId": "csv.record-terminator",
+      "caseHash": "7d7252235d388aaeb927f6146dbd9c13c09e780582fcbcc46222f3bf011ba1da",
+      "adapter": "csv-parse",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"a\",\"b\"]]"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "[[\"a\",\"b\"]]"
+      },
+      "durationMs": 18
+    },
+    {
+      "caseId": "csv.two-records-final-crlf",
+      "ruleId": "csv.record-terminator",
+      "caseHash": "1d671dfbf789851fa2df12e37f78dfda14efaff74463b2049a942b58e0810012",
+      "adapter": "csv-parse",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"a\",\"b\"],[\"c\",\"d\"]]"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "[[\"a\",\"b\"],[\"c\",\"d\"]]"
+      },
+      "durationMs": 20
+    },
+    {
+      "caseId": "csv.formula-text",
+      "ruleId": "csv.preserve-field-text",
+      "caseHash": "f861a62742b480ba83e08dc0a96509748d3ac9f94cd9e68f474195f3a0301ffe",
+      "adapter": "csv-parse",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "[[\"=1+1\",\"safe\"]]"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "[[\"=1+1\",\"safe\"]]"
+      },
+      "durationMs": 18
+    }
+  ],
+  "commandExitCode": 0,
+  "installationLock": {
+    "name": "bpl-version-check",
+    "version": "0.0.0",
+    "lockfileVersion": 3,
+    "requires": true,
+    "packages": {
+      "": {
+        "name": "bpl-version-check",
+        "version": "0.0.0",
+        "dependencies": {
+          "bad-pattern-list": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-r95zsL/bad-pattern-list-0.2.0.tgz",
+          "csv-parse": "7.0.3"
+        }
+      },
+      "node_modules/bad-pattern-list": {
+        "version": "0.2.0",
+        "resolved": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-r95zsL/bad-pattern-list-0.2.0.tgz",
+        "integrity": "sha512-9dK8ssXBhlp626aXtaph/HacXguRujTVgeQknvOdGza5ckzyyWJdRrLGC39CR82+Wm2ldH1a6f44/UKYumHXOQ==",
+        "license": "MIT",
+        "bin": {
+          "bad-pattern-list": "dist/cli.js",
+          "bpl": "dist/cli.js"
+        },
+        "engines": {
+          "node": ">=22"
+        }
+      },
+      "node_modules/csv-parse": {
+        "version": "7.0.3",
+        "resolved": "https://registry.npmjs.org/csv-parse/-/csv-parse-7.0.3.tgz",
+        "integrity": "sha512-YFd3QM/yo17vH91L1IOZuvl09zM0zEEtdfTcOCKWcMdM++MNaQSyp09slXyFCLaPXvHstQFx/xC8myiFHSMUvw==",
+        "license": "MIT"
+      }
+    }
+  },
+  "dependencyTree": {
+    "version": "0.0.0",
+    "name": "bpl-version-check",
+    "dependencies": {
+      "bad-pattern-list": {
+        "version": "0.2.0",
+        "resolved": "file:/var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-r95zsL/bad-pattern-list-0.2.0.tgz",
+        "overridden": false
+      },
+      "csv-parse": {
+        "version": "7.0.3",
+        "resolved": "https://registry.npmjs.org/csv-parse/-/csv-parse-7.0.3.tgz",
+        "overridden": false
+      }
+    }
+  },
+  "versionExperiment": {
+    "referenceRevision": "4b61285f01bdbacd214f5c88a12d2ee12ed21cd5",
+    "packedProjectSha256": "1f6d25d0f253dacc4027872181fdfb27fab136991fb637323380b9f94e70bb17",
+    "package": "csv-parse",
+    "version": "7.0.3",
+    "adapter": "csv-parse",
+    "policy": "Isolated install; dependency lifecycle scripts disabled; reference baseline unchanged."
+  }
+}

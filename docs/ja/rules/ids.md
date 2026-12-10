@@ -2,6 +2,9 @@
 
 [国・地域から探す](countries.md) · [ルールIDから探す](ids.md)
 
+- [`csv.preserve-field-text`](csv.preserve-field-text.md) — CSVの値を文字列として保持する
+- [`csv.quoted-fields`](csv.quoted-fields.md) — CSVの引用符内の区切り文字を保持する
+- [`csv.record-terminator`](csv.record-terminator.md) — 末尾の改行と空レコードを区別する
 - [`date.east-asia-calendar-day`](date.east-asia-calendar-day.md) — 東アジアの過去の日付にも当時の規則を使う
 - [`date.elapsed-day-duration`](date.elapsed-day-duration.md) — 1日分の経過時間を24時間として加える
 - [`date.epoch-milliseconds`](date.epoch-milliseconds.md) — 32ビット境界を越えてepochミリ秒を保持する
@@ -10,12 +13,18 @@
 - [`date.lord-howe-calendar-day`](date.lord-howe-calendar-day.md) — ロードハウ島の30分の切り替えを扱う
 - [`date.north-america-calendar-day`](date.north-america-calendar-day.md) — 米国・カナダの場所ごとの翌日を計算する
 - [`date.utc-calendar-day`](date.utc-calendar-day.md) — UTCの暦の1日を基準として測る
+- [`decimal.exact-addition`](decimal.exact-addition.md) — 十進数を二進数に変換せず加算する
+- [`decimal.nearest-ties`](decimal.nearest-ties.md) — 丸めの境界でどちらを選ぶか明示する
+- [`decimal.toward-zero`](decimal.toward-zero.md) — 切り捨ての方向を負数でも区別する
 - [`email.ascii-mailbox-syntax`](email.ascii-mailbox-syntax.md) — 採用したASCIIメールアドレス構文を検証する
 - [`email.dns-label-length`](email.dns-label-length.md) — メールドメイン内の各DNSラベルを確認する
 - [`email.smtp-domain-label-syntax`](email.smtp-domain-label-syntax.md) — SMTPのドメインラベルで文字の位置を検証する
 - [`email.smtp-local-length`](email.smtp-local-length.md) — メールのローカル部を64オクテットで区切る
 - [`email.smtp-path-length`](email.smtp-path-length.md) — SMTPのパス全体の長さを確認する
 - [`email.smtp-quoted-local`](email.smtp-quoted-local.md) — SMTPの引用符付きローカル部と制御文字を区別する
+- [`identifier.jp-corporate-checksum`](identifier.jp-corporate-checksum.md) — 日本の法人番号の桁数とチェック桁
+- [`identifier.lei-roc-checksum`](identifier.lei-roc-checksum.md) — LEI の文字形式とチェック桁
+- [`json.exact-integer-value`](json.exact-integer-value.md) — JSONの整数値を丸めずに保持する
 - [`name.nonempty-code-units`](name.nonempty-code-units.md) — 空白を削除せず、空文字かどうかを調べる
 - [`name.preserve-original`](name.preserve-original.md) — 入力された文字列をそのまま保持する
 - [`phone.cn-mobile-length`](phone.cn-mobile-length.md) — 中国の対象モバイル接頭辞の国内有効桁数を検証する

@@ -1,0 +1,1381 @@
+{
+  "schemaVersion": 1,
+  "concurrency": 4,
+  "generatedAt": "2026-12-10T21:49:15.163Z",
+  "environment": {
+    "node": "v24.22.1",
+    "executableSha256": "0443f59be2459c191da8719eae15b66e904c2bc8588a1cf7b267a01227021af6",
+    "platform": "darwin",
+    "arch": "arm64",
+    "icu": "78.3",
+    "tz": "2026a",
+    "locale": "en-US",
+    "timeZone": "America/New_York"
+  },
+  "revision": "unavailable",
+  "dirty": false,
+  "buildHash": "d33208ee5b96b39e68db7b0d640fdee75305c1bfc797ec7257f196075b0df505",
+  "lockHash": "06963b4f832991f3603992886078d90b523567b673d13ac98b71b243d4383f4b",
+  "datasetHash": "5d56cedc68046cd9fc8f40ce8d2af50643e1a64a28d78129c659577da3d6a18d",
+  "rulesHash": "3fedeb2b6299eda3583d93daf151773d90dac5d74bb623c97fc3feab35c6380c",
+  "rules": [
+    {
+      "id": "decimal.exact-addition",
+      "revision": "1",
+      "title": "Add decimal values without binary conversion",
+      "kind": "policy",
+      "assertion": "Return the exact sum of the two bounded decimal strings as a plain decimal string without redundant fractional zeroes.",
+      "scope": {
+        "countries": [],
+        "operations": [
+          "decimal-add"
+        ],
+        "period": "Project contract revision 1, adopted 2026-12-10, using General Decimal Arithmetic 1.70 rounding definitions."
+      },
+      "exceptions": [
+        "This is an arithmetic contract, not a currency-scale, accounting, invoice, or tax rule.",
+        "Signed-zero preservation, exponent notation and values outside the bounded plain-decimal profile are not covered."
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/daops.html#refadd",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic operations: add",
+          "note": "Addition aligns decimal coefficients and adds their signed values before applying the chosen precision. The bounded project inputs fit within the configured 50-digit precision."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ]
+    },
+    {
+      "id": "decimal.nearest-ties",
+      "revision": "1",
+      "title": "Select the tie-breaking rule explicitly",
+      "kind": "policy",
+      "assertion": "Round the exact decimal value to the requested fractional places. half-up resolves exact ties away from zero; half-even resolves ties to an even retained digit.",
+      "scope": {
+        "countries": [],
+        "operations": [
+          "decimal-round"
+        ],
+        "period": "Project contract revision 1, adopted 2026-12-10, using General Decimal Arithmetic 1.70 rounding definitions."
+      },
+      "exceptions": [
+        "This is an arithmetic contract, not a currency-scale, accounting, invoice, or tax rule.",
+        "Signed-zero preservation, exponent notation and values outside the bounded plain-decimal profile are not covered."
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/damodel.html",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic context: rounding algorithms",
+          "note": "The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ]
+    },
+    {
+      "id": "decimal.toward-zero",
+      "revision": "1",
+      "title": "Truncate toward zero, not toward negative infinity",
+      "kind": "policy",
+      "assertion": "Discard fractional digits beyond the requested places without increasing the magnitude, including for negative values.",
+      "scope": {
+        "countries": [],
+        "operations": [
+          "decimal-round"
+        ],
+        "period": "Project contract revision 1, adopted 2026-12-10, using General Decimal Arithmetic 1.70 rounding definitions."
+      },
+      "exceptions": [
+        "This is an arithmetic contract, not a currency-scale, accounting, invoice, or tax rule.",
+        "Signed-zero preservation, exponent notation and values outside the bounded plain-decimal profile are not covered."
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/damodel.html",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic context: rounding algorithms",
+          "note": "The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ]
+    }
+  ],
+  "timeoutMs": 3000,
+  "adapters": [
+    {
+      "id": "decimal-js",
+      "domain": "decimal",
+      "package": "decimal.js",
+      "version": "10.6.0",
+      "license": "MIT",
+      "settings": "Decimal.clone({precision:50}); string inputs; plus().toFixed() or toFixed(decimalPlaces, explicit rounding); 20 integer and 20 fractional digit limits",
+      "lineage": "decimal.js arbitrary-precision decimal arithmetic",
+      "availability": "installed",
+      "lockVersion": "10.6.0",
+      "lockMatches": true
+    }
+  ],
+  "summary": {
+    "match": 18,
+    "mismatch": 0,
+    "unsupported": 0,
+    "execution-error": 0,
+    "unresolved": 0
+  },
+  "cases": [
+    {
+      "schemaVersion": 1,
+      "id": "decimal.add-tenths",
+      "ruleId": "decimal.exact-addition",
+      "ruleRevision": "1",
+      "title": "Add tenths",
+      "assumption": "Binary floating-point addition always preserves decimal input values.",
+      "rationale": "Align decimal places and add the signed integer coefficients. No preliminary binary conversion is part of the expected operation.",
+      "countries": [],
+      "tags": [
+        "decimal",
+        "boundary",
+        "decimal-add"
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/daops.html#refadd",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic operations: add",
+          "note": "Addition aligns decimal coefficients and adds their signed values before applying the chosen precision. The bounded project inputs fit within the configured 50-digit precision."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored decimal arithmetic fixtures; expected values independently checked with Python decimal."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "0.3"
+      },
+      "input": "0.1",
+      "domain": "decimal",
+      "operation": "decimal-add",
+      "context": {
+        "operand": "0.2"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "decimal.add-seven-tenths",
+      "ruleId": "decimal.exact-addition",
+      "ruleRevision": "1",
+      "title": "Add seven tenths",
+      "assumption": "Binary floating-point addition always preserves decimal input values.",
+      "rationale": "Align decimal places and add the signed integer coefficients. No preliminary binary conversion is part of the expected operation.",
+      "countries": [],
+      "tags": [
+        "decimal",
+        "boundary",
+        "decimal-add"
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/daops.html#refadd",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic operations: add",
+          "note": "Addition aligns decimal coefficients and adds their signed values before applying the chosen precision. The bounded project inputs fit within the configured 50-digit precision."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored decimal arithmetic fixtures; expected values independently checked with Python decimal."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "0.8"
+      },
+      "input": "0.7",
+      "domain": "decimal",
+      "operation": "decimal-add",
+      "context": {
+        "operand": "0.1"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "decimal.add-negative-tenths",
+      "ruleId": "decimal.exact-addition",
+      "ruleRevision": "1",
+      "title": "Add negative tenths",
+      "assumption": "Binary floating-point addition always preserves decimal input values.",
+      "rationale": "Align decimal places and add the signed integer coefficients. No preliminary binary conversion is part of the expected operation.",
+      "countries": [],
+      "tags": [
+        "decimal",
+        "boundary",
+        "decimal-add"
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/daops.html#refadd",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic operations: add",
+          "note": "Addition aligns decimal coefficients and adds their signed values before applying the chosen precision. The bounded project inputs fit within the configured 50-digit precision."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored decimal arithmetic fixtures; expected values independently checked with Python decimal."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "-0.3"
+      },
+      "input": "-0.1",
+      "domain": "decimal",
+      "operation": "decimal-add",
+      "context": {
+        "operand": "-0.2"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "decimal.add-integer-successor",
+      "ruleId": "decimal.exact-addition",
+      "ruleRevision": "1",
+      "title": "Add integer successor",
+      "assumption": "Binary floating-point addition always preserves decimal input values.",
+      "rationale": "Align decimal places and add the signed integer coefficients. No preliminary binary conversion is part of the expected operation.",
+      "countries": [],
+      "tags": [
+        "decimal",
+        "boundary",
+        "decimal-add"
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/daops.html#refadd",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic operations: add",
+          "note": "Addition aligns decimal coefficients and adds their signed values before applying the chosen precision. The bounded project inputs fit within the configured 50-digit precision."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored decimal arithmetic fixtures; expected values independently checked with Python decimal."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "9007199254740993"
+      },
+      "input": "9007199254740992",
+      "domain": "decimal",
+      "operation": "decimal-add",
+      "context": {
+        "operand": "1"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "decimal.add-integer-cancellation",
+      "ruleId": "decimal.exact-addition",
+      "ruleRevision": "1",
+      "title": "Add integer cancellation",
+      "assumption": "Binary floating-point addition always preserves decimal input values.",
+      "rationale": "Align decimal places and add the signed integer coefficients. No preliminary binary conversion is part of the expected operation.",
+      "countries": [],
+      "tags": [
+        "decimal",
+        "boundary",
+        "decimal-add"
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/daops.html#refadd",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic operations: add",
+          "note": "Addition aligns decimal coefficients and adds their signed values before applying the chosen precision. The bounded project inputs fit within the configured 50-digit precision."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored decimal arithmetic fixtures; expected values independently checked with Python decimal."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "1"
+      },
+      "input": "9007199254740993",
+      "domain": "decimal",
+      "operation": "decimal-add",
+      "context": {
+        "operand": "-9007199254740992"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "decimal.add-trailing-zeroes",
+      "ruleId": "decimal.exact-addition",
+      "ruleRevision": "1",
+      "title": "Add trailing zeroes",
+      "assumption": "Binary floating-point addition always preserves decimal input values.",
+      "rationale": "Align decimal places and add the signed integer coefficients. No preliminary binary conversion is part of the expected operation.",
+      "countries": [],
+      "tags": [
+        "decimal",
+        "boundary",
+        "decimal-add"
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/daops.html#refadd",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic operations: add",
+          "note": "Addition aligns decimal coefficients and adds their signed values before applying the chosen precision. The bounded project inputs fit within the configured 50-digit precision."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored decimal arithmetic fixtures; expected values independently checked with Python decimal."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "3.5"
+      },
+      "input": "1.20",
+      "domain": "decimal",
+      "operation": "decimal-add",
+      "context": {
+        "operand": "2.30"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "decimal.round-positive-1005",
+      "ruleId": "decimal.nearest-ties",
+      "ruleRevision": "1",
+      "title": "Round positive 1005",
+      "assumption": "Every rounding function handles negative values and exact ties the same way.",
+      "rationale": "Round the exact decimal text to 2 fractional places with half-up. The decimal input is not first approximated by a binary64 value.",
+      "countries": [],
+      "tags": [
+        "decimal",
+        "boundary",
+        "decimal-round"
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/damodel.html",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic context: rounding algorithms",
+          "note": "The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored decimal arithmetic fixtures; expected values independently checked with Python decimal."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "1.01"
+      },
+      "input": "1.005",
+      "domain": "decimal",
+      "operation": "decimal-round",
+      "context": {
+        "decimalPlaces": 2,
+        "rounding": "half-up"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "decimal.round-positive-2675",
+      "ruleId": "decimal.nearest-ties",
+      "ruleRevision": "1",
+      "title": "Round positive 2675",
+      "assumption": "Every rounding function handles negative values and exact ties the same way.",
+      "rationale": "Round the exact decimal text to 2 fractional places with half-up. The decimal input is not first approximated by a binary64 value.",
+      "countries": [],
+      "tags": [
+        "decimal",
+        "boundary",
+        "decimal-round"
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/damodel.html",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic context: rounding algorithms",
+          "note": "The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored decimal arithmetic fixtures; expected values independently checked with Python decimal."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "2.68"
+      },
+      "input": "2.675",
+      "domain": "decimal",
+      "operation": "decimal-round",
+      "context": {
+        "decimalPlaces": 2,
+        "rounding": "half-up"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "decimal.round-negative-1005",
+      "ruleId": "decimal.nearest-ties",
+      "ruleRevision": "1",
+      "title": "Round negative 1005",
+      "assumption": "Every rounding function handles negative values and exact ties the same way.",
+      "rationale": "Round the exact decimal text to 2 fractional places with half-up. The decimal input is not first approximated by a binary64 value.",
+      "countries": [],
+      "tags": [
+        "decimal",
+        "boundary",
+        "decimal-round"
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/damodel.html",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic context: rounding algorithms",
+          "note": "The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored decimal arithmetic fixtures; expected values independently checked with Python decimal."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "-1.01"
+      },
+      "input": "-1.005",
+      "domain": "decimal",
+      "operation": "decimal-round",
+      "context": {
+        "decimalPlaces": 2,
+        "rounding": "half-up"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "decimal.round-negative-2675",
+      "ruleId": "decimal.nearest-ties",
+      "ruleRevision": "1",
+      "title": "Round negative 2675",
+      "assumption": "Every rounding function handles negative values and exact ties the same way.",
+      "rationale": "Round the exact decimal text to 2 fractional places with half-up. The decimal input is not first approximated by a binary64 value.",
+      "countries": [],
+      "tags": [
+        "decimal",
+        "boundary",
+        "decimal-round"
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/damodel.html",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic context: rounding algorithms",
+          "note": "The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored decimal arithmetic fixtures; expected values independently checked with Python decimal."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "-2.68"
+      },
+      "input": "-2.675",
+      "domain": "decimal",
+      "operation": "decimal-round",
+      "context": {
+        "decimalPlaces": 2,
+        "rounding": "half-up"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "decimal.round-positive-half-up",
+      "ruleId": "decimal.nearest-ties",
+      "ruleRevision": "1",
+      "title": "Round positive half up",
+      "assumption": "Every rounding function handles negative values and exact ties the same way.",
+      "rationale": "Round the exact decimal text to 0 fractional places with half-up. The decimal input is not first approximated by a binary64 value.",
+      "countries": [],
+      "tags": [
+        "decimal",
+        "boundary",
+        "decimal-round"
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/damodel.html",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic context: rounding algorithms",
+          "note": "The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored decimal arithmetic fixtures; expected values independently checked with Python decimal."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "3"
+      },
+      "input": "2.5",
+      "domain": "decimal",
+      "operation": "decimal-round",
+      "context": {
+        "decimalPlaces": 0,
+        "rounding": "half-up"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "decimal.round-negative-half-up",
+      "ruleId": "decimal.nearest-ties",
+      "ruleRevision": "1",
+      "title": "Round negative half up",
+      "assumption": "Every rounding function handles negative values and exact ties the same way.",
+      "rationale": "Round the exact decimal text to 0 fractional places with half-up. The decimal input is not first approximated by a binary64 value.",
+      "countries": [],
+      "tags": [
+        "decimal",
+        "boundary",
+        "decimal-round"
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/damodel.html",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic context: rounding algorithms",
+          "note": "The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored decimal arithmetic fixtures; expected values independently checked with Python decimal."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "-3"
+      },
+      "input": "-2.5",
+      "domain": "decimal",
+      "operation": "decimal-round",
+      "context": {
+        "decimalPlaces": 0,
+        "rounding": "half-up"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "decimal.round-even-lower",
+      "ruleId": "decimal.nearest-ties",
+      "ruleRevision": "1",
+      "title": "Round even lower",
+      "assumption": "Every rounding function handles negative values and exact ties the same way.",
+      "rationale": "Round the exact decimal text to 0 fractional places with half-even. The decimal input is not first approximated by a binary64 value.",
+      "countries": [],
+      "tags": [
+        "decimal",
+        "boundary",
+        "decimal-round"
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/damodel.html",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic context: rounding algorithms",
+          "note": "The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored decimal arithmetic fixtures; expected values independently checked with Python decimal."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "2"
+      },
+      "input": "2.5",
+      "domain": "decimal",
+      "operation": "decimal-round",
+      "context": {
+        "decimalPlaces": 0,
+        "rounding": "half-even"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "decimal.round-even-upper",
+      "ruleId": "decimal.nearest-ties",
+      "ruleRevision": "1",
+      "title": "Round even upper",
+      "assumption": "Every rounding function handles negative values and exact ties the same way.",
+      "rationale": "Round the exact decimal text to 0 fractional places with half-even. The decimal input is not first approximated by a binary64 value.",
+      "countries": [],
+      "tags": [
+        "decimal",
+        "boundary",
+        "decimal-round"
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/damodel.html",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic context: rounding algorithms",
+          "note": "The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored decimal arithmetic fixtures; expected values independently checked with Python decimal."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "4"
+      },
+      "input": "3.5",
+      "domain": "decimal",
+      "operation": "decimal-round",
+      "context": {
+        "decimalPlaces": 0,
+        "rounding": "half-even"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "decimal.round-negative-even-lower",
+      "ruleId": "decimal.nearest-ties",
+      "ruleRevision": "1",
+      "title": "Round negative even lower",
+      "assumption": "Every rounding function handles negative values and exact ties the same way.",
+      "rationale": "Round the exact decimal text to 0 fractional places with half-even. The decimal input is not first approximated by a binary64 value.",
+      "countries": [],
+      "tags": [
+        "decimal",
+        "boundary",
+        "decimal-round"
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/damodel.html",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic context: rounding algorithms",
+          "note": "The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored decimal arithmetic fixtures; expected values independently checked with Python decimal."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "-2"
+      },
+      "input": "-2.5",
+      "domain": "decimal",
+      "operation": "decimal-round",
+      "context": {
+        "decimalPlaces": 0,
+        "rounding": "half-even"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "decimal.round-negative-even-upper",
+      "ruleId": "decimal.nearest-ties",
+      "ruleRevision": "1",
+      "title": "Round negative even upper",
+      "assumption": "Every rounding function handles negative values and exact ties the same way.",
+      "rationale": "Round the exact decimal text to 0 fractional places with half-even. The decimal input is not first approximated by a binary64 value.",
+      "countries": [],
+      "tags": [
+        "decimal",
+        "boundary",
+        "decimal-round"
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/damodel.html",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic context: rounding algorithms",
+          "note": "The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored decimal arithmetic fixtures; expected values independently checked with Python decimal."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "-4"
+      },
+      "input": "-3.5",
+      "domain": "decimal",
+      "operation": "decimal-round",
+      "context": {
+        "decimalPlaces": 0,
+        "rounding": "half-even"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "decimal.round-positive-truncate",
+      "ruleId": "decimal.toward-zero",
+      "ruleRevision": "1",
+      "title": "Round positive truncate",
+      "assumption": "Every rounding function handles negative values and exact ties the same way.",
+      "rationale": "Round the exact decimal text to 2 fractional places with down. The decimal input is not first approximated by a binary64 value.",
+      "countries": [],
+      "tags": [
+        "decimal",
+        "boundary",
+        "decimal-round"
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/damodel.html",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic context: rounding algorithms",
+          "note": "The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored decimal arithmetic fixtures; expected values independently checked with Python decimal."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "1.23"
+      },
+      "input": "1.239",
+      "domain": "decimal",
+      "operation": "decimal-round",
+      "context": {
+        "decimalPlaces": 2,
+        "rounding": "down"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "decimal.round-negative-truncate",
+      "ruleId": "decimal.toward-zero",
+      "ruleRevision": "1",
+      "title": "Round negative truncate",
+      "assumption": "Every rounding function handles negative values and exact ties the same way.",
+      "rationale": "Round the exact decimal text to 2 fractional places with down. The decimal input is not first approximated by a binary64 value.",
+      "countries": [],
+      "tags": [
+        "decimal",
+        "boundary",
+        "decimal-round"
+      ],
+      "sources": [
+        {
+          "edition": "General Decimal Arithmetic 1.70 (2009-04-07)",
+          "url": "https://speleotrove.com/decimal/damodel.html",
+          "accessed": "2026-12-10",
+          "kind": "standard",
+          "section": "Arithmetic context: rounding algorithms",
+          "note": "The model distinguishes nearest with ties away from zero, nearest with ties to even, and truncation toward zero. A product must select a mode explicitly."
+        },
+        {
+          "edition": "Project decimal arithmetic contract revision 1",
+          "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/decimal.md",
+          "accessed": "2026-12-10",
+          "kind": "policy",
+          "section": "Bounded decimal arithmetic profile",
+          "note": "Plain decimal string inputs have at most 20 integer and 20 fractional digits. Addition returns a plain decimal string without redundant fractional zeroes; rounding returns the requested fixed number of fractional digits. No tax or currency policy is implied."
+        }
+      ],
+      "provenance": {
+        "kind": "synthetic",
+        "license": "MIT",
+        "attribution": "Project-authored decimal arithmetic fixtures; expected values independently checked with Python decimal."
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "-1.23"
+      },
+      "input": "-1.239",
+      "domain": "decimal",
+      "operation": "decimal-round",
+      "context": {
+        "decimalPlaces": 2,
+        "rounding": "down"
+      }
+    }
+  ],
+  "results": [
+    {
+      "caseId": "decimal.add-tenths",
+      "ruleId": "decimal.exact-addition",
+      "caseHash": "289508456c11b65d76d7389acb0d8bf3e051f923f85b74f507f82b5c93bfd7c9",
+      "adapter": "decimal-js",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "0.3"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "0.3"
+      },
+      "durationMs": 27
+    },
+    {
+      "caseId": "decimal.add-seven-tenths",
+      "ruleId": "decimal.exact-addition",
+      "caseHash": "ebba3da1f42f345efef99bfe5c1822f75d97a784dbb923a6a1ce278ce3449785",
+      "adapter": "decimal-js",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "0.8"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "0.8"
+      },
+      "durationMs": 19
+    },
+    {
+      "caseId": "decimal.add-negative-tenths",
+      "ruleId": "decimal.exact-addition",
+      "caseHash": "797b5499458eb3a0e2610f9a67b7ca3d6c167761507c11fa76170024b672f4c2",
+      "adapter": "decimal-js",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "-0.3"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "-0.3"
+      },
+      "durationMs": 19
+    },
+    {
+      "caseId": "decimal.add-integer-successor",
+      "ruleId": "decimal.exact-addition",
+      "caseHash": "5b0d7c553043b7c3dead5835316c408e3d483a1aa7d37691c0fa4f2ebd8c7251",
+      "adapter": "decimal-js",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "9007199254740993"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "9007199254740993"
+      },
+      "durationMs": 22
+    },
+    {
+      "caseId": "decimal.add-integer-cancellation",
+      "ruleId": "decimal.exact-addition",
+      "caseHash": "4178a3d7efa5788baef834eb2cb742b2695ae857d4ec702d1a852ef16eb564d2",
+      "adapter": "decimal-js",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "1"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "1"
+      },
+      "durationMs": 24
+    },
+    {
+      "caseId": "decimal.add-trailing-zeroes",
+      "ruleId": "decimal.exact-addition",
+      "caseHash": "de7228b3a8602891d0212b040ad9b142ea9103bbdeb7d86c935bf8db193965bf",
+      "adapter": "decimal-js",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "3.5"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "3.5"
+      },
+      "durationMs": 18
+    },
+    {
+      "caseId": "decimal.round-positive-1005",
+      "ruleId": "decimal.nearest-ties",
+      "caseHash": "82d446174a0067506177a4dad896fb4fb51b118a55323476c3c9281bcc7235d1",
+      "adapter": "decimal-js",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "1.01"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "1.01"
+      },
+      "durationMs": 18
+    },
+    {
+      "caseId": "decimal.round-positive-2675",
+      "ruleId": "decimal.nearest-ties",
+      "caseHash": "56d0fe872ca67c87e12d5b012fb0ac84397c84c956ac9c2f9d2e1a9c906121c2",
+      "adapter": "decimal-js",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "2.68"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "2.68"
+      },
+      "durationMs": 23
+    },
+    {
+      "caseId": "decimal.round-negative-1005",
+      "ruleId": "decimal.nearest-ties",
+      "caseHash": "4ea81376d2047e173de4a9f0ccd547140807b22683e7bfbe1298252a3a68e86a",
+      "adapter": "decimal-js",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "-1.01"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "-1.01"
+      },
+      "durationMs": 18
+    },
+    {
+      "caseId": "decimal.round-negative-2675",
+      "ruleId": "decimal.nearest-ties",
+      "caseHash": "1d4164b8da451000b730653988b4c83a15340e425a50489bc3e943c421849379",
+      "adapter": "decimal-js",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "-2.68"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "-2.68"
+      },
+      "durationMs": 21
+    },
+    {
+      "caseId": "decimal.round-positive-half-up",
+      "ruleId": "decimal.nearest-ties",
+      "caseHash": "ea7289d685437df7c33258bbce8d0f2e06ad440dfab467aeef388c8e44765b4f",
+      "adapter": "decimal-js",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "3"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "3"
+      },
+      "durationMs": 24
+    },
+    {
+      "caseId": "decimal.round-negative-half-up",
+      "ruleId": "decimal.nearest-ties",
+      "caseHash": "bb6e005e5eced94e84d094a64095f78c0ea79b44712ca07614a3df0308f916d2",
+      "adapter": "decimal-js",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "-3"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "-3"
+      },
+      "durationMs": 21
+    },
+    {
+      "caseId": "decimal.round-even-lower",
+      "ruleId": "decimal.nearest-ties",
+      "caseHash": "517a0288cbefa52b6d5345ab86d738ab2fc3ae7750d17a8d5bb8d5a4301ee93c",
+      "adapter": "decimal-js",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "2"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "2"
+      },
+      "durationMs": 21
+    },
+    {
+      "caseId": "decimal.round-even-upper",
+      "ruleId": "decimal.nearest-ties",
+      "caseHash": "f5fa7c59867155f0dcd750ff38e35d675ccd15bbeca629f25ffccb1b852aee25",
+      "adapter": "decimal-js",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "4"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "4"
+      },
+      "durationMs": 18
+    },
+    {
+      "caseId": "decimal.round-negative-even-lower",
+      "ruleId": "decimal.nearest-ties",
+      "caseHash": "60791f7240ba83ac36233b03d5df0d43957be1d2ba47b08c4571825684ef5f89",
+      "adapter": "decimal-js",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "-2"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "-2"
+      },
+      "durationMs": 22
+    },
+    {
+      "caseId": "decimal.round-negative-even-upper",
+      "ruleId": "decimal.nearest-ties",
+      "caseHash": "05d1b87b916c5e525ff381d7aece670414f7c1b6dabcb3feb9b7678d98c4d5a7",
+      "adapter": "decimal-js",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "-4"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "-4"
+      },
+      "durationMs": 24
+    },
+    {
+      "caseId": "decimal.round-positive-truncate",
+      "ruleId": "decimal.toward-zero",
+      "caseHash": "b9fd982f7ec14a08a0084775a4e813b338282d23cec9efe55159f7acfab849ac",
+      "adapter": "decimal-js",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "1.23"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "1.23"
+      },
+      "durationMs": 16
+    },
+    {
+      "caseId": "decimal.round-negative-truncate",
+      "ruleId": "decimal.toward-zero",
+      "caseHash": "1e9f34c2f9c7160b4a73c91103f5b0251323e9e41b1114894718682a3baab223",
+      "adapter": "decimal-js",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": "-1.23"
+      },
+      "outcome": {
+        "kind": "value",
+        "value": "-1.23"
+      },
+      "durationMs": 17
+    }
+  ],
+  "commandExitCode": 0,
+  "installationLock": {
+    "name": "bpl-version-check",
+    "version": "0.0.0",
+    "lockfileVersion": 3,
+    "requires": true,
+    "packages": {
+      "": {
+        "name": "bpl-version-check",
+        "version": "0.0.0",
+        "dependencies": {
+          "bad-pattern-list": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-r95zsL/bad-pattern-list-0.2.0.tgz",
+          "decimal.js": "10.6.0"
+        }
+      },
+      "node_modules/bad-pattern-list": {
+        "version": "0.2.0",
+        "resolved": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-r95zsL/bad-pattern-list-0.2.0.tgz",
+        "integrity": "sha512-9dK8ssXBhlp626aXtaph/HacXguRujTVgeQknvOdGza5ckzyyWJdRrLGC39CR82+Wm2ldH1a6f44/UKYumHXOQ==",
+        "license": "MIT",
+        "bin": {
+          "bad-pattern-list": "dist/cli.js",
+          "bpl": "dist/cli.js"
+        },
+        "engines": {
+          "node": ">=22"
+        }
+      },
+      "node_modules/decimal.js": {
+        "version": "10.6.0",
+        "resolved": "https://registry.npmjs.org/decimal.js/-/decimal.js-10.6.0.tgz",
+        "integrity": "sha512-YpgQiITW3JXGntzdUmyUR1V812Hn8T1YVXhCu+wO3OpS4eU9l4YdD3qjyiKdV6mvV29zapkMeD390UVEf2lkUg==",
+        "license": "MIT"
+      }
+    }
+  },
+  "dependencyTree": {
+    "version": "0.0.0",
+    "name": "bpl-version-check",
+    "dependencies": {
+      "bad-pattern-list": {
+        "version": "0.2.0",
+        "resolved": "file:/var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-r95zsL/bad-pattern-list-0.2.0.tgz",
+        "overridden": false
+      },
+      "decimal.js": {
+        "version": "10.6.0",
+        "resolved": "https://registry.npmjs.org/decimal.js/-/decimal.js-10.6.0.tgz",
+        "overridden": false
+      }
+    }
+  },
+  "versionExperiment": {
+    "referenceRevision": "4b61285f01bdbacd214f5c88a12d2ee12ed21cd5",
+    "packedProjectSha256": "1f6d25d0f253dacc4027872181fdfb27fab136991fb637323380b9f94e70bb17",
+    "package": "decimal.js",
+    "version": "10.6.0",
+    "adapter": "decimal-js",
+    "policy": "Isolated install; dependency lifecycle scripts disabled; reference baseline unchanged."
+  }
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "concurrency": 4,
-  "generatedAt": "2026-12-10T21:29:08.494Z",
+  "generatedAt": "2026-12-10T21:48:58.739Z",
   "environment": {
     "node": "v24.22.1",
     "executableSha256": "0443f59be2459c191da8719eae15b66e904c2bc8588a1cf7b267a01227021af6",
@@ -14,13 +14,14 @@
   },
   "revision": "unavailable",
   "dirty": false,
-  "buildHash": "64d546966ebd9b784edabe15cfa2fd43dd441be8a3878500209cbba34839b48a",
-  "lockHash": "412763253fd450d8f6f20496730d3731d4274f84e74748eab87cbd5b1126549d",
-  "datasetHash": "a3487613207683c1de7edcafb2926adb187233ff877890b11ab27510929dd41b",
-  "rulesHash": "871a7b71a2dc3e8ca93f7b3e43cbdd2d4965a0f283391ee55eb2b3377444d662",
+  "buildHash": "d33208ee5b96b39e68db7b0d640fdee75305c1bfc797ec7257f196075b0df505",
+  "lockHash": "06963b4f832991f3603992886078d90b523567b673d13ac98b71b243d4383f4b",
+  "datasetHash": "e93f6562d3365f08381f038609fc00d2aa7233a6ae14de9e595868ed66cbf7e8",
+  "rulesHash": "89a8bc5b12944b46d31d8a52502dbf81ff3170a296d192907f96610aff89298d",
   "rules": [
     {
       "id": "date.full-date-gregorian",
+      "revision": "1",
       "title": "Validate a strict Gregorian full-date",
       "kind": "policy",
       "assertion": "Accept exactly the four-digit year, two-digit month, and two-digit day full-date grammar with valid proleptic Gregorian calendar fields.",
@@ -76,6 +77,7 @@
     },
     {
       "id": "date.elapsed-day-duration",
+      "revision": "1",
       "title": "Add 24 elapsed hours",
       "kind": "official",
       "assertion": "Add 24 elapsed hours and report the elapsed duration as 24 hours, even when the local clock crosses a timezone transition.",
@@ -165,6 +167,7 @@
     },
     {
       "id": "date.eu-calendar-day",
+      "revision": "1",
       "title": "Measure European local calendar days",
       "kind": "official",
       "assertion": "Advance to the same local time on the next calendar date in the selected European zone, then measure elapsed hours using the cited offsets.",
@@ -283,6 +286,7 @@
     },
     {
       "id": "date.north-america-calendar-day",
+      "revision": "1",
       "title": "Measure North American local calendar days",
       "kind": "official",
       "assertion": "Advance one local calendar day in the selected US or Canadian zone and measure elapsed hours from its cited offsets.",
@@ -376,6 +380,7 @@
     },
     {
       "id": "date.east-asia-calendar-day",
+      "revision": "1",
       "title": "Measure historical and modern East Asian calendar days",
       "kind": "official",
       "assertion": "Advance one local calendar day in the specified East Asian zone and measure elapsed hours using the fixture-specific historical or modern offset rules.",
@@ -541,6 +546,7 @@
     },
     {
       "id": "date.lord-howe-calendar-day",
+      "revision": "1",
       "title": "Account for Lord Howe half-hour transitions",
       "kind": "official",
       "assertion": "Advance one local calendar day in Australia/Lord_Howe and account for the selected 30-minute offset increase when measuring elapsed hours.",
@@ -583,6 +589,7 @@
     },
     {
       "id": "date.utc-calendar-day",
+      "revision": "1",
       "title": "Measure a UTC calendar day",
       "kind": "standard",
       "assertion": "Advance one calendar date at the same UTC time and measure 24 elapsed hours in the ECMAScript time model.",
@@ -623,6 +630,7 @@
     },
     {
       "id": "date.epoch-milliseconds",
+      "revision": "1",
       "title": "Preserve epoch milliseconds across 32-bit second boundaries",
       "kind": "standard",
       "assertion": "Convert an explicit-offset ISO instant to its exact finite Unix-epoch millisecond count without signed or unsigned 32-bit wrapping.",
@@ -690,6 +698,7 @@
       "schemaVersion": 1,
       "id": "date.boundary-day-zero",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "Full-date boundary: day-zero",
       "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
       "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
@@ -727,6 +736,7 @@
       "schemaVersion": 1,
       "id": "date.boundary-day-one",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "Full-date boundary: day-one",
       "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
       "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
@@ -764,6 +774,7 @@
       "schemaVersion": 1,
       "id": "date.boundary-day-31",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "Full-date boundary: day-31",
       "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
       "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
@@ -801,6 +812,7 @@
       "schemaVersion": 1,
       "id": "date.boundary-day-32",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "Full-date boundary: day-32",
       "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
       "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
@@ -838,6 +850,7 @@
       "schemaVersion": 1,
       "id": "date.boundary-month-zero",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "Full-date boundary: month-zero",
       "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
       "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
@@ -875,6 +888,7 @@
       "schemaVersion": 1,
       "id": "date.boundary-month-12",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "Full-date boundary: month-12",
       "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
       "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
@@ -912,6 +926,7 @@
       "schemaVersion": 1,
       "id": "date.boundary-feb-28",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "Full-date boundary: feb-28",
       "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
       "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
@@ -949,6 +964,7 @@
       "schemaVersion": 1,
       "id": "date.boundary-feb-30",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "Full-date boundary: feb-30",
       "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
       "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
@@ -986,6 +1002,7 @@
       "schemaVersion": 1,
       "id": "date.boundary-year-0000",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "Full-date boundary: year-0000",
       "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
       "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
@@ -1023,6 +1040,7 @@
       "schemaVersion": 1,
       "id": "date.boundary-year-9999",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "Full-date boundary: year-9999",
       "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
       "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
@@ -1060,6 +1078,7 @@
       "schemaVersion": 1,
       "id": "date.boundary-year-five-digits",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "Full-date boundary: year-five-digits",
       "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
       "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
@@ -1097,6 +1116,7 @@
       "schemaVersion": 1,
       "id": "date.boundary-year-negative",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "Full-date boundary: year-negative",
       "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
       "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
@@ -1134,6 +1154,7 @@
       "schemaVersion": 1,
       "id": "date.boundary-missing-zero",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "Full-date boundary: missing-zero",
       "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
       "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
@@ -1171,6 +1192,7 @@
       "schemaVersion": 1,
       "id": "date.boundary-trailing-space",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "Full-date boundary: trailing-space",
       "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
       "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
@@ -1208,6 +1230,7 @@
       "schemaVersion": 1,
       "id": "date.boundary-timestamp-in-date",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "Full-date boundary: timestamp-in-date",
       "assumption": "Any date-like input or overflowing day is valid under a strict full-date contract.",
       "rationale": "Accept only the selected four-digit Gregorian full-date grammar with valid calendar fields. Rejecting a timestamp or expanded year is a contract choice, not a claim that other ISO formats are invalid. Year zero follows the proleptic Gregorian convention.",
@@ -1245,6 +1268,7 @@
       "schemaVersion": 1,
       "id": "date.epoch-epoch-zero",
       "ruleId": "date.epoch-milliseconds",
+      "ruleRevision": "1",
       "title": "Epoch conversion boundary: epoch-zero",
       "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
       "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
@@ -1297,6 +1321,7 @@
       "schemaVersion": 1,
       "id": "date.epoch-2038-before",
       "ruleId": "date.epoch-milliseconds",
+      "ruleRevision": "1",
       "title": "Epoch conversion boundary: 2038-before",
       "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
       "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
@@ -1349,6 +1374,7 @@
       "schemaVersion": 1,
       "id": "date.epoch-2038-at",
       "ruleId": "date.epoch-milliseconds",
+      "ruleRevision": "1",
       "title": "Epoch conversion boundary: 2038-at",
       "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
       "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
@@ -1401,6 +1427,7 @@
       "schemaVersion": 1,
       "id": "date.epoch-2038-after",
       "ruleId": "date.epoch-milliseconds",
+      "ruleRevision": "1",
       "title": "Epoch conversion boundary: 2038-after",
       "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
       "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
@@ -1453,6 +1480,7 @@
       "schemaVersion": 1,
       "id": "date.epoch-1901-before",
       "ruleId": "date.epoch-milliseconds",
+      "ruleRevision": "1",
       "title": "Epoch conversion boundary: 1901-before",
       "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
       "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
@@ -1505,6 +1533,7 @@
       "schemaVersion": 1,
       "id": "date.epoch-1901-at",
       "ruleId": "date.epoch-milliseconds",
+      "ruleRevision": "1",
       "title": "Epoch conversion boundary: 1901-at",
       "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
       "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
@@ -1557,6 +1586,7 @@
       "schemaVersion": 1,
       "id": "date.epoch-1901-after",
       "ruleId": "date.epoch-milliseconds",
+      "ruleRevision": "1",
       "title": "Epoch conversion boundary: 1901-after",
       "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
       "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
@@ -1609,6 +1639,7 @@
       "schemaVersion": 1,
       "id": "date.epoch-2106-before",
       "ruleId": "date.epoch-milliseconds",
+      "ruleRevision": "1",
       "title": "Epoch conversion boundary: 2106-before",
       "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
       "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
@@ -1661,6 +1692,7 @@
       "schemaVersion": 1,
       "id": "date.epoch-2106-at",
       "ruleId": "date.epoch-milliseconds",
+      "ruleRevision": "1",
       "title": "Epoch conversion boundary: 2106-at",
       "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
       "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
@@ -1713,6 +1745,7 @@
       "schemaVersion": 1,
       "id": "date.epoch-2106-after",
       "ruleId": "date.epoch-milliseconds",
+      "ruleRevision": "1",
       "title": "Epoch conversion boundary: 2106-after",
       "assumption": "Every Unix-epoch timestamp is limited to a signed 32-bit count of seconds.",
       "rationale": "Convert the explicit UTC instant to the exact epoch-millisecond count without wrapping or clamping. The fixture targets a storage-width boundary; passing does not establish compatibility with OS time_t, native addons, databases, or wire formats.",
@@ -1765,6 +1798,7 @@
       "schemaVersion": 1,
       "id": "date.de-spring",
       "ruleId": "date.eu-calendar-day",
+      "ruleRevision": "1",
       "title": "Berlin spring calendar-day boundary",
       "assumption": "One local calendar day always equals 24 elapsed hours",
       "rationale": "2024-03-30T12:00:00+01:00 to 2024-03-31T12:00:00+02:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -1834,6 +1868,7 @@
       "schemaVersion": 1,
       "id": "date.de-autumn",
       "ruleId": "date.eu-calendar-day",
+      "ruleRevision": "1",
       "title": "Berlin autumn calendar-day boundary",
       "assumption": "One local calendar day always equals 24 elapsed hours",
       "rationale": "2024-10-26T12:00:00+02:00 to 2024-10-27T12:00:00+01:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -1903,6 +1938,7 @@
       "schemaVersion": 1,
       "id": "date.de-spring-elapsed",
       "ruleId": "date.elapsed-day-duration",
+      "ruleRevision": "1",
       "title": "Berlin elapsed day crosses the spring transition",
       "assumption": "Adding one day and adding 24 hours preserve the same local hour",
       "rationale": "2024-03-30T12:00:00+01:00 to 2024-03-31T13:00:00+02:00. The elapsed interval is 24 hours. Adding 24 elapsed hours does not preserve the local hour across this transition.",
@@ -1972,6 +2008,7 @@
       "schemaVersion": 1,
       "id": "date.fr-spring",
       "ruleId": "date.eu-calendar-day",
+      "ruleRevision": "1",
       "title": "Paris spring calendar-day boundary",
       "assumption": "One local calendar day always equals 24 elapsed hours",
       "rationale": "2024-03-30T12:00:00+01:00 to 2024-03-31T12:00:00+02:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -2041,6 +2078,7 @@
       "schemaVersion": 1,
       "id": "date.fr-autumn",
       "ruleId": "date.eu-calendar-day",
+      "ruleRevision": "1",
       "title": "Paris autumn calendar-day boundary",
       "assumption": "One local calendar day always equals 24 elapsed hours",
       "rationale": "2024-10-26T12:00:00+02:00 to 2024-10-27T12:00:00+01:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -2110,6 +2148,7 @@
       "schemaVersion": 1,
       "id": "date.it-spring",
       "ruleId": "date.eu-calendar-day",
+      "ruleRevision": "1",
       "title": "Rome spring calendar-day boundary",
       "assumption": "One local calendar day always equals 24 elapsed hours",
       "rationale": "2024-03-30T12:00:00+01:00 to 2024-03-31T12:00:00+02:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -2179,6 +2218,7 @@
       "schemaVersion": 1,
       "id": "date.it-autumn",
       "ruleId": "date.eu-calendar-day",
+      "ruleRevision": "1",
       "title": "Rome autumn calendar-day boundary",
       "assumption": "One local calendar day always equals 24 elapsed hours",
       "rationale": "2024-10-26T12:00:00+02:00 to 2024-10-27T12:00:00+01:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -2248,6 +2288,7 @@
       "schemaVersion": 1,
       "id": "date.es-spring",
       "ruleId": "date.eu-calendar-day",
+      "ruleRevision": "1",
       "title": "Madrid spring calendar-day boundary",
       "assumption": "One local calendar day always equals 24 elapsed hours",
       "rationale": "2024-03-30T12:00:00+01:00 to 2024-03-31T12:00:00+02:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -2317,6 +2358,7 @@
       "schemaVersion": 1,
       "id": "date.es-autumn",
       "ruleId": "date.eu-calendar-day",
+      "ruleRevision": "1",
       "title": "Madrid autumn calendar-day boundary",
       "assumption": "One local calendar day always equals 24 elapsed hours",
       "rationale": "2024-10-26T12:00:00+02:00 to 2024-10-27T12:00:00+01:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -2386,6 +2428,7 @@
       "schemaVersion": 1,
       "id": "date.nl-spring",
       "ruleId": "date.eu-calendar-day",
+      "ruleRevision": "1",
       "title": "Amsterdam spring calendar-day boundary",
       "assumption": "One local calendar day always equals 24 elapsed hours",
       "rationale": "2024-03-30T12:00:00+01:00 to 2024-03-31T12:00:00+02:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -2462,6 +2505,7 @@
       "schemaVersion": 1,
       "id": "date.nl-autumn",
       "ruleId": "date.eu-calendar-day",
+      "ruleRevision": "1",
       "title": "Amsterdam autumn calendar-day boundary",
       "assumption": "One local calendar day always equals 24 elapsed hours",
       "rationale": "2024-10-26T12:00:00+02:00 to 2024-10-27T12:00:00+01:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -2538,6 +2582,7 @@
       "schemaVersion": 1,
       "id": "date.ie-spring",
       "ruleId": "date.eu-calendar-day",
+      "ruleRevision": "1",
       "title": "Dublin spring calendar-day boundary",
       "assumption": "One local calendar day always equals 24 elapsed hours",
       "rationale": "2024-03-30T12:00:00+00:00 to 2024-03-31T12:00:00+01:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -2607,6 +2652,7 @@
       "schemaVersion": 1,
       "id": "date.ie-autumn",
       "ruleId": "date.eu-calendar-day",
+      "ruleRevision": "1",
       "title": "Dublin autumn calendar-day boundary",
       "assumption": "One local calendar day always equals 24 elapsed hours",
       "rationale": "2024-10-26T12:00:00+01:00 to 2024-10-27T12:00:00+00:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -2676,6 +2722,7 @@
       "schemaVersion": 1,
       "id": "date.es-canary-spring",
       "ruleId": "date.eu-calendar-day",
+      "ruleRevision": "1",
       "title": "Canary Islands use a different zone from Madrid",
       "assumption": "A country code uniquely determines a timezone",
       "rationale": "2024-03-30T12:00:00+00:00 to 2024-03-31T12:00:00+01:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -2745,6 +2792,7 @@
       "schemaVersion": 1,
       "id": "date.ca-toronto-spring",
       "ruleId": "date.north-america-calendar-day",
+      "ruleRevision": "1",
       "title": "Toronto spring boundary",
       "assumption": "One local calendar day always equals 24 elapsed hours",
       "rationale": "2024-03-09T12:00:00-05:00 to 2024-03-10T12:00:00-04:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -2807,6 +2855,7 @@
       "schemaVersion": 1,
       "id": "date.ca-toronto-autumn",
       "ruleId": "date.north-america-calendar-day",
+      "ruleRevision": "1",
       "title": "Toronto autumn boundary",
       "assumption": "One local calendar day always equals 24 elapsed hours",
       "rationale": "2024-11-02T12:00:00-04:00 to 2024-11-03T12:00:00-05:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -2869,6 +2918,7 @@
       "schemaVersion": 1,
       "id": "date.ca-toronto-spring-elapsed",
       "ruleId": "date.elapsed-day-duration",
+      "ruleRevision": "1",
       "title": "Toronto elapsed day differs from a calendar day",
       "assumption": "One day and 24 hours are interchangeable durations",
       "rationale": "2024-03-09T12:00:00-05:00 to 2024-03-10T13:00:00-04:00. The elapsed interval is 24 hours. Adding 24 elapsed hours does not preserve the local hour across this transition.",
@@ -2931,6 +2981,7 @@
       "schemaVersion": 1,
       "id": "date.ca-st-johns-spring",
       "ruleId": "date.north-america-calendar-day",
+      "ruleRevision": "1",
       "title": "St Johns spring boundary",
       "assumption": "One local calendar day always equals 24 elapsed hours",
       "rationale": "2024-03-09T12:00:00-03:30 to 2024-03-10T12:00:00-02:30. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -2993,6 +3044,7 @@
       "schemaVersion": 1,
       "id": "date.ca-st-johns-autumn",
       "ruleId": "date.north-america-calendar-day",
+      "ruleRevision": "1",
       "title": "St Johns autumn boundary",
       "assumption": "One local calendar day always equals 24 elapsed hours",
       "rationale": "2024-11-02T12:00:00-02:30 to 2024-11-03T12:00:00-03:30. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -3055,6 +3107,7 @@
       "schemaVersion": 1,
       "id": "date.ca-regina-no-dst",
       "ruleId": "date.north-america-calendar-day",
+      "ruleRevision": "1",
       "title": "Regina does not follow Toronto spring rules",
       "assumption": "Every region of Canada changes clocks on the same date",
       "rationale": "2024-03-09T12:00:00-06:00 to 2024-03-10T12:00:00-06:00. The elapsed interval is 24 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -3110,6 +3163,7 @@
       "schemaVersion": 1,
       "id": "date.us-phoenix-no-dst",
       "ruleId": "date.north-america-calendar-day",
+      "ruleRevision": "1",
       "title": "Phoenix does not follow New York spring rules",
       "assumption": "Every US location observes daylight saving time",
       "rationale": "2024-03-09T12:00:00-07:00 to 2024-03-10T12:00:00-07:00. The elapsed interval is 24 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -3165,6 +3219,7 @@
       "schemaVersion": 1,
       "id": "date.cn-historical-spring",
       "ruleId": "date.east-asia-calendar-day",
+      "ruleRevision": "1",
       "title": "Shanghai historical daylight-saving boundary",
       "assumption": "A place without DST today never had DST in historical records",
       "rationale": "1987-04-11T12:00:00+08:00 to 1987-04-12T12:00:00+09:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -3234,6 +3289,7 @@
       "schemaVersion": 1,
       "id": "date.cn-historical-autumn",
       "ruleId": "date.east-asia-calendar-day",
+      "ruleRevision": "1",
       "title": "Shanghai historical daylight-saving boundary",
       "assumption": "A place without DST today never had DST in historical records",
       "rationale": "1987-09-12T12:00:00+09:00 to 1987-09-13T12:00:00+08:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -3303,6 +3359,7 @@
       "schemaVersion": 1,
       "id": "date.cn-year-boundary",
       "ruleId": "date.east-asia-calendar-day",
+      "ruleRevision": "1",
       "title": "Shanghai 2024 year boundary without DST",
       "assumption": "Historical daylight-saving rules can be reused for every year",
       "rationale": "2024-12-31T12:00:00+08:00 to 2025-01-01T12:00:00+08:00. The elapsed interval is 24 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -3365,6 +3422,7 @@
       "schemaVersion": 1,
       "id": "date.hk-historical-spring",
       "ruleId": "date.east-asia-calendar-day",
+      "ruleRevision": "1",
       "title": "Hong Kong historical daylight-saving boundary",
       "assumption": "A place without DST today never had DST in historical records",
       "rationale": "1979-05-12T12:00:00+08:00 to 1979-05-13T12:00:00+09:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -3434,6 +3492,7 @@
       "schemaVersion": 1,
       "id": "date.hk-historical-autumn",
       "ruleId": "date.east-asia-calendar-day",
+      "ruleRevision": "1",
       "title": "Hong Kong historical daylight-saving boundary",
       "assumption": "A place without DST today never had DST in historical records",
       "rationale": "1979-10-20T12:00:00+09:00 to 1979-10-21T12:00:00+08:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -3503,6 +3562,7 @@
       "schemaVersion": 1,
       "id": "date.hk-year-boundary",
       "ruleId": "date.east-asia-calendar-day",
+      "ruleRevision": "1",
       "title": "Hong Kong 2024 year boundary without DST",
       "assumption": "Historical daylight-saving rules can be reused for every year",
       "rationale": "2024-12-31T12:00:00+08:00 to 2025-01-01T12:00:00+08:00. The elapsed interval is 24 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -3565,6 +3625,7 @@
       "schemaVersion": 1,
       "id": "date.tw-historical-spring",
       "ruleId": "date.east-asia-calendar-day",
+      "ruleRevision": "1",
       "title": "Taipei historical daylight-saving boundary",
       "assumption": "A place without DST today never had DST in historical records",
       "rationale": "1979-06-30T12:00:00+08:00 to 1979-07-01T12:00:00+09:00. The elapsed interval is 23 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -3634,6 +3695,7 @@
       "schemaVersion": 1,
       "id": "date.tw-historical-autumn",
       "ruleId": "date.east-asia-calendar-day",
+      "ruleRevision": "1",
       "title": "Taipei historical daylight-saving boundary",
       "assumption": "A place without DST today never had DST in historical records",
       "rationale": "1979-09-30T12:00:00+09:00 to 1979-10-01T12:00:00+08:00. The elapsed interval is 25 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -3703,6 +3765,7 @@
       "schemaVersion": 1,
       "id": "date.tw-year-boundary",
       "ruleId": "date.east-asia-calendar-day",
+      "ruleRevision": "1",
       "title": "Taipei 2024 year boundary without DST",
       "assumption": "Historical daylight-saving rules can be reused for every year",
       "rationale": "2024-12-31T12:00:00+08:00 to 2025-01-01T12:00:00+08:00. The elapsed interval is 24 hours. This is a calendar-day increment at noon, not an ambiguous local-time parsing test.",
@@ -3765,6 +3828,7 @@
       "schemaVersion": 1,
       "id": "date.leap-2024",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "Leap day exists in a leap year",
       "assumption": "Every date parses the same way and every day lasts 24 hours",
       "rationale": "2024 is divisible by four and not by 100, so February 29 is accepted.",
@@ -3816,6 +3880,7 @@
       "schemaVersion": 1,
       "id": "date.not-leap-2023",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "February does not always have 29 days",
       "assumption": "Every date parses the same way and every day lasts 24 hours",
       "rationale": "2023 is not divisible by four, so February 29 is rejected.",
@@ -3867,6 +3932,7 @@
       "schemaVersion": 1,
       "id": "date.century-1900",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "Divisibility by four alone is insufficient",
       "assumption": "Every date parses the same way and every day lasts 24 hours",
       "rationale": "1900 is divisible by 100 but not by 400, so February 29 is rejected.",
@@ -3918,6 +3984,7 @@
       "schemaVersion": 1,
       "id": "date.century-2000",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "A century divisible by 400 is a leap year",
       "assumption": "Every date parses the same way and every day lasts 24 hours",
       "rationale": "2000 is divisible by 400, so February 29 is accepted.",
@@ -3969,6 +4036,7 @@
       "schemaVersion": 1,
       "id": "date.april-31",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "Months have different lengths",
       "assumption": "Every date parses the same way and every day lasts 24 hours",
       "rationale": "April has 30 days; the strict validation contract rejects April 31 instead of rolling it into May.",
@@ -4013,6 +4081,7 @@
       "schemaVersion": 1,
       "id": "date.month-13",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "Overflowing calendar fields must not normalize silently",
       "assumption": "Every date parses the same way and every day lasts 24 hours",
       "rationale": "The full-date month range is 01–12; month 13 is rejected instead of overflowing into the next year.",
@@ -4057,6 +4126,7 @@
       "schemaVersion": 1,
       "id": "date.ambiguous-slashes",
       "ruleId": "date.full-date-gregorian",
+      "ruleRevision": "1",
       "title": "This contract accepts the full-date format only",
       "assumption": "Every date parses the same way and every day lasts 24 hours",
       "rationale": "03/04/2024 does not match the selected full-date grammar. Rejection is this input-format policy, not a claim that localized dates are invalid.",
@@ -4101,6 +4171,7 @@
       "schemaVersion": 1,
       "id": "date.spring-day",
       "ruleId": "date.north-america-calendar-day",
+      "ruleRevision": "1",
       "title": "A spring calendar day can take 23 elapsed hours",
       "assumption": "Every date parses the same way and every day lasts 24 hours",
       "rationale": "New York noon March 9 (UTC−05:00) to noon March 10 (UTC−04:00) is 24 − 1 = 23 elapsed hours.",
@@ -4154,6 +4225,7 @@
       "schemaVersion": 1,
       "id": "date.autumn-day",
       "ruleId": "date.north-america-calendar-day",
+      "ruleRevision": "1",
       "title": "An autumn calendar day can take 25 elapsed hours",
       "assumption": "Every date parses the same way and every day lasts 24 hours",
       "rationale": "New York noon November 2 (UTC−04:00) to noon November 3 (UTC−05:00) is 24 + 1 = 25 elapsed hours.",
@@ -4207,6 +4279,7 @@
       "schemaVersion": 1,
       "id": "date.spring-elapsed",
       "ruleId": "date.elapsed-day-duration",
+      "ruleRevision": "1",
       "title": "24 elapsed hours remain 24 hours across DST",
       "assumption": "Every date parses the same way and every day lasts 24 hours",
       "rationale": "Adding 24 elapsed hours ends at 13:00 local time after the spring transition; the measured duration remains 24 hours.",
@@ -4260,6 +4333,7 @@
       "schemaVersion": 1,
       "id": "date.tokyo-day",
       "ruleId": "date.east-asia-calendar-day",
+      "ruleRevision": "1",
       "title": "A non-transition day is 24 hours",
       "assumption": "Every date parses the same way and every day lasts 24 hours",
       "rationale": "Tokyo remains at UTC+09:00 from noon March 9 to noon March 10, so the calendar-day increment takes 24 elapsed hours.",
@@ -4313,6 +4387,7 @@
       "schemaVersion": 1,
       "id": "date.half-hour-dst",
       "ruleId": "date.lord-howe-calendar-day",
+      "ruleRevision": "1",
       "title": "DST changes need not be a whole hour",
       "assumption": "Every date parses the same way and every day lasts 24 hours",
       "rationale": "Lord Howe noon October 5 (UTC+10:30) to noon October 6 (UTC+11:00) is 24 − 0.5 = 23.5 elapsed hours.",
@@ -4366,6 +4441,7 @@
       "schemaVersion": 1,
       "id": "date.utc-day",
       "ruleId": "date.utc-calendar-day",
+      "ruleRevision": "1",
       "title": "Year boundaries preserve ordinary UTC calendar-day duration",
       "assumption": "Every date parses the same way and every day lasts 24 hours",
       "rationale": "UTC noon December 31 to noon January 1 spans 24 hours on the ECMAScript timeline used by this contract.",
@@ -4418,7 +4494,7 @@
     {
       "caseId": "date.boundary-day-zero",
       "ruleId": "date.full-date-gregorian",
-      "caseHash": "cb043c8e1dd8844e37d33571e18d139072e55a51c041a1206d97e20fb1a1b4fd",
+      "caseHash": "41e5c1212bb512231ce641c9bfc4c19eec8e50f9a3a0873cce6b428e547aa4d9",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -4434,7 +4510,7 @@
     {
       "caseId": "date.boundary-day-one",
       "ruleId": "date.full-date-gregorian",
-      "caseHash": "919b6a7e25a36ca32d9b51245e7b4b81765ac50c10da14f29c4c28f4b940cedd",
+      "caseHash": "aefcd7b33261ff501963d4b9efdae33bd6d59b16e0e30099b526fd71fa89f792",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -4450,7 +4526,7 @@
     {
       "caseId": "date.boundary-day-31",
       "ruleId": "date.full-date-gregorian",
-      "caseHash": "6c7ee4438793a91e5cd1a1c42cd02f85852d2f819aed72865290d9259775ccee",
+      "caseHash": "021790f9b9258225e1d6f1e7ebef3f42d511e36bfcab730f92da6638c98cb3f9",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -4461,12 +4537,12 @@
         "kind": "value",
         "value": true
       },
-      "durationMs": 29
+      "durationMs": 30
     },
     {
       "caseId": "date.boundary-day-32",
       "ruleId": "date.full-date-gregorian",
-      "caseHash": "82f30bf8a727301477f169337ad29992f5e528e797255e61f3b22d0eb0b55574",
+      "caseHash": "c7baeec2e85ff365d4b39d7eac2d1ef17ea695d6b0e18aafe2230ee938dc386a",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -4477,12 +4553,12 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 29
+      "durationMs": 30
     },
     {
       "caseId": "date.boundary-month-zero",
       "ruleId": "date.full-date-gregorian",
-      "caseHash": "072d9f1a556c8765dee98ca1b6dcc4cbf47c7827bb7934429a4187ea2f5711cf",
+      "caseHash": "a4dae174ad5fdf2fb01683bdd1505293f3702509423183bf19b2318fb11faf4f",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -4493,12 +4569,12 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 18
+      "durationMs": 20
     },
     {
       "caseId": "date.boundary-month-12",
       "ruleId": "date.full-date-gregorian",
-      "caseHash": "f1f533a87983fac5308b1a705cc089a86c8b34b655f60c2f7d4a830f99450793",
+      "caseHash": "cc42d0a088fb15db8ba7f389b14045d06c8773510c8e05e7300c4cbc798ad34d",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -4514,7 +4590,7 @@
     {
       "caseId": "date.boundary-feb-28",
       "ruleId": "date.full-date-gregorian",
-      "caseHash": "bb7726553c478983be258befbb761594596d4ff0ff09d436f39b5259816e7d6e",
+      "caseHash": "51238ad46f0dcf07b274c13cfbc35a126adf9b4ca4595c3fd39d3271011ca39c",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -4525,12 +4601,12 @@
         "kind": "value",
         "value": true
       },
-      "durationMs": 26
+      "durationMs": 20
     },
     {
       "caseId": "date.boundary-feb-30",
       "ruleId": "date.full-date-gregorian",
-      "caseHash": "4e5da8748c1d61ede6948b057e6e85884a43e7a02a6a963b0f8e7cd568513c69",
+      "caseHash": "1a9366c103001db1f061a525f5732e4c3d9a9c5407af15b6eb3bf2a8259a12ef",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -4541,12 +4617,12 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 18
+      "durationMs": 20
     },
     {
       "caseId": "date.boundary-year-0000",
       "ruleId": "date.full-date-gregorian",
-      "caseHash": "c36f1486b0094cfc28666ea1a913a33ada30b189f6cb9b4b4e1c419a52a1cb5e",
+      "caseHash": "8d2a86628b6fa2cccab3dbf93b99b1c37307f6d98c57956a8c3e4937a91abd31",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -4557,12 +4633,12 @@
         "kind": "value",
         "value": true
       },
-      "durationMs": 17
+      "durationMs": 21
     },
     {
       "caseId": "date.boundary-year-9999",
       "ruleId": "date.full-date-gregorian",
-      "caseHash": "071174e23d43a346ee8113abd8c831f63d1fb651a0a019fc0ab455e085e94ab5",
+      "caseHash": "09cdb31cd1efe291a387dfb888479eeefce802c87ce0f315fc5ec85202c2d234",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -4573,12 +4649,12 @@
         "kind": "value",
         "value": true
       },
-      "durationMs": 17
+      "durationMs": 19
     },
     {
       "caseId": "date.boundary-year-five-digits",
       "ruleId": "date.full-date-gregorian",
-      "caseHash": "06b9fecba038485a7f705e3ebc88507b1f33996df10c844c817ce8fe0e26a783",
+      "caseHash": "4c41ce4e92b7e8583d08d25f2e4bc49c696c31b1f1b1ae9e20e8df86bc0c7b4b",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -4589,12 +4665,12 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 17
+      "durationMs": 19
     },
     {
       "caseId": "date.boundary-year-negative",
       "ruleId": "date.full-date-gregorian",
-      "caseHash": "edb077725a17a637c686d3fd5f55b60bcc18490187b9966e206a468c58d4b4b5",
+      "caseHash": "ddf3f72edf2cdfc1bdce0306c97bd8ad397bf8e0ab5d6a70a127603af2a740fe",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -4605,12 +4681,12 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 24
+      "durationMs": 19
     },
     {
       "caseId": "date.boundary-missing-zero",
       "ruleId": "date.full-date-gregorian",
-      "caseHash": "8921de2fbd27a8008ecd25e14b326cb66f710f7f1a77bf3ee014dc069be9a665",
+      "caseHash": "ae0e5fcdf3b52a0a3c905bb586e829c50b33aff1072a129c0ecde80b72f14bb3",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -4620,157 +4696,157 @@
       "outcome": {
         "kind": "value",
         "value": false
-      },
-      "durationMs": 16
-    },
-    {
-      "caseId": "date.boundary-trailing-space",
-      "ruleId": "date.full-date-gregorian",
-      "caseHash": "45b6dd4874dfada540423c2cf3581571cae3612421ee74ecab5f54d3e0f8d5a1",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": false
-      },
-      "outcome": {
-        "kind": "value",
-        "value": false
-      },
-      "durationMs": 16
-    },
-    {
-      "caseId": "date.boundary-timestamp-in-date",
-      "ruleId": "date.full-date-gregorian",
-      "caseHash": "667aa5fa71e4ddf2023d2e48a977b474882abfa053f32d3ac6ed3c93d1af16e9",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": false
-      },
-      "outcome": {
-        "kind": "value",
-        "value": false
-      },
-      "durationMs": 17
-    },
-    {
-      "caseId": "date.epoch-epoch-zero",
-      "ruleId": "date.epoch-milliseconds",
-      "caseHash": "7c21d7cebc33c79cfe126c26ca12255d2beb6567a603f57f7e4f7d2f6de2f950",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": 0
-      },
-      "outcome": {
-        "kind": "value",
-        "value": 0
-      },
-      "durationMs": 20
-    },
-    {
-      "caseId": "date.epoch-2038-before",
-      "ruleId": "date.epoch-milliseconds",
-      "caseHash": "57dcbe5420881e84f006e5f296e7552c86e8585df03374ce0e664955e57aa73d",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": 2147483646000
-      },
-      "outcome": {
-        "kind": "value",
-        "value": 2147483646000
-      },
-      "durationMs": 20
-    },
-    {
-      "caseId": "date.epoch-2038-at",
-      "ruleId": "date.epoch-milliseconds",
-      "caseHash": "8465088b3ae5f924be88560b1f787416874084e317ef4231ca6ca0f346af8d06",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": 2147483647000
-      },
-      "outcome": {
-        "kind": "value",
-        "value": 2147483647000
-      },
-      "durationMs": 17
-    },
-    {
-      "caseId": "date.epoch-2038-after",
-      "ruleId": "date.epoch-milliseconds",
-      "caseHash": "f072d090e9ff5ef15d9e1436091706b86dde13b962fca587f2395f2cfb4ec855",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": 2147483648000
-      },
-      "outcome": {
-        "kind": "value",
-        "value": 2147483648000
-      },
-      "durationMs": 16
-    },
-    {
-      "caseId": "date.epoch-1901-before",
-      "ruleId": "date.epoch-milliseconds",
-      "caseHash": "e44155e6997241adef87cf2884a8f2a6a7b9a14dddacd77b06cdf5a6b6620fb1",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": -2147483649000
-      },
-      "outcome": {
-        "kind": "value",
-        "value": -2147483649000
-      },
-      "durationMs": 17
-    },
-    {
-      "caseId": "date.epoch-1901-at",
-      "ruleId": "date.epoch-milliseconds",
-      "caseHash": "a9a1f22acd7551a48ec13c8462b70fae96abc751d04e31ea39eeffe6d39f1175",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": -2147483648000
-      },
-      "outcome": {
-        "kind": "value",
-        "value": -2147483648000
-      },
-      "durationMs": 18
-    },
-    {
-      "caseId": "date.epoch-1901-after",
-      "ruleId": "date.epoch-milliseconds",
-      "caseHash": "85cb348c941e10758be76524d8a89cd29ae6729256549b347646de30536fe15f",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": -2147483647000
-      },
-      "outcome": {
-        "kind": "value",
-        "value": -2147483647000
       },
       "durationMs": 22
     },
     {
+      "caseId": "date.boundary-trailing-space",
+      "ruleId": "date.full-date-gregorian",
+      "caseHash": "5d3059c372ad1917ed43f3182a6474530e56dd286c932c52736defdda8d3867f",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": false
+      },
+      "outcome": {
+        "kind": "value",
+        "value": false
+      },
+      "durationMs": 18
+    },
+    {
+      "caseId": "date.boundary-timestamp-in-date",
+      "ruleId": "date.full-date-gregorian",
+      "caseHash": "8873db7aa10bca7bb8850e3fb78fae3d63b046cfdf83fa54f545a7f824fca304",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": false
+      },
+      "outcome": {
+        "kind": "value",
+        "value": false
+      },
+      "durationMs": 19
+    },
+    {
+      "caseId": "date.epoch-epoch-zero",
+      "ruleId": "date.epoch-milliseconds",
+      "caseHash": "569ee13a4f30888e33dd02cac15f3965cafa686ba707dbf9697885cab39c3c09",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": 0
+      },
+      "outcome": {
+        "kind": "value",
+        "value": 0
+      },
+      "durationMs": 18
+    },
+    {
+      "caseId": "date.epoch-2038-before",
+      "ruleId": "date.epoch-milliseconds",
+      "caseHash": "c25be7bd04f031c8863d5b959fd5aec528c6b49ac6292a4dcfa44a534bf6109a",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": 2147483646000
+      },
+      "outcome": {
+        "kind": "value",
+        "value": 2147483646000
+      },
+      "durationMs": 19
+    },
+    {
+      "caseId": "date.epoch-2038-at",
+      "ruleId": "date.epoch-milliseconds",
+      "caseHash": "6942b3a8dcc8a9cb8745d9acf649317529d56d68d0f9365bbc63759b3c613adf",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": 2147483647000
+      },
+      "outcome": {
+        "kind": "value",
+        "value": 2147483647000
+      },
+      "durationMs": 20
+    },
+    {
+      "caseId": "date.epoch-2038-after",
+      "ruleId": "date.epoch-milliseconds",
+      "caseHash": "50e232bf7cc338972313bf4f57c40c49ac6d59f4b8b1473ce0a4356cae8fa94c",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": 2147483648000
+      },
+      "outcome": {
+        "kind": "value",
+        "value": 2147483648000
+      },
+      "durationMs": 19
+    },
+    {
+      "caseId": "date.epoch-1901-before",
+      "ruleId": "date.epoch-milliseconds",
+      "caseHash": "0001a658143dbaad5bc5014969fae57ca53121834c417b1ca14c5e290a4711a6",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": -2147483649000
+      },
+      "outcome": {
+        "kind": "value",
+        "value": -2147483649000
+      },
+      "durationMs": 22
+    },
+    {
+      "caseId": "date.epoch-1901-at",
+      "ruleId": "date.epoch-milliseconds",
+      "caseHash": "3fdbd878285cd97bc7eb8205d915068ba4bed10eff920716242426cdae0f4e99",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": -2147483648000
+      },
+      "outcome": {
+        "kind": "value",
+        "value": -2147483648000
+      },
+      "durationMs": 23
+    },
+    {
+      "caseId": "date.epoch-1901-after",
+      "ruleId": "date.epoch-milliseconds",
+      "caseHash": "fbe5e7ceee88b1454f9fe17b3eee2a727bd19e266de52d8c8891ae12e327764d",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": -2147483647000
+      },
+      "outcome": {
+        "kind": "value",
+        "value": -2147483647000
+      },
+      "durationMs": 20
+    },
+    {
       "caseId": "date.epoch-2106-before",
       "ruleId": "date.epoch-milliseconds",
-      "caseHash": "a8b24e32eefc238db313942f498a18c0c335b4e4aed70ed4d2b7df721cd1db21",
+      "caseHash": "90519f9e2883b8b596323bad810713fc2d9ee3e0476d0bd2dd0373f5b67c3869",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -4781,12 +4857,12 @@
         "kind": "value",
         "value": 4294967294000
       },
-      "durationMs": 21
+      "durationMs": 23
     },
     {
       "caseId": "date.epoch-2106-at",
       "ruleId": "date.epoch-milliseconds",
-      "caseHash": "39a94b76852b5acd9189b643485b4bb405565f6796b256c5f6d003551eacfb88",
+      "caseHash": "db4d61439017d49e0d6d99eedd3ae33a712604b3113ed008e98df642efdc88fa",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -4797,12 +4873,12 @@
         "kind": "value",
         "value": 4294967295000
       },
-      "durationMs": 21
+      "durationMs": 24
     },
     {
       "caseId": "date.epoch-2106-after",
       "ruleId": "date.epoch-milliseconds",
-      "caseHash": "8599517326b89f852b2247d70b14ec5e8a617177becfb97b9b08e338c50223be",
+      "caseHash": "0097de557609f02051cfdcb47b32aa4218123fd331ad4062877a9d98f779dc04",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -4813,12 +4889,12 @@
         "kind": "value",
         "value": 4294967296000
       },
-      "durationMs": 21
+      "durationMs": 23
     },
     {
       "caseId": "date.de-spring",
       "ruleId": "date.eu-calendar-day",
-      "caseHash": "d1c61fda16be8ac5e38a7320217b511b224e00ae79e4680923cb849d6e178ee3",
+      "caseHash": "a1ff3a08b776b2f617461e8e21b77be3fc829cdcd19f9d72a3f899a5c66769fa",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -4834,7 +4910,7 @@
     {
       "caseId": "date.de-autumn",
       "ruleId": "date.eu-calendar-day",
-      "caseHash": "9a3b1054e9ce99779adb7df8178b2e1672ea2a0134a8a818eb46e2b1c1edfcac",
+      "caseHash": "18e8e69dda2ec27bad3f86857de663c021bfe47521658feaa1cbaf49024bdf9f",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -4845,12 +4921,12 @@
         "kind": "value",
         "value": 25
       },
-      "durationMs": 26
+      "durationMs": 22
     },
     {
       "caseId": "date.de-spring-elapsed",
       "ruleId": "date.elapsed-day-duration",
-      "caseHash": "b11e9b4c8e192460dfb74ad2ed7199dfed676a361ab1d86c04b1a49eef490c85",
+      "caseHash": "7bd7621c296de4f5e9d8e987bc30b33a135deb5d42d08962c66429dd7a519bec",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -4861,140 +4937,12 @@
         "kind": "value",
         "value": 24
       },
-      "durationMs": 22
+      "durationMs": 33
     },
     {
       "caseId": "date.fr-spring",
       "ruleId": "date.eu-calendar-day",
-      "caseHash": "95a5046425e088d2d2d3aaf8302a2293351dc12f92250af197f616d2ae9b3099",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": 23
-      },
-      "outcome": {
-        "kind": "value",
-        "value": 23
-      },
-      "durationMs": 22
-    },
-    {
-      "caseId": "date.fr-autumn",
-      "ruleId": "date.eu-calendar-day",
-      "caseHash": "3de968e4aeadf269bc9cf3133f1f1593409ec1c6a5fb5dd47aaa3f5d11bdcbd2",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": 25
-      },
-      "outcome": {
-        "kind": "value",
-        "value": 25
-      },
-      "durationMs": 24
-    },
-    {
-      "caseId": "date.it-spring",
-      "ruleId": "date.eu-calendar-day",
-      "caseHash": "84bc83478fa4761b7edfc3bf909c7a9cea1e2ea0caac74ef7c58f55185673dca",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": 23
-      },
-      "outcome": {
-        "kind": "value",
-        "value": 23
-      },
-      "durationMs": 28
-    },
-    {
-      "caseId": "date.it-autumn",
-      "ruleId": "date.eu-calendar-day",
-      "caseHash": "b0123f2ef73f2bec9fe573d1482ccc68fc26879a92689aef3fd114981c440253",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": 25
-      },
-      "outcome": {
-        "kind": "value",
-        "value": 25
-      },
-      "durationMs": 26
-    },
-    {
-      "caseId": "date.es-spring",
-      "ruleId": "date.eu-calendar-day",
-      "caseHash": "ddec453122c82c899f3537e9c0c104e9640bbf4269241b1b9e21986c6a5897ab",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": 23
-      },
-      "outcome": {
-        "kind": "value",
-        "value": 23
-      },
-      "durationMs": 25
-    },
-    {
-      "caseId": "date.es-autumn",
-      "ruleId": "date.eu-calendar-day",
-      "caseHash": "af66de1e617ed5083ed117f40fb6fe71d60e3e6f953d287b4790c8c8ddab263f",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": 25
-      },
-      "outcome": {
-        "kind": "value",
-        "value": 25
-      },
-      "durationMs": 25
-    },
-    {
-      "caseId": "date.nl-spring",
-      "ruleId": "date.eu-calendar-day",
-      "caseHash": "2ab05695fabc63977fedef5d90263ccff773e233204292fa09ac465975c528c0",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": 23
-      },
-      "outcome": {
-        "kind": "value",
-        "value": 23
-      },
-      "durationMs": 24
-    },
-    {
-      "caseId": "date.nl-autumn",
-      "ruleId": "date.eu-calendar-day",
-      "caseHash": "6b4b785ff21fa7c7668f032dd3d3db5d520d9c5b524a2c17fd161d809a7ce775",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": 25
-      },
-      "outcome": {
-        "kind": "value",
-        "value": 25
-      },
-      "durationMs": 26
-    },
-    {
-      "caseId": "date.ie-spring",
-      "ruleId": "date.eu-calendar-day",
-      "caseHash": "b3bb57abeb2f212a8dbe61487f53e88d1e91114c2759fb4dc7ccdebd4fc50f30",
+      "caseHash": "061b5bfb7879fe5e9e4d06c534c0271f7920debb7aa656806730d0ba1767da2a",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5008,9 +4956,9 @@
       "durationMs": 27
     },
     {
-      "caseId": "date.ie-autumn",
+      "caseId": "date.fr-autumn",
       "ruleId": "date.eu-calendar-day",
-      "caseHash": "b389dc046e69f71b8ee6a7df03342a818b973072a3a988aa4b6fda0907922c06",
+      "caseHash": "2bd045565c7425f356a01ab3dbc9d8080c83911e14fb42834af89dc27a90ad6d",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5021,12 +4969,140 @@
         "kind": "value",
         "value": 25
       },
-      "durationMs": 26
+      "durationMs": 31
+    },
+    {
+      "caseId": "date.it-spring",
+      "ruleId": "date.eu-calendar-day",
+      "caseHash": "ea0290b5d9fde28e3b8d14caa5afbe0720e1e70f9b606019aca1f06446ed7923",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": 23
+      },
+      "outcome": {
+        "kind": "value",
+        "value": 23
+      },
+      "durationMs": 31
+    },
+    {
+      "caseId": "date.it-autumn",
+      "ruleId": "date.eu-calendar-day",
+      "caseHash": "54b4e02b916a73eaefcd3256f675ebdf51cd2aa3064adedaab737ab818fca398",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": 25
+      },
+      "outcome": {
+        "kind": "value",
+        "value": 25
+      },
+      "durationMs": 23
+    },
+    {
+      "caseId": "date.es-spring",
+      "ruleId": "date.eu-calendar-day",
+      "caseHash": "9be3ba2ff851a7a921872624d108293034412c277538f2af9d8a197224bb28a8",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": 23
+      },
+      "outcome": {
+        "kind": "value",
+        "value": 23
+      },
+      "durationMs": 33
+    },
+    {
+      "caseId": "date.es-autumn",
+      "ruleId": "date.eu-calendar-day",
+      "caseHash": "55b748a897776fcef9f6df8eeb77bef78c86523f4fe34d510ca05d68c841273a",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": 25
+      },
+      "outcome": {
+        "kind": "value",
+        "value": 25
+      },
+      "durationMs": 28
+    },
+    {
+      "caseId": "date.nl-spring",
+      "ruleId": "date.eu-calendar-day",
+      "caseHash": "83c80d2b8dbe9a1ed036925051cc8c1bb2b4b5685f45ed0a538012fdbe5482e8",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": 23
+      },
+      "outcome": {
+        "kind": "value",
+        "value": 23
+      },
+      "durationMs": 25
+    },
+    {
+      "caseId": "date.nl-autumn",
+      "ruleId": "date.eu-calendar-day",
+      "caseHash": "5217065beecce5e348742c55baf8389c1293e8b86b213388d73381e47ff4b0c4",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": 25
+      },
+      "outcome": {
+        "kind": "value",
+        "value": 25
+      },
+      "durationMs": 34
+    },
+    {
+      "caseId": "date.ie-spring",
+      "ruleId": "date.eu-calendar-day",
+      "caseHash": "4986834512c587470197deb3264742f4b29ab5fd6c931f44b3b7cb1cc458ffcd",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": 23
+      },
+      "outcome": {
+        "kind": "value",
+        "value": 23
+      },
+      "durationMs": 25
+    },
+    {
+      "caseId": "date.ie-autumn",
+      "ruleId": "date.eu-calendar-day",
+      "caseHash": "2731a15259279e7dacc9b0762fb34beb406ef53e9d05f727d88a3e860c756446",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": 25
+      },
+      "outcome": {
+        "kind": "value",
+        "value": 25
+      },
+      "durationMs": 28
     },
     {
       "caseId": "date.es-canary-spring",
       "ruleId": "date.eu-calendar-day",
-      "caseHash": "b05d0cea354723251b7107ccf547febd7c190490508c30b6b7dcf3fa73817884",
+      "caseHash": "1c0effbef47e68b3cc259b94fceb811e7891f11f8c2a44b108eeabbeb8ca9d0a",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5037,12 +5113,12 @@
         "kind": "value",
         "value": 23
       },
-      "durationMs": 21
+      "durationMs": 22
     },
     {
       "caseId": "date.ca-toronto-spring",
       "ruleId": "date.north-america-calendar-day",
-      "caseHash": "52a29089e97877ca8ad8231807f0f6156ed7ff81d23191c0bfb2438e9632b3dc",
+      "caseHash": "85187c814ea7a18ce72d2e0b73c92cfcb3d5ee36a147daa2121f879ff860dab5",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5053,12 +5129,12 @@
         "kind": "value",
         "value": 23
       },
-      "durationMs": 24
+      "durationMs": 36
     },
     {
       "caseId": "date.ca-toronto-autumn",
       "ruleId": "date.north-america-calendar-day",
-      "caseHash": "1fb8b4d89bcceff63e571387abc112c0d5bc8837bc7316931a4b8dd5c204d46a",
+      "caseHash": "e1a3f33b4dfab53cbabf3248ab1c7a9173a164910d28200368a72cdd1ea45cea",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5069,12 +5145,12 @@
         "kind": "value",
         "value": 25
       },
-      "durationMs": 24
+      "durationMs": 21
     },
     {
       "caseId": "date.ca-toronto-spring-elapsed",
       "ruleId": "date.elapsed-day-duration",
-      "caseHash": "e35f25109d28676ee6b551c9135eea2d78385dbd74d3b952d9f9be56105eed59",
+      "caseHash": "f28b3b8ee691aac21b7fbcb5298c75c728838a0750c400e89407a07f9873784d",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5085,12 +5161,12 @@
         "kind": "value",
         "value": 24
       },
-      "durationMs": 26
+      "durationMs": 30
     },
     {
       "caseId": "date.ca-st-johns-spring",
       "ruleId": "date.north-america-calendar-day",
-      "caseHash": "16cddbde6104fa59e16fd3aeeabee86991aabcdbcbbd9988831a538e8f3c342e",
+      "caseHash": "4f7711e2a1623bdccecd80a413537ab5e52e63c4307ed6edc725a0f3ca8f8c27",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5106,7 +5182,7 @@
     {
       "caseId": "date.ca-st-johns-autumn",
       "ruleId": "date.north-america-calendar-day",
-      "caseHash": "c61ed8294fd2d503449d1f5ae41db25b4a3db6fe06cbcb620e0ac8a49b3d63ce",
+      "caseHash": "c84894e859891a346b79a321e65e78f488a0ea7d6660594a8135b1cb131c9096",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5117,12 +5193,12 @@
         "kind": "value",
         "value": 25
       },
-      "durationMs": 31
+      "durationMs": 23
     },
     {
       "caseId": "date.ca-regina-no-dst",
       "ruleId": "date.north-america-calendar-day",
-      "caseHash": "00b65ffae0984020afe06c4eac26f7c57271293adeb582aa98327a67aae7c60c",
+      "caseHash": "7e3a308881fe86e3a1e8ec1e173a13bb07edad20c3594d2f7fcffa5b92a2f18c",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5133,12 +5209,12 @@
         "kind": "value",
         "value": 24
       },
-      "durationMs": 28
+      "durationMs": 30
     },
     {
       "caseId": "date.us-phoenix-no-dst",
       "ruleId": "date.north-america-calendar-day",
-      "caseHash": "d79318052dd1c12969e63fc46292bc4fd3cb95229f522ea65afb672492ae997c",
+      "caseHash": "d281573468ebade5371a2dd92f37eb8696865a37922ed842f794afc08c75c20b",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5149,12 +5225,12 @@
         "kind": "value",
         "value": 24
       },
-      "durationMs": 27
+      "durationMs": 34
     },
     {
       "caseId": "date.cn-historical-spring",
       "ruleId": "date.east-asia-calendar-day",
-      "caseHash": "5f709f63dd7db4b9c6d2c3bedde1ee0384981102731011eafb376f691ce0e0fd",
+      "caseHash": "f04dcaadcacbd85e38581cf18da8e40bdb441b23074a2a09ad540be18a5fa51a",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5165,12 +5241,12 @@
         "kind": "value",
         "value": 23
       },
-      "durationMs": 25
+      "durationMs": 27
     },
     {
       "caseId": "date.cn-historical-autumn",
       "ruleId": "date.east-asia-calendar-day",
-      "caseHash": "3d017f1c8403803f111386b0bb8cd41395d77d9f81e5d7ec811fcc8e6a0fb6bb",
+      "caseHash": "1f963fb93738259565c01b8ba1bbed393ef2096ddae76c3b17644d4da84771a0",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5181,12 +5257,12 @@
         "kind": "value",
         "value": 25
       },
-      "durationMs": 23
+      "durationMs": 34
     },
     {
       "caseId": "date.cn-year-boundary",
       "ruleId": "date.east-asia-calendar-day",
-      "caseHash": "39b22371061ae54d309d5ff389f6470fd5516a6c18c80d751bf9ae5e230113c0",
+      "caseHash": "6f2bcb3b4221f8aeb11220a25360350ad902559802813ad219b2f288429b52b9",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5197,12 +5273,12 @@
         "kind": "value",
         "value": 24
       },
-      "durationMs": 20
+      "durationMs": 22
     },
     {
       "caseId": "date.hk-historical-spring",
       "ruleId": "date.east-asia-calendar-day",
-      "caseHash": "321f40d3afc6fffaa1bc32b8b8c7f9b0c13fb2d22b09dc47a29c7c1cf5826a9f",
+      "caseHash": "026a3826aa00be36f92c5e57a9538da04a7662fc533f26a15c0532297ac9babd",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5213,12 +5289,12 @@
         "kind": "value",
         "value": 23
       },
-      "durationMs": 29
+      "durationMs": 35
     },
     {
       "caseId": "date.hk-historical-autumn",
       "ruleId": "date.east-asia-calendar-day",
-      "caseHash": "465122a59cc47cb74e161b9c491d4d35daf7bea7b4ed37b79b055d32252a4875",
+      "caseHash": "81af4b39335133a658a816505c130a430ddad7f510a73db51f28e78f5e6e2258",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5228,45 +5304,45 @@
       "outcome": {
         "kind": "value",
         "value": 25
-      },
-      "durationMs": 31
-    },
-    {
-      "caseId": "date.hk-year-boundary",
-      "ruleId": "date.east-asia-calendar-day",
-      "caseHash": "46fc416a6ce79065ba528bff6436d6e981ac37f8168c1c2c779e6c5bd32e72ca",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": 24
-      },
-      "outcome": {
-        "kind": "value",
-        "value": 24
-      },
-      "durationMs": 22
-    },
-    {
-      "caseId": "date.tw-historical-spring",
-      "ruleId": "date.east-asia-calendar-day",
-      "caseHash": "756e511d4bca714ecdbebc99df7a3b61b684b888e0e5ae1f3bf47bf2fbf03902",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": 23
-      },
-      "outcome": {
-        "kind": "value",
-        "value": 23
       },
       "durationMs": 28
     },
     {
+      "caseId": "date.hk-year-boundary",
+      "ruleId": "date.east-asia-calendar-day",
+      "caseHash": "f62edcff7dfafedb27f10b74b1ec12b45db850fcdf91728aba2788989c65d8b2",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": 24
+      },
+      "outcome": {
+        "kind": "value",
+        "value": 24
+      },
+      "durationMs": 24
+    },
+    {
+      "caseId": "date.tw-historical-spring",
+      "ruleId": "date.east-asia-calendar-day",
+      "caseHash": "adc4d12e6840a32dde59114437c9b24b38e527176bb30bba99186e21618327ce",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": 23
+      },
+      "outcome": {
+        "kind": "value",
+        "value": 23
+      },
+      "durationMs": 38
+    },
+    {
       "caseId": "date.tw-historical-autumn",
       "ruleId": "date.east-asia-calendar-day",
-      "caseHash": "09f6ae873b35bea3d8e446d5a5b9cc160dab722df003163b4ce67491edf005ad",
+      "caseHash": "e82582f8511572b0f530bd3aa2ef40401ee28f95b01e251607ae419558045f05",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5277,12 +5353,12 @@
         "kind": "value",
         "value": 25
       },
-      "durationMs": 32
+      "durationMs": 33
     },
     {
       "caseId": "date.tw-year-boundary",
       "ruleId": "date.east-asia-calendar-day",
-      "caseHash": "25c6021fa9cac96a0896ada2dc4bb071b1aa454dd415efc547dc9b1612876a3d",
+      "caseHash": "1fa4493f823f5554a56d14fb76647857725714fe66b6baf2fafb56c98e50d7a7",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5293,12 +5369,12 @@
         "kind": "value",
         "value": 24
       },
-      "durationMs": 23
+      "durationMs": 25
     },
     {
       "caseId": "date.leap-2024",
       "ruleId": "date.full-date-gregorian",
-      "caseHash": "92e91c60b912dedb2f6e141b4aab687e2b2cca2b60d1ff4ae19ef9df977304c0",
+      "caseHash": "0365dab9da59745b7b6484a15997232e6fb111a58ad0eb73a9ec1007cd5e65b9",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5309,12 +5385,12 @@
         "kind": "value",
         "value": true
       },
-      "durationMs": 22
+      "durationMs": 24
     },
     {
       "caseId": "date.not-leap-2023",
       "ruleId": "date.full-date-gregorian",
-      "caseHash": "64a1068aee8a0cbfada576c68d1eae4bacebef4ea1023d99c1c54185cbb5a297",
+      "caseHash": "b50a9c9a601637f8001ce14276f1dc18b0c9c42da5d09006c0b3affe10161340",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5325,12 +5401,12 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 21
+      "durationMs": 23
     },
     {
       "caseId": "date.century-1900",
       "ruleId": "date.full-date-gregorian",
-      "caseHash": "8465be0d80c9c3e70573e3882e616d15ab9a49bfe09891101bfed7736cd43a67",
+      "caseHash": "f83f622a204aef78e0259ae42c3457d658283fcf20c9ee790c128d2f8ccc3953",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5341,12 +5417,12 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 19
+      "durationMs": 22
     },
     {
       "caseId": "date.century-2000",
       "ruleId": "date.full-date-gregorian",
-      "caseHash": "d785df5110634e4b7bce6bb812c2a5d4782f49f49cc806e4c5e28d6a75993792",
+      "caseHash": "39ec719ec28bd28f8daafd8793aae4b73f00de889ffd67d37aada3c103691f63",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5362,39 +5438,7 @@
     {
       "caseId": "date.april-31",
       "ruleId": "date.full-date-gregorian",
-      "caseHash": "ddfa768b6256281b9a24757563f15aee972c2367a66afbc6a6aceba7fa544c89",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": false
-      },
-      "outcome": {
-        "kind": "value",
-        "value": false
-      },
-      "durationMs": 30
-    },
-    {
-      "caseId": "date.month-13",
-      "ruleId": "date.full-date-gregorian",
-      "caseHash": "cba5f84c8ea45133c0fdaa819f4473ebc8f98924339cea74979d8a21b4e8b63b",
-      "adapter": "temporal",
-      "state": "match",
-      "expected": {
-        "kind": "equals",
-        "value": false
-      },
-      "outcome": {
-        "kind": "value",
-        "value": false
-      },
-      "durationMs": 22
-    },
-    {
-      "caseId": "date.ambiguous-slashes",
-      "ruleId": "date.full-date-gregorian",
-      "caseHash": "f7a83a9c14b633ba1b1ebce518f77474da43261fc414c864411a682e6e5c1576",
+      "caseHash": "aef8c099f81e2aa3e8b39efd64e876a343cd398ee71d197a9dcad5f4a3ca19b1",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5408,9 +5452,41 @@
       "durationMs": 24
     },
     {
+      "caseId": "date.month-13",
+      "ruleId": "date.full-date-gregorian",
+      "caseHash": "44bdec0400e86a14033012e89b0415831b8e5d2fdfff417d94aa0f8238f0b35a",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": false
+      },
+      "outcome": {
+        "kind": "value",
+        "value": false
+      },
+      "durationMs": 27
+    },
+    {
+      "caseId": "date.ambiguous-slashes",
+      "ruleId": "date.full-date-gregorian",
+      "caseHash": "706cb359dac57d56e41ed166a7b42de1629761dd8a600a963ddef0c8a582b79b",
+      "adapter": "temporal",
+      "state": "match",
+      "expected": {
+        "kind": "equals",
+        "value": false
+      },
+      "outcome": {
+        "kind": "value",
+        "value": false
+      },
+      "durationMs": 23
+    },
+    {
       "caseId": "date.spring-day",
       "ruleId": "date.north-america-calendar-day",
-      "caseHash": "9f664e7d86bbbef6690f1e0e8c578efa961c422fdb5b4a24dc4b57c8fb21e5d7",
+      "caseHash": "0b4842011058552289c96375bfc34f9d95e9e8cbd58efacf9981f7cc46a1586a",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5421,12 +5497,12 @@
         "kind": "value",
         "value": 23
       },
-      "durationMs": 19
+      "durationMs": 32
     },
     {
       "caseId": "date.autumn-day",
       "ruleId": "date.north-america-calendar-day",
-      "caseHash": "b69d6ebe04931a20770b66f3164421da406010552099a2710c6947d3e5782174",
+      "caseHash": "a3a5a39e4fda0001f67b86f85db34765b28b1a28f1bc5cea32aa660a65fb2a33",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5437,12 +5513,12 @@
         "kind": "value",
         "value": 25
       },
-      "durationMs": 26
+      "durationMs": 30
     },
     {
       "caseId": "date.spring-elapsed",
       "ruleId": "date.elapsed-day-duration",
-      "caseHash": "9ab4092767d7ea13118e8d3c18c06f04c7ad892874191554f166a7734e1998fa",
+      "caseHash": "acde22b1a68449af1d80863e6cfc63cdfceec3dd73ee45327b553eb281fda4ca",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5453,12 +5529,12 @@
         "kind": "value",
         "value": 24
       },
-      "durationMs": 29
+      "durationMs": 26
     },
     {
       "caseId": "date.tokyo-day",
       "ruleId": "date.east-asia-calendar-day",
-      "caseHash": "a5193022ade5456c54f6ffe98d4c54d144ba71afb1cadfd740aedf030bb0e914",
+      "caseHash": "e9cbbcc5feac0b10b79ba0e8cc21bf151ebc2eb0ee310803eb5832c28b332dd5",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5474,7 +5550,7 @@
     {
       "caseId": "date.half-hour-dst",
       "ruleId": "date.lord-howe-calendar-day",
-      "caseHash": "26b1c780b06aa660e112c0b1a853cc546c121726500b662174c994c60dc2b495",
+      "caseHash": "9cdbfc9b9d679ca6427b2ebbc1f95d4e0ceec1e3641b4be80f7ac343d58eb41b",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5485,12 +5561,12 @@
         "kind": "value",
         "value": 23.5
       },
-      "durationMs": 34
+      "durationMs": 23
     },
     {
       "caseId": "date.utc-day",
       "ruleId": "date.utc-calendar-day",
-      "caseHash": "c25d866187e2eb4d69c56e41db7c42af8db5bb37acc504c302406dfceb99a59a",
+      "caseHash": "c88be188751ef8441d0a24f5f0cc27df8c74e95364cb6db919e77c087123ffb3",
       "adapter": "temporal",
       "state": "match",
       "expected": {
@@ -5501,7 +5577,7 @@
         "kind": "value",
         "value": 24
       },
-      "durationMs": 22
+      "durationMs": 29
     }
   ],
   "commandExitCode": 0,
@@ -5516,7 +5592,7 @@
         "version": "0.0.0",
         "dependencies": {
           "@js-temporal/polyfill": "0.5.1",
-          "bad-pattern-list": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HjN72w/bad-pattern-list-0.2.0.tgz"
+          "bad-pattern-list": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-r95zsL/bad-pattern-list-0.2.0.tgz"
         }
       },
       "node_modules/@js-temporal/polyfill": {
@@ -5533,8 +5609,8 @@
       },
       "node_modules/bad-pattern-list": {
         "version": "0.2.0",
-        "resolved": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HjN72w/bad-pattern-list-0.2.0.tgz",
-        "integrity": "sha512-hZ6Pl3/zObA85xkz+VHOX0fm80EZ8nLjv/1ApNZDuuU228Q8GO3JB4krL1CttD5rUMrEvAIzsoh6VS7YTdOOgQ==",
+        "resolved": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-r95zsL/bad-pattern-list-0.2.0.tgz",
+        "integrity": "sha512-9dK8ssXBhlp626aXtaph/HacXguRujTVgeQknvOdGza5ckzyyWJdRrLGC39CR82+Wm2ldH1a6f44/UKYumHXOQ==",
         "license": "MIT",
         "bin": {
           "bad-pattern-list": "dist/cli.js",
@@ -5570,14 +5646,14 @@
       },
       "bad-pattern-list": {
         "version": "0.2.0",
-        "resolved": "file:/var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HjN72w/bad-pattern-list-0.2.0.tgz",
+        "resolved": "file:/var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-r95zsL/bad-pattern-list-0.2.0.tgz",
         "overridden": false
       }
     }
   },
   "versionExperiment": {
-    "referenceRevision": "52df8fae0728c395fe8e063ceb4b8f2007ee1be4",
-    "packedProjectSha256": "c93b3ca981b61d056f201ce00f15fbd59505858d400412922508f432a6ef7a80",
+    "referenceRevision": "4b61285f01bdbacd214f5c88a12d2ee12ed21cd5",
+    "packedProjectSha256": "1f6d25d0f253dacc4027872181fdfb27fab136991fb637323380b9f94e70bb17",
     "package": "@js-temporal/polyfill",
     "version": "0.5.1",
     "adapter": "temporal",

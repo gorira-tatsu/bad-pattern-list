@@ -22,6 +22,7 @@ Within the selected ASCII SMTP mailbox profile, accept internal hyphens and lead
 
 - Countries/territories: general.
 - Operations: `validate-email`.
+- Rule revision: 1
 - Period or edition: RFC 5321 section 4.1.2, October 2008; selected ASCII SMTP mailbox profile.
 
 - This checks SMTP DNS-name syntax without DNS queries.

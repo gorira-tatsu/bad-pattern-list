@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T21:49:18.380Z",
+  "report": {
+    "inputFile": "report.json",
+    "generatedAt": "2026-12-10T21:49:18.277Z",
+    "revision": "unavailable",
+    "sha256": "5763397f964f9900edf3d3ba757d35e9a2a753d9665df0aeb0cdb7c130fb50e0",
+    "datasetHash": "3e48ba9ef0889f0a4101eccef40df57e852a72dfd0caf69fcde1228af1c1b78a",
+    "rulesHash": "8a2b7d2a2ee98926771b997c1d367b0b9477b1ccc5f77531cf9e248c828d9b71",
+    "buildHash": "d33208ee5b96b39e68db7b0d640fdee75305c1bfc797ec7257f196075b0df505"
+  },
+  "referenceLock": {
+    "sha256": "4111cb2ad9b65edee24bca1f6c8191ec322c9f6f08b8b8a2bd5fba38ca58f8cc",
+    "matchesReportLockHash": true
+  },
+  "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
+  "packages": [
+    {
+      "name": "papaparse",
+      "version": "5.4.1",
+      "packageURL": "https://www.npmjs.com/package/papaparse/v/5.4.1",
+      "homepage": "http://papaparse.com",
+      "repository": "https://github.com/mholt/PapaParse",
+      "sourceCommit": "3e7c4bc3e58187f0c4a8f80bd1f02a6722810b45",
+      "sourceCommitURL": "https://github.com/mholt/PapaParse/commit/3e7c4bc3e58187f0c4a8f80bd1f02a6722810b45",
+      "tag": {
+        "name": "5.4.1",
+        "ref": "refs/tags/5.4.1",
+        "commit": "3e7c4bc3e58187f0c4a8f80bd1f02a6722810b45",
+        "url": "https://github.com/mholt/PapaParse/tree/5.4.1",
+        "matchesGitHead": true
+      },
+      "reason": null,
+      "publishedAt": "2023-03-23T12:49:23.507Z",
+      "deprecated": null,
+      "engines": null,
+      "distTags": {
+        "beta": "5.0.0-beta.0",
+        "latest": "5.7.1"
+      },
+      "latestVersion": "5.7.1",
+      "latestPublishedAt": "2026-11-11T16:33:28.325Z",
+      "latestIsTestedVersion": false,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/papaparse/-/papaparse-5.4.1.tgz",
+        "bytes": 45884,
+        "sha256": "149cb54355704a4248d255912f2cfece7acbc98e8a0acd59b5e04a2dda08b5a9",
+        "npmIntegrity": "sha512-HipMsgJkZu8br23pW15uvo6sib6wne/4woLZPlFf3rpDyMe9ywEXUsuD7+6K9PRkJlVT51j/sCOYDKGGS3ZJrw==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "5.7.1",
+        "referenceLockVersionMatches": false,
+        "referenceLockIntegrityVerified": null
+      }
+    }
+  ],
+  "natives": []
+}

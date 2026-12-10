@@ -34,7 +34,8 @@
     "context": {
       "timeZone": "UTC"
     },
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -71,7 +72,8 @@
     "context": {
       "timeZone": "UTC"
     },
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -108,7 +110,8 @@
     "context": {
       "timeZone": "UTC"
     },
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -145,7 +148,8 @@
     "context": {
       "timeZone": "UTC"
     },
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -182,7 +186,8 @@
     "context": {
       "timeZone": "UTC"
     },
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -219,7 +224,8 @@
     "context": {
       "timeZone": "UTC"
     },
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -256,7 +262,8 @@
     "context": {
       "timeZone": "UTC"
     },
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -293,7 +300,8 @@
     "context": {
       "timeZone": "UTC"
     },
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -330,7 +338,8 @@
     "context": {
       "timeZone": "UTC"
     },
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -367,7 +376,8 @@
     "context": {
       "timeZone": "UTC"
     },
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -404,7 +414,8 @@
     "context": {
       "timeZone": "UTC"
     },
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -441,7 +452,8 @@
     "context": {
       "timeZone": "UTC"
     },
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -478,7 +490,8 @@
     "context": {
       "timeZone": "UTC"
     },
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -515,7 +528,8 @@
     "context": {
       "timeZone": "UTC"
     },
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -552,6 +566,7 @@
     "context": {
       "timeZone": "UTC"
     },
-    "ruleId": "date.full-date-gregorian"
+    "ruleId": "date.full-date-gregorian",
+    "ruleRevision": "1"
   }
 ]

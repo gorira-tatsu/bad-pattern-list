@@ -22,6 +22,7 @@ Reject the selected geographic international number when its country code and na
 
 - Countries/territories: general.
 - Operations: `validate`.
+- Rule revision: 1
 - Period or edition: ITU-T E.164 February 2026, Annex A section A.3.1.1.
 
 - This case concerns the cited geographic E.164 category.

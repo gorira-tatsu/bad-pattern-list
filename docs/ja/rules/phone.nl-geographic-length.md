@@ -24,6 +24,7 @@ Reject the selected Amsterdam national-format input when it has nine or eleven d
 
 - 国・地域: NL.
 - 操作: `validate`.
+- ルール改訂: 1
 - 期間・版（原文）: ACM numbering report 2025, as cited in the fixtures.
 
 - This does not establish a universal Dutch service-number length.

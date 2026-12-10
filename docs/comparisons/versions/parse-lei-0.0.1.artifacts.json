@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T21:49:16.350Z",
+  "report": {
+    "inputFile": "report.json",
+    "generatedAt": "2026-12-10T21:49:16.229Z",
+    "revision": "unavailable",
+    "sha256": "9354468d0a04fe451b3d15a1153cff6b715084455aaaf5f2ebdbbbf771d20217",
+    "datasetHash": "329ed6a408d04e4d1b769b083282c74e8df0d078b31a016500bd52821da9df99",
+    "rulesHash": "4c638321e9fceaad26937660c52626373776c1f49e6e9365bbca023672c73350",
+    "buildHash": "d33208ee5b96b39e68db7b0d640fdee75305c1bfc797ec7257f196075b0df505"
+  },
+  "referenceLock": {
+    "sha256": "4111cb2ad9b65edee24bca1f6c8191ec322c9f6f08b8b8a2bd5fba38ca58f8cc",
+    "matchesReportLockHash": true
+  },
+  "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
+  "packages": [
+    {
+      "name": "@credentum/parse-lei",
+      "version": "0.0.1",
+      "packageURL": "https://www.npmjs.com/package/@credentum/parse-lei/v/0.0.1",
+      "homepage": null,
+      "repository": null,
+      "sourceCommit": "3a6ee0afdcf9339d47955b03278da4635f9ded7a",
+      "sourceCommitURL": null,
+      "tag": null,
+      "reason": "No supported public HTTPS source repository in npm metadata.",
+      "publishedAt": "2026-02-01T01:09:47.881Z",
+      "deprecated": null,
+      "engines": null,
+      "distTags": {
+        "latest": "0.0.1"
+      },
+      "latestVersion": "0.0.1",
+      "latestPublishedAt": "2026-02-01T01:09:47.881Z",
+      "latestIsTestedVersion": true,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/@credentum/parse-lei/-/parse-lei-0.0.1.tgz",
+        "bytes": 2687,
+        "sha256": "363ddc5b2edf2c9f7aed95c5ae1204830c2371bd27bc3dc9dfd24b587c10a6c1",
+        "npmIntegrity": "sha512-s8bNlgg+1v9a34+qVVOIeag0AgaiYfi7+qFk/zMLJH9lKkl2O95lFNUflHOsVMkIka1X1Jf2myaYapb7+rTkcg==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "0.0.1",
+        "referenceLockVersionMatches": true,
+        "referenceLockIntegrityVerified": true
+      }
+    }
+  ],
+  "natives": []
+}

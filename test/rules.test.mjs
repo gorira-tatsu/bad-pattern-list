@@ -12,6 +12,7 @@ const fixture = JSON.parse(
 const sample = { ...fixture, countries: ["CA"], ruleId: "test.preserve" };
 const rule = {
   id: "test.preserve",
+  revision: "1",
   title: "Preserve a string",
   kind: "policy",
   assertion: "Return the original string without normalization.",

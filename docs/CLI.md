@@ -210,3 +210,22 @@ node dist/cli.js rules --region CA --include-global
 ```
 
 Without `--include-global`, a country filter selects only explicitly tagged examples or rules whose scope names that country. It does not infer unlisted national rules. `--include-global` adds general entries, including general email and string contracts. Comma-separated codes use OR; other case filters intersect the selection. Region labels are not proof of full national coverage or legal applicability.
+
+## Compare exact values and CSV
+
+These examples use a clone of `main` after `npm ci && npm run build`. The published npm release can have fewer adapters.
+
+```sh
+node dist/cli.js run --domain json --adapter native-json-number,lossless-json
+node dist/cli.js run --domain decimal --adapter native-number,decimal-js
+node dist/cli.js run --domain identifier --region JP
+node dist/cli.js run --domain csv --adapter csv-parse,papaparse
+printf '%s\n' '9007199254740993' | node dist/cli.js probe - --domain json --input-format lines --adapter lossless-json
+node dist/cli.js template --domain decimal > decimal-case.json
+```
+
+Keep numeric case `input`, decimal `context.operand`, and expected decimal results as JSON strings. An unquoted large JSON number can lose digits before the comparison starts. `probe` records observations with unresolved expectations. For decimal rounding, edit the template to use `operation: "decimal-round"` and `context: {"decimalPlaces": 2, "rounding": "half-even"}`. Choose `half-up`, `half-even`, or `down` explicitly. Run a case file with `bpl run decimal-case.json`; review its evidence before importing it.
+
+CSV input is the full CSV text, not one case per CSV record. For multiline CSV, pass a JSON case file or a JSON string to `probe --domain csv`. Output is a JSON-encoded table of strings inside `outcome.value`. Parse that string to inspect rows; no field type inference is enabled.
+
+A linked case can pin `ruleRevision: "1"`. `bpl lint --strict` rejects missing revision pins for versioned rules and detects mismatches. Standard editions and retrieved document hashes belong in `sources[].edition` and `sources[].contentSha256`; they are independent of the compared npm package version.

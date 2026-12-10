@@ -24,6 +24,7 @@ Return the exact national display punctuation declared by the selected UK or US 
 
 - 国・地域: GB, US.
 - 操作: `national`.
+- ルール改訂: 1
 - 期間・版（原文）: Version 1 project display contract, adopted 2026-12-10.
 
 - Exact spaces, parentheses, and hyphens are display choices rather than universal validity rules.

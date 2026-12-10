@@ -22,6 +22,20 @@ Case ID and revision, adapter revision, package and transitive dependency versio
 
 Do not repair inputs inside adapters unless that transformation is the documented operation being tested. Record transformations. Identify libraries sharing the same engine or metadata.
 
+## Keep three kinds of version separate
+
+| Field | What it identifies | Example |
+| --- | --- | --- |
+| Adapter package version and artifact SHA-256 | Executed library bytes | `lossless-json` 4.3.4 and its npm tarball digest |
+| Rule `revision` and case `ruleRevision` | Reviewed project contract | Both are `"1"`; lint rejects a case pinned to another revision |
+| Source `edition`, `contentSha256`, and `accessed` | Standard edition or retrieved data/document bytes | RFC 8259 (2017), or an NTA PDF with a byte hash and retrieval date |
+
+The bundled rules start at revision `1`. This is a project baseline, not the first historical edition of each standard. Increment a rule revision when its assertion, scope, or exceptions change. Review linked expectations before changing their `ruleRevision`. CI checks these contract changes against the base commit. It does not prove the new expectation is correct.
+
+Refreshes of source access dates or source snapshots do not by themselves require a contract revision. Review the source change first. A document hash detects changed bytes, not whether a legal rule changed. When no reliable edition is available, record the retrieval date and actual content hash without inventing a version. Dataset snapshots follow the same fields; the current identifier cases test checksums, not live registry status.
+
+Reports embed the selected rules, case data and source metadata, alongside `rulesHash`, `datasetHash` and package provenance. This separates a library upgrade from an evidence change. Older external cases without revision fields remain readable; lint warns when they reference a versioned rule without pinning its revision.
+
 ## Result states
 
 | State | Meaning |

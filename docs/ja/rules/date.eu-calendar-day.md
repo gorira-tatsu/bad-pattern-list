@@ -24,6 +24,7 @@ Advance to the same local time on the next calendar date in the selected Europea
 
 - 国・地域: DE, FR, IT, ES, NL, IE.
 - 操作: `calendar-day-hours`.
+- ルール改訂: 1
 - 期間・版（原文）: Selected 2024 dates; tzdb 2024b and Directive 2000/84/EC Articles 1-3.
 
 - The directive establishes seasonal timing, not each zone base offset.

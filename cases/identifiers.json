@@ -1,0 +1,1026 @@
+[
+  {
+    "schemaVersion": 1,
+    "domain": "identifier",
+    "operation": "validate-lei",
+    "context": {
+      "policy": "syntax-checksum"
+    },
+    "countries": [],
+    "id": "identifier.lei-official-example",
+    "ruleId": "identifier.lei-roc-checksum",
+    "ruleRevision": "1",
+    "title": "LEI: official example",
+    "assumption": "A checksum match alone proves that an identifier is valid and assigned.",
+    "rationale": "The GLEIF identifier has the selected raw shape and expected check digits.",
+    "tags": [
+      "checksum",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.leiroc.org/lei.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "The LEI: code structure, characters 1-20",
+        "note": "The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.",
+        "contentSha256": "69afae127cc14ca9397913ee2c198c6c2c18c45c21b3d303692ae66d50406f2d"
+      },
+      {
+        "url": "https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Generating a Check Digit, steps 1-5 and Table I",
+        "note": "This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.",
+        "edition": "12 CFR 1003 Appendix C, 2026-01-07 version; ISO/IEC 7064:2003 algorithm",
+        "contentSha256": "8c8f41e7935f7dd2229c48b91ffabf27fd56855cfca2afe8a0ff32b896a7f246"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/506700GE1G29325QX363",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "data.attributes.lei",
+        "note": "GLEIF API supplies its own LEI 506700GE1G29325QX363. The fixture reuses only the identifier; no current registry-status expectation is evaluated.",
+        "contentSha256": "09167209eb4f9b913bf523dea38fce60a2fd192cd36d1a9caa3eb4864028563a"
+      }
+    ],
+    "provenance": {
+      "kind": "imported",
+      "license": "CC0-1.0",
+      "attribution": "Project-authored fixture, except the GLEIF public identifier when explicitly cited. No registry lookup occurs during tests."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "506700GE1G29325QX363"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "identifier",
+    "operation": "validate-lei",
+    "context": {
+      "policy": "syntax-checksum"
+    },
+    "countries": [],
+    "id": "identifier.lei-altered-check",
+    "ruleId": "identifier.lei-roc-checksum",
+    "ruleRevision": "1",
+    "title": "LEI: altered check",
+    "assumption": "A checksum match alone proves that an identifier is valid and assigned.",
+    "rationale": "Changing one check digit no longer agrees with MOD 97-10.",
+    "tags": [
+      "checksum",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.leiroc.org/lei.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "The LEI: code structure, characters 1-20",
+        "note": "The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.",
+        "contentSha256": "69afae127cc14ca9397913ee2c198c6c2c18c45c21b3d303692ae66d50406f2d"
+      },
+      {
+        "url": "https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Generating a Check Digit, steps 1-5 and Table I",
+        "note": "This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.",
+        "edition": "12 CFR 1003 Appendix C, 2026-01-07 version; ISO/IEC 7064:2003 algorithm",
+        "contentSha256": "8c8f41e7935f7dd2229c48b91ffabf27fd56855cfca2afe8a0ff32b896a7f246"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored fixture, except the GLEIF public identifier when explicitly cited. No registry lookup occurs during tests."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "506700GE1G29325QX364"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "identifier",
+    "operation": "validate-lei",
+    "context": {
+      "policy": "syntax-checksum"
+    },
+    "countries": [],
+    "id": "identifier.lei-short",
+    "ruleId": "identifier.lei-roc-checksum",
+    "ruleRevision": "1",
+    "title": "LEI: short",
+    "assumption": "A checksum match alone proves that an identifier is valid and assigned.",
+    "rationale": "Nineteen characters cannot satisfy the selected 20-character shape.",
+    "tags": [
+      "checksum",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.leiroc.org/lei.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "The LEI: code structure, characters 1-20",
+        "note": "The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.",
+        "contentSha256": "69afae127cc14ca9397913ee2c198c6c2c18c45c21b3d303692ae66d50406f2d"
+      },
+      {
+        "url": "https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Generating a Check Digit, steps 1-5 and Table I",
+        "note": "This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.",
+        "edition": "12 CFR 1003 Appendix C, 2026-01-07 version; ISO/IEC 7064:2003 algorithm",
+        "contentSha256": "8c8f41e7935f7dd2229c48b91ffabf27fd56855cfca2afe8a0ff32b896a7f246"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored fixture, except the GLEIF public identifier when explicitly cited. No registry lookup occurs during tests."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "506700GE1G29325QX36"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "identifier",
+    "operation": "validate-lei",
+    "context": {
+      "policy": "syntax-checksum"
+    },
+    "countries": [],
+    "id": "identifier.lei-long",
+    "ruleId": "identifier.lei-roc-checksum",
+    "ruleRevision": "1",
+    "title": "LEI: long",
+    "assumption": "A checksum match alone proves that an identifier is valid and assigned.",
+    "rationale": "Twenty-one characters cannot satisfy the selected 20-character shape.",
+    "tags": [
+      "checksum",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.leiroc.org/lei.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "The LEI: code structure, characters 1-20",
+        "note": "The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.",
+        "contentSha256": "69afae127cc14ca9397913ee2c198c6c2c18c45c21b3d303692ae66d50406f2d"
+      },
+      {
+        "url": "https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Generating a Check Digit, steps 1-5 and Table I",
+        "note": "This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.",
+        "edition": "12 CFR 1003 Appendix C, 2026-01-07 version; ISO/IEC 7064:2003 algorithm",
+        "contentSha256": "8c8f41e7935f7dd2229c48b91ffabf27fd56855cfca2afe8a0ff32b896a7f246"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored fixture, except the GLEIF public identifier when explicitly cited. No registry lookup occurs during tests."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "506700GE1G29325QX3630"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "identifier",
+    "operation": "validate-lei",
+    "context": {
+      "policy": "syntax-checksum"
+    },
+    "countries": [],
+    "id": "identifier.lei-lowercase",
+    "ruleId": "identifier.lei-roc-checksum",
+    "ruleRevision": "1",
+    "title": "LEI: lowercase",
+    "assumption": "A checksum match alone proves that an identifier is valid and assigned.",
+    "rationale": "The raw-input policy requires uppercase ASCII; automatic case conversion is a different input policy.",
+    "tags": [
+      "checksum",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.leiroc.org/lei.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "The LEI: code structure, characters 1-20",
+        "note": "The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.",
+        "contentSha256": "69afae127cc14ca9397913ee2c198c6c2c18c45c21b3d303692ae66d50406f2d"
+      },
+      {
+        "url": "https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Generating a Check Digit, steps 1-5 and Table I",
+        "note": "This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.",
+        "edition": "12 CFR 1003 Appendix C, 2026-01-07 version; ISO/IEC 7064:2003 algorithm",
+        "contentSha256": "8c8f41e7935f7dd2229c48b91ffabf27fd56855cfca2afe8a0ff32b896a7f246"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored fixture, except the GLEIF public identifier when explicitly cited. No registry lookup occurs during tests."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "506700ge1g29325qx363"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "identifier",
+    "operation": "validate-lei",
+    "context": {
+      "policy": "syntax-checksum"
+    },
+    "countries": [],
+    "id": "identifier.lei-padded",
+    "ruleId": "identifier.lei-roc-checksum",
+    "ruleRevision": "1",
+    "title": "LEI: padded",
+    "assumption": "A checksum match alone proves that an identifier is valid and assigned.",
+    "rationale": "Surrounding spaces fail the exact raw-input contract even when a library trims them.",
+    "tags": [
+      "checksum",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.leiroc.org/lei.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "The LEI: code structure, characters 1-20",
+        "note": "The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.",
+        "contentSha256": "69afae127cc14ca9397913ee2c198c6c2c18c45c21b3d303692ae66d50406f2d"
+      },
+      {
+        "url": "https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Generating a Check Digit, steps 1-5 and Table I",
+        "note": "This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.",
+        "edition": "12 CFR 1003 Appendix C, 2026-01-07 version; ISO/IEC 7064:2003 algorithm",
+        "contentSha256": "8c8f41e7935f7dd2229c48b91ffabf27fd56855cfca2afe8a0ff32b896a7f246"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored fixture, except the GLEIF public identifier when explicitly cited. No registry lookup occurs during tests."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": " 506700GE1G29325QX363 "
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "identifier",
+    "operation": "validate-lei",
+    "context": {
+      "policy": "syntax-checksum"
+    },
+    "countries": [],
+    "id": "identifier.lei-reserved-position",
+    "ruleId": "identifier.lei-roc-checksum",
+    "ruleRevision": "1",
+    "title": "LEI: reserved position",
+    "assumption": "A checksum match alone proves that an identifier is valid and assigned.",
+    "rationale": "The checksum was recomputed, but position 6 is 1 instead of the reserved 0 required by this ROC allocation profile.",
+    "tags": [
+      "checksum",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.leiroc.org/lei.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "The LEI: code structure, characters 1-20",
+        "note": "The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.",
+        "contentSha256": "69afae127cc14ca9397913ee2c198c6c2c18c45c21b3d303692ae66d50406f2d"
+      },
+      {
+        "url": "https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Generating a Check Digit, steps 1-5 and Table I",
+        "note": "This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.",
+        "edition": "12 CFR 1003 Appendix C, 2026-01-07 version; ISO/IEC 7064:2003 algorithm",
+        "contentSha256": "8c8f41e7935f7dd2229c48b91ffabf27fd56855cfca2afe8a0ff32b896a7f246"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored fixture, except the GLEIF public identifier when explicitly cited. No registry lookup occurs during tests."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "99990100000000000034"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "identifier",
+    "operation": "validate-lei",
+    "context": {
+      "policy": "syntax-checksum"
+    },
+    "countries": [],
+    "id": "identifier.lei-check-99",
+    "ruleId": "identifier.lei-roc-checksum",
+    "ruleRevision": "1",
+    "title": "LEI: check 99",
+    "assumption": "A checksum match alone proves that an identifier is valid and assigned.",
+    "rationale": "The generated check digits are 02, not 99. Adding 97 leaves the full-code remainder unchanged, so a remainder-only verifier misses this noncanonical check pair.",
+    "tags": [
+      "checksum",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.leiroc.org/lei.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "The LEI: code structure, characters 1-20",
+        "note": "The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.",
+        "contentSha256": "69afae127cc14ca9397913ee2c198c6c2c18c45c21b3d303692ae66d50406f2d"
+      },
+      {
+        "url": "https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Generating a Check Digit, steps 1-5 and Table I",
+        "note": "This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.",
+        "edition": "12 CFR 1003 Appendix C, 2026-01-07 version; ISO/IEC 7064:2003 algorithm",
+        "contentSha256": "8c8f41e7935f7dd2229c48b91ffabf27fd56855cfca2afe8a0ff32b896a7f246"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored fixture, except the GLEIF public identifier when explicitly cited. No registry lookup occurs during tests."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "99990000000000009399"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "identifier",
+    "operation": "validate-lei",
+    "context": {
+      "policy": "syntax-checksum"
+    },
+    "countries": [],
+    "id": "identifier.lei-synthetic-checksum",
+    "ruleId": "identifier.lei-roc-checksum",
+    "ruleRevision": "1",
+    "title": "LEI: synthetic checksum",
+    "assumption": "A checksum match alone proves that an identifier is valid and assigned.",
+    "rationale": "This synthetic string satisfies shape and arithmetic. No claim is made that its prefix is assigned or any entity exists.",
+    "tags": [
+      "checksum",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.leiroc.org/lei.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "The LEI: code structure, characters 1-20",
+        "note": "The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.",
+        "contentSha256": "69afae127cc14ca9397913ee2c198c6c2c18c45c21b3d303692ae66d50406f2d"
+      },
+      {
+        "url": "https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Generating a Check Digit, steps 1-5 and Table I",
+        "note": "This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.",
+        "edition": "12 CFR 1003 Appendix C, 2026-01-07 version; ISO/IEC 7064:2003 algorithm",
+        "contentSha256": "8c8f41e7935f7dd2229c48b91ffabf27fd56855cfca2afe8a0ff32b896a7f246"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored fixture, except the GLEIF public identifier when explicitly cited. No registry lookup occurs during tests."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "99990000000000000087"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "identifier",
+    "operation": "validate-lei",
+    "context": {
+      "policy": "syntax-checksum"
+    },
+    "countries": [],
+    "id": "identifier.lei-all-zero",
+    "ruleId": "identifier.lei-roc-checksum",
+    "ruleRevision": "1",
+    "title": "LEI: all zero",
+    "assumption": "A checksum match alone proves that an identifier is valid and assigned.",
+    "rationale": "Twenty zeroes have check digits 00, not the computed 98.",
+    "tags": [
+      "checksum",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.leiroc.org/lei.htm",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "The LEI: code structure, characters 1-20",
+        "note": "The selected ROC allocation shape has reserved 00 at positions 5-6 and two MOD 97-10 check digits. This profile does not cover legacy assignments with another shape.",
+        "contentSha256": "69afae127cc14ca9397913ee2c198c6c2c18c45c21b3d303692ae66d50406f2d"
+      },
+      {
+        "url": "https://www.consumerfinance.gov/rules-policy/regulations/1003/2026-01-07/c/",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Generating a Check Digit, steps 1-5 and Table I",
+        "note": "This official reproduction of ISO/IEC 7064 MOD 97-10 maps A-Z to 10-35, appends 00, and subtracts the modulo-97 remainder from 98. It explains the arithmetic, not which LEI prefixes are assigned.",
+        "edition": "12 CFR 1003 Appendix C, 2026-01-07 version; ISO/IEC 7064:2003 algorithm",
+        "contentSha256": "8c8f41e7935f7dd2229c48b91ffabf27fd56855cfca2afe8a0ff32b896a7f246"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored fixture, except the GLEIF public identifier when explicitly cited. No registry lookup occurs during tests."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "00000000000000000000"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "identifier",
+    "operation": "validate-jp-corporate-number",
+    "context": {
+      "policy": "syntax-checksum"
+    },
+    "countries": [
+      "JP"
+    ],
+    "id": "identifier.jp-official-example",
+    "ruleId": "identifier.jp-corporate-checksum",
+    "ruleRevision": "1",
+    "title": "Japanese corporate number: official example",
+    "assumption": "A company registration number, a corporate number, and a real company are interchangeable.",
+    "rationale": "The NTA example gives check digit 8 for base 700110005901.",
+    "tags": [
+      "checksum",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Page 1, check-digit formula and symbol definitions",
+        "note": "The 13-digit number has a leading check digit and a 12-digit base. Starting at the rightmost base digit, weights alternate 1 and 2; check digit is 9 minus weighted sum modulo 9.",
+        "contentSha256": "f4f8a52e05ed4afb7f18bb0a301bf56918b9c3c6461cb3b95964718a833c1079"
+      },
+      {
+        "url": "https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Page 1, assumed base 700110005901",
+        "note": "NTA gives the illustrative base 700110005901 and calculates check digit 8, producing 8700110005901. This is an arithmetic example, not an assertion about a current company.",
+        "contentSha256": "f792b5ff121dd152204058dfa31d976326a33ac6219a5f3aa1bb483567e7a5a7"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored arithmetic fixtures based on the cited NTA hypothetical example; no company status asserted."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "8700110005901"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "identifier",
+    "operation": "validate-jp-corporate-number",
+    "context": {
+      "policy": "syntax-checksum"
+    },
+    "countries": [
+      "JP"
+    ],
+    "id": "identifier.jp-altered-check",
+    "ruleId": "identifier.jp-corporate-checksum",
+    "ruleRevision": "1",
+    "title": "Japanese corporate number: altered check",
+    "assumption": "A company registration number, a corporate number, and a real company are interchangeable.",
+    "rationale": "The leading digit 7 differs from the independently calculated check digit 8.",
+    "tags": [
+      "checksum",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Page 1, check-digit formula and symbol definitions",
+        "note": "The 13-digit number has a leading check digit and a 12-digit base. Starting at the rightmost base digit, weights alternate 1 and 2; check digit is 9 minus weighted sum modulo 9.",
+        "contentSha256": "f4f8a52e05ed4afb7f18bb0a301bf56918b9c3c6461cb3b95964718a833c1079"
+      },
+      {
+        "url": "https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Page 1, assumed base 700110005901",
+        "note": "NTA gives the illustrative base 700110005901 and calculates check digit 8, producing 8700110005901. This is an arithmetic example, not an assertion about a current company.",
+        "contentSha256": "f792b5ff121dd152204058dfa31d976326a33ac6219a5f3aa1bb483567e7a5a7"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored arithmetic fixtures based on the cited NTA hypothetical example; no company status asserted."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "7700110005901"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "identifier",
+    "operation": "validate-jp-corporate-number",
+    "context": {
+      "policy": "syntax-checksum"
+    },
+    "countries": [
+      "JP"
+    ],
+    "id": "identifier.jp-registration-number",
+    "ruleId": "identifier.jp-corporate-checksum",
+    "ruleRevision": "1",
+    "title": "Japanese corporate number: registration number",
+    "assumption": "A company registration number, a corporate number, and a real company are interchangeable.",
+    "rationale": "The 12-digit company registration number is not the 13-digit corporate number.",
+    "tags": [
+      "checksum",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Page 1, check-digit formula and symbol definitions",
+        "note": "The 13-digit number has a leading check digit and a 12-digit base. Starting at the rightmost base digit, weights alternate 1 and 2; check digit is 9 minus weighted sum modulo 9.",
+        "contentSha256": "f4f8a52e05ed4afb7f18bb0a301bf56918b9c3c6461cb3b95964718a833c1079"
+      },
+      {
+        "url": "https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Page 1, assumed base 700110005901",
+        "note": "NTA gives the illustrative base 700110005901 and calculates check digit 8, producing 8700110005901. This is an arithmetic example, not an assertion about a current company.",
+        "contentSha256": "f792b5ff121dd152204058dfa31d976326a33ac6219a5f3aa1bb483567e7a5a7"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored arithmetic fixtures based on the cited NTA hypothetical example; no company status asserted."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "700110005901"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "identifier",
+    "operation": "validate-jp-corporate-number",
+    "context": {
+      "policy": "syntax-checksum"
+    },
+    "countries": [
+      "JP"
+    ],
+    "id": "identifier.jp-too-long",
+    "ruleId": "identifier.jp-corporate-checksum",
+    "ruleRevision": "1",
+    "title": "Japanese corporate number: too long",
+    "assumption": "A company registration number, a corporate number, and a real company are interchangeable.",
+    "rationale": "An extra leading zero changes the length to 14; digits are not parsed as a number.",
+    "tags": [
+      "checksum",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Page 1, check-digit formula and symbol definitions",
+        "note": "The 13-digit number has a leading check digit and a 12-digit base. Starting at the rightmost base digit, weights alternate 1 and 2; check digit is 9 minus weighted sum modulo 9.",
+        "contentSha256": "f4f8a52e05ed4afb7f18bb0a301bf56918b9c3c6461cb3b95964718a833c1079"
+      },
+      {
+        "url": "https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Page 1, assumed base 700110005901",
+        "note": "NTA gives the illustrative base 700110005901 and calculates check digit 8, producing 8700110005901. This is an arithmetic example, not an assertion about a current company.",
+        "contentSha256": "f792b5ff121dd152204058dfa31d976326a33ac6219a5f3aa1bb483567e7a5a7"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored arithmetic fixtures based on the cited NTA hypothetical example; no company status asserted."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "08700110005901"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "identifier",
+    "operation": "validate-jp-corporate-number",
+    "context": {
+      "policy": "syntax-checksum"
+    },
+    "countries": [
+      "JP"
+    ],
+    "id": "identifier.jp-fullwidth",
+    "ruleId": "identifier.jp-corporate-checksum",
+    "ruleRevision": "1",
+    "title": "Japanese corporate number: fullwidth",
+    "assumption": "A company registration number, a corporate number, and a real company are interchangeable.",
+    "rationale": "Fullwidth characters are outside the declared raw ASCII input policy.",
+    "tags": [
+      "checksum",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Page 1, check-digit formula and symbol definitions",
+        "note": "The 13-digit number has a leading check digit and a 12-digit base. Starting at the rightmost base digit, weights alternate 1 and 2; check digit is 9 minus weighted sum modulo 9.",
+        "contentSha256": "f4f8a52e05ed4afb7f18bb0a301bf56918b9c3c6461cb3b95964718a833c1079"
+      },
+      {
+        "url": "https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Page 1, assumed base 700110005901",
+        "note": "NTA gives the illustrative base 700110005901 and calculates check digit 8, producing 8700110005901. This is an arithmetic example, not an assertion about a current company.",
+        "contentSha256": "f792b5ff121dd152204058dfa31d976326a33ac6219a5f3aa1bb483567e7a5a7"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored arithmetic fixtures based on the cited NTA hypothetical example; no company status asserted."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "８７００１１０００５９０１"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "identifier",
+    "operation": "validate-jp-corporate-number",
+    "context": {
+      "policy": "syntax-checksum"
+    },
+    "countries": [
+      "JP"
+    ],
+    "id": "identifier.jp-whitespace",
+    "ruleId": "identifier.jp-corporate-checksum",
+    "ruleRevision": "1",
+    "title": "Japanese corporate number: whitespace",
+    "assumption": "A company registration number, a corporate number, and a real company are interchangeable.",
+    "rationale": "Trailing whitespace is not silently trimmed under the raw-input policy.",
+    "tags": [
+      "checksum",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Page 1, check-digit formula and symbol definitions",
+        "note": "The 13-digit number has a leading check digit and a 12-digit base. Starting at the rightmost base digit, weights alternate 1 and 2; check digit is 9 minus weighted sum modulo 9.",
+        "contentSha256": "f4f8a52e05ed4afb7f18bb0a301bf56918b9c3c6461cb3b95964718a833c1079"
+      },
+      {
+        "url": "https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Page 1, assumed base 700110005901",
+        "note": "NTA gives the illustrative base 700110005901 and calculates check digit 8, producing 8700110005901. This is an arithmetic example, not an assertion about a current company.",
+        "contentSha256": "f792b5ff121dd152204058dfa31d976326a33ac6219a5f3aa1bb483567e7a5a7"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored arithmetic fixtures based on the cited NTA hypothetical example; no company status asserted."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "8700110005901 "
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "identifier",
+    "operation": "validate-jp-corporate-number",
+    "context": {
+      "policy": "syntax-checksum"
+    },
+    "countries": [
+      "JP"
+    ],
+    "id": "identifier.jp-zero-base",
+    "ruleId": "identifier.jp-corporate-checksum",
+    "ruleRevision": "1",
+    "title": "Japanese corporate number: zero base",
+    "assumption": "A company registration number, a corporate number, and a real company are interchangeable.",
+    "rationale": "The weighted sum of a zero base is 0, giving check digit 9. This arithmetic-only fixture does not claim an assigned corporate number.",
+    "tags": [
+      "checksum",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Page 1, check-digit formula and symbol definitions",
+        "note": "The 13-digit number has a leading check digit and a 12-digit base. Starting at the rightmost base digit, weights alternate 1 and 2; check digit is 9 minus weighted sum modulo 9.",
+        "contentSha256": "f4f8a52e05ed4afb7f18bb0a301bf56918b9c3c6461cb3b95964718a833c1079"
+      },
+      {
+        "url": "https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Page 1, assumed base 700110005901",
+        "note": "NTA gives the illustrative base 700110005901 and calculates check digit 8, producing 8700110005901. This is an arithmetic example, not an assertion about a current company.",
+        "contentSha256": "f792b5ff121dd152204058dfa31d976326a33ac6219a5f3aa1bb483567e7a5a7"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored arithmetic fixtures based on the cited NTA hypothetical example; no company status asserted."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "input": "9000000000000"
+  },
+  {
+    "schemaVersion": 1,
+    "domain": "identifier",
+    "operation": "validate-jp-corporate-number",
+    "context": {
+      "policy": "syntax-checksum"
+    },
+    "countries": [
+      "JP"
+    ],
+    "id": "identifier.jp-all-zero",
+    "ruleId": "identifier.jp-corporate-checksum",
+    "ruleRevision": "1",
+    "title": "Japanese corporate number: all zero",
+    "assumption": "A company registration number, a corporate number, and a real company are interchangeable.",
+    "rationale": "Check digit 0 cannot result from 9 minus a remainder in 0..8.",
+    "tags": [
+      "checksum",
+      "boundary"
+    ],
+    "sources": [
+      {
+        "url": "https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Page 1, check-digit formula and symbol definitions",
+        "note": "The 13-digit number has a leading check digit and a 12-digit base. Starting at the rightmost base digit, weights alternate 1 and 2; check digit is 9 minus weighted sum modulo 9.",
+        "contentSha256": "f4f8a52e05ed4afb7f18bb0a301bf56918b9c3c6461cb3b95964718a833c1079"
+      },
+      {
+        "url": "https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf",
+        "accessed": "2026-12-10",
+        "kind": "official",
+        "section": "Page 1, assumed base 700110005901",
+        "note": "NTA gives the illustrative base 700110005901 and calculates check digit 8, producing 8700110005901. This is an arithmetic example, not an assertion about a current company.",
+        "contentSha256": "f792b5ff121dd152204058dfa31d976326a33ac6219a5f3aa1bb483567e7a5a7"
+      },
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/identifiers.md",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Strict offline identifier profile",
+        "note": "Accept exact uppercase ASCII LEI text or ASCII Japanese corporate-number digits. Do not trim, normalize fullwidth characters, or claim assignment/status.",
+        "edition": "Project identifier profile revision 1"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Project-authored arithmetic fixtures based on the cited NTA hypothetical example; no company status asserted."
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "input": "0000000000000"
+  }
+]

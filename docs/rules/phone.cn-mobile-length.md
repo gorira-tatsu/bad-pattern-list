@@ -22,6 +22,7 @@ Reject the selected 191 or 167 mobile-prefix input when its national significant
 
 - Countries/territories: CN.
 - Operations: `validate`.
+- Rule revision: 1
 - Period or edition: MIIT communication September 6, 2018, published in ITU bulletin 1157.
 
 - This dated notification is not a current allocation inventory for every Chinese prefix.

@@ -41,7 +41,8 @@
     "context": {
       "policy": "preserve-original"
     },
-    "ruleId": "name.preserve-original"
+    "ruleId": "name.preserve-original",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -85,7 +86,8 @@
     "context": {
       "policy": "preserve-original"
     },
-    "ruleId": "name.preserve-original"
+    "ruleId": "name.preserve-original",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -129,7 +131,8 @@
     "context": {
       "policy": "preserve-original"
     },
-    "ruleId": "name.preserve-original"
+    "ruleId": "name.preserve-original",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -173,7 +176,8 @@
     "context": {
       "policy": "preserve-original"
     },
-    "ruleId": "name.preserve-original"
+    "ruleId": "name.preserve-original",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -217,7 +221,8 @@
     "context": {
       "policy": "preserve-original"
     },
-    "ruleId": "name.preserve-original"
+    "ruleId": "name.preserve-original",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -261,7 +266,8 @@
     "context": {
       "policy": "preserve-original"
     },
-    "ruleId": "name.preserve-original"
+    "ruleId": "name.preserve-original",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -305,7 +311,8 @@
     "context": {
       "policy": "preserve-original"
     },
-    "ruleId": "name.nonempty-code-units"
+    "ruleId": "name.nonempty-code-units",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -349,7 +356,8 @@
     "context": {
       "policy": "preserve-original"
     },
-    "ruleId": "name.nonempty-code-units"
+    "ruleId": "name.nonempty-code-units",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -393,7 +401,8 @@
     "context": {
       "policy": "preserve-original"
     },
-    "ruleId": "name.preserve-original"
+    "ruleId": "name.preserve-original",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -437,7 +446,8 @@
     "context": {
       "policy": "preserve-original"
     },
-    "ruleId": "name.preserve-original"
+    "ruleId": "name.preserve-original",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -488,7 +498,8 @@
     "context": {
       "policy": "preserve-original"
     },
-    "ruleId": "name.preserve-original"
+    "ruleId": "name.preserve-original",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -539,7 +550,8 @@
     "context": {
       "policy": "preserve-original"
     },
-    "ruleId": "name.preserve-original"
+    "ruleId": "name.preserve-original",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -590,7 +602,8 @@
     "context": {
       "policy": "preserve-original"
     },
-    "ruleId": "name.preserve-original"
+    "ruleId": "name.preserve-original",
+    "ruleRevision": "1"
   },
   {
     "schemaVersion": 1,
@@ -641,6 +654,7 @@
     "context": {
       "policy": "preserve-original"
     },
-    "ruleId": "name.preserve-original"
+    "ruleId": "name.preserve-original",
+    "ruleRevision": "1"
   }
 ]

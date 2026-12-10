@@ -24,6 +24,7 @@ Reject the selected metropolitan 01 99 00 fixture when the national-format input
 
 - 国・地域: FR.
 - 操作: `validate`.
+- ルール改訂: 1
 - 期間・版（原文）: ARCEP adopted plan version January 1, 2026.
 
 - This is not a rule for every French overseas or special-service number.

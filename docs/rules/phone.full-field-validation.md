@@ -22,6 +22,7 @@ Reject an empty value and prose surrounding a recognizable phone number under th
 
 - Countries/territories: general.
 - Operations: `validate`.
+- Rule revision: 1
 - Period or edition: Version 1 project field policy, adopted 2026-12-10.
 
 - An extraction API may correctly return a number from prose under a different contract.

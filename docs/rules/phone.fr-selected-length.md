@@ -22,6 +22,7 @@ Reject the selected metropolitan 01 99 00 fixture when the national-format input
 
 - Countries/territories: FR.
 - Operations: `validate`.
+- Rule revision: 1
 - Period or edition: ARCEP adopted plan version January 1, 2026.
 
 - This is not a rule for every French overseas or special-service number.

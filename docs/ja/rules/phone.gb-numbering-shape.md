@@ -24,6 +24,7 @@ Accept the reserved London example's numbering shape and reject an input contain
 
 - 国・地域: GB.
 - 操作: `validate`.
+- ルール改訂: 1
 - 期間・版（原文）: Ofcom plan with cited April 2025 changes and drama-number guidance accessed 2026-12-10.
 
 - Reserved fiction numbers can satisfy the shape without being assigned subscribers.

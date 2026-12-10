@@ -11,11 +11,14 @@ export type Source = {
   kind: "standard" | "official" | "guidance" | "policy";
   section: string;
   note: string;
+  edition?: string;
+  contentSha256?: string;
 };
 export type Common = {
   schemaVersion: 1;
   id: string;
   ruleId?: string;
+  ruleRevision?: string;
   title: string;
   assumption: string;
   rationale: string;
@@ -30,6 +33,17 @@ export type Common = {
   expected: Expectation;
   input: string;
 };
+export const domains = [
+  "phone",
+  "date",
+  "name",
+  "email",
+  "json",
+  "decimal",
+  "identifier",
+  "csv",
+] as const;
+
 export type Case = Common &
   (
     | {
@@ -50,6 +64,34 @@ export type Case = Common &
         domain: "email";
         operation: "validate-email";
         context: { policy: "ascii-smtp-mailbox" };
+      }
+    | {
+        domain: "csv";
+        operation: "parse-csv";
+        context: { policy: "rfc4180-table" };
+      }
+    | {
+        domain: "json";
+        operation: "parse-integer";
+        context: { policy: "exact-integer" };
+      }
+    | {
+        domain: "decimal";
+        operation: "decimal-add";
+        context: { operand: string };
+      }
+    | {
+        domain: "decimal";
+        operation: "decimal-round";
+        context: {
+          decimalPlaces: number;
+          rounding: "half-up" | "half-even" | "down";
+        };
+      }
+    | {
+        domain: "identifier";
+        operation: "validate-lei" | "validate-jp-corporate-number";
+        context: { policy: "syntax-checksum" };
       }
     | {
         domain: "name";
@@ -149,8 +191,22 @@ export const outcomeSchema = schema<Outcome>((value) => {
   object(v, ["kind", "message"]);
   return { kind, message: string(v.message, "outcome.message", 1) };
 });
+export function revision(value: unknown): string {
+  const result = string(value, "revision", 1, 20);
+  if (!/^[1-9][0-9]*(?![\s\S])/.test(result))
+    throw new Error("Rule revision must be a positive integer string");
+  return result;
+}
 export function parseSource(value: unknown): Source {
-  const v = object(value, ["url", "accessed", "kind", "section", "note"]);
+  const v = object(value, [
+    "url",
+    "accessed",
+    "kind",
+    "section",
+    "note",
+    "edition",
+    "contentSha256",
+  ]);
   const url = string(v.url, "source.url", 1, 4000);
   if (!["https:", "http:"].includes(new URL(url).protocol))
     throw new Error("Source URL must use HTTP(S)");
@@ -161,7 +217,22 @@ export function parseSource(value: unknown): Source {
     new Date(accessed).toISOString().slice(0, 10) !== accessed
   )
     throw new Error("Invalid source access date");
+  const edition =
+    v.edition === undefined
+      ? undefined
+      : string(v.edition, "source.edition", 1, 300);
+  const contentSha256 =
+    v.contentSha256 === undefined
+      ? undefined
+      : string(v.contentSha256, "source.contentSha256");
+  if (
+    contentSha256 !== undefined &&
+    !/^[a-f0-9]{64}(?![\s\S])/.test(contentSha256)
+  )
+    throw new Error("source.contentSha256 must be a lowercase SHA-256 digest");
   return {
+    ...(edition === undefined ? {} : { edition }),
+    ...(contentSha256 === undefined ? {} : { contentSha256 }),
     url,
     accessed,
     kind: choice(
@@ -178,6 +249,7 @@ export const caseSchema = schema<Case>((value) => {
     "schemaVersion",
     "id",
     "ruleId",
+    "ruleRevision",
     "title",
     "assumption",
     "rationale",
@@ -220,6 +292,9 @@ export const caseSchema = schema<Case>((value) => {
     schemaVersion: 1,
     id,
     ...(ruleId === undefined ? {} : { ruleId }),
+    ...(v.ruleRevision === undefined
+      ? {}
+      : { ruleRevision: revision(v.ruleRevision) }),
     title: string(v.title, "title", 1, 300),
     assumption: string(v.assumption, "assumption", 1, 2000),
     rationale: string(v.rationale, "rationale", 1, 4000),
@@ -245,6 +320,8 @@ export const caseSchema = schema<Case>((value) => {
     const boolean = [
       "validate",
       "validate-email",
+      "validate-lei",
+      "validate-jp-corporate-number",
       "validate-date",
       "nonempty",
     ].includes(String(v.operation));
@@ -262,7 +339,7 @@ export const caseSchema = schema<Case>((value) => {
     )
       throw new Error("Expected value has the wrong type for this operation");
   }
-  const domain = choice(v.domain, ["phone", "date", "name", "email"], "domain");
+  const domain = choice(v.domain, domains, "domain");
   if (domain === "phone") {
     const context = object(v.context, ["country"]);
     let country: string | undefined;
@@ -298,6 +375,76 @@ export const caseSchema = schema<Case>((value) => {
         "operation",
       ),
       context: { timeZone: string(context.timeZone, "timeZone", 1, 100) },
+    };
+  }
+  if (domain === "csv") {
+    const context = object(v.context, ["policy"]);
+    return {
+      ...common,
+      domain,
+      operation: choice(v.operation, ["parse-csv"], "operation"),
+      context: { policy: choice(context.policy, ["rfc4180-table"], "policy") },
+    };
+  }
+  if (domain === "json") {
+    const context = object(v.context, ["policy"]);
+    return {
+      ...common,
+      domain,
+      operation: choice(v.operation, ["parse-integer"], "operation"),
+      context: { policy: choice(context.policy, ["exact-integer"], "policy") },
+    };
+  }
+  if (domain === "identifier") {
+    const context = object(v.context, ["policy"]);
+    return {
+      ...common,
+      domain,
+      operation: choice(
+        v.operation,
+        ["validate-lei", "validate-jp-corporate-number"],
+        "operation",
+      ),
+      context: {
+        policy: choice(context.policy, ["syntax-checksum"], "policy"),
+      },
+    };
+  }
+  if (domain === "decimal") {
+    const operation = choice(
+      v.operation,
+      ["decimal-add", "decimal-round"],
+      "operation",
+    );
+    if (operation === "decimal-add") {
+      const context = object(v.context, ["operand"]);
+      return {
+        ...common,
+        domain,
+        operation,
+        context: { operand: string(context.operand, "operand", 1, 100) },
+      };
+    }
+    const context = object(v.context, ["decimalPlaces", "rounding"]);
+    if (
+      typeof context.decimalPlaces !== "number" ||
+      !Number.isInteger(context.decimalPlaces) ||
+      context.decimalPlaces < 0 ||
+      context.decimalPlaces > 20
+    )
+      throw new Error("decimalPlaces must be an integer between 0 and 20");
+    return {
+      ...common,
+      domain,
+      operation,
+      context: {
+        decimalPlaces: context.decimalPlaces,
+        rounding: choice(
+          context.rounding,
+          ["half-up", "half-even", "down"],
+          "rounding",
+        ),
+      },
     };
   }
   if (domain === "email") {

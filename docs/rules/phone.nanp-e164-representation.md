@@ -22,6 +22,7 @@ Produce +1 followed by ten national significant digits for the selected US and C
 
 - Countries/territories: US, CA.
 - Operations: `e164`.
+- Rule revision: 1
 - Period or edition: NANPA and CNA references accessed 2026-12-10.
 
 - Calling code 1 is shared and does not uniquely identify the United States.

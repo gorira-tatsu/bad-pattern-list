@@ -22,6 +22,7 @@ Reject the selected Taipei area-2 input outside nine national significant digits
 
 - Countries/territories: TW.
 - Operations: `validate`.
+- Rule revision: 1
 - Period or edition: Communication January 10, 2023, ITU bulletin 1261 geographic rows 2 and 3.
 
 - The dated category table is not a current inventory of every Taiwanese number.

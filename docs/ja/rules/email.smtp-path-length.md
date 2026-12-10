@@ -24,6 +24,7 @@ A non-source-routed mailbox inside angle brackets must fit the 256-octet SMTP pa
 
 - 国・地域: 地域共通.
 - 操作: `validate-email`.
+- ルール改訂: 1
 - 期間・版（原文）: RFC 5321 sections 4.1.2 and 4.5.3.1.3, October 2008.
 
 - The derivation applies to this path representation; source routes consume additional space.

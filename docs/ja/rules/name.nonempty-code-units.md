@@ -24,6 +24,7 @@ Return true exactly when the input has at least one UTF-16 code unit.
 
 - 国・地域: 地域共通.
 - 操作: `nonempty`.
+- ルール改訂: 1
 - 期間・版（原文）: Version 1 project contract, adopted 2026-12-10.
 
 - A whitespace-only string is nonempty under this contract.

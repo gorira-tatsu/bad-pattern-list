@@ -2,9 +2,30 @@
 
 # Explore the rules
 
-35 rules, explained with concrete examples, implementation advice and sources. Start with the domain you work with.
+44 rules, explained with concrete examples, implementation advice and sources. Start with the domain you work with.
 
 A passing case does not establish complete national coverage. Read each rule's scope before adopting its expectations.
+
+## CSV string tables
+
+- [Parse quoted CSV fields without splitting their contents](csv.quoted-fields.md)
+- [Preserve CSV field values as strings](csv.preserve-field-text.md)
+- [Treat a final CSV line break as a record terminator](csv.record-terminator.md)
+
+## JSON integer precision
+
+- [Preserve the exact value of a JSON integer](json.exact-integer-value.md)
+
+## Decimal arithmetic
+
+- [Add decimal values without binary conversion](decimal.exact-addition.md)
+- [Select the tie-breaking rule explicitly](decimal.nearest-ties.md)
+- [Truncate toward zero, not toward negative infinity](decimal.toward-zero.md)
+
+## Corporate identifiers
+
+- [LEI raw ROC allocation shape and check digits](identifier.lei-roc-checksum.md)
+- [Japanese corporate-number length and check digit](identifier.jp-corporate-checksum.md) — JP
 
 ## Phone numbers
 

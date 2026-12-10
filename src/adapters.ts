@@ -1,6 +1,10 @@
+import { csvAdapters } from "./adapters-csv.js";
+import { jsonAdapters } from "./adapters-json.js";
+import { decimalAdapters } from "./adapters-decimal.js";
+import { identifierAdapters } from "./adapters-identifier.js";
 import type { Case, Outcome, Domain } from "./schema.js";
 
-type Adapter = {
+export type Adapter = {
   id: string;
   domain: Domain;
   package: string | null;
@@ -127,6 +131,10 @@ async function dateFns(test: Case): Promise<Outcome> {
   };
 }
 export const adapters: Adapter[] = [
+  ...csvAdapters,
+  ...jsonAdapters,
+  ...decimalAdapters,
+  ...identifierAdapters,
   {
     id: "native-json",
     domain: "name",

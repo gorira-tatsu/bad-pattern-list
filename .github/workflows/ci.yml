@@ -26,8 +26,9 @@ jobs:
           if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
             echo "runtime=true" >> "$GITHUB_OUTPUT"
           else
+            node scripts/check-rule-revisions.mjs "$BASE_SHA"
             git diff --name-only "$BASE_SHA" "$GITHUB_SHA" > "$RUNNER_TEMP/changed-paths"
-            if grep -Eq '^(src/|cases/|rules/|test/|scripts/|package.json$|npm-shrinkwrap.json$|tsconfig.json$|\.github/workflows/(ci|release).yml$)' "$RUNNER_TEMP/changed-paths"; then
+            if grep -Eq '^(src/|cases/|rules/|schema/|test/|scripts/|package.json$|npm-shrinkwrap.json$|tsconfig.json$|\.github/workflows/(ci|release).yml$)' "$RUNNER_TEMP/changed-paths"; then
               echo "runtime=true" >> "$GITHUB_OUTPUT"
             else
               echo "runtime=false" >> "$GITHUB_OUTPUT"

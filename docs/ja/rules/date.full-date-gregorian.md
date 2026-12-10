@@ -24,6 +24,7 @@ Accept exactly the four-digit year, two-digit month, and two-digit day full-date
 
 - 国・地域: 地域共通.
 - 操作: `validate-date`.
+- ルール改訂: 1
 - 期間・版（原文）: RFC 3339 (July 2002), sections 5.6-5.7 and Appendix C; version 1 project format selection.
 
 - A bare date is not a complete RFC 3339 timestamp.

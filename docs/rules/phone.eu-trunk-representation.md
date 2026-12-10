@@ -22,6 +22,7 @@ For the selected German, French, and Irish fixtures, remove national trunk 0 and
 
 - Countries/territories: DE, FR, IE.
 - Operations: `e164`.
+- Rule revision: 1
 - Period or edition: DE drama reference accessed 2026-12-10; FR plan version January 1, 2026; IE ComReg 2024 R4; ITU 2011 used for structural dialing conventions only.
 
 - This is not a rule that every European initial zero must be removed.

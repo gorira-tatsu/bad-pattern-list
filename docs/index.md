@@ -1,6 +1,6 @@
 # Test the assumptions in your code
 
-Names, phone numbers, dates and email addresses rarely fit a simple universal rule. bad-pattern-list turns those assumptions into sourced test cases you can run against real libraries.
+Names, phone numbers, dates, email addresses, numeric values, corporate identifiers, and CSV tables have edge cases that common assumptions miss. bad-pattern-list turns those assumptions into sourced test cases you can run against real libraries.
 
 ## Start in one minute
 

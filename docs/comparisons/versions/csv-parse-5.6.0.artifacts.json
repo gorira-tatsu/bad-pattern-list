@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T21:49:17.353Z",
+  "report": {
+    "inputFile": "report.json",
+    "generatedAt": "2026-12-10T21:49:17.246Z",
+    "revision": "unavailable",
+    "sha256": "c98936ae1691affa0e2f23f9fdac7ba16310870c074f9ed3a541aa7426b642de",
+    "datasetHash": "3e48ba9ef0889f0a4101eccef40df57e852a72dfd0caf69fcde1228af1c1b78a",
+    "rulesHash": "8a2b7d2a2ee98926771b997c1d367b0b9477b1ccc5f77531cf9e248c828d9b71",
+    "buildHash": "d33208ee5b96b39e68db7b0d640fdee75305c1bfc797ec7257f196075b0df505"
+  },
+  "referenceLock": {
+    "sha256": "4111cb2ad9b65edee24bca1f6c8191ec322c9f6f08b8b8a2bd5fba38ca58f8cc",
+    "matchesReportLockHash": true
+  },
+  "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
+  "packages": [
+    {
+      "name": "csv-parse",
+      "version": "5.6.0",
+      "packageURL": "https://www.npmjs.com/package/csv-parse/v/5.6.0",
+      "homepage": "https://csv.js.org/parse",
+      "repository": "https://github.com/adaltas/node-csv",
+      "sourceCommit": "cc1235a58de98dd9eab0665c7b1d03213e9633c7",
+      "sourceCommitURL": "https://github.com/adaltas/node-csv/commit/cc1235a58de98dd9eab0665c7b1d03213e9633c7",
+      "tag": {
+        "name": "csv-parse@5.6.0",
+        "ref": "refs/tags/csv-parse@5.6.0",
+        "commit": "cc1235a58de98dd9eab0665c7b1d03213e9633c7",
+        "url": "https://github.com/adaltas/node-csv/tree/csv-parse%405.6.0",
+        "matchesGitHead": true
+      },
+      "reason": null,
+      "publishedAt": "2024-11-21T09:11:27.646Z",
+      "deprecated": null,
+      "engines": null,
+      "distTags": {
+        "latest": "7.0.3"
+      },
+      "latestVersion": "7.0.3",
+      "latestPublishedAt": "2026-09-25T12:16:18.480Z",
+      "latestIsTestedVersion": false,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/csv-parse/-/csv-parse-5.6.0.tgz",
+        "bytes": 271029,
+        "sha256": "2c11496fd2d83a23f0274bf6b9a27096d937a6ba958ca1ec92052268e889c071",
+        "npmIntegrity": "sha512-l3nz3euub2QMg5ouu5U09Ew9Wf6/wQ8I++ch1loQ0ljmzhmfZYrH9fflS22i/PQEvsPvxCwxgz5q7UB8K1JO4Q==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "7.0.3",
+        "referenceLockVersionMatches": false,
+        "referenceLockIntegrityVerified": null
+      }
+    }
+  ],
+  "natives": []
+}

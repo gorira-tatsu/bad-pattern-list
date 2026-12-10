@@ -24,6 +24,7 @@ Reject the selected 191 or 167 mobile-prefix input when its national significant
 
 - 国・地域: CN.
 - 操作: `validate`.
+- ルール改訂: 1
 - 期間・版（原文）: MIIT communication September 6, 2018, published in ITU bulletin 1157.
 
 - This dated notification is not a current allocation inventory for every Chinese prefix.

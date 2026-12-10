@@ -22,6 +22,7 @@ Advance one local calendar day in the specified East Asian zone and measure elap
 
 - Countries/territories: CN, HK, TW, JP.
 - Operations: `calendar-day-hours`.
+- Rule revision: 1
 - Period or edition: Shanghai: selected 1987 and 2024 dates; Hong Kong and Taipei: selected 1979 and 2024 dates; Tokyo: selected 2024 date. All use tzdb 2024b.
 
 - Historical daylight-saving notices do not establish current law.

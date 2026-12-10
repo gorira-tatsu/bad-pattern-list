@@ -22,6 +22,7 @@ Reject the selected Berlin input containing only its national prefix and area co
 
 - Countries/territories: DE.
 - Operations: `validate`.
+- Rule revision: 1
 - Period or edition: Bundesnetzagentur numbering references accessed 2026-12-10, as identified in the fixture.
 
 - This does not impose one fixed length on all German geographic numbers.

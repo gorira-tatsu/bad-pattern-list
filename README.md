@@ -26,7 +26,7 @@ npx bpl run --domain name --adapter native-json --format markdown
 
 [Documentation](https://gorira-tatsu.github.io/bad-pattern-list/) · [日本語](https://gorira-tatsu.github.io/bad-pattern-list/ja/index.html) · [Rule reference](docs/rules/index.md) · [Version comparisons](docs/comparisons/version-matrix.md)
 
-The collection currently runs phone, date/timezone, name, and email cases. The [CLI guide](docs/CLI.md) covers files, stdin, imports, filters, and result comparisons. Install the published package with `npm install --save-dev bad-pattern-list`.
+The collection runs phone, date/timezone, name, email, JSON integer, decimal, corporate-identifier, and CSV cases. The [CLI guide](docs/CLI.md) covers files, stdin, imports, filters, and result comparisons. Install the published package with `npm install --save-dev bad-pattern-list`.
 
 ## Import in TypeScript
 
@@ -78,10 +78,18 @@ Name comparisons test a declared string-preservation policy. They do not claim t
 <!-- comparison:start -->
 ## Measured library results
 
-Snapshot: 2026-12-10. 168 curated cases, 626 comparisons. Node.js v24.22.1.
+Snapshot: 2026-12-10. 232 curated cases, 754 comparisons. Node.js v24.22.1.
 
 | Package / reference | Version | Domain | Match / checks | Mismatch | Unsupported | SHA-256 prefix |
 | --- | --- | --- | ---: | ---: | ---: | --- |
+| [csv-parse](https://www.npmjs.com/package/csv-parse/v/7.0.3) | 7.0.3 | csv | 12/12 | 0 | 0 | [7d30727d0962…](docs/comparisons/provenance.md) |
+| [papaparse](https://www.npmjs.com/package/papaparse/v/5.7.1) | 5.7.1 | csv | 10/12 | 2 | 0 | [c78b4aa4a792…](docs/comparisons/provenance.md) |
+| [native-json-number](https://nodejs.org/) | v24.22.1 | json | 10/16 | 6 | 0 | [0443f59be245…](docs/comparisons/provenance.md) |
+| [lossless-json](https://www.npmjs.com/package/lossless-json/v/4.3.4) | 4.3.4 | json | 16/16 | 0 | 0 | [fbd483fdbb24…](docs/comparisons/provenance.md) |
+| [native-number](https://nodejs.org/) | v24.22.1 | decimal | 3/18 | 9 | 6 | [0443f59be245…](docs/comparisons/provenance.md) |
+| [decimal.js](https://www.npmjs.com/package/decimal.js/v/10.6.0) | 10.6.0 | decimal | 18/18 | 0 | 0 | [433210122e81…](docs/comparisons/provenance.md) |
+| [native-identifier](https://nodejs.org/) | v24.22.1 | identifier | 18/18 | 0 | 0 | [0443f59be245…](docs/comparisons/provenance.md) |
+| [@credentum/parse-lei](https://www.npmjs.com/package/@credentum/parse-lei/v/0.0.1) | 0.0.1 | identifier | 6/18 | 4 | 8 | [363ddc5b2edf…](docs/comparisons/provenance.md) |
 | [native-json](https://nodejs.org/) | v24.22.1 | name | 26/26 | 0 | 0 | [0443f59be245…](docs/comparisons/provenance.md) |
 | [native-date](https://nodejs.org/) | v24.22.1 | date | 33/68 | 0 | 35 | [0443f59be245…](docs/comparisons/provenance.md) |
 | [libphonenumber-js](https://www.npmjs.com/package/libphonenumber-js/v/1.13.18) | 1.13.18 | phone | 44/44 | 0 | 0 | [858914165156…](docs/comparisons/provenance.md) |
@@ -138,7 +146,7 @@ npx bpl rules
 
 ## Scope and contributions
 
-The [catalog](docs/CATALOG.md) includes addresses, email, money, Unicode, JSON, CSV, URLs, units, filesystems, and stateful scenarios. These are a collection backlog, not claimed implementation coverage.
+The [catalog](docs/CATALOG.md) separates executable contracts from research. JSON integers, decimal arithmetic, corporate checksums, and CSV tables now have cases; address validation, tax rules, units, filesystems, and stateful scenarios remain research topics.
 
 [Suggest a case](https://github.com/gorira-tatsu/bad-pattern-list/issues/new?template=case.yml), [propose a library](https://github.com/gorira-tatsu/bad-pattern-list/issues/new?template=library.yml), or read [CONTRIBUTING.md](CONTRIBUTING.md). The [plan](PLAN.md) tracks the next work.
 

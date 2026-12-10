@@ -2,9 +2,30 @@
 
 # ルールを読む
 
-35のルールを分野別に読めます。それぞれのページに、理由・具体例・実装上の注意・出典をまとめています。
+44のルールを分野別に読めます。それぞれのページに、理由・具体例・実装上の注意・出典をまとめています。
 
 テストが一致しても、その国のすべての値を検証できるとは限りません。各ルールの適用範囲を確認してください。
+
+## CSVの文字列テーブル
+
+- [CSVの引用符内の区切り文字を保持する](csv.quoted-fields.md)
+- [CSVの値を文字列として保持する](csv.preserve-field-text.md)
+- [末尾の改行と空レコードを区別する](csv.record-terminator.md)
+
+## JSONの整数精度
+
+- [JSONの整数値を丸めずに保持する](json.exact-integer-value.md)
+
+## 小数の計算と丸め
+
+- [十進数を二進数に変換せず加算する](decimal.exact-addition.md)
+- [丸めの境界でどちらを選ぶか明示する](decimal.nearest-ties.md)
+- [切り捨ての方向を負数でも区別する](decimal.toward-zero.md)
+
+## 法人識別子
+
+- [LEI の文字形式とチェック桁](identifier.lei-roc-checksum.md)
+- [日本の法人番号の桁数とチェック桁](identifier.jp-corporate-checksum.md) — JP
 
 ## 電話番号
 

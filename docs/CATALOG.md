@@ -1,6 +1,6 @@
 # Case catalog
 
-Collection map. Names, phones, dates, and the ASCII email profile have executable cases; the remaining areas are a backlog. New domains are welcome when an assumption can be explained and tested. Every case needs context and evidence.
+Collection map. Names, phones, dates, ASCII email, JSON integers, decimal arithmetic, corporate identifiers, and CSV tables have executable cases. Other areas remain a backlog. New domains are welcome when an assumption can be explained and tested. Every case needs context and evidence.
 
 | Domain | Assumptions to challenge | Checks to design |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Collection map. Names, phones, dates, and the ASCII email profile have executabl
 | State and concurrency | Requests run once and in order; retries are harmless | Duplicate events, idempotency, reordering, races, timeouts and partial failure |
 | Identity and geography | Country lists never change; email/name uniquely identifies a person | Versioned identifiers, territories, shared contact details, policy-specific uniqueness |
 
-The first milestone covers names, phones, and dates/time zones together. Other rows are a collection backlog, not a promise that one universal validator can handle them.
+The table mixes implemented operations and future contracts. Read the linked evidence and rule pages to distinguish them; no universal validator is promised.
 
 For social or policy-dependent assumptions, test a declared policy or preservation property. Record unresolved expectations rather than guessing a universal answer.
 
@@ -60,9 +60,9 @@ These categories organize discoveries. They are not promises of a universal vali
 
 | Category | Practical contracts to investigate | Status |
 | --- | --- | --- |
-| Meta | Rule identity, source editions, scope, result provenance | Registry and lint implemented |
+| Meta | Rule identity, source editions, scope, result provenance | Registry, revision pins, lint and contract-change CI implemented |
 | Arts | Preserve titles and creator names; distinguish catalog IDs from display labels | Backlog |
-| Business | LEI and corporate-number syntax/check digits; registry status; invoice rounding | [Entity research](evidence/aviation-identifiers.md), tax evidence collected |
+| Business | LEI and corporate-number syntax/check digits; registry status; invoice rounding | [Offline identifier checks](evidence/identifiers.md) and [decimal arithmetic](evidence/decimal.md) implemented; lookup and tax research only |
 | Cryptocurrency | Network-specific address formats and checksum variants; amounts in base units | Backlog; no financial correctness claim |
 | Dates and Time | Calendar validity, day arithmetic, historical timezone rules | Implemented selected cases |
 | Education | Preserve institution and qualification identifiers, distinguish dates from academic years | Backlog |
@@ -81,16 +81,17 @@ These categories organize discoveries. They are not promises of a universal vali
 | Transportation | Airport/airline identifiers, dataset freshness, provider seat schemas, passenger-name preservation | [Aviation research](evidence/aviation-identifiers.md); no operational validator |
 | Typography | Combining sequences, normalization, code-point versus displayed glyph count | Selected preservation cases; rendering deferred |
 | Video Games | Frame/timebase arithmetic, locale text, identifiers and save formats | Backlog |
-| Web | URLs, host parsing, serialization, CSV exports and encoding | Reference map only; no new adapter |
+| Web | URLs, host parsing, serialization, CSV exports and encoding | JSON integer and CSV parsing comparisons implemented; URLs and encoding research only |
 
-The next executable contracts should stay small:
+## Implemented additions and remaining gaps
 
-| Contract | Candidate implementations, not yet benchmarked | Cases to establish first |
+| Area | Executable now | Still outside the contract |
 | --- | --- | --- |
-| Exact JSON numbers | Native JSON and [lossless-json](https://github.com/josdejong/lossless-json) | Integers immediately around `2^53`, fractional text, exponent roundtrips; [RFC 8259 §6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6) explains the interoperable integer range |
-| Decimal arithmetic | [decimal.js](https://github.com/MikeMcl/decimal.js) and native numeric arithmetic | String inputs `0.1 + 0.2`, positive and negative rounding ties under an explicitly selected precision and rounding mode; currency and tax rules need separate evidence |
-| Corporate identifier checksums | Candidates in the [entity research](evidence/aviation-identifiers.md) | Official LEI/Japanese corporate-number examples, one altered digit, length boundaries; do not equate a valid checksum with an active entity |
+| JSON | [Exact integer values](evidence/json.md), native JSON versus lossless-json | Arbitrary nested documents, duplicate object keys, decimal/exponent lexemes |
+| Decimal arithmetic | [String addition and explicit rounding](evidence/decimal.md), native Number versus decimal.js | Jurisdiction-specific tax and currency conversion |
+| Corporate identifiers | [LEI and Japanese-number checksums](evidence/identifiers.md) | Assignment, registry status, historical lookup datasets |
+| CSV | [Quoted fields, CRLF and string preservation](evidence/csv.md), csv-parse versus Papa Parse | Spreadsheet formula execution, other delimiters/encodings, every CSV dialect |
 
-These are research candidates, not installed adapters or published compatibility results. Pin versions and record artifact hashes when executing them. Existence checks, airline assignments, postal deliverability, and registry status need dated datasets or recorded API responses, not regex alone.
+Further candidates include Unicode normalization/grapheme counts, jurisdiction-specific business calendars, and address preservation. Each needs a bounded operation and primary evidence before becoming an executable case. Network parsing remains deferred.
 
 For the network example, `::1` is the [IPv6 loopback address, RFC 4291 section 2.5.3](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.5.3). The brackets in `http://[::1]/` delimit an IP literal in the [URI host syntax, RFC 3986 section 3.2.2](https://www.rfc-editor.org/rfc/rfc3986.html#section-3.2.2). Brackets alone do not mean localhost. This explanation is recorded without adding a network test domain.

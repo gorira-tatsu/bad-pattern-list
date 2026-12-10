@@ -4,6 +4,7 @@ import {
   object,
   parseCases,
   parseSource,
+  revision,
   string,
   type Case,
   type Source,
@@ -11,6 +12,7 @@ import {
 
 export type Rule = {
   id: string;
+  revision?: string;
   title: string;
   kind: Source["kind"];
   assertion: string;
@@ -25,6 +27,8 @@ export type Rule = {
 export type LintFinding = {
   severity: "error" | "warning";
   code:
+    | "rule-revision"
+    | "missing-rule-revision"
     | "unknown-rule"
     | "country-scope"
     | "operation-scope"
@@ -40,6 +44,7 @@ export function parseRules(value: unknown): Rule[] {
   return array(value, "rules").map((item) => {
     const v = object(item, [
       "id",
+      "revision",
       "title",
       "kind",
       "assertion",
@@ -76,6 +81,12 @@ export function parseRules(value: unknown): Rule[] {
             "epoch-milliseconds",
             "preserve",
             "nonempty",
+            "parse-integer",
+            "parse-csv",
+            "decimal-add",
+            "decimal-round",
+            "validate-lei",
+            "validate-jp-corporate-number",
           ],
           "rule.scope.operation",
         ),
@@ -91,6 +102,7 @@ export function parseRules(value: unknown): Rule[] {
     if (!sources.length) throw new Error("Rule requires at least one source");
     return {
       id,
+      ...(v.revision === undefined ? {} : { revision: revision(v.revision) }),
       title: string(v.title, "rule.title", 1, 300),
       kind: choice(
         v.kind,
@@ -148,6 +160,21 @@ export function lintCases(input: unknown[], registry: unknown): LintFinding[] {
       );
       continue;
     }
+    if (c.ruleRevision !== undefined && c.ruleRevision !== rule.revision)
+      add(
+        "error",
+        "rule-revision",
+        "Case expects rule revision " +
+          c.ruleRevision +
+          "; selected registry has " +
+          (rule.revision ?? "no revision"),
+      );
+    else if (rule.revision !== undefined && c.ruleRevision === undefined)
+      add(
+        "warning",
+        "missing-rule-revision",
+        "Pin ruleRevision to " + rule.revision + " after reviewing the rule",
+      );
     if (!rule.scope.operations.includes(c.operation))
       add(
         "error",
