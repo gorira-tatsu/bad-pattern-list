@@ -83,6 +83,49 @@ async function luxon(test: Case): Promise<Outcome> {
   );
   return { kind: "value", value: end.diff(start, "hours").hours };
 }
+async function dayjs(test: Case): Promise<Outcome> {
+  if (test.domain !== "date") return unsupported();
+  if (!["validate-date", "epoch-milliseconds"].includes(test.operation))
+    return {
+      kind: "unsupported",
+      reason:
+        "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented",
+    };
+  const { default: dayjs } = await import("dayjs");
+  const { default: utc } = await import("dayjs/plugin/utc.js");
+  dayjs.extend(utc);
+  if (test.operation === "epoch-milliseconds")
+    return epochValue(dayjs.utc(instantInput(test.input)).valueOf());
+  const { default: customParseFormat } =
+    await import("dayjs/plugin/customParseFormat.js");
+  dayjs.extend(customParseFormat);
+  return {
+    kind: "value",
+    value:
+      /^\d{4}-\d{2}-\d{2}$/.test(test.input) &&
+      dayjs.utc(test.input, "YYYY-MM-DD", true).isValid(),
+  };
+}
+async function dateFns(test: Case): Promise<Outcome> {
+  if (test.domain !== "date") return unsupported();
+  if (!["validate-date", "epoch-milliseconds"].includes(test.operation))
+    return {
+      kind: "unsupported",
+      reason:
+        "This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented",
+    };
+  const { parseISO } = await import("date-fns/parseISO");
+  if (test.operation === "epoch-milliseconds") {
+    const { getTime } = await import("date-fns/getTime");
+    return epochValue(getTime(parseISO(instantInput(test.input))));
+  }
+  const { isValid } = await import("date-fns/isValid");
+  return {
+    kind: "value",
+    value:
+      /^\d{4}-\d{2}-\d{2}$/.test(test.input) && isValid(parseISO(test.input)),
+  };
+}
 export const adapters: Adapter[] = [
   {
     id: "native-json",
@@ -221,6 +264,25 @@ export const adapters: Adapter[] = [
       "explicit timezone; strict YYYY-MM-DD validation; default DST handling; explicit-offset instant to epoch milliseconds",
     lineage: "Luxon; host Intl timezone data",
     execute: luxon,
+  },
+  {
+    id: "dayjs",
+    domain: "date",
+    package: "dayjs",
+    settings:
+      "UTC and CustomParseFormat plugins bundled with Day.js; strict YYYY-MM-DD parsing; explicit-offset instants via valueOf(); timezone arithmetic unsupported",
+    lineage:
+      "Day.js; strict parser and native Date-backed epoch representation",
+    execute: dayjs,
+  },
+  {
+    id: "date-fns",
+    domain: "date",
+    package: "date-fns",
+    settings:
+      "YYYY-MM-DD syntax gate then parseISO/isValid; explicit-offset parseISO/getTime; timezone arithmetic unsupported",
+    lineage: "date-fns parseISO; native Date-backed epoch representation",
+    execute: dateFns,
   },
   {
     id: "validator-email",

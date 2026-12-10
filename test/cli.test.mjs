@@ -47,7 +47,7 @@ test("the source-backed collection reproduces the reviewed adapter baseline", as
       0,
     ),
   );
-  assert.equal(report.adapters.length, 10);
+  assert.equal(report.adapters.length, 12);
   assert.equal(report.summary["execution-error"], 0);
   const baseline = JSON.parse(
     await readFile(new URL("./baseline.json", import.meta.url)),
