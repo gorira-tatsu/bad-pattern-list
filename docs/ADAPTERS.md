@@ -1,0 +1,43 @@
+# Add an adapter
+
+The CLI ships two Node.js reference adapters and six optional library adapters in one package. Production dependencies are empty. The development comparison graph is pinned by `npm-shrinkwrap.json`.
+
+| ID | Package | Comparison contract |
+| --- | --- | --- |
+| native-json | Node.js | JSON string roundtrip and explicit nonempty policy |
+| native-date | Node.js | Strict ISO dates; UTC arithmetic only |
+| libphonenumber-js | libphonenumber-js | Full metadata, whole-field parsing, explicit country |
+| awesome-phonenumber | awesome-phonenumber | Default parser, explicit region code |
+| temporal | @js-temporal/polyfill | ISO dates and timezone-aware day arithmetic |
+| luxon | luxon | ISO dates and timezone-aware day arithmetic |
+| zod | zod | Preserve strings or apply an explicit nonempty policy |
+| valibot | valibot | Preserve strings or apply an explicit nonempty policy |
+
+Phone adapters share Google numbering data/lineage; they are not independent sources of truth. Temporal and Luxon use host timezone data. Names are deliberately tested as string-preservation policies: neither schema library claims to determine whether a person's name is authentic.
+
+## Extend a supported domain
+
+1. Check the library's license, API, maintenance, and supported Node.js versions.
+2. Install an exact version as a dev dependency and commit the updated shrinkwrap. Do not add a production dependency.
+3. Add an adapter entry in `src/adapters.ts`: ID, domain, package, explicit settings, lineage, and execute function.
+4. Return a value or an unsupported reason. Thrown errors become execution errors; do not catch everything and call it a rejection.
+5. Run cases through the CLI and add an integration test.
+6. Review differences before updating `test/baseline.json`.
+
+No runner changes are required for another adapter in an existing domain. Load its package inside the adapter operation with dynamic import. A missing optional package must leave the core usable. Arbitrary external plugins are not loaded.
+
+## Add a domain or operation
+
+Extend the discriminated schema in `src/schema.ts`, define the contract and expected-value type, add adapters and source-backed fixtures, then document the operation. Update the editor schema in `schema/case.schema.json` and the runtime validator together, then test their shared contract.
+
+Implementations must not repair inputs to hide differences. The date adapters explicitly share a YYYY-MM-DD syntax gate because that is the declared operation; the name adapters explicitly preserve original strings. These wrapper policies are part of the comparison, not hidden library capabilities.
+
+## Review baseline changes
+
+The test baseline stores case hashes and observed outcomes, including accepted mismatches if any. Runtime durations and environment-specific metadata are excluded. A dependency update must not rewrite the baseline automatically.
+
+Generate a report, inspect every difference and source, and only then edit the baseline in the same reviewed change. Execution errors must be fixed rather than accepted as a normal baseline.
+
+## Package provenance
+
+The report uses the installed package version, not merely the version listed in the reference lockfile. `lockVersion` and `lockMatches` show whether the tested version matches that reference. Built-ins use the Node.js version. Missing packages are marked unavailable. The report also records the compiled-code hash so a modified working tree is distinguishable from its last Git commit.

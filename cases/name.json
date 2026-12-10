@@ -1,0 +1,532 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "name.mononym",
+    "title": "A name need not have two parts",
+    "assumption": "Names fit a fixed ASCII first/last-name shape",
+    "rationale": "Keep the single supplied component; requiring a second component would violate preservation.",
+    "tags": [
+      "product-policy",
+      "string-preservation"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+      },
+      {
+        "url": "https://www.w3.org/International/questions/qa-personal-names",
+        "accessed": "2026-12-10",
+        "kind": "guidance",
+        "section": "To split or not to split?; Strategies for splitting up names",
+        "note": "Name structures vary; requiring a family name or inferring components from word order excludes some users."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "name",
+    "operation": "preserve",
+    "input": "Sora",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "Sora"
+    },
+    "countries": []
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.diacritic",
+    "title": "ASCII-only validation rejects diacritics",
+    "assumption": "Names fit a fixed ASCII first/last-name shape",
+    "rationale": "Keep the supplied U+00EB character rather than rejecting or replacing it with ASCII.",
+    "tags": [
+      "product-policy",
+      "string-preservation"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+      },
+      {
+        "url": "https://www.w3.org/International/questions/qa-personal-names",
+        "accessed": "2026-12-10",
+        "kind": "guidance",
+        "section": "Implications for character support",
+        "note": "Name collection can require non-Latin scripts and accented characters; Unicode supports these repertoires."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "name",
+    "operation": "preserve",
+    "input": "Zoë Example",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "Zoë Example"
+    },
+    "countries": []
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.decomposed",
+    "title": "Preservation must not silently normalize combining marks",
+    "assumption": "Names fit a fixed ASCII first/last-name shape",
+    "rationale": "Keep U+0065 U+0308 as supplied; canonical equivalence to U+00EB does not make the strings identical.",
+    "tags": [
+      "product-policy",
+      "string-preservation"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+      },
+      {
+        "url": "https://www.unicode.org/reports/tr15/tr15-58.html#Norm_Forms",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "UAX #15 revision 58: §1.1 Canonical and Compatibility Equivalence; §1.2 Normalization Forms",
+        "note": "Canonically equivalent text can have different code-point sequences; normalization transforms representations, so exact preservation must not normalize."
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ECMA-262 §6.1.4: The String Type",
+        "note": "Strings are sequences of UTF-16 code units; supplementary characters use surrogate pairs, and empty strings have zero length."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "name",
+    "operation": "preserve",
+    "input": "Zoë Example",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "Zoë Example"
+    },
+    "countries": []
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.apostrophe",
+    "title": "Punctuation is not automatically invalid",
+    "assumption": "Names fit a fixed ASCII first/last-name shape",
+    "rationale": "Keep the supplied apostrophe and every other code unit; punctuation is not a reason to rewrite this string.",
+    "tags": [
+      "product-policy",
+      "string-preservation"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+      },
+      {
+        "url": "https://www.w3.org/International/questions/qa-personal-names",
+        "accessed": "2026-12-10",
+        "kind": "guidance",
+        "section": "Other things",
+        "note": "Personal-name fields should allow punctuation such as apostrophes and hyphens."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "name",
+    "operation": "preserve",
+    "input": "Ari O'Example",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "Ari O'Example"
+    },
+    "countries": []
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.hyphen",
+    "title": "A hyphen need not separate different people",
+    "assumption": "Names fit a fixed ASCII first/last-name shape",
+    "rationale": "Keep the supplied hyphen; the operation does not split the string into people or name components.",
+    "tags": [
+      "product-policy",
+      "string-preservation"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+      },
+      {
+        "url": "https://www.w3.org/International/questions/qa-personal-names",
+        "accessed": "2026-12-10",
+        "kind": "guidance",
+        "section": "Other things",
+        "note": "Personal-name fields should allow punctuation such as apostrophes and hyphens."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "name",
+    "operation": "preserve",
+    "input": "Ari-Lin Example",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "Ari-Lin Example"
+    },
+    "countries": []
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.arabic",
+    "title": "Non-Latin scripts must be preserved",
+    "assumption": "Names fit a fixed ASCII first/last-name shape",
+    "rationale": "Keep the supplied Arabic characters and their logical order, without transliteration.",
+    "tags": [
+      "product-policy",
+      "string-preservation"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+      },
+      {
+        "url": "https://www.w3.org/International/questions/qa-personal-names",
+        "accessed": "2026-12-10",
+        "kind": "guidance",
+        "section": "Implications for character support",
+        "note": "Name collection can require non-Latin scripts and accented characters; Unicode supports these repertoires."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "name",
+    "operation": "preserve",
+    "input": "نور مثال",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "نور مثال"
+    },
+    "countries": []
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.japanese",
+    "title": "The script does not determine a first/last split",
+    "assumption": "Names fit a fixed ASCII first/last-name shape",
+    "rationale": "Keep the supplied Japanese characters and space, without inferring or rearranging name components.",
+    "tags": [
+      "product-policy",
+      "string-preservation"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+      },
+      {
+        "url": "https://www.w3.org/International/questions/qa-personal-names",
+        "accessed": "2026-12-10",
+        "kind": "guidance",
+        "section": "Implications for character support",
+        "note": "Name collection can require non-Latin scripts and accented characters; Unicode supports these repertoires."
+      },
+      {
+        "url": "https://www.w3.org/International/questions/qa-personal-names",
+        "accessed": "2026-12-10",
+        "kind": "guidance",
+        "section": "To split or not to split?; Strategies for splitting up names",
+        "note": "Name structures vary; requiring a family name or inferring components from word order excludes some users."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "name",
+    "operation": "preserve",
+    "input": "例示 太郎",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "例示 太郎"
+    },
+    "countries": []
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.multiple-parts",
+    "title": "Spaces do not determine component boundaries",
+    "assumption": "Names fit a fixed ASCII first/last-name shape",
+    "rationale": "Keep all supplied components and spaces; a two-token reconstruction would lose information.",
+    "tags": [
+      "product-policy",
+      "string-preservation"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+      },
+      {
+        "url": "https://www.w3.org/International/questions/qa-personal-names",
+        "accessed": "2026-12-10",
+        "kind": "guidance",
+        "section": "To split or not to split?; Strategies for splitting up names",
+        "note": "Name structures vary; requiring a family name or inferring components from word order excludes some users."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "name",
+    "operation": "preserve",
+    "input": "Ana Luz de Ejemplo",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "Ana Luz de Ejemplo"
+    },
+    "countries": []
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.long",
+    "title": "A small arbitrary length limit can reject names",
+    "assumption": "Names fit a fixed ASCII first/last-name shape",
+    "rationale": "Keep all 84 ASCII characters. This artificial stress string tests truncation, not whether it is a real or legally accepted name.",
+    "tags": [
+      "product-policy",
+      "string-preservation"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+      },
+      {
+        "url": "https://www.w3.org/International/questions/qa-personal-names",
+        "accessed": "2026-12-10",
+        "kind": "guidance",
+        "section": "To split or not to split?",
+        "note": "Allow enough space for longer names; character count and storage byte count are different limits."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "name",
+    "operation": "preserve",
+    "input": "ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"
+    },
+    "countries": []
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.surrounding-space",
+    "title": "Preserve-original explicitly avoids trimming",
+    "assumption": "Names fit a fixed ASCII first/last-name shape",
+    "rationale": "Keep both leading and trailing spaces because preserve-original forbids trimming. This is project policy, not a W3C requirement.",
+    "tags": [
+      "product-policy",
+      "string-preservation"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ECMA-262 §6.1.4: The String Type",
+        "note": "Strings are sequences of UTF-16 code units; supplementary characters use surrogate pairs, and empty strings have zero length."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "name",
+    "operation": "preserve",
+    "input": "  Sora Example  ",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "  Sora Example  "
+    },
+    "countries": []
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.supplementary",
+    "title": "Supplementary code points must survive",
+    "assumption": "Names fit a fixed ASCII first/last-name shape",
+    "rationale": "Keep U+20BB7 and its UTF-16 surrogate pair intact; splitting or discarding one code unit would corrupt the string.",
+    "tags": [
+      "product-policy",
+      "string-preservation"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ECMA-262 §6.1.4: The String Type",
+        "note": "Strings are sequences of UTF-16 code units; supplementary characters use surrogate pairs, and empty strings have zero length."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "name",
+    "operation": "preserve",
+    "input": "𠮷野 例",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "𠮷野 例"
+    },
+    "countries": []
+  },
+  {
+    "schemaVersion": 1,
+    "id": "name.empty",
+    "title": "An explicit nonempty policy rejects an empty string",
+    "assumption": "Names fit a fixed ASCII first/last-name shape",
+    "rationale": "The selected nonempty operation returns false for zero code units. Neither Unicode nor W3C establishes this application requirement.",
+    "tags": [
+      "product-policy",
+      "nonempty"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/name.md#project-policy",
+        "accessed": "2026-12-10",
+        "kind": "policy",
+        "section": "Project policy",
+        "note": "preserve returns the identical UTF-16 sequence without trimming, splitting or normalization; nonempty returns whether its length exceeds zero. Neither operation validates identity."
+      },
+      {
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type",
+        "accessed": "2026-12-10",
+        "kind": "standard",
+        "section": "ECMA-262 §6.1.4: The String Type",
+        "note": "Strings are sequences of UTF-16 code units; supplementary characters use surrogate pairs, and empty strings have zero length."
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "license": "MIT",
+      "attribution": "Original project-authored fixture; no real person's record"
+    },
+    "domain": "name",
+    "operation": "nonempty",
+    "input": "",
+    "context": {
+      "policy": "preserve-original"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "countries": []
+  }
+]

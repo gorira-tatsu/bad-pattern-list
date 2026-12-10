@@ -1,0 +1,241 @@
+import type { Case, Outcome, Domain } from "./schema.js";
+
+type Adapter = {
+  id: string;
+  domain: Domain;
+  package: string | null;
+  settings: string;
+  lineage: string;
+  execute: (test: Case) => Promise<Outcome>;
+};
+function unsupported(): Outcome {
+  return {
+    kind: "unsupported",
+    reason: "This adapter does not implement this domain",
+  };
+}
+async function temporal(test: Case): Promise<Outcome> {
+  const { Temporal } = await import("@js-temporal/polyfill");
+  if (test.domain !== "date") return unsupported();
+  if (test.operation === "validate-date") {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(test.input))
+      return { kind: "value", value: false };
+    try {
+      return {
+        kind: "value",
+        value: Temporal.PlainDate.from(test.input).toString() === test.input,
+      };
+    } catch (error) {
+      if (error instanceof RangeError) return { kind: "value", value: false };
+      throw error;
+    }
+  }
+  const start = Temporal.ZonedDateTime.from(
+    test.input + "[" + test.context.timeZone + "]",
+  );
+  const end = start.add(
+    test.operation === "calendar-day-hours" ? { days: 1 } : { hours: 24 },
+  );
+  return {
+    kind: "value",
+    value:
+      Number(end.epochNanoseconds - start.epochNanoseconds) / 3_600_000_000_000,
+  };
+}
+async function luxon(test: Case): Promise<Outcome> {
+  const { DateTime } = await import("luxon");
+  if (test.domain !== "date") return unsupported();
+  if (test.operation === "validate-date") {
+    const dt = DateTime.fromISO(test.input, { zone: "UTC" });
+    return {
+      kind: "value",
+      value:
+        /^\d{4}-\d{2}-\d{2}$/.test(test.input) &&
+        dt.isValid &&
+        dt.toISODate() === test.input,
+    };
+  }
+  const start = DateTime.fromISO(test.input, { zone: test.context.timeZone });
+  if (!start.isValid)
+    throw new Error(start.invalidExplanation ?? "Invalid date or timezone");
+  const end = start.plus(
+    test.operation === "calendar-day-hours" ? { days: 1 } : { hours: 24 },
+  );
+  return { kind: "value", value: end.diff(start, "hours").hours };
+}
+export const adapters: Adapter[] = [
+  {
+    id: "native-json",
+    domain: "name",
+    package: null,
+    settings:
+      "JSON stringify/parse roundtrip; nonempty means input.length > 0; no trimming",
+    lineage: "Node.js standard APIs; NOT a name validator",
+    async execute(test) {
+      if (test.domain !== "name") return unsupported();
+      return {
+        kind: "value",
+        value:
+          test.operation === "preserve"
+            ? JSON.parse(JSON.stringify(test.input))
+            : test.input.length > 0,
+      };
+    },
+  },
+  {
+    id: "native-date",
+    domain: "date",
+    package: null,
+    settings: "Strict ISO YYYY-MM-DD validity; arithmetic only in UTC/Etc/UTC",
+    lineage: "Node.js Date; no timezone engine",
+    async execute(test) {
+      if (test.domain !== "date") return unsupported();
+      if (test.operation === "validate-date") {
+        const value = Date.parse(test.input + "T00:00:00Z");
+        return {
+          kind: "value",
+          value:
+            /^\d{4}-\d{2}-\d{2}$/.test(test.input) &&
+            Number.isFinite(value) &&
+            new Date(value).toISOString().slice(0, 10) === test.input,
+        };
+      }
+      if (!["UTC", "Etc/UTC"].includes(test.context.timeZone))
+        return {
+          kind: "unsupported",
+          reason:
+            "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones",
+        };
+      if (
+        !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?$/.test(test.input)
+      )
+        throw new Error("Expected a local ISO datetime without an offset");
+      const start = new Date(test.input + "Z");
+      if (
+        !Number.isFinite(start.getTime()) ||
+        start.toISOString().slice(0, 16) !== test.input.slice(0, 16)
+      )
+        throw new Error("Invalid local date/time");
+      const end = new Date(start);
+      if (test.operation === "calendar-day-hours")
+        end.setUTCDate(end.getUTCDate() + 1);
+      else end.setTime(end.getTime() + 86400000);
+      return {
+        kind: "value",
+        value: (end.getTime() - start.getTime()) / 3600000,
+      };
+    },
+  },
+  {
+    id: "libphonenumber-js",
+    domain: "phone",
+    package: "libphonenumber-js",
+    settings: "max metadata; extract:false; explicit default country",
+    lineage: "Google numbering metadata; independent JavaScript implementation",
+    async execute(test) {
+      if (test.domain !== "phone") return unsupported();
+      const { parsePhoneNumberFromString, getCountries } =
+        await import("libphonenumber-js/max");
+      const country = getCountries().find(
+        (country) => country === test.context.country,
+      );
+      if (test.context.country && !country)
+        throw new Error("Unsupported country code: " + test.context.country);
+      const phone = parsePhoneNumberFromString(test.input, {
+        defaultCountry: country,
+        extract: false,
+      });
+      if (test.operation === "validate")
+        return { kind: "value", value: phone?.isValid() ?? false };
+      return {
+        kind: "value",
+        value: phone
+          ? test.operation === "e164"
+            ? phone.number
+            : phone.formatNational()
+          : null,
+      };
+    },
+  },
+  {
+    id: "awesome-phonenumber",
+    domain: "phone",
+    package: "awesome-phonenumber",
+    settings:
+      "default parser; explicit regionCode; E.164/national output if exposed",
+    lineage: "Google libphonenumber code and metadata",
+    async execute(test) {
+      if (test.domain !== "phone") return unsupported();
+      const { parsePhoneNumber } = await import("awesome-phonenumber");
+      const phone = parsePhoneNumber(test.input, {
+        regionCode: test.context.country,
+      });
+      if (test.operation === "validate")
+        return { kind: "value", value: phone.valid };
+      return {
+        kind: "value",
+        value:
+          test.operation === "e164"
+            ? (phone.number?.e164 ?? null)
+            : (phone.number?.national ?? null),
+      };
+    },
+  },
+  {
+    id: "temporal",
+    domain: "date",
+    package: "@js-temporal/polyfill",
+    settings:
+      "ISO calendar; compatible DST disambiguation; strict YYYY-MM-DD validation",
+    lineage: "Temporal polyfill; host Intl timezone data",
+    execute: temporal,
+  },
+  {
+    id: "luxon",
+    domain: "date",
+    package: "luxon",
+    settings:
+      "explicit timezone; strict YYYY-MM-DD validation; default DST handling",
+    lineage: "Luxon; host Intl timezone data",
+    execute: luxon,
+  },
+  {
+    id: "zod",
+    domain: "name",
+    package: "zod",
+    settings:
+      "z.string() for preserve; z.string().min(1) for nonempty; no trimming",
+    lineage: "Generic string schema; NOT a name validator",
+    async execute(test) {
+      if (test.domain !== "name") return unsupported();
+      const { z } = await import("zod");
+      return {
+        kind: "value",
+        value:
+          test.operation === "preserve"
+            ? z.string().parse(test.input)
+            : z.string().min(1).safeParse(test.input).success,
+      };
+    },
+  },
+  {
+    id: "valibot",
+    domain: "name",
+    package: "valibot",
+    settings:
+      "string() for preserve; pipe(string(),minLength(1)) for nonempty; no trimming",
+    lineage: "Generic string schema; NOT a name validator",
+    async execute(test) {
+      if (test.domain !== "name") return unsupported();
+      const v = await import("valibot");
+      return {
+        kind: "value",
+        value:
+          test.operation === "preserve"
+            ? v.parse(v.string(), test.input)
+            : v.safeParse(v.pipe(v.string(), v.minLength(1)), test.input)
+                .success,
+      };
+    },
+  },
+];

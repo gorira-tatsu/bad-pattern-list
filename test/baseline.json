@@ -1,0 +1,1416 @@
+[
+  {
+    "caseId": "date.leap-2024",
+    "caseHash": "c9040856b4daf1cec9b3fd93f3886d655308a6b0c8f10ec7ad15b2a8b4656521",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.leap-2024",
+    "caseHash": "c9040856b4daf1cec9b3fd93f3886d655308a6b0c8f10ec7ad15b2a8b4656521",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.leap-2024",
+    "caseHash": "c9040856b4daf1cec9b3fd93f3886d655308a6b0c8f10ec7ad15b2a8b4656521",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.not-leap-2023",
+    "caseHash": "41064029df08e9f06a7e069c8a3d03b37e98168e7a3744872a36375f5806e45f",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.not-leap-2023",
+    "caseHash": "41064029df08e9f06a7e069c8a3d03b37e98168e7a3744872a36375f5806e45f",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.not-leap-2023",
+    "caseHash": "41064029df08e9f06a7e069c8a3d03b37e98168e7a3744872a36375f5806e45f",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.century-1900",
+    "caseHash": "064e0d8c71d513f1de857d2cdab7d3ee4438abc1512d001da5486c66a729764e",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.century-1900",
+    "caseHash": "064e0d8c71d513f1de857d2cdab7d3ee4438abc1512d001da5486c66a729764e",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.century-1900",
+    "caseHash": "064e0d8c71d513f1de857d2cdab7d3ee4438abc1512d001da5486c66a729764e",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.century-2000",
+    "caseHash": "2a9feb94e603be7f77ad51b20dcc9e8b860822115e12cfe6483027c183970ff4",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.century-2000",
+    "caseHash": "2a9feb94e603be7f77ad51b20dcc9e8b860822115e12cfe6483027c183970ff4",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.century-2000",
+    "caseHash": "2a9feb94e603be7f77ad51b20dcc9e8b860822115e12cfe6483027c183970ff4",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "date.april-31",
+    "caseHash": "dd6d3fc0a06f5a27d2ccefa6806e181f8d63c95a1281c755b24ef0d551edc308",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.april-31",
+    "caseHash": "dd6d3fc0a06f5a27d2ccefa6806e181f8d63c95a1281c755b24ef0d551edc308",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.april-31",
+    "caseHash": "dd6d3fc0a06f5a27d2ccefa6806e181f8d63c95a1281c755b24ef0d551edc308",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.month-13",
+    "caseHash": "a8dded77f72e1c3b121094cde8918b383f5b61f7e4727c414097d8ac4411f579",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.month-13",
+    "caseHash": "a8dded77f72e1c3b121094cde8918b383f5b61f7e4727c414097d8ac4411f579",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.month-13",
+    "caseHash": "a8dded77f72e1c3b121094cde8918b383f5b61f7e4727c414097d8ac4411f579",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.ambiguous-slashes",
+    "caseHash": "8c628a655abe313c5f8411c84b8cef6f0af9862b0d5d2076564d2fdc60449f2e",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.ambiguous-slashes",
+    "caseHash": "8c628a655abe313c5f8411c84b8cef6f0af9862b0d5d2076564d2fdc60449f2e",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.ambiguous-slashes",
+    "caseHash": "8c628a655abe313c5f8411c84b8cef6f0af9862b0d5d2076564d2fdc60449f2e",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "date.spring-day",
+    "caseHash": "c1225a0f0387e85b81aae805e8f5e5b435645ac1d8b4ce78ca82d3d57f169e2c",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.spring-day",
+    "caseHash": "c1225a0f0387e85b81aae805e8f5e5b435645ac1d8b4ce78ca82d3d57f169e2c",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.spring-day",
+    "caseHash": "c1225a0f0387e85b81aae805e8f5e5b435645ac1d8b4ce78ca82d3d57f169e2c",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23
+    }
+  },
+  {
+    "caseId": "date.autumn-day",
+    "caseHash": "b5047bcaf19d9aba24252e2db3d8a75cbad10d977cce981923d9bb1208412214",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.autumn-day",
+    "caseHash": "b5047bcaf19d9aba24252e2db3d8a75cbad10d977cce981923d9bb1208412214",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.autumn-day",
+    "caseHash": "b5047bcaf19d9aba24252e2db3d8a75cbad10d977cce981923d9bb1208412214",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 25
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 25
+    }
+  },
+  {
+    "caseId": "date.spring-elapsed",
+    "caseHash": "5d3dd503146cce851660794b6132007f02d618d5bce9a892d5ea18a692e6802e",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.spring-elapsed",
+    "caseHash": "5d3dd503146cce851660794b6132007f02d618d5bce9a892d5ea18a692e6802e",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "date.spring-elapsed",
+    "caseHash": "5d3dd503146cce851660794b6132007f02d618d5bce9a892d5ea18a692e6802e",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "date.tokyo-day",
+    "caseHash": "f6958ec710e87ddf71eff9698b1a76ed0ce44b131a33280acbeb5059451eb879",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.tokyo-day",
+    "caseHash": "f6958ec710e87ddf71eff9698b1a76ed0ce44b131a33280acbeb5059451eb879",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "date.tokyo-day",
+    "caseHash": "f6958ec710e87ddf71eff9698b1a76ed0ce44b131a33280acbeb5059451eb879",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "date.half-hour-dst",
+    "caseHash": "b381e140ed013535fab51365d8d27974f96d5a175a7626d33dd772c42a3cd218",
+    "adapter": "native-date",
+    "state": "unsupported",
+    "expected": {
+      "kind": "equals",
+      "value": 23.5
+    },
+    "outcome": {
+      "kind": "unsupported",
+      "reason": "Native Date adapter supports arithmetic only in UTC; install temporal or luxon for IANA timezones"
+    }
+  },
+  {
+    "caseId": "date.half-hour-dst",
+    "caseHash": "b381e140ed013535fab51365d8d27974f96d5a175a7626d33dd772c42a3cd218",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23.5
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23.5
+    }
+  },
+  {
+    "caseId": "date.half-hour-dst",
+    "caseHash": "b381e140ed013535fab51365d8d27974f96d5a175a7626d33dd772c42a3cd218",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 23.5
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 23.5
+    }
+  },
+  {
+    "caseId": "date.utc-day",
+    "caseHash": "098c2591cdf2ee1cfb981d2db8df950d034589b87be3ea3e637340ca808e8567",
+    "adapter": "native-date",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "date.utc-day",
+    "caseHash": "098c2591cdf2ee1cfb981d2db8df950d034589b87be3ea3e637340ca808e8567",
+    "adapter": "temporal",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "date.utc-day",
+    "caseHash": "098c2591cdf2ee1cfb981d2db8df950d034589b87be3ea3e637340ca808e8567",
+    "adapter": "luxon",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": 24
+    },
+    "outcome": {
+      "kind": "value",
+      "value": 24
+    }
+  },
+  {
+    "caseId": "name.mononym",
+    "caseHash": "4ad1498b1d266c9cf97e9b0a765af1aac4c4607a23199feb83dcbb28f82e54bd",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "Sora"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "Sora"
+    }
+  },
+  {
+    "caseId": "name.mononym",
+    "caseHash": "4ad1498b1d266c9cf97e9b0a765af1aac4c4607a23199feb83dcbb28f82e54bd",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "Sora"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "Sora"
+    }
+  },
+  {
+    "caseId": "name.mononym",
+    "caseHash": "4ad1498b1d266c9cf97e9b0a765af1aac4c4607a23199feb83dcbb28f82e54bd",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "Sora"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "Sora"
+    }
+  },
+  {
+    "caseId": "name.diacritic",
+    "caseHash": "e0f8c1d0f2abac51a080d42067387bfcefd533da356b6318cfaca224dca40100",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "Zoë Example"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "Zoë Example"
+    }
+  },
+  {
+    "caseId": "name.diacritic",
+    "caseHash": "e0f8c1d0f2abac51a080d42067387bfcefd533da356b6318cfaca224dca40100",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "Zoë Example"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "Zoë Example"
+    }
+  },
+  {
+    "caseId": "name.diacritic",
+    "caseHash": "e0f8c1d0f2abac51a080d42067387bfcefd533da356b6318cfaca224dca40100",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "Zoë Example"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "Zoë Example"
+    }
+  },
+  {
+    "caseId": "name.decomposed",
+    "caseHash": "02635a4fb85f8d343968cf9cf1e02c040d7dd4e40ca54ba973304cc8fda870e6",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "Zoë Example"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "Zoë Example"
+    }
+  },
+  {
+    "caseId": "name.decomposed",
+    "caseHash": "02635a4fb85f8d343968cf9cf1e02c040d7dd4e40ca54ba973304cc8fda870e6",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "Zoë Example"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "Zoë Example"
+    }
+  },
+  {
+    "caseId": "name.decomposed",
+    "caseHash": "02635a4fb85f8d343968cf9cf1e02c040d7dd4e40ca54ba973304cc8fda870e6",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "Zoë Example"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "Zoë Example"
+    }
+  },
+  {
+    "caseId": "name.apostrophe",
+    "caseHash": "9c81497521b62ca43a05697c83628c40e12a12d88666dd24e27a141272cdc88b",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "Ari O'Example"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "Ari O'Example"
+    }
+  },
+  {
+    "caseId": "name.apostrophe",
+    "caseHash": "9c81497521b62ca43a05697c83628c40e12a12d88666dd24e27a141272cdc88b",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "Ari O'Example"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "Ari O'Example"
+    }
+  },
+  {
+    "caseId": "name.apostrophe",
+    "caseHash": "9c81497521b62ca43a05697c83628c40e12a12d88666dd24e27a141272cdc88b",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "Ari O'Example"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "Ari O'Example"
+    }
+  },
+  {
+    "caseId": "name.hyphen",
+    "caseHash": "58e339177e4214ae7efeb444a2023159c26ec2e7b495c7331b39ec3a614b732d",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "Ari-Lin Example"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "Ari-Lin Example"
+    }
+  },
+  {
+    "caseId": "name.hyphen",
+    "caseHash": "58e339177e4214ae7efeb444a2023159c26ec2e7b495c7331b39ec3a614b732d",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "Ari-Lin Example"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "Ari-Lin Example"
+    }
+  },
+  {
+    "caseId": "name.hyphen",
+    "caseHash": "58e339177e4214ae7efeb444a2023159c26ec2e7b495c7331b39ec3a614b732d",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "Ari-Lin Example"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "Ari-Lin Example"
+    }
+  },
+  {
+    "caseId": "name.arabic",
+    "caseHash": "a62cc2e7fc192890c4a2e2c0ae6c451855589126c367301d46eae027ef1e52e8",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "نور مثال"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "نور مثال"
+    }
+  },
+  {
+    "caseId": "name.arabic",
+    "caseHash": "a62cc2e7fc192890c4a2e2c0ae6c451855589126c367301d46eae027ef1e52e8",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "نور مثال"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "نور مثال"
+    }
+  },
+  {
+    "caseId": "name.arabic",
+    "caseHash": "a62cc2e7fc192890c4a2e2c0ae6c451855589126c367301d46eae027ef1e52e8",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "نور مثال"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "نور مثال"
+    }
+  },
+  {
+    "caseId": "name.japanese",
+    "caseHash": "1866f485ab6e2d3274e3984663b44d90463d9a5d1b23542428eabe06048d7d71",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "例示 太郎"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "例示 太郎"
+    }
+  },
+  {
+    "caseId": "name.japanese",
+    "caseHash": "1866f485ab6e2d3274e3984663b44d90463d9a5d1b23542428eabe06048d7d71",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "例示 太郎"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "例示 太郎"
+    }
+  },
+  {
+    "caseId": "name.japanese",
+    "caseHash": "1866f485ab6e2d3274e3984663b44d90463d9a5d1b23542428eabe06048d7d71",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "例示 太郎"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "例示 太郎"
+    }
+  },
+  {
+    "caseId": "name.multiple-parts",
+    "caseHash": "6d9f7e137bd80dac7e4643a1ab2f50a1690db95cf1c43f50a090f9c26881b223",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "Ana Luz de Ejemplo"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "Ana Luz de Ejemplo"
+    }
+  },
+  {
+    "caseId": "name.multiple-parts",
+    "caseHash": "6d9f7e137bd80dac7e4643a1ab2f50a1690db95cf1c43f50a090f9c26881b223",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "Ana Luz de Ejemplo"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "Ana Luz de Ejemplo"
+    }
+  },
+  {
+    "caseId": "name.multiple-parts",
+    "caseHash": "6d9f7e137bd80dac7e4643a1ab2f50a1690db95cf1c43f50a090f9c26881b223",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "Ana Luz de Ejemplo"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "Ana Luz de Ejemplo"
+    }
+  },
+  {
+    "caseId": "name.long",
+    "caseHash": "30b4896b8548b606d4629f3437854fe75600ae49390d34a140e85220afbe2dab",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"
+    }
+  },
+  {
+    "caseId": "name.long",
+    "caseHash": "30b4896b8548b606d4629f3437854fe75600ae49390d34a140e85220afbe2dab",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"
+    }
+  },
+  {
+    "caseId": "name.long",
+    "caseHash": "30b4896b8548b606d4629f3437854fe75600ae49390d34a140e85220afbe2dab",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "ExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample"
+    }
+  },
+  {
+    "caseId": "name.surrounding-space",
+    "caseHash": "4e5632aafbb61057c6b531a211b45310669c3491b4a428ec6a5996bf4b137463",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "  Sora Example  "
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "  Sora Example  "
+    }
+  },
+  {
+    "caseId": "name.surrounding-space",
+    "caseHash": "4e5632aafbb61057c6b531a211b45310669c3491b4a428ec6a5996bf4b137463",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "  Sora Example  "
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "  Sora Example  "
+    }
+  },
+  {
+    "caseId": "name.surrounding-space",
+    "caseHash": "4e5632aafbb61057c6b531a211b45310669c3491b4a428ec6a5996bf4b137463",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "  Sora Example  "
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "  Sora Example  "
+    }
+  },
+  {
+    "caseId": "name.supplementary",
+    "caseHash": "540728839e87e6840ee9522c12432958b2a8e29b326c1520f955d557d290350e",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "𠮷野 例"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "𠮷野 例"
+    }
+  },
+  {
+    "caseId": "name.supplementary",
+    "caseHash": "540728839e87e6840ee9522c12432958b2a8e29b326c1520f955d557d290350e",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "𠮷野 例"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "𠮷野 例"
+    }
+  },
+  {
+    "caseId": "name.supplementary",
+    "caseHash": "540728839e87e6840ee9522c12432958b2a8e29b326c1520f955d557d290350e",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "𠮷野 例"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "𠮷野 例"
+    }
+  },
+  {
+    "caseId": "name.empty",
+    "caseHash": "485936368cf4813469d0450276912bbe7631b221c1612e3ea1c0889c042191c2",
+    "adapter": "native-json",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "name.empty",
+    "caseHash": "485936368cf4813469d0450276912bbe7631b221c1612e3ea1c0889c042191c2",
+    "adapter": "zod",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "name.empty",
+    "caseHash": "485936368cf4813469d0450276912bbe7631b221c1612e3ea1c0889c042191c2",
+    "adapter": "valibot",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.uk-international",
+    "caseHash": "10ae0d207ef1f6bb7c637793574c895547fb1ae9b82277d13c39349ac7bc5e76",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+442079460018"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+442079460018"
+    }
+  },
+  {
+    "caseId": "phone.uk-international",
+    "caseHash": "10ae0d207ef1f6bb7c637793574c895547fb1ae9b82277d13c39349ac7bc5e76",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+442079460018"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+442079460018"
+    }
+  },
+  {
+    "caseId": "phone.uk-national",
+    "caseHash": "e36a6222d87bd2d0a45dbe563ccbbb4f9d44257bea4f8cc0a755f7667d88c9e4",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+442079460018"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+442079460018"
+    }
+  },
+  {
+    "caseId": "phone.uk-national",
+    "caseHash": "e36a6222d87bd2d0a45dbe563ccbbb4f9d44257bea4f8cc0a755f7667d88c9e4",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+442079460018"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+442079460018"
+    }
+  },
+  {
+    "caseId": "phone.uk-hyphens",
+    "caseHash": "5fe8955069a94a23202bac9174b228a1fcb80a9d331d791c31f9351bd543a95b",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+442079460018"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+442079460018"
+    }
+  },
+  {
+    "caseId": "phone.uk-hyphens",
+    "caseHash": "5fe8955069a94a23202bac9174b228a1fcb80a9d331d791c31f9351bd543a95b",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+442079460018"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+442079460018"
+    }
+  },
+  {
+    "caseId": "phone.uk-mobile",
+    "caseHash": "e75a59a69e0f088cf8df0278468896d46d91333fec518a61aae8cb5b4bbe8afd",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+447700900123"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+447700900123"
+    }
+  },
+  {
+    "caseId": "phone.uk-mobile",
+    "caseHash": "e75a59a69e0f088cf8df0278468896d46d91333fec518a61aae8cb5b4bbe8afd",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+447700900123"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+447700900123"
+    }
+  },
+  {
+    "caseId": "phone.us-parentheses",
+    "caseHash": "a0a47be1b105ae5eb6c886a94cee5137a2329572c5ce5ac0f9ffc213441c0972",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+12025550100"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+12025550100"
+    }
+  },
+  {
+    "caseId": "phone.us-parentheses",
+    "caseHash": "a0a47be1b105ae5eb6c886a94cee5137a2329572c5ce5ac0f9ffc213441c0972",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+12025550100"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+12025550100"
+    }
+  },
+  {
+    "caseId": "phone.uk-national-format",
+    "caseHash": "e860919a889c3530933533413116a9d9170b6dbe2346278060797412f3457387",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "020 7946 0018"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "020 7946 0018"
+    }
+  },
+  {
+    "caseId": "phone.uk-national-format",
+    "caseHash": "e860919a889c3530933533413116a9d9170b6dbe2346278060797412f3457387",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "020 7946 0018"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "020 7946 0018"
+    }
+  },
+  {
+    "caseId": "phone.us-national-format",
+    "caseHash": "5efba5368fa1cdc23a8498fbf2ef3ccc04f46440e84d3362f0a1b3ba3e9cb49a",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "(202) 555-0100"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "(202) 555-0100"
+    }
+  },
+  {
+    "caseId": "phone.us-national-format",
+    "caseHash": "5efba5368fa1cdc23a8498fbf2ef3ccc04f46440e84d3362f0a1b3ba3e9cb49a",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "(202) 555-0100"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "(202) 555-0100"
+    }
+  },
+  {
+    "caseId": "phone.uk-valid-pattern",
+    "caseHash": "c9a1b989495eb795ae6c03550d29f6850c926a028c1018d20509141baeac12b1",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "phone.uk-valid-pattern",
+    "caseHash": "c9a1b989495eb795ae6c03550d29f6850c926a028c1018d20509141baeac12b1",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": true
+    },
+    "outcome": {
+      "kind": "value",
+      "value": true
+    }
+  },
+  {
+    "caseId": "phone.too-short",
+    "caseHash": "2cd3499effc9e4284d18e7a5a236efa8cbbf195c565b9189238dc0ff983b61c2",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.too-short",
+    "caseHash": "2cd3499effc9e4284d18e7a5a236efa8cbbf195c565b9189238dc0ff983b61c2",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.overlong-international",
+    "caseHash": "03b0e74057dfa6a2247a0416d1447d3dfbc62e10dfaab3254a2521e888467478",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.overlong-international",
+    "caseHash": "03b0e74057dfa6a2247a0416d1447d3dfbc62e10dfaab3254a2521e888467478",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.empty",
+    "caseHash": "bc5777211f4fb9ab1b02e9cc5ddf9be1859c1f2118049c7e4326b43e8e1faf83",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.empty",
+    "caseHash": "bc5777211f4fb9ab1b02e9cc5ddf9be1859c1f2118049c7e4326b43e8e1faf83",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.fullwidth",
+    "caseHash": "4646c38ea2426e2716391196dd34fae84a210a0039bd4cd5a22ff6675bb9de03",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+442079460018"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+442079460018"
+    }
+  },
+  {
+    "caseId": "phone.fullwidth",
+    "caseHash": "4646c38ea2426e2716391196dd34fae84a210a0039bd4cd5a22ff6675bb9de03",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": "+442079460018"
+    },
+    "outcome": {
+      "kind": "value",
+      "value": "+442079460018"
+    }
+  },
+  {
+    "caseId": "phone.prose-extraction",
+    "caseHash": "23dc17794850fd2acdfecd2427b180ac2125c458a48cfb6050610ca3125049fb",
+    "adapter": "libphonenumber-js",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  },
+  {
+    "caseId": "phone.prose-extraction",
+    "caseHash": "23dc17794850fd2acdfecd2427b180ac2125c458a48cfb6050610ca3125049fb",
+    "adapter": "awesome-phonenumber",
+    "state": "match",
+    "expected": {
+      "kind": "equals",
+      "value": false
+    },
+    "outcome": {
+      "kind": "value",
+      "value": false
+    }
+  }
+]

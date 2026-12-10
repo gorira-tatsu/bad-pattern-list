@@ -9,6 +9,8 @@ Compare observable behavior under a declared contract. A library's popularity, l
 - Operation: parse, format, validate, normalize, serialize, or a named stateful action.
 - Context: locale, timezone, country, calendar, unit, and application policy as applicable.
 - Expected output or property, with the reason and supporting sources.
+- Each source has a kind (standard, official data, guidance, or project policy), an exact section/heading, a URL, an access date, and an explanation of the rule.
+- Explain how that rule supports this case. Do not use agreement between libraries as the source of truth.
 - Source access date, reuse terms, and whether the input is synthetic.
 - Preconditions and unsupported situations.
 
@@ -50,3 +52,9 @@ Default runs must work offline after dependency installation. Network-dependent 
 Bound execution time, memory, output size, and concurrency. Isolate hostile regex, parser, filesystem, and stateful scenarios from the host and from each other.
 
 Keep observed results separate from reviewed expectations. CI should detect harness failures and report behavioral changes without silently rewriting baselines. A known upstream mismatch can remain a published finding.
+
+## Standards and project policy
+
+A standard applies within its stated scope. RFC 3966 specifies tel URIs, not every form field. W3C name guidance does not define which names are real. Fullwidth digit conversion, exact display punctuation, and preserve-original behavior are declared policies when a standard does not require them.
+
+The executable cases carry their evidence. Domain notes in [phone](evidence/phone.md), [dates](evidence/date.md), and [names](evidence/name.md) explain the mapping and limitations. Backlog references in [the catalog](CATALOG.md) are not completed conformance tests.

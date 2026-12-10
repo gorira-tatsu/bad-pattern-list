@@ -1,3 +1,6 @@
 node_modules/
 report/
 .DS_Store
+dist/
+results/
+*.tgz

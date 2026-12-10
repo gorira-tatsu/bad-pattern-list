@@ -1,6 +1,6 @@
 # Case catalog
 
-Collection backlog, not implemented coverage. New domains are welcome when an assumption can be explained and tested. Every case needs context and evidence.
+Collection map. Names, phones, and dates have initial executable cases; the remaining areas are a backlog. New domains are welcome when an assumption can be explained and tested. Every case needs context and evidence.
 
 | Domain | Assumptions to challenge | Checks to design |
 | --- | --- | --- |
@@ -24,3 +24,32 @@ Collection backlog, not implemented coverage. New domains are welcome when an as
 The first milestone covers names, phones, and dates/time zones together. Other rows are a collection backlog, not a promise that one universal validator can handle them.
 
 For social or policy-dependent assumptions, test a declared policy or preservation property. Record unresolved expectations rather than guessing a universal answer.
+
+## Reference map for the backlog
+
+The links below are research starting points, checked on 2026-12-10. They do not imply implemented coverage or establish every policy in the catalog. An executable case must cite the specific clause or data version that supports its expectation.
+
+| Area | Primary reference | What it can establish |
+| --- | --- | --- |
+| Names | [W3C personal names](https://www.w3.org/International/questions/qa-personal-names) | Design guidance about name structure; not a universal validity grammar |
+| Phones | [Implemented phone evidence](evidence/phone.md) | E.164 constraints, reserved ranges, and explicit parsing/display policies |
+| Dates | [RFC 3339 §§5.6–5.7 and Appendix C](https://www.rfc-editor.org/rfc/rfc3339.html#section-5.7) | Gregorian date fields and leap-year rules |
+| Recurrence | [RFC 5545 §3.3.10](https://www.rfc-editor.org/rfc/rfc5545.html#section-3.3.10) | iCalendar recurrence semantics; company holidays need separate data |
+| Addresses | [UPU Addressing Solutions](https://www.upu.int/en/Postal-Solutions/Programmes-Services/Addressing-Solutions) | Starting point for postal addressing research; a country-specific rule is required before adding an expectation |
+| Email | [RFC 5321 §4.1.2](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2), [RFC 6531 §3.3](https://www.rfc-editor.org/rfc/rfc6531.html#section-3.3) | Mailbox syntax and internationalized SMTP extensions; not mailbox ownership |
+| Money | [SIX ISO 4217 lists](https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html) | Currency codes, historical changes, and minor-unit data; not jurisdiction-specific tax rounding |
+| Numbers and JSON | [RFC 8259 §6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6) | Number syntax and interoperable integer range |
+| Unicode | [UAX #29](https://www.unicode.org/reports/tr29/), [UAX #15](https://www.unicode.org/reports/tr15/) | Grapheme boundaries and normalization; preserving or normalizing input is a separate policy |
+| Localization | [UTS #35, Numbers](https://unicode.org/reports/tr35/tr35-numbers.html) | Locale-specific number and currency formatting |
+| CSV | [RFC 4180 §2](https://www.rfc-editor.org/rfc/rfc4180.html#section-2) | A documented CSV format; this RFC is Informational and does not cover every CSV dialect |
+| URLs and hosts | [WHATWG URL §§3–4](https://url.spec.whatwg.org/) | Host and URL parsing, serialization, and comparison rules |
+| Files and paths | [Node.js Path, Windows vs. POSIX](https://nodejs.org/api/path.html#windows-vs-posix) | Official API behavior; filesystem restrictions still need platform-specific evidence |
+| Units | [BIPM SI Brochure](https://www.bipm.org/en/publications/si-brochure) | Unit definitions and conventions; select the relevant section before creating a conversion case |
+| Retries | [RFC 9110 §9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) | HTTP method idempotency; not a guarantee of exactly-once execution or event ordering |
+| Country identifiers | [ISO 3166 Maintenance Agency](https://www.iso.org/iso-3166-country-codes.html) | Country and subdivision codes and maintenance; not a person's identity |
+
+Keep citations versioned where a standard or dataset changes. Read the rule's scope before generalizing it to another operation.
+
+## Country-specific research queue
+
+[Geographic coverage and evidence](evidence/geography.md) tracks country-specific address forms, holidays, era boundaries, and invoice rounding. These need dedicated operations before they can become executable comparisons. Falsehoods articles identify assumptions to investigate; primary rules or declared product policies establish expected results. Historical examples must retain their dates.

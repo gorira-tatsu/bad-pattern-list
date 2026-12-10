@@ -1,18 +1,18 @@
 # Plan
 
-Build a broad case collection and a reproducible TypeScript comparison runner. The project is not limited to phone numbers.
+Build a broad case collection and a reproducible TypeScript comparison runner. The first implementation covers phone numbers, dates/timezones, and names. The CLI stays one package with zero production dependencies.
 
 ## Milestone 1: prove the workflow across three domains
 
-- [ ] Define a machine-readable case format and validate it.
-- [ ] Add at least 10 reviewed cases each for phone numbers, dates/time zones, and personal names.
-- [ ] Include parsing, formatting, validation, and preservation as separate operations.
-- [ ] Implement adapters for at least two relevant libraries or standard APIs in each domain where comparable implementations exist.
-- [ ] For names, test preservation and explicit formatting policies. Do not invent a universal name validator or require automatic first/last-name splitting.
-- [ ] Record exact versions, settings, runtime, locale, timezone, and metadata dependencies.
-- [ ] Provide one documented command that generates JSON results and a Markdown comparison.
-- [ ] Run the same command in GitHub Actions and retain reports.
-- [ ] Verify a clean clone can reproduce the report from locked dependencies.
+- [x] Define a machine-readable case format with source kind, exact section, and rule explanation, and validate it.
+- [x] Add at least 10 reviewed cases each for phone numbers, dates/time zones, and personal names.
+- [x] Include parsing, formatting, validation, and preservation as separate operations.
+- [x] Implement adapters for at least two relevant libraries or standard APIs in each domain where comparable implementations exist.
+- [x] For names, test preservation and explicit formatting policies. Do not invent a universal name validator or require automatic first/last-name splitting.
+- [x] Record exact versions, settings, runtime, locale, timezone, and metadata dependencies.
+- [x] Provide one documented command that generates JSON results and a Markdown comparison.
+- [x] Run the same command in GitHub Actions and retain reports.
+- [x] Verify a clean clone can reproduce the report from locked dependencies.
 
 Evaluate candidate libraries against current APIs, licenses, and maintenance before selecting them. Standard APIs may serve as explicitly labeled reference implementations. If a domain has no comparable implementations, publish the cases and explain the gap.
 
@@ -20,6 +20,8 @@ Evaluate candidate libraries against current APIs, licenses, and maintenance bef
 
 - [ ] Add addresses, email, money, Unicode, large numbers, JSON, CSV, and URLs.
 - [ ] Add holidays, recurrence, units, identifiers, and localization.
+- [ ] Add source-versioned Japanese holiday exceptions, era boundaries, and invoice-level tax rounding cases.
+- [x] Select cases by documented country/territory, separately from parser context.
 - [ ] Add stateful scenarios for retries, duplication, ordering, concurrency, and filesystems.
 - [ ] Add generated cases and shrinking with a property-testing tool where useful.
 - [ ] Add regression reports when a library or dataset changes.
@@ -35,10 +37,10 @@ The [catalog](docs/CATALOG.md) is an open backlog. Coverage is measured by revie
 
 ## Before the first release
 
-- [ ] Add a lockfile, supported Node.js versions, and a real quickstart.
-- [ ] Validate case provenance, licensing, and synthetic-data rules.
-- [ ] Test the runner's classification and failure behavior.
-- [ ] Isolate hostile inputs with time, output, and memory limits.
+- [x] Add a lockfile, supported Node.js versions, and a real quickstart.
+- [x] Validate case provenance, licensing, and synthetic-data rules.
+- [x] Test the runner's classification and failure behavior.
+- [x] Bound worker time, output, and JavaScript heap use. Use OS isolation separately for untrusted code.
 - [ ] Review public reports for secrets and personal data.
 - [ ] Record release notes and publish only results that were actually executed.
 
