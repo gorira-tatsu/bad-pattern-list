@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T21:29:21.292Z",
+  "report": {
+    "inputFile": "report.json",
+    "generatedAt": "2026-12-10T21:29:21.177Z",
+    "revision": "unavailable",
+    "sha256": "deb7ad2b07b9312d969a79030cf28b7d44267c005023d84db2968ca5251c5bc6",
+    "datasetHash": "21a5ee660e5659845934bb745d2ff13b5f71de116a47da3ab01a36076036fd5f",
+    "rulesHash": "319cef38bb05d9a80f44cb1986b1b8b485b5c6d2986de3a158a74251dfe6ffe0",
+    "buildHash": "64d546966ebd9b784edabe15cfa2fd43dd441be8a3878500209cbba34839b48a"
+  },
+  "referenceLock": {
+    "sha256": "2e51d6b2f896dceccae73636a3c7a56407c4e901bb3f615545b3a12a74e78abb",
+    "matchesReportLockHash": true
+  },
+  "scope": "Downloaded top-level npm tarballs for exact tested versions. Does not hash installed extracted trees, transitive packages, or prove publisher identity. Remote tags and npm gitHead are separate observations.",
+  "packages": [
+    {
+      "name": "valibot",
+      "version": "1.6.0",
+      "packageURL": "https://www.npmjs.com/package/valibot/v/1.6.0",
+      "homepage": "https://valibot.dev",
+      "repository": "https://github.com/open-circle/valibot",
+      "sourceCommit": "8bf78616c34fb9d2fa15eae497f4877f1af8335b",
+      "sourceCommitURL": "https://github.com/open-circle/valibot/commit/8bf78616c34fb9d2fa15eae497f4877f1af8335b",
+      "tag": {
+        "name": "v1.6.0",
+        "ref": "refs/tags/v1.6.0",
+        "commit": "8bf78616c34fb9d2fa15eae497f4877f1af8335b",
+        "url": "https://github.com/open-circle/valibot/tree/v1.6.0",
+        "matchesGitHead": true
+      },
+      "reason": null,
+      "publishedAt": "2026-12-04T07:05:35.370Z",
+      "deprecated": null,
+      "engines": null,
+      "distTags": {
+        "beta": "1.0.0-beta.14",
+        "latest": "1.6.0"
+      },
+      "latestVersion": "1.6.0",
+      "latestPublishedAt": "2026-12-04T07:05:35.370Z",
+      "latestIsTestedVersion": true,
+      "artifact": {
+        "kind": "npm-tarball",
+        "url": "https://registry.npmjs.org/valibot/-/valibot-1.6.0.tgz",
+        "bytes": 193008,
+        "sha256": "711b096a8b1bdb28cdde10a40e3121b8ceb1bbd5193c483810806ae7c888a89c",
+        "npmIntegrity": "sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==",
+        "registryIntegrityVerified": true,
+        "referenceLockVersion": "1.6.0",
+        "referenceLockVersionMatches": true,
+        "referenceLockIntegrityVerified": true
+      }
+    }
+  ],
+  "natives": []
+}

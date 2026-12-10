@@ -42,11 +42,12 @@ Each DNS label in the selected mailbox domain is limited to 63 octets. Test 63 a
 
 ## 実際に不一致になった例
 
-公開済みスナップショット 2026-12-10 では、このルールは 4 比較中、不一致 1 件・対象外 0 件でした。
+公開済みスナップショット 2026-12-10 では、このルールは 8 比較中、不一致 2 件・対象外 0 件でした。
 
 | サンプル | ライブラリ | 期待値 | 実際の値 |
 | --- | --- | --- | --- |
 | email.domain-label-64 | zod-email | `{"kind":"equals","value":false}` | `{"kind":"value","value":true}` |
+| email.domain-label-64 | valibot-email | `{"kind":"equals","value":false}` | `{"kind":"value","value":true}` |
 
 このルールで受け付けない入力の例:
 

@@ -1,15 +1,15 @@
 # Library comparison
 
-Generated: 2026-12-10T21:07:17.941Z
+Generated: 2026-12-10T21:28:50.694Z
 
 Runtime: v24.22.1; ICU 78.3; tzdata 2026a
-Dataset SHA-256: 87d6efcfa19830fedfa1c2d1158fd2dd634812068b4960c2597ce9a2c510e9a0
-Rules SHA-256: fe73e4cc28766a2a62179fc058d228ef523473962cdf621cd4c569a358fb9930
-Lock SHA-256: 6b1d860ebd3f53e74b855dbb3e26d012574828327b05e9b0ec766e9e8c4cfd3c
-Build SHA-256: 0ef75df6eb2db7123794f46d8a48b37d6f5cd219ca2c669462e8f0ef27a61b52
-Source revision: 85add36a9c427dae18a1470158611a4feb8dd16d
+Dataset SHA-256: 55c9ff01290f6abcbc9c7b8b1408a36792f07c104e8b5c5f165040c109ec1c56
+Rules SHA-256: 3f498fd0751ab510d5e81736d82becba980cdcaabfdc524c20e1a55cb8799def
+Lock SHA-256: 412763253fd450d8f6f20496730d3731d4274f84e74748eab87cbd5b1126549d
+Build SHA-256: 64d546966ebd9b784edabe15cfa2fd43dd441be8a3878500209cbba34839b48a
+Source revision: 52df8fae0728c395fe8e063ceb4b8f2007ee1be4 (working tree modified)
 
-Counts: {"match":428,"mismatch":7,"unsupported":107,"execution-error":0,"unresolved":0}
+Counts: {"match":482,"mismatch":37,"unsupported":107,"execution-error":0,"unresolved":0}
 
 Names compare explicit string-preservation policies, not name validity. No global accuracy score is implied.
 
@@ -25,6 +25,8 @@ Names compare explicit string-preservation policies, not name validity. No globa
 | date-fns | 4.4.0 | "YYYY-MM-DD syntax gate then parseISO/isValid; explicit-offset parseISO/getTime; timezone arithmetic unsupported" |
 | validator-email | 13.15.35 | "isEmail: allow_display_name:false, allow_utf8_local_part:false, require_tld:false, allow_ip_domain:false, ignore_max_length:false; no DNS" |
 | zod-email | 4.6.7 | "z.string().email() default practical email pattern; no custom regex, length gate, or DNS" |
+| valibot-email | 1.6.0 | "pipe(string(), email()) default common-address pattern; no custom regex, length gate, or DNS" |
+| yup-email | 1.7.1 | "string().email().isValid(input, { strict: true }); optional empty string retained; no required(), custom regex, length gate, or DNS" |
 | zod | 4.6.7 | "z.string() for preserve; z.string().min(1) for nonempty; no trimming" |
 | valibot | 1.6.0 | "string() for preserve; pipe(string(),minLength(1)) for nonempty; no trimming" |
 
@@ -370,42 +372,126 @@ Names compare explicit string-preservation policies, not name validity. No globa
 | date.utc-day | date.utc-calendar-day | luxon | match | {"kind":"equals","value":24} | {"kind":"value","value":24} |
 | date.utc-day | date.utc-calendar-day | dayjs | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
 | date.utc-day | date.utc-calendar-day | date-fns | unsupported | {"kind":"equals","value":24} | {"kind":"unsupported","reason":"This date-fns adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"} |
+| email.quoted-escaped-quote | email.smtp-quoted-local | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.quoted-escaped-quote | email.smtp-quoted-local | zod-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-escaped-quote | email.smtp-quoted-local | valibot-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-escaped-quote | email.smtp-quoted-local | yup-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-escaped-backslash | email.smtp-quoted-local | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.quoted-escaped-backslash | email.smtp-quoted-local | zod-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-escaped-backslash | email.smtp-quoted-local | valibot-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-escaped-backslash | email.smtp-quoted-local | yup-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-escaped-space | email.smtp-quoted-local | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.quoted-escaped-space | email.smtp-quoted-local | zod-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-escaped-space | email.smtp-quoted-local | valibot-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-escaped-space | email.smtp-quoted-local | yup-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-at-sign | email.smtp-quoted-local | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.quoted-at-sign | email.smtp-quoted-local | zod-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-at-sign | email.smtp-quoted-local | valibot-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-at-sign | email.smtp-quoted-local | yup-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-tab | email.smtp-quoted-local | validator-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| email.quoted-tab | email.smtp-quoted-local | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.quoted-tab | email.smtp-quoted-local | valibot-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.quoted-tab | email.smtp-quoted-local | yup-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.quoted-crlf | email.smtp-quoted-local | validator-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| email.quoted-crlf | email.smtp-quoted-local | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.quoted-crlf | email.smtp-quoted-local | valibot-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.quoted-crlf | email.smtp-quoted-local | yup-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.quoted-escaped-tab | email.smtp-quoted-local | validator-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| email.quoted-escaped-tab | email.smtp-quoted-local | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.quoted-escaped-tab | email.smtp-quoted-local | valibot-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.quoted-escaped-tab | email.smtp-quoted-local | yup-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-internal-hyphen | email.smtp-domain-label-syntax | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.domain-internal-hyphen | email.smtp-domain-label-syntax | zod-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.domain-internal-hyphen | email.smtp-domain-label-syntax | valibot-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.domain-internal-hyphen | email.smtp-domain-label-syntax | yup-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.domain-trailing-hyphen | email.smtp-domain-label-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-trailing-hyphen | email.smtp-domain-label-syntax | zod-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| email.domain-trailing-hyphen | email.smtp-domain-label-syntax | valibot-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-trailing-hyphen | email.smtp-domain-label-syntax | yup-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-leading-digit | email.smtp-domain-label-syntax | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.domain-leading-digit | email.smtp-domain-label-syntax | zod-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.domain-leading-digit | email.smtp-domain-label-syntax | valibot-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.domain-leading-digit | email.smtp-domain-label-syntax | yup-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.domain-empty-label | email.smtp-domain-label-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-empty-label | email.smtp-domain-label-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-empty-label | email.smtp-domain-label-syntax | valibot-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-empty-label | email.smtp-domain-label-syntax | yup-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.empty-input | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.empty-input | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.empty-input | email.ascii-mailbox-syntax | valibot-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.empty-input | email.ascii-mailbox-syntax | yup-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
 | email.simple | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | email.simple | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.simple | email.ascii-mailbox-syntax | valibot-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.simple | email.ascii-mailbox-syntax | yup-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | email.plus-tag | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | email.plus-tag | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.plus-tag | email.ascii-mailbox-syntax | valibot-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.plus-tag | email.ascii-mailbox-syntax | yup-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | email.special-atom | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | email.special-atom | email.ascii-mailbox-syntax | zod-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.special-atom | email.ascii-mailbox-syntax | valibot-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.special-atom | email.ascii-mailbox-syntax | yup-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | email.quoted-space | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | email.quoted-space | email.ascii-mailbox-syntax | zod-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-space | email.ascii-mailbox-syntax | valibot-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-space | email.ascii-mailbox-syntax | yup-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
 | email.quoted-leading-dot | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | email.quoted-leading-dot | email.ascii-mailbox-syntax | zod-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-leading-dot | email.ascii-mailbox-syntax | valibot-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
+| email.quoted-leading-dot | email.ascii-mailbox-syntax | yup-email | mismatch | {"kind":"equals","value":true} | {"kind":"value","value":false} |
 | email.local-64 | email.smtp-local-length | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | email.local-64 | email.smtp-local-length | zod-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.local-64 | email.smtp-local-length | valibot-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.local-64 | email.smtp-local-length | yup-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | email.local-65 | email.smtp-local-length | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | email.local-65 | email.smtp-local-length | zod-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| email.local-65 | email.smtp-local-length | valibot-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| email.local-65 | email.smtp-local-length | yup-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
 | email.leading-dot | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | email.leading-dot | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.leading-dot | email.ascii-mailbox-syntax | valibot-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.leading-dot | email.ascii-mailbox-syntax | yup-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
 | email.trailing-dot | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | email.trailing-dot | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.trailing-dot | email.ascii-mailbox-syntax | valibot-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.trailing-dot | email.ascii-mailbox-syntax | yup-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
 | email.consecutive-dots | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | email.consecutive-dots | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.consecutive-dots | email.ascii-mailbox-syntax | valibot-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.consecutive-dots | email.ascii-mailbox-syntax | yup-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
 | email.empty-local | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | email.empty-local | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.empty-local | email.ascii-mailbox-syntax | valibot-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.empty-local | email.ascii-mailbox-syntax | yup-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | email.domain-label-63 | email.dns-label-length | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | email.domain-label-63 | email.dns-label-length | zod-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.domain-label-63 | email.dns-label-length | valibot-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.domain-label-63 | email.dns-label-length | yup-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | email.domain-label-64 | email.dns-label-length | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | email.domain-label-64 | email.dns-label-length | zod-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| email.domain-label-64 | email.dns-label-length | valibot-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| email.domain-label-64 | email.dns-label-length | yup-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | email.mailbox-254 | email.smtp-path-length | validator-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | email.mailbox-254 | email.smtp-path-length | zod-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.mailbox-254 | email.smtp-path-length | valibot-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
+| email.mailbox-254 | email.smtp-path-length | yup-email | match | {"kind":"equals","value":true} | {"kind":"value","value":true} |
 | email.mailbox-255 | email.smtp-path-length | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | email.mailbox-255 | email.smtp-path-length | zod-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| email.mailbox-255 | email.smtp-path-length | valibot-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
+| email.mailbox-255 | email.smtp-path-length | yup-email | mismatch | {"kind":"equals","value":false} | {"kind":"value","value":true} |
 | email.non-ascii-local | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | email.non-ascii-local | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.non-ascii-local | email.ascii-mailbox-syntax | valibot-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.non-ascii-local | email.ascii-mailbox-syntax | yup-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | email.domain-leading-hyphen | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | email.domain-leading-hyphen | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-leading-hyphen | email.ascii-mailbox-syntax | valibot-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-leading-hyphen | email.ascii-mailbox-syntax | yup-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | email.domain-underscore | email.ascii-mailbox-syntax | validator-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | email.domain-underscore | email.ascii-mailbox-syntax | zod-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-underscore | email.ascii-mailbox-syntax | valibot-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
+| email.domain-underscore | email.ascii-mailbox-syntax | yup-email | match | {"kind":"equals","value":false} | {"kind":"value","value":false} |
 | name.boundary-ascii-19 | name.preserve-original | native-json | match | {"kind":"equals","value":"xxxxxxxxxxxxxxxxxxx"} | {"kind":"value","value":"xxxxxxxxxxxxxxxxxxx"} |
 | name.boundary-ascii-19 | name.preserve-original | zod | match | {"kind":"equals","value":"xxxxxxxxxxxxxxxxxxx"} | {"kind":"value","value":"xxxxxxxxxxxxxxxxxxx"} |
 | name.boundary-ascii-19 | name.preserve-original | valibot | match | {"kind":"equals","value":"xxxxxxxxxxxxxxxxxxx"} | {"kind":"value","value":"xxxxxxxxxxxxxxxxxxx"} |
@@ -1271,6 +1357,114 @@ UTC noon December 31 to noon January 1 spans 24 hours on the ECMAScript timeline
 - [policy] https://github.com/gorira-tatsu/bad-pattern-list/blob/main/docs/evidence/date.md#project-policy — Project policy (accessed 2026-12-10): validate-date selects RFC 3339 full-date syntax with invalid dates rejected; calendar-day-hours adds one local date day; elapsed-day-hours adds 24 elapsed hours.
 - [official] https://tc39.es/proposal-temporal/docs/zoneddatetime.html#add — Temporal.ZonedDateTime.add: calendar and time arithmetic (accessed 2026-12-10): Date duration components use calendar arithmetic; time components use elapsed time. Adding one day can differ from adding 24 hours.
 - [standard] https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-time-values-and-time-range — ECMA-262: Time Values and Time Range (accessed 2026-12-10): ECMAScript time models days with 86,400 seconds and omits leap seconds; UTC has no daylight-saving offset transition.
+
+### email.quoted-escaped-quote
+
+Email syntax: quoted-escaped-quote
+
+An escaped double quote is permitted inside a quoted local-part.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Quoted-string, QcontentSMTP, qtextSMTP and quoted-pairSMTP (accessed 2026-12-10): Quoted local-parts permit printable ASCII and space; double quotes and backslashes need escaping. ASCII controls are excluded, including after a backslash.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.quoted-escaped-backslash
+
+Email syntax: quoted-escaped-backslash
+
+An escaped backslash is permitted inside a quoted local-part.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Quoted-string, QcontentSMTP, qtextSMTP and quoted-pairSMTP (accessed 2026-12-10): Quoted local-parts permit printable ASCII and space; double quotes and backslashes need escaping. ASCII controls are excluded, including after a backslash.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.quoted-escaped-space
+
+Email syntax: quoted-escaped-space
+
+The quoted-pair production allows backslash followed by ASCII space.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Quoted-string, QcontentSMTP, qtextSMTP and quoted-pairSMTP (accessed 2026-12-10): Quoted local-parts permit printable ASCII and space; double quotes and backslashes need escaping. ASCII controls are excluded, including after a backslash.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.quoted-at-sign
+
+Email syntax: quoted-at-sign
+
+An at sign inside the quoted local-part is content, not the mailbox separator.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Quoted-string, QcontentSMTP, qtextSMTP and quoted-pairSMTP (accessed 2026-12-10): Quoted local-parts permit printable ASCII and space; double quotes and backslashes need escaping. ASCII controls are excluded, including after a backslash.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.quoted-tab
+
+Email syntax: quoted-tab
+
+A literal tab is ASCII control 9 and is not permitted by SMTP quoted-string syntax.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Quoted-string, QcontentSMTP, qtextSMTP and quoted-pairSMTP (accessed 2026-12-10): Quoted local-parts permit printable ASCII and space; double quotes and backslashes need escaping. ASCII controls are excluded, including after a backslash.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.quoted-crlf
+
+Email syntax: quoted-crlf
+
+CR and LF are excluded controls; mail-header folding is not SMTP mailbox syntax.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Quoted-string, QcontentSMTP, qtextSMTP and quoted-pairSMTP (accessed 2026-12-10): Quoted local-parts permit printable ASCII and space; double quotes and backslashes need escaping. ASCII controls are excluded, including after a backslash.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.quoted-escaped-tab
+
+Email syntax: quoted-escaped-tab
+
+Backslash does not make a tab permissible: quoted-pairSMTP only permits the following character in ASCII 32 through 126.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Quoted-string, QcontentSMTP, qtextSMTP and quoted-pairSMTP (accessed 2026-12-10): Quoted local-parts permit printable ASCII and space; double quotes and backslashes need escaping. ASCII controls are excluded, including after a backslash.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.domain-internal-hyphen
+
+Email syntax: domain-internal-hyphen
+
+A hyphen between letters is permitted within a domain label.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Domain, sub-domain, Let-dig and Ldh-str (accessed 2026-12-10): Every label is nonempty and starts and ends with a letter or digit. A hyphen is permitted inside a label.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.domain-trailing-hyphen
+
+Email syntax: domain-trailing-hyphen
+
+A domain label cannot end in a hyphen.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Domain, sub-domain, Let-dig and Ldh-str (accessed 2026-12-10): Every label is nonempty and starts and ends with a letter or digit. A hyphen is permitted inside a label.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.domain-leading-digit
+
+Email syntax: domain-leading-digit
+
+A digit is permitted at the beginning of an SMTP domain label.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Domain, sub-domain, Let-dig and Ldh-str (accessed 2026-12-10): Every label is nonempty and starts and ends with a letter or digit. A hyphen is permitted inside a label.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.domain-empty-label
+
+Email syntax: domain-empty-label
+
+Adjacent domain dots create an empty label, which the Domain production does not permit.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Domain, sub-domain, Let-dig and Ldh-str (accessed 2026-12-10): Every label is nonempty and starts and ends with a letter or digit. A hyphen is permitted inside a label.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
+
+### email.empty-input
+
+Email syntax: empty-input
+
+An empty field is not a Mailbox. Optional-field acceptance is a separate application policy.
+
+- [standard] https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1.2 — RFC 5321 section 4.1.2 Mailbox, Local-part, Dot-string, Quoted-string and Domain productions (accessed 2026-12-10): SMTP mailbox syntax permits dot-separated nonempty atoms or a quoted local-part. Hostname labels have constrained edge characters.
+- [standard] https://www.rfc-editor.org/rfc/rfc2606.html#section-3 — RFC 2606 section 3 Reserved Example Second Level Domain Names (accessed 2026-12-10): example.com is reserved for documentation examples. No mailbox existence or deliverability is asserted.
 
 ### email.simple
 

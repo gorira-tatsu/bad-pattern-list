@@ -40,11 +40,12 @@ Inputs and expectations come directly from the shared fixtures. Open a case file
 
 ## Observed failures
 
-In the published 2026-12-10 snapshot, this rule has 4 comparisons: 1 mismatches and 0 unsupported results.
+In the published 2026-12-10 snapshot, this rule has 8 comparisons: 2 mismatches and 0 unsupported results.
 
 | Sample | Adapter | Expected | Observed |
 | --- | --- | --- | --- |
 | email.domain-label-64 | zod-email | `{"kind":"equals","value":false}` | `{"kind":"value","value":true}` |
+| email.domain-label-64 | valibot-email | `{"kind":"equals","value":false}` | `{"kind":"value","value":true}` |
 
 Inputs this contract rejects:
 

@@ -1,6 +1,6 @@
 # Add an adapter
 
-The CLI ships two Node.js reference adapters and ten optional library adapters in one package. Production dependencies are empty. The development comparison graph is pinned by `npm-shrinkwrap.json`.
+The CLI ships two Node.js reference adapters and twelve optional library adapters in one package. Production dependencies are empty. The development comparison graph is pinned by `npm-shrinkwrap.json`.
 
 | ID | Package | Comparison contract |
 | --- | --- | --- |
@@ -16,8 +16,14 @@ The CLI ships two Node.js reference adapters and ten optional library adapters i
 | valibot | valibot | Preserve strings or apply an explicit nonempty policy |
 | validator-email | validator | ASCII SMTP mailbox profile, explicit isEmail options |
 | zod-email | zod | Unchanged practical email regex compared against the declared SMTP profile |
+| valibot-email | valibot | Unchanged `email()` common-address pattern compared against the declared SMTP profile |
+| yup-email | yup | Unchanged HTML form email pattern, strict input validation, optional empty string |
 
 Phone adapters share Google numbering data/lineage; they are not independent sources of truth. Temporal and Luxon use host timezone data. Names are deliberately tested as string-preservation policies: neither schema library claims to determine whether a person's name is authentic.
+
+[Valibot `email()`](https://valibot.dev/api/email/) checks common email addresses. This adapter uses `pipe(string(), email())` without a length constraint or custom pattern. It does not use the separate `rfcEmail()` action.
+
+[Yup `string().email()`](https://github.com/jquense/yup#stringemailmessage-string--function-schema) follows HTML form validation. The adapter calls `isValid(input, { strict: true })` to prevent casting. It retains Yup's optional empty-string behavior: an empty string passes `email()` unless `required()` is also specified. That differs from the declared nonempty SMTP mailbox contract and remains visible as a mismatch. Neither adapter checks DNS or delivery.
 
 ## Extend a supported domain
 

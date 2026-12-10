@@ -11,6 +11,8 @@
     {"adapter": "validator-email", "versions": ["13.15.35", "13.12.0"]},
     {"adapter": "zod-email", "versions": ["4.6.7", "3.25.76"]},
     {"adapter": "dayjs", "versions": ["1.11.23", "1.11.13"]},
-    {"adapter": "date-fns", "versions": ["4.4.0", "3.6.0"]}
+    {"adapter": "date-fns", "versions": ["4.4.0", "3.6.0"]},
+    {"adapter": "valibot-email", "versions": ["1.6.0", "0.42.1"]},
+    {"adapter": "yup-email", "versions": ["1.7.1", "1.4.0"]}
   ]
 }

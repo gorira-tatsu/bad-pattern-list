@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "concurrency": 4,
-  "generatedAt": "2026-12-10T21:04:55.158Z",
+  "generatedAt": "2026-12-10T21:29:17.369Z",
   "environment": {
     "node": "v24.22.1",
     "executableSha256": "0443f59be2459c191da8719eae15b66e904c2bc8588a1cf7b267a01227021af6",
@@ -14,8 +14,8 @@
   },
   "revision": "unavailable",
   "dirty": false,
-  "buildHash": "0ef75df6eb2db7123794f46d8a48b37d6f5cd219ca2c669462e8f0ef27a61b52",
-  "lockHash": "6b1d860ebd3f53e74b855dbb3e26d012574828327b05e9b0ec766e9e8c4cfd3c",
+  "buildHash": "64d546966ebd9b784edabe15cfa2fd43dd441be8a3878500209cbba34839b48a",
+  "lockHash": "412763253fd450d8f6f20496730d3731d4274f84e74748eab87cbd5b1126549d",
   "datasetHash": "a3487613207683c1de7edcafb2926adb187233ff877890b11ab27510929dd41b",
   "rulesHash": "871a7b71a2dc3e8ca93f7b3e43cbdd2d4965a0f283391ee55eb2b3377444d662",
   "rules": [
@@ -4429,7 +4429,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 21
+      "durationMs": 18
     },
     {
       "caseId": "date.boundary-day-one",
@@ -4445,7 +4445,7 @@
         "kind": "value",
         "value": true
       },
-      "durationMs": 18
+      "durationMs": 17
     },
     {
       "caseId": "date.boundary-day-31",
@@ -4461,7 +4461,7 @@
         "kind": "value",
         "value": true
       },
-      "durationMs": 26
+      "durationMs": 18
     },
     {
       "caseId": "date.boundary-day-32",
@@ -4477,7 +4477,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 21
+      "durationMs": 26
     },
     {
       "caseId": "date.boundary-month-zero",
@@ -4493,7 +4493,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 19
+      "durationMs": 15
     },
     {
       "caseId": "date.boundary-month-12",
@@ -4509,7 +4509,7 @@
         "kind": "value",
         "value": true
       },
-      "durationMs": 19
+      "durationMs": 16
     },
     {
       "caseId": "date.boundary-feb-28",
@@ -4525,7 +4525,7 @@
         "kind": "value",
         "value": true
       },
-      "durationMs": 17
+      "durationMs": 23
     },
     {
       "caseId": "date.boundary-feb-30",
@@ -4557,7 +4557,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 18
+      "durationMs": 15
     },
     {
       "caseId": "date.boundary-year-9999",
@@ -4573,7 +4573,7 @@
         "kind": "value",
         "value": true
       },
-      "durationMs": 22
+      "durationMs": 13
     },
     {
       "caseId": "date.boundary-year-five-digits",
@@ -4589,7 +4589,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 15
+      "durationMs": 17
     },
     {
       "caseId": "date.boundary-year-negative",
@@ -4605,7 +4605,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 23
+      "durationMs": 14
     },
     {
       "caseId": "date.boundary-missing-zero",
@@ -4621,7 +4621,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 22
+      "durationMs": 16
     },
     {
       "caseId": "date.boundary-trailing-space",
@@ -4637,7 +4637,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 19
+      "durationMs": 22
     },
     {
       "caseId": "date.boundary-timestamp-in-date",
@@ -4669,7 +4669,7 @@
         "kind": "value",
         "value": 0
       },
-      "durationMs": 20
+      "durationMs": 17
     },
     {
       "caseId": "date.epoch-2038-before",
@@ -4685,7 +4685,7 @@
         "kind": "value",
         "value": 2147483646000
       },
-      "durationMs": 20
+      "durationMs": 15
     },
     {
       "caseId": "date.epoch-2038-at",
@@ -4701,7 +4701,7 @@
         "kind": "value",
         "value": 2147483647000
       },
-      "durationMs": 17
+      "durationMs": 21
     },
     {
       "caseId": "date.epoch-2038-after",
@@ -4717,7 +4717,7 @@
         "kind": "value",
         "value": 2147483648000
       },
-      "durationMs": 20
+      "durationMs": 17
     },
     {
       "caseId": "date.epoch-1901-before",
@@ -4733,7 +4733,7 @@
         "kind": "value",
         "value": -2147483649000
       },
-      "durationMs": 16
+      "durationMs": 14
     },
     {
       "caseId": "date.epoch-1901-at",
@@ -4749,7 +4749,7 @@
         "kind": "value",
         "value": -2147483648000
       },
-      "durationMs": 16
+      "durationMs": 17
     },
     {
       "caseId": "date.epoch-1901-after",
@@ -4765,7 +4765,7 @@
         "kind": "value",
         "value": -2147483647000
       },
-      "durationMs": 19
+      "durationMs": 20
     },
     {
       "caseId": "date.epoch-2106-before",
@@ -4781,7 +4781,7 @@
         "kind": "value",
         "value": 4294967294000
       },
-      "durationMs": 17
+      "durationMs": 16
     },
     {
       "caseId": "date.epoch-2106-at",
@@ -4813,7 +4813,7 @@
         "kind": "value",
         "value": 4294967296000
       },
-      "durationMs": 21
+      "durationMs": 19
     },
     {
       "caseId": "date.de-spring",
@@ -4829,7 +4829,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 17
+      "durationMs": 14
     },
     {
       "caseId": "date.de-autumn",
@@ -4845,7 +4845,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 15
+      "durationMs": 13
     },
     {
       "caseId": "date.de-spring-elapsed",
@@ -4861,7 +4861,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 14
+      "durationMs": 13
     },
     {
       "caseId": "date.fr-spring",
@@ -4877,7 +4877,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 14
+      "durationMs": 15
     },
     {
       "caseId": "date.fr-autumn",
@@ -4893,7 +4893,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 18
+      "durationMs": 13
     },
     {
       "caseId": "date.it-spring",
@@ -4909,7 +4909,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 19
+      "durationMs": 13
     },
     {
       "caseId": "date.it-autumn",
@@ -4925,7 +4925,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 23
+      "durationMs": 12
     },
     {
       "caseId": "date.es-spring",
@@ -4941,7 +4941,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 17
+      "durationMs": 13
     },
     {
       "caseId": "date.es-autumn",
@@ -4957,7 +4957,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 20
+      "durationMs": 11
     },
     {
       "caseId": "date.nl-spring",
@@ -4973,7 +4973,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 15
+      "durationMs": 11
     },
     {
       "caseId": "date.nl-autumn",
@@ -4989,7 +4989,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 23
+      "durationMs": 14
     },
     {
       "caseId": "date.ie-spring",
@@ -5005,7 +5005,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 18
+      "durationMs": 16
     },
     {
       "caseId": "date.ie-autumn",
@@ -5021,7 +5021,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 18
+      "durationMs": 13
     },
     {
       "caseId": "date.es-canary-spring",
@@ -5037,7 +5037,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 14
+      "durationMs": 13
     },
     {
       "caseId": "date.ca-toronto-spring",
@@ -5053,7 +5053,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 18
+      "durationMs": 12
     },
     {
       "caseId": "date.ca-toronto-autumn",
@@ -5069,7 +5069,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 18
+      "durationMs": 13
     },
     {
       "caseId": "date.ca-toronto-spring-elapsed",
@@ -5085,7 +5085,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 14
+      "durationMs": 12
     },
     {
       "caseId": "date.ca-st-johns-spring",
@@ -5101,7 +5101,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 17
+      "durationMs": 12
     },
     {
       "caseId": "date.ca-st-johns-autumn",
@@ -5117,7 +5117,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 17
+      "durationMs": 12
     },
     {
       "caseId": "date.ca-regina-no-dst",
@@ -5133,7 +5133,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 16
+      "durationMs": 12
     },
     {
       "caseId": "date.us-phoenix-no-dst",
@@ -5149,7 +5149,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 19
+      "durationMs": 14
     },
     {
       "caseId": "date.cn-historical-spring",
@@ -5165,7 +5165,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 16
+      "durationMs": 12
     },
     {
       "caseId": "date.cn-historical-autumn",
@@ -5181,7 +5181,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 15
+      "durationMs": 12
     },
     {
       "caseId": "date.cn-year-boundary",
@@ -5197,7 +5197,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 13
+      "durationMs": 19
     },
     {
       "caseId": "date.hk-historical-spring",
@@ -5213,7 +5213,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 13
+      "durationMs": 19
     },
     {
       "caseId": "date.hk-historical-autumn",
@@ -5229,7 +5229,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 14
+      "durationMs": 21
     },
     {
       "caseId": "date.hk-year-boundary",
@@ -5261,7 +5261,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 16
+      "durationMs": 17
     },
     {
       "caseId": "date.tw-historical-autumn",
@@ -5277,7 +5277,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 15
+      "durationMs": 16
     },
     {
       "caseId": "date.tw-year-boundary",
@@ -5293,7 +5293,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 21
+      "durationMs": 15
     },
     {
       "caseId": "date.leap-2024",
@@ -5309,7 +5309,7 @@
         "kind": "value",
         "value": true
       },
-      "durationMs": 26
+      "durationMs": 15
     },
     {
       "caseId": "date.not-leap-2023",
@@ -5325,7 +5325,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 20
+      "durationMs": 14
     },
     {
       "caseId": "date.century-1900",
@@ -5341,7 +5341,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 17
+      "durationMs": 15
     },
     {
       "caseId": "date.century-2000",
@@ -5357,7 +5357,7 @@
         "kind": "value",
         "value": true
       },
-      "durationMs": 14
+      "durationMs": 13
     },
     {
       "caseId": "date.april-31",
@@ -5373,7 +5373,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 21
+      "durationMs": 13
     },
     {
       "caseId": "date.month-13",
@@ -5389,7 +5389,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 21
+      "durationMs": 13
     },
     {
       "caseId": "date.ambiguous-slashes",
@@ -5405,7 +5405,7 @@
         "kind": "value",
         "value": false
       },
-      "durationMs": 19
+      "durationMs": 15
     },
     {
       "caseId": "date.spring-day",
@@ -5421,7 +5421,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 21
+      "durationMs": 14
     },
     {
       "caseId": "date.autumn-day",
@@ -5437,7 +5437,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 20
+      "durationMs": 13
     },
     {
       "caseId": "date.spring-elapsed",
@@ -5453,7 +5453,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 19
+      "durationMs": 14
     },
     {
       "caseId": "date.tokyo-day",
@@ -5469,7 +5469,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 22
+      "durationMs": 12
     },
     {
       "caseId": "date.half-hour-dst",
@@ -5485,7 +5485,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 20
+      "durationMs": 12
     },
     {
       "caseId": "date.utc-day",
@@ -5501,7 +5501,7 @@
         "kind": "unsupported",
         "reason": "This Day.js adapter covers date validation and explicit-offset instants; timezone arithmetic is not implemented"
       },
-      "durationMs": 15
+      "durationMs": 14
     }
   ],
   "commandExitCode": 0,
@@ -5515,14 +5515,14 @@
         "name": "bpl-version-check",
         "version": "0.0.0",
         "dependencies": {
-          "bad-pattern-list": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-LtWraQ/bad-pattern-list-0.2.0.tgz",
+          "bad-pattern-list": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HjN72w/bad-pattern-list-0.2.0.tgz",
           "dayjs": "1.11.13"
         }
       },
       "node_modules/bad-pattern-list": {
         "version": "0.2.0",
-        "resolved": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-LtWraQ/bad-pattern-list-0.2.0.tgz",
-        "integrity": "sha512-00/7EOe/leOs/dYD2MjXqzY9nxZerSszVKqeM4C5AvRulxcUyzgklQRGjI24Fp2zO9CMCeY16OYsaQntWaspnA==",
+        "resolved": "file:../../../../../../../var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HjN72w/bad-pattern-list-0.2.0.tgz",
+        "integrity": "sha512-hZ6Pl3/zObA85xkz+VHOX0fm80EZ8nLjv/1ApNZDuuU228Q8GO3JB4krL1CttD5rUMrEvAIzsoh6VS7YTdOOgQ==",
         "license": "MIT",
         "bin": {
           "bad-pattern-list": "dist/cli.js",
@@ -5546,7 +5546,7 @@
     "dependencies": {
       "bad-pattern-list": {
         "version": "0.2.0",
-        "resolved": "file:/var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-LtWraQ/bad-pattern-list-0.2.0.tgz",
+        "resolved": "file:/var/folders/wr/yflq49s16d1cmzf5cq9cnql00000gn/T/bpl-matrix-HjN72w/bad-pattern-list-0.2.0.tgz",
         "overridden": false
       },
       "dayjs": {
@@ -5557,8 +5557,8 @@
     }
   },
   "versionExperiment": {
-    "referenceRevision": "d633458b57c18bba5528953e1df4cd37f744d7a4",
-    "packedProjectSha256": "78f739c2a85721c41ebeba71046acad08447c7b09a2ff35dfabc3c32a9c5afce",
+    "referenceRevision": "52df8fae0728c395fe8e063ceb4b8f2007ee1be4",
+    "packedProjectSha256": "c93b3ca981b61d056f201ce00f15fbd59505858d400412922508f432a6ef7a80",
     "package": "dayjs",
     "version": "1.11.13",
     "adapter": "dayjs",

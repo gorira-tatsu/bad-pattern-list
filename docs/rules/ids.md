@@ -12,8 +12,10 @@
 - [`date.utc-calendar-day`](date.utc-calendar-day.md) — Measure a UTC calendar day
 - [`email.ascii-mailbox-syntax`](email.ascii-mailbox-syntax.md) — ASCII SMTP mailbox profile
 - [`email.dns-label-length`](email.dns-label-length.md) — DNS label octet boundary in a mailbox domain
+- [`email.smtp-domain-label-syntax`](email.smtp-domain-label-syntax.md) — SMTP domain label character placement
 - [`email.smtp-local-length`](email.smtp-local-length.md) — SMTP local-part octet boundary
 - [`email.smtp-path-length`](email.smtp-path-length.md) — SMTP path octet boundary
+- [`email.smtp-quoted-local`](email.smtp-quoted-local.md) — SMTP quoted local-parts and control characters
 - [`name.nonempty-code-units`](name.nonempty-code-units.md) — Measure nonempty without trimming
 - [`name.preserve-original`](name.preserve-original.md) — Preserve the original string
 - [`phone.cn-mobile-length`](phone.cn-mobile-length.md) — Apply the cited Chinese mobile-category lengths

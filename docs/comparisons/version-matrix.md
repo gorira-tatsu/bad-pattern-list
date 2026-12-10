@@ -1,6 +1,6 @@
 # Multiple-version comparisons
 
-Measured 2026-12-10T21:04:58.723Z. 20 isolated adapter/version runs on v24.22.1. Each domain uses the same case and rule snapshot across its version pair.
+Measured 2026-12-10T21:29:23.049Z. 24 isolated adapter/version runs on v24.22.1. Each domain uses the same case and rule snapshot across its version pair.
 
 These are selected exact releases, not a supported version range or a claim that older data requires older software. Historical rule periods remain part of the case evidence. No dependency baseline is automatically accepted or rewritten.
 
@@ -18,16 +18,20 @@ These are selected exact releases, not a supported version range or a claim that
 | zod / [zod](https://www.npmjs.com/package/zod/v/3.25.76) | 3.25.76 | [completed](versions/zod-3.25.76.json) | 26 | 0 | 0 | 0 |
 | valibot / [valibot](https://www.npmjs.com/package/valibot/v/1.6.0) | 1.6.0 | [completed](versions/valibot-1.6.0.json) | 26 | 0 | 0 | 0 |
 | valibot / [valibot](https://www.npmjs.com/package/valibot/v/0.42.1) | 0.42.1 | [completed](versions/valibot-0.42.1.json) | 26 | 0 | 0 | 0 |
-| validator-email / [validator](https://www.npmjs.com/package/validator/v/13.15.35) | 13.15.35 | [completed](versions/validator-email-13.15.35.json) | 18 | 0 | 0 | 0 |
-| validator-email / [validator](https://www.npmjs.com/package/validator/v/13.12.0) | 13.12.0 | [completed](versions/validator-email-13.12.0.json) | 18 | 0 | 0 | 0 |
-| zod-email / [zod](https://www.npmjs.com/package/zod/v/4.6.7) | 4.6.7 | [completed](versions/zod-email-4.6.7.json) | 12 | 6 | 0 | 0 |
-| zod-email / [zod](https://www.npmjs.com/package/zod/v/3.25.76) | 3.25.76 | [completed](versions/zod-email-3.25.76.json) | 12 | 6 | 0 | 0 |
+| validator-email / [validator](https://www.npmjs.com/package/validator/v/13.15.35) | 13.15.35 | [completed](versions/validator-email-13.15.35.json) | 27 | 3 | 0 | 0 |
+| validator-email / [validator](https://www.npmjs.com/package/validator/v/13.12.0) | 13.12.0 | [completed](versions/validator-email-13.12.0.json) | 27 | 3 | 0 | 0 |
+| zod-email / [zod](https://www.npmjs.com/package/zod/v/4.6.7) | 4.6.7 | [completed](versions/zod-email-4.6.7.json) | 19 | 11 | 0 | 0 |
+| zod-email / [zod](https://www.npmjs.com/package/zod/v/3.25.76) | 3.25.76 | [completed](versions/zod-email-3.25.76.json) | 19 | 11 | 0 | 0 |
 | dayjs / [dayjs](https://www.npmjs.com/package/dayjs/v/1.11.23) | 1.11.23 | [completed](versions/dayjs-1.11.23.json) | 31 | 1 | 36 | 0 |
 | dayjs / [dayjs](https://www.npmjs.com/package/dayjs/v/1.11.13) | 1.11.13 | [completed](versions/dayjs-1.11.13.json) | 31 | 1 | 36 | 0 |
 | date-fns / [date-fns](https://www.npmjs.com/package/date-fns/v/4.4.0) | 4.4.0 | [completed](versions/date-fns-4.4.0.json) | 32 | 0 | 36 | 0 |
 | date-fns / [date-fns](https://www.npmjs.com/package/date-fns/v/3.6.0) | 3.6.0 | [completed](versions/date-fns-3.6.0.json) | 32 | 0 | 36 | 0 |
+| valibot-email / [valibot](https://www.npmjs.com/package/valibot/v/1.6.0) | 1.6.0 | [completed](versions/valibot-email-1.6.0.json) | 20 | 10 | 0 | 0 |
+| valibot-email / [valibot](https://www.npmjs.com/package/valibot/v/0.42.1) | 0.42.1 | [completed](versions/valibot-email-0.42.1.json) | 20 | 10 | 0 | 0 |
+| yup-email / [yup](https://www.npmjs.com/package/yup/v/1.7.1) | 1.7.1 | [completed](versions/yup-email-1.7.1.json) | 18 | 12 | 0 | 0 |
+| yup-email / [yup](https://www.npmjs.com/package/yup/v/1.4.0) | 1.4.0 | [completed](versions/yup-email-1.4.0.json) | 18 | 12 | 0 | 0 |
 
-One project tarball was packed and reused across two concurrent isolated workers. Total elapsed time: 17.56 seconds on this machine, including installs and artifact verification. This is a single-run observation, not a speedup benchmark.
+One project tarball was packed and reused across two concurrent isolated workers. Total elapsed time: 19.557 seconds on this machine, including installs and artifact verification. This is a single-run observation, not a speedup benchmark.
 
 ## Exact artifact hashes
 
@@ -152,6 +156,30 @@ SHA-256: `eb106d1e9276213d6144b221c103e4abb7d92186734f7505f5a3860427b41a06`
 [Exact npm version](https://www.npmjs.com/package/date-fns/v/3.6.0) · [Tarball](https://registry.npmjs.org/date-fns/-/date-fns-3.6.0.tgz) · [Artifact and tag records](versions/date-fns-3.6.0.artifacts.json)
 
 SHA-256: `a8fe07bb86cfe3c75fbc6d4718816b0e5eb1ce6ba43930b961e9dbec73e68300`
+
+### valibot-email 1.6.0
+
+[Exact npm version](https://www.npmjs.com/package/valibot/v/1.6.0) · [Tarball](https://registry.npmjs.org/valibot/-/valibot-1.6.0.tgz) · [Artifact and tag records](versions/valibot-email-1.6.0.artifacts.json)
+
+SHA-256: `711b096a8b1bdb28cdde10a40e3121b8ceb1bbd5193c483810806ae7c888a89c`
+
+### valibot-email 0.42.1
+
+[Exact npm version](https://www.npmjs.com/package/valibot/v/0.42.1) · [Tarball](https://registry.npmjs.org/valibot/-/valibot-0.42.1.tgz) · [Artifact and tag records](versions/valibot-email-0.42.1.artifacts.json)
+
+SHA-256: `30b3e25eeb20f6a329d9b32d8f4c691c1e810d8d867be2ec9c938c4994629223`
+
+### yup-email 1.7.1
+
+[Exact npm version](https://www.npmjs.com/package/yup/v/1.7.1) · [Tarball](https://registry.npmjs.org/yup/-/yup-1.7.1.tgz) · [Artifact and tag records](versions/yup-email-1.7.1.artifacts.json)
+
+SHA-256: `296196395b10ac29d5a4173171bf1c6a42a99541f0a363fc3a82e9cfed2252fa`
+
+### yup-email 1.4.0
+
+[Exact npm version](https://www.npmjs.com/package/yup/v/1.4.0) · [Tarball](https://registry.npmjs.org/yup/-/yup-1.4.0.tgz) · [Artifact and tag records](versions/yup-email-1.4.0.artifacts.json)
+
+SHA-256: `443461cc2243804e564b1bca9603f9d4f07314195ec3f3a3387955ca62f039fa`
 
 ## Reproduce
 

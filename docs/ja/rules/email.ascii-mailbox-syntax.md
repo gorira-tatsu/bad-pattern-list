@@ -38,6 +38,7 @@ Validate an ASCII mailbox with a DNS-name domain under the selected SMTP grammar
 
 | ケース | 入力 | 期待値 |
 | --- | --- | --- |
+| [email.empty-input](../../../cases/email-syntax-boundaries.json) | `""` | `{"kind":"equals","value":false}` |
 | [email.simple](../../../cases/email.json) | `"user@example.com"` | `{"kind":"equals","value":true}` |
 | [email.plus-tag](../../../cases/email.json) | `"user+tag@example.com"` | `{"kind":"equals","value":true}` |
 | [email.special-atom](../../../cases/email.json) | `"^_^@example.com"` | `{"kind":"equals","value":true}` |
@@ -53,19 +54,28 @@ Validate an ASCII mailbox with a DNS-name domain under the selected SMTP grammar
 
 ## 実際に不一致になった例
 
-公開済みスナップショット 2026-12-10 では、このルールは 24 比較中、不一致 3 件・対象外 0 件でした。
+公開済みスナップショット 2026-12-10 では、このルールは 52 比較中、不一致 12 件・対象外 0 件でした。
 
 | サンプル | ライブラリ | 期待値 | 実際の値 |
 | --- | --- | --- | --- |
+| email.empty-input | yup-email | `{"kind":"equals","value":false}` | `{"kind":"value","value":true}` |
 | email.special-atom | zod-email | `{"kind":"equals","value":true}` | `{"kind":"value","value":false}` |
+| email.special-atom | valibot-email | `{"kind":"equals","value":true}` | `{"kind":"value","value":false}` |
 | email.quoted-space | zod-email | `{"kind":"equals","value":true}` | `{"kind":"value","value":false}` |
+| email.quoted-space | valibot-email | `{"kind":"equals","value":true}` | `{"kind":"value","value":false}` |
+| email.quoted-space | yup-email | `{"kind":"equals","value":true}` | `{"kind":"value","value":false}` |
 | email.quoted-leading-dot | zod-email | `{"kind":"equals","value":true}` | `{"kind":"value","value":false}` |
+| email.quoted-leading-dot | valibot-email | `{"kind":"equals","value":true}` | `{"kind":"value","value":false}` |
+| email.quoted-leading-dot | yup-email | `{"kind":"equals","value":true}` | `{"kind":"value","value":false}` |
+| email.leading-dot | yup-email | `{"kind":"equals","value":false}` | `{"kind":"value","value":true}` |
+| email.trailing-dot | yup-email | `{"kind":"equals","value":false}` | `{"kind":"value","value":true}` |
+| email.consecutive-dots | yup-email | `{"kind":"equals","value":false}` | `{"kind":"value","value":true}` |
 
 このルールで受け付けない入力の例:
 
+- [email.empty-input](../../../cases/email-syntax-boundaries.json): `""` → `false`
 - [email.leading-dot](../../../cases/email.json): `".user@example.com"` → `false`
 - [email.trailing-dot](../../../cases/email.json): `"user.@example.com"` → `false`
-- [email.consecutive-dots](../../../cases/email.json): `"a..b@example.com"` → `false`
 
 [版と設定を含む完全な結果](../../comparisons/latest.md).
 
